@@ -20,7 +20,7 @@ python run_all.py --level 2 --nproc 10
 python -m pytest -q verification
 ```
 
-Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windows and Linux. Level 2 refits small samples and compares each origin with the archive. The Windows sample matched exactly. Native Linux refits failed the strict equivalence gate. [See the measured differences](KNOWN_DIFFERENCES.md) before interpreting a run. For the full experiment, read the [download, time and storage notes](REPRODUCE.md) before running `python run_all.py --level 3 --nproc 10`.
+Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windows and Linux. Level 2 refits small samples and compares each origin with the archive. The Windows sample matched exactly. Native Linux refits failed the strict equivalence gate. [See the measured differences](KNOWN_DIFFERENCES.md) before interpreting a run. A full Windows run took 34 min 12 s and 4.02 CPU-hours. All 1,922,302 score entries matched exactly, including 27,112 finite-grid losses. See the [level 3 evidence](verification/evidence/windows-level3.json). For the full experiment, read the [download, time and storage notes](REPRODUCE.md) before running `python run_all.py --level 3 --nproc 10`.
 
 ## Repository map
 

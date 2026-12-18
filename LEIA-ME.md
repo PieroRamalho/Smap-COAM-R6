@@ -22,7 +22,7 @@ python -m pytest -q verification
 
 O nível 1 reconstitui o texto quantitativo e as figuras a partir das previsões arquivadas e gera `paper/main.pdf` e `paper/ESM_1.pdf`. Funcionou no Windows e no Linux. No nível 2 o Windows reproduziu exatamente os 3.999 escores do recorte. No Linux o reajuste ultrapassou a tolerância. O executor sinaliza a falha e guarda o diagnóstico. Leia [o registro das diferenças](KNOWN_DIFFERENCES.md).
 
-O nível 3 usa `python run_all.py --level 3 --nproc 10`. A recuperação das fontes requer internet. A dependência da série de outubro do ONS e a estimativa de duração estão no [guia](REPRODUCE.md). Não substitua a versão histórica da série pela versão atual.
+O nível 3 usa `python run_all.py --level 3 --nproc 10`. A recuperação das fontes requer internet. A verificação integral no Windows levou 34 min 12 s com dez processos e consumiu 4,02 horas de CPU. Os 1.895.190 valores de CRPS integral e as 27.112 perdas na grade de 39 níveis foram idênticos aos arquivados. A série de outubro do ONS está preservada. Veja os [tempos por etapa](VERIFICATION.md) e o [guia](REPRODUCE.md). Não substitua a versão histórica da série pela versão atual.
 
 ## Onde encontrar cada parte
 

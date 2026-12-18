@@ -70,4 +70,6 @@ These measurements cover the fitting subprocesses in separate scratch directorie
 | Full energy driver | 5 | 115.16 | 19 tables including 15 validation-window cases, 78,114 scores matched exactly |
 | Full microbial delay screening | 2 | 15.1 | 1,800 folds, 13,156 candidate rows and 1,122,442 partition rows matched exactly |
 
-The historical monthly prediction and parameter CSVs also matched byte for byte. For the microbial sensitivity controls we separately exercised WC_X_0063, fold 3, horizon 1 under both library sizes, the larger optimiser budget, the earlier delay and clipping choices, calendar options, grid re-scoring and the validation retry. This check did not refit every microbial fold. The original unmodified outputs remain the comparator for the full run.
+In the historical monthly check, `reference_parameters.csv` matched byte for byte. The archived `reference.csv` omits the response column for redistribution. All six retained fields agreed exactly on all 30 rows. The [full-run audit](../verification/check_level3.py) checks the extra response column against the independently downloaded monthly source.
+
+The preliminary microbial check used WC_X_0063, fold 3, horizon 1 under both library sizes, the larger optimiser budget, earlier delay and clipping choices, calendar options, grid re-scoring and the validation retry. See the [verification record](../VERIFICATION.md) for the subsequent full run.

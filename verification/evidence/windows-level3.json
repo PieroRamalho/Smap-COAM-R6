@@ -1,0 +1,1252 @@
+{
+  "git_commit": "fa7a59f42615e8b05c984b25e70732b626c2dc8d",
+  "level": 3,
+  "command": [
+    "run_all.py",
+    "--level",
+    "3",
+    "--nproc",
+    "10"
+  ],
+  "workers": 10,
+  "threads": 1,
+  "tracked_edits": [],
+  "fingerprint": "a3625a8fd99076fc94a5f646230ccf52f98e68e7ff5f433b73e8f05cd748def7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "pip_freeze": [
+    "certifi==2026.10.23",
+    "charset-normalizer==3.5.2",
+    "colorama==0.4.6",
+    "contourpy==1.3.3",
+    "cycler==0.12.1",
+    "et_xmlfile==2.0.0",
+    "fonttools==4.62.1",
+    "idna==3.20",
+    "iniconfig==2.3.1",
+    "joblib==1.5.3",
+    "kiwisolver==1.5.0",
+    "matplotlib==3.10.9",
+    "numpy==2.4.4",
+    "openpyxl==3.1.5",
+    "packaging==26.2",
+    "pandas==3.0.6",
+    "pillow==13.0.0",
+    "pluggy==1.7.0",
+    "psutil==7.2.2",
+    "Pygments==2.21.0",
+    "pyparsing==3.3.2",
+    "pytest==9.2.0",
+    "python-dateutil==2.9.0.post0",
+    "PyYAML==6.0.3",
+    "requests==2.34.2",
+    "scikit-learn==1.8.0",
+    "scipy==1.17.1",
+    "six==1.17.0",
+    "threadpoolctl==3.6.0",
+    "tzdata==2026.4",
+    "urllib3==2.8.0"
+  ],
+  "seeds": {
+    "energy": 18122026,
+    "microbiome": 18122026,
+    "simulation": 18122026
+  },
+  "timing": {
+    "started_utc": "2026-12-18T10:20:56.678110+00:00",
+    "utc": "2026-12-18T10:55:08.531205+00:00",
+    "wall_s": 2051.853,
+    "user_s": 12637.171875,
+    "kernel_s": 1832.828125,
+    "cpu_hours": 4.019444444444445,
+    "processes": 205,
+    "active": 0,
+    "exit": 0,
+    "revision": "fa7a59f42615e8b05c984b25e70732b626c2dc8d",
+    "command": "python run_all.py --level 3 --nproc 10"
+  },
+  "stages": {
+    "download": {
+      "started_utc": "2026-12-18T10:20:58.035025+00:00",
+      "wall_seconds": 31.335,
+      "ok": true,
+      "files": 43
+    },
+    "energy": {
+      "started_utc": "2026-12-18T10:21:36.914465+00:00",
+      "wall_seconds": 101.48,
+      "ok": true,
+      "files": 108
+    },
+    "figures": {
+      "started_utc": "2026-12-18T10:54:45.536461+00:00",
+      "wall_seconds": 19.07,
+      "ok": true,
+      "files": 44
+    },
+    "microbiome": {
+      "started_utc": "2026-12-18T10:24:40.396798+00:00",
+      "wall_seconds": 1723.946,
+      "ok": true,
+      "files": 11079
+    },
+    "paper": {
+      "started_utc": "2026-12-18T10:55:04.639427+00:00",
+      "wall_seconds": 3.751,
+      "ok": true,
+      "files": 3
+    },
+    "simulation": {
+      "started_utc": "2026-12-18T10:23:18.398906+00:00",
+      "wall_seconds": 81.992,
+      "ok": true,
+      "files": 1155
+    },
+    "tables": {
+      "started_utc": "2026-12-18T10:53:24.368622+00:00",
+      "wall_seconds": 81.138,
+      "ok": true,
+      "files": 85
+    }
+  },
+  "audit": {
+    "revision": "fa7a59f42615e8b05c984b25e70732b626c2dc8d",
+    "fingerprint": "a3625a8fd99076fc94a5f646230ccf52f98e68e7ff5f433b73e8f05cd748def7",
+    "inputs": {
+      "sources": 35,
+      "processed": 4
+    },
+    "archives": {
+      "boundary.zip": {
+        "files": 17,
+        "byte_equal": 17,
+        "field_checks": {}
+      },
+      "comparators.zip": {
+        "files": 2,
+        "byte_equal": 1,
+        "field_checks": {
+          "entrega/codigo/comparadores/results/choices.csv": {
+            "rows": 1068,
+            "separate_fields": [
+              "seconds"
+            ]
+          }
+        }
+      },
+      "design.zip": {
+        "files": 6,
+        "byte_equal": 4,
+        "field_checks": {
+          "entrega/codigo/timing_model.csv": {
+            "rows": 2,
+            "separate_fields": [
+              "global_ma0",
+              "local_ma0",
+              "global_ma1",
+              "local_ma1"
+            ]
+          },
+          "entrega/codigo/timing_screen.csv": {
+            "rows": 2,
+            "separate_fields": [
+              "fast",
+              "simplex"
+            ]
+          }
+        }
+      },
+      "energy.zip": {
+        "files": 107,
+        "byte_equal": 106,
+        "field_checks": {
+          "entrega/codigo/ribeiro/reference.csv": {
+            "rows": 30,
+            "separate_fields": [
+              "y checked against source"
+            ]
+          }
+        }
+      },
+      "microbiome.zip": {
+        "files": 4274,
+        "byte_equal": 4274,
+        "field_checks": {}
+      },
+      "short.zip": {
+        "files": 2,
+        "byte_equal": 2,
+        "field_checks": {}
+      },
+      "simulation.zip": {
+        "files": 1154,
+        "byte_equal": 1154,
+        "field_checks": {}
+      }
+    }
+  },
+  "source_audit_sha256": "7a66921fd4d7e356b4dd7d290f5a985145bb2849ff5586b9f8b3bd6ef39dc57b",
+  "manifest_sha256": "fcd1a530ad6bc211cfbe4c909a3096505ea7a11e2b5256cc6147eb8505a131c3",
+  "reports": {
+    "energy": {
+      "target": "energy",
+      "level": 3,
+      "workers": 10,
+      "steps": [
+        {
+          "program": "entrega/codigo/energy.py",
+          "seconds": 35.534196099994006
+        },
+        {
+          "program": "entrega/codigo/recursive.py",
+          "seconds": 8.786016900005052
+        },
+        {
+          "program": "entrega/codigo/ribeiro/ribeiro.py",
+          "seconds": 2.5444112999975914
+        },
+        {
+          "program": "entrega/codigo/ribeiro/ribeiro.py",
+          "seconds": 2.0014510999972117
+        },
+        {
+          "program": "replica/energia/years.py",
+          "seconds": 51.07826080000086
+        }
+      ],
+      "passed": true,
+      "comparisons": [
+        {
+          "path": "energy_v2/test.csv",
+          "rows": 1296,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR",
+            "classical",
+            "linear",
+            "persistence"
+          ],
+          "scores": 16848,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(7), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-01-14')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "energy_v2/monthly_1/recursive.csv",
+          "rows": 93,
+          "models": [
+            "A",
+            "frozen",
+            "D"
+          ],
+          "scores": 279,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "2019-01-31",
+          "worst_model": "A",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "energy_v2/monthly_1/recursive_fixed.csv",
+          "rows": 93,
+          "models": [
+            "A",
+            "frozen",
+            "D"
+          ],
+          "scores": 279,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "2019-01-31",
+          "worst_model": "A",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "ribeiro/forecasts.csv",
+          "rows": 558,
+          "models": [
+            "crps"
+          ],
+          "scores": 558,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('2019-01', 'BARMA', np.int64(0))",
+          "worst_model": "crps",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2015_2015_7/test.csv",
+          "rows": 405,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 4050,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(7), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-01-14')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2015_2015_30/test.csv",
+          "rows": 401,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 4010,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(30), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-02-06')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2015_2015_60/test.csv",
+          "rows": 397,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 3970,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(60), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-03-08')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2016_2016_7/test.csv",
+          "rows": 405,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 4050,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(7), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-01-14')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2016_2016_30/test.csv",
+          "rows": 401,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 4010,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(30), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-02-06')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2016_2016_60/test.csv",
+          "rows": 397,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 3970,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(60), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-03-08')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2017_2017_7/test.csv",
+          "rows": 405,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 4050,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(7), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-01-14')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2017_2017_30/test.csv",
+          "rows": 401,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 4010,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(30), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-02-06')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2017_2017_60/test.csv",
+          "rows": 397,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 3970,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(60), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-03-08')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2018_2018_7/test.csv",
+          "rows": 405,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 4050,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(7), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-01-14')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2018_2018_30/test.csv",
+          "rows": 401,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 4010,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(30), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-02-06')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2018_2018_60/test.csv",
+          "rows": 397,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 3970,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(60), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-03-08')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2015_2018_7/test.csv",
+          "rows": 405,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 4050,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(7), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-01-14')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2015_2018_30/test.csv",
+          "rows": 401,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 4010,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(30), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-02-06')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/energia/runs/2015_2018_60/test.csv",
+          "rows": 397,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR"
+          ],
+          "scores": 3970,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('daily', np.int64(0), np.int64(60), np.int64(1), np.int64(1), np.int64(6947), '2019-01-07', '2019-03-08')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        }
+      ],
+      "seconds": 101.05315690000134
+    },
+    "simulation": {
+      "target": "simulation",
+      "level": 3,
+      "workers": 10,
+      "steps": [
+        {
+          "program": "entrega/codigo/simulation.py",
+          "seconds": 77.78778320000129
+        }
+      ],
+      "passed": true,
+      "comparisons": [
+        {
+          "path": "simulation/test.csv",
+          "rows": 15552,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR",
+            "Z_GLOBAL",
+            "Z_TIME",
+            "Z_LOCAL",
+            "Z_TS",
+            "Z_ANCHOR",
+            "ZM_GLOBAL",
+            "ZM_TIME",
+            "ZM_LOCAL",
+            "ZM_TS",
+            "ZM_ANCHOR",
+            "SELECT",
+            "oracle",
+            "SMAP",
+            "linear"
+          ],
+          "scores": 250560,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('G', np.int64(0), np.int64(1), np.int64(3), np.int64(1), np.int64(2))",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        }
+      ],
+      "seconds": 78.24876170000061
+    },
+    "microbiome": {
+      "target": "microbiome",
+      "level": 3,
+      "workers": 10,
+      "steps": [
+        {
+          "program": "entrega/codigo/cronometro.py",
+          "seconds": 1.3750947999942582
+        },
+        {
+          "program": "entrega/codigo/cronometro.py",
+          "seconds": 2.3397880000047735
+        },
+        {
+          "program": "entrega/codigo/design.py",
+          "seconds": 6.087079199998698
+        },
+        {
+          "program": "entrega/codigo/study.py",
+          "seconds": 372.98663050000323
+        },
+        {
+          "program": "entrega/codigo/comparadores/bench.py",
+          "seconds": 1004.1256893000027
+        },
+        {
+          "program": "entrega/codigo/short_check.py",
+          "seconds": 60.58021279999957
+        },
+        {
+          "program": "replica/ponte/ajustes.py",
+          "seconds": 66.63156470000104
+        },
+        {
+          "program": "replica/ponte/tempo.py",
+          "seconds": 153.8339946000051
+        },
+        {
+          "program": "replica/ponte/grade_eps.py",
+          "seconds": 31.40368089999538
+        },
+        {
+          "program": "replica/ponte/aviso.py",
+          "seconds": 2.7111721000037505
+        },
+        {
+          "program": "replica/ponte/ponte.py",
+          "seconds": 7.752476099994965
+        }
+      ],
+      "passed": true,
+      "comparisons": [
+        {
+          "path": "micro/test.csv",
+          "rows": 67073,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "Z_GLOBAL",
+            "Z_TIME",
+            "Z_LOCAL",
+            "Z_TS",
+            "Z_ANCHOR",
+            "ZM_GLOBAL",
+            "ZM_TIME",
+            "ZM_LOCAL",
+            "ZM_TS",
+            "ZM_ANCHOR",
+            "SELECT"
+          ],
+          "scores": 775893,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(3), np.int64(1), np.int64(10))",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "comparadores/results/scores.csv",
+          "rows": 40048,
+          "models": [
+            "PERS",
+            "CLIM",
+            "BAR",
+            "LNAR",
+            "ZIBAR",
+            "SMAP",
+            "SMAPLIN",
+            "GP",
+            "GPT",
+            "CLV",
+            "GBM"
+          ],
+          "scores": 440528,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(7), np.int64(1), np.int64(10), np.int64(2), np.int64(2))",
+          "worst_model": "PERS",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "short_check/test.csv",
+          "rows": 27025,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR"
+          ],
+          "scores": 135125,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(3), np.int64(1), np.int64(10))",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/ponte/tau_pred.csv",
+          "rows": 14203,
+          "models": [
+            "J",
+            "T",
+            "G"
+          ],
+          "scores": 42609,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(8))",
+          "worst_model": "J",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/ponte/legacy_pred.csv",
+          "rows": 12251,
+          "models": [
+            "J",
+            "T",
+            "G"
+          ],
+          "scores": 36753,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(8))",
+          "worst_model": "J",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/ponte/clip_pred.csv",
+          "rows": 13556,
+          "models": [
+            "J",
+            "T",
+            "G"
+          ],
+          "scores": 40668,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(10))",
+          "worst_model": "J",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/ponte/eps_pred.csv",
+          "rows": 13556,
+          "models": [
+            "J",
+            "T",
+            "G"
+          ],
+          "scores": 40668,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(10))",
+          "worst_model": "J",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/ponte/ma_pred.csv",
+          "rows": 13556,
+          "models": [
+            "J",
+            "T",
+            "G"
+          ],
+          "scores": 40668,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(10))",
+          "worst_model": "J",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/ponte/retry_pred.csv",
+          "rows": 16,
+          "models": [
+            "J",
+            "T",
+            "G"
+          ],
+          "scores": 48,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('WC_X_0063', np.int64(3), np.int64(4), np.int64(14))",
+          "worst_model": "J",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/ponte/time_pred.csv",
+          "rows": 13556,
+          "models": [
+            "T"
+          ],
+          "scores": 13556,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(10))",
+          "worst_model": "T",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "../../replica/ponte/eps_grid.csv",
+          "rows": 13556,
+          "models": [
+            "J",
+            "T"
+          ],
+          "scores": 27112,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(10))",
+          "worst_model": "J",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        }
+      ],
+      "seconds": 1712.1667145999963
+    }
+  },
+  "totals": {
+    "comparisons": 31,
+    "score_entries": 1922302,
+    "S39": 27112,
+    "different_targets": 0,
+    "outside_tolerance": 0,
+    "max_absolute": 0.0,
+    "integral_CRPS": 1895190
+  },
+  "regression": {
+    "files": 19,
+    "macros": 170,
+    "numeric_cells": 761,
+    "sha256_lf": {
+      "artigo/benchmarks.tex": "ea8ac60baa844af2f75ba3d5ea1c4162b167b8d1a3eb54e3287c1ccd3ce5d0ac",
+      "artigo/bound.tex": "b5e7b174e88c8fc756face178e08199229f43c0e3bf7fdcc8dc8b0c481a15ed4",
+      "artigo/chosen.tex": "3c6a9f8a0637687c125c856ee6891b81c26a772a736a400778432a21f4389f47",
+      "artigo/energy_scores.tex": "7a29cc09fb2526157d0a695664d71e0483fc8e46bcbe0ac8e107c54838bd43c5",
+      "artigo/laws.tex": "57bce5d4edaf7683d751a7845940f7c179d1fe3ec40d0bdd4e47c84d2bb567f7",
+      "artigo/limits.tex": "a86f08c3d9fdc9a6610b11f2de487aa963715799ad58c2fdbc52f9185a985079",
+      "artigo/micro_contrasts.tex": "8d4a059de532bc2a85e6f0793f600578aaf636761eb906cc3518ff22060b36fb",
+      "artigo/numbers.tex": "1a8afbe7efe417353dcfbc75c365e677dc91b14d2beae472d59868a117926493",
+      "artigo/seasonal.tex": "0770809b722d5d3d7be90372cc1736f500d17f3488b617f66c4825265b48dccf",
+      "artigo/years.tex": "593b880130f1631ce4bbdf8dedf8a79f5107fc7832bf4f7a1adb26604b4ec61b",
+      "suplemento/anchor.tex": "4aec233b22d30964093487237210075c155ec6eccd3713e254754b437003ef90",
+      "suplemento/benchmark_h.tex": "f280c24f46da5f731441b364cff6718ac67d297eddc777144616724e2fd745a7",
+      "suplemento/bridge.tex": "4d4b61347f2ef3ba24e09cfdb280d28abb9f3921d145d710d63812a4f27dfea6",
+      "suplemento/energy_settings.tex": "9f1a764653856300f796eaed609c333cdd5c8c954d485caacc78c767225bd36e",
+      "suplemento/laws_control.tex": "e639aa5b25ed012c359ad4a9989af3aa2e38b201da30c36cb836daf540089833",
+      "suplemento/numbers.tex": "1a8afbe7efe417353dcfbc75c365e677dc91b14d2beae472d59868a117926493",
+      "suplemento/ribeiro.tex": "831bcd2745b4dabc3dd6d772c16fa11cf890b36e826cb75e52105e3cc57c6ca8",
+      "suplemento/support.tex": "a4b4d6d0478518be9a046b59a71e5aff3c549f7e6ffefcbe9193fc4cf66de29d",
+      "suplemento/years_full.tex": "f75e85b9e06de023cbee72702cb8ec8abc0dc08ee7d87fbcba1f85a4814eecd1"
+    },
+    "tables": 14
+  },
+  "figures": {
+    "data": {
+      "energia/contrasts.csv": {
+        "byte_equal_lf": true,
+        "sha256": "b80102c3f0eb70acf362b306ce7dd6b5370b96d9b9c280ec64fc942412344b0f"
+      },
+      "figuras/dados/0_arestas.csv": {
+        "byte_equal_lf": true,
+        "sha256": "2e6af5f812bfacc64fe73f270c69a5a32f72ac328ae069d1a5ec36d5f621375d"
+      },
+      "figuras/dados/0_vertices.csv": {
+        "byte_equal_lf": true,
+        "sha256": "f53faa5de38ab45879e9fb6b38b45bf9dbbc7bf917c693969b634f7f87694674"
+      },
+      "figuras/dados/1_biblioteca.csv": {
+        "byte_equal_lf": true,
+        "sha256": "83e24669241492b6fff23a6a66d9500c88ab636f477156e972af64d081f2cf34"
+      },
+      "figuras/dados/1_cdf.csv": {
+        "byte_equal_lf": true,
+        "sha256": "91c74168034b2f72ee0906471d5778e7f3ee93aecd853636afc8c61f23433321"
+      },
+      "figuras/dados/1_m_theta_H.csv": {
+        "byte_equal_lf": true,
+        "sha256": "b992c8eaf35f2cc68ebebd226895f136d6190565ab86ebcf2ed07cb26d5be31f"
+      },
+      "figuras/dados/1_pesos_diarios_Jr.csv": {
+        "byte_equal_lf": true,
+        "sha256": "6522d4b143f3734c16c4fa9cf584bbe374a90254c814e41ec1d153748b733e1e"
+      },
+      "figuras/dados/1_previsoes.csv": {
+        "byte_equal_lf": true,
+        "sha256": "98761b7d64443914d51a0fb042c3d48fbc7159fd1d32611c4e660fbdc5d86700"
+      },
+      "figuras/dados/1_serie_alvo.csv": {
+        "byte_equal_lf": true,
+        "sha256": "d6a230df702dfea87d4427a3b7ba0845ce617ddae5655f247c3d9739f7f43f43"
+      },
+      "figuras/dados/2_coordenadas.csv": {
+        "byte_equal_lf": true,
+        "sha256": "5d0effeae2c77dd5e0cfb91799a8bb177099a473cdf1a5f0e91abf2053443e53"
+      },
+      "figuras/dados/2_medias_ep.csv": {
+        "byte_equal_lf": true,
+        "sha256": "f92f6a14de84e3b4c351ce8dd417538360f531fceaf6e07bbe0a712eac9276fb"
+      },
+      "figuras/dados/3_contrastes.csv": {
+        "byte_equal_lf": true,
+        "sha256": "b3ea71cd803415415c28ae374fc2318026642b678120854bf94da6788fa7e416"
+      },
+      "figuras/dados/4_m_theta_H.csv": {
+        "byte_equal_lf": true,
+        "sha256": "565a3dc0ff130a174a4f43375dcdd386423231bc91cdfe5d79db10ed9173f352"
+      },
+      "figuras/dados/4_resumo.csv": {
+        "byte_equal_lf": true,
+        "sha256": "3af19d59bb5fad6f592127be642f8b402080e6007d6a85a551d66a7855f27bf8"
+      },
+      "figures/data/1_settings.csv": {
+        "byte_equal_lf": true,
+        "sha256": "5f93c479f7f78c9697d9fb31896b82bc130e945d42d9883855d0241d211832ee"
+      },
+      "figures/data/3_series.csv": {
+        "byte_equal_lf": true,
+        "sha256": "8c1ab361c07d8a6a7ab6ce1bb13512d3fde3770ef50c0884b2f1ee68ab879d82"
+      }
+    },
+    "original": {
+      "neighbourhood": {
+        "pdf_stream_match": true,
+        "sha256_no_date": "47b28cfa20f128a3c5a765c6bd543f4f6c91916ff7982da8f7105c117c5c878e"
+      },
+      "omitted": {
+        "pdf_stream_match": true,
+        "sha256_no_date": "4b727db2cc403e176858936f418a4afcaaa2ead03d0c8fd364eec0fad31ab3c1"
+      },
+      "micro_effects": {
+        "pdf_stream_match": true,
+        "sha256_no_date": "f808d9f44b031705b103a67aec0d415f0be0ff5aceacfa6b6395bbf66fe426c5"
+      }
+    },
+    "redesign": {
+      "neighbourhood": "067a67572575bff17200326c9e278aef5aa425480e158d8a0f1e188f6b1e14f7",
+      "omitted": "f8d61b4198711b82d6b98afab596a7245e033657fa85b4f6efd40aaef288da54",
+      "micro_effects": "6466ae22649477eae0b5803889710ba95f81767b84fee9e538106b9113cc7344",
+      "support": "a841ce0f443c10bc34d4f47557e05a79671074296f42cf27565c125d0907a965",
+      "energy": "40447248d64dd1a34d9d3f661492223a1ad1c890444eb367058c1084cd686590",
+      "models": "edb8e952322f6a0a9dcadba05f09ec0d2aff4a1e28eb41e63fcf3395fc8ccd5d"
+    }
+  },
+  "typesetting": {
+    "engine": "tectonic",
+    "documents": {
+      "main": {
+        "bytes": 275631,
+        "pages": 21
+      },
+      "ESM_1": {
+        "bytes": 187820,
+        "pages": 16
+      }
+    }
+  },
+  "pdf_comparison": {
+    "main": {
+      "pages": 21,
+      "differing_pages": [],
+      "dpi": 144,
+      "pymupdf": "2.1"
+    },
+    "ESM_1": {
+      "pages": 16,
+      "differing_pages": [],
+      "dpi": 144,
+      "pymupdf": "2.1"
+    }
+  }
+}
