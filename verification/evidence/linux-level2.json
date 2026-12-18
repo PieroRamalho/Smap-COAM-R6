@@ -1,0 +1,250 @@
+{
+  "command": "python run_all.py --level 2 --nproc 10",
+  "exit": 1,
+  "git": "6ac6923d87abd72a4956ad1c72a9221d6fe22144",
+  "reports": {
+    "energy": {
+      "comparisons": [
+        {
+          "atol": 0.0,
+          "different_targets": 0,
+          "max_absolute": 8.282505660484052e-09,
+          "max_relative": 4.5601523765323293e-07,
+          "max_target_delta": 0.0,
+          "mismatches": 747,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR",
+            "classical",
+            "linear",
+            "persistence"
+          ],
+          "passed": false,
+          "path": "energy_v2/test.csv",
+          "rows": 93,
+          "rtol": 1e-10,
+          "scores": 1209,
+          "worst_key": "('monthly', np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(246), '2020-06-30', '2020-07-31')",
+          "worst_model": "BM_GLOBAL",
+          "zero_mismatches": 0
+        },
+        {
+          "atol": 0.0,
+          "different_targets": 0,
+          "max_absolute": 1.2719374085021218e-06,
+          "max_relative": 9.697459022308606e-05,
+          "max_target_delta": 0.0,
+          "mismatches": 279,
+          "models": [
+            "A",
+            "frozen",
+            "D"
+          ],
+          "passed": false,
+          "path": "energy_v2/monthly_1/recursive.csv",
+          "rows": 93,
+          "rtol": 1e-10,
+          "scores": 279,
+          "worst_key": "2021-05-31",
+          "worst_model": "frozen",
+          "zero_mismatches": 0
+        },
+        {
+          "atol": 0.0,
+          "different_targets": 0,
+          "max_absolute": 1.0904389754047561e-05,
+          "max_relative": 0.0007113681276122977,
+          "max_target_delta": 0.0,
+          "mismatches": 276,
+          "models": [
+            "A",
+            "frozen",
+            "D"
+          ],
+          "passed": false,
+          "path": "energy_v2/monthly_1/recursive_fixed.csv",
+          "rows": 93,
+          "rtol": 1e-10,
+          "scores": 279,
+          "worst_key": "2022-06-30",
+          "worst_model": "frozen",
+          "zero_mismatches": 0
+        },
+        {
+          "atol": 0.0,
+          "different_targets": 0,
+          "max_absolute": 9.42890855670786e-09,
+          "max_relative": 6.220422574913747e-07,
+          "max_target_delta": 0.0,
+          "mismatches": 369,
+          "models": [
+            "crps"
+          ],
+          "passed": false,
+          "path": "ribeiro/forecasts.csv",
+          "rows": 558,
+          "rtol": 1e-10,
+          "scores": 558,
+          "worst_key": "('2020-03', 'BARMA', np.int64(1))",
+          "worst_model": "crps",
+          "zero_mismatches": 0
+        }
+      ],
+      "level": 2,
+      "passed": false,
+      "seconds": 11.702318035999951,
+      "steps": [
+        {
+          "program": "entrega/codigo/slice_fit.py",
+          "seconds": 3.4578363680000166
+        },
+        {
+          "program": "entrega/codigo/recursive.py",
+          "seconds": 6.289738763000059
+        },
+        {
+          "program": "entrega/codigo/ribeiro/ribeiro.py",
+          "seconds": 1.636483324999972
+        }
+      ],
+      "target": "energy",
+      "workers": 10
+    },
+    "microbiome": {
+      "comparisons": [
+        {
+          "atol": 0.0,
+          "different_targets": 0,
+          "max_absolute": 3.680389326632394e-14,
+          "max_relative": 1.3368152379861357e-10,
+          "max_target_delta": 0.0,
+          "mismatches": 2,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "Z_GLOBAL",
+            "Z_TIME",
+            "Z_LOCAL",
+            "Z_TS",
+            "Z_ANCHOR",
+            "ZM_GLOBAL",
+            "ZM_TIME",
+            "ZM_LOCAL",
+            "ZM_TS",
+            "ZM_ANCHOR",
+            "SELECT"
+          ],
+          "passed": false,
+          "path": "micro/test.csv",
+          "rows": 36,
+          "rtol": 1e-10,
+          "scores": 576,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(7), np.int64(1), np.int64(38))",
+          "worst_model": "B_TS",
+          "zero_mismatches": 0
+        },
+        {
+          "atol": 0.0,
+          "different_targets": 0,
+          "max_absolute": 9.945447243531191e-10,
+          "max_relative": 3.2571292187972924e-08,
+          "max_target_delta": 0.0,
+          "mismatches": 95,
+          "models": [
+            "PERS",
+            "CLIM",
+            "BAR",
+            "LNAR",
+            "ZIBAR",
+            "SMAP",
+            "SMAPLIN",
+            "GP",
+            "GPT",
+            "CLV",
+            "GBM"
+          ],
+          "passed": false,
+          "path": "comparadores/results/scores.csv",
+          "rows": 36,
+          "rtol": 1e-10,
+          "scores": 396,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(7), np.int64(1), np.int64(10), np.int64(2), np.int64(2))",
+          "worst_model": "ZIBAR",
+          "zero_mismatches": 0
+        }
+      ],
+      "level": 2,
+      "passed": false,
+      "seconds": 12.772663213999977,
+      "steps": [
+        {
+          "program": "entrega/codigo/slice_fit.py",
+          "seconds": 4.428916026000024
+        },
+        {
+          "program": "entrega/codigo/comparadores/bench.py",
+          "seconds": 7.667985894999902
+        }
+      ],
+      "target": "microbiome",
+      "workers": 10
+    },
+    "simulation": {
+      "comparisons": [
+        {
+          "atol": 0.0,
+          "different_targets": 19,
+          "max_absolute": 6.550893855150619e-11,
+          "max_relative": 2.8181775672743166e-09,
+          "max_target_delta": 1.6653345369377348e-16,
+          "mismatches": 48,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR",
+            "oracle",
+            "SMAP",
+            "linear"
+          ],
+          "passed": false,
+          "path": "simulation/test.csv",
+          "rows": 54,
+          "rtol": 1e-10,
+          "scores": 702,
+          "worst_key": "('M', np.int64(0), np.int64(1), np.int64(7), np.int64(1), np.int64(28))",
+          "worst_model": "B_GLOBAL",
+          "zero_mismatches": 0
+        }
+      ],
+      "level": 2,
+      "passed": false,
+      "seconds": 2.3513061549999748,
+      "steps": [
+        {
+          "program": "entrega/codigo/slice_fit.py",
+          "seconds": 2.1866257570000016
+        }
+      ],
+      "target": "simulation",
+      "workers": 10
+    }
+  }
+}

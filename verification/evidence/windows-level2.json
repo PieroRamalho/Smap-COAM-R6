@@ -1,0 +1,248 @@
+{
+  "git": "6ac6923d87abd72a4956ad1c72a9221d6fe22144",
+  "reports": {
+    "energy": {
+      "target": "energy",
+      "level": 2,
+      "workers": 10,
+      "steps": [
+        {
+          "program": "entrega/codigo/slice_fit.py",
+          "seconds": 3.616857199995138
+        },
+        {
+          "program": "entrega/codigo/recursive.py",
+          "seconds": 10.399767999995674
+        },
+        {
+          "program": "entrega/codigo/ribeiro/ribeiro.py",
+          "seconds": 3.102974900000845
+        }
+      ],
+      "passed": true,
+      "comparisons": [
+        {
+          "path": "energy_v2/test.csv",
+          "rows": 93,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR",
+            "classical",
+            "linear",
+            "persistence"
+          ],
+          "scores": 1209,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('monthly', np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(228), '2018-12-31', '2019-01-31')",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "energy_v2/monthly_1/recursive.csv",
+          "rows": 93,
+          "models": [
+            "A",
+            "frozen",
+            "D"
+          ],
+          "scores": 279,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "2019-01-31",
+          "worst_model": "A",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "energy_v2/monthly_1/recursive_fixed.csv",
+          "rows": 93,
+          "models": [
+            "A",
+            "frozen",
+            "D"
+          ],
+          "scores": 279,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "2019-01-31",
+          "worst_model": "A",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "ribeiro/forecasts.csv",
+          "rows": 558,
+          "models": [
+            "crps"
+          ],
+          "scores": 558,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('2019-01', 'BARMA', np.int64(0))",
+          "worst_model": "crps",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        }
+      ],
+      "seconds": 17.870568600003025
+    },
+    "simulation": {
+      "target": "simulation",
+      "level": 2,
+      "workers": 10,
+      "steps": [
+        {
+          "program": "entrega/codigo/slice_fit.py",
+          "seconds": 4.752583699999377
+        }
+      ],
+      "passed": true,
+      "comparisons": [
+        {
+          "path": "simulation/test.csv",
+          "rows": 54,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "BM_GLOBAL",
+            "BM_TIME",
+            "BM_LOCAL",
+            "BM_TS",
+            "BM_ANCHOR",
+            "oracle",
+            "SMAP",
+            "linear"
+          ],
+          "scores": 702,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('M', np.int64(0), np.int64(1), np.int64(7), np.int64(1), np.int64(2))",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        }
+      ],
+      "seconds": 5.049661400000332
+    },
+    "microbiome": {
+      "target": "microbiome",
+      "level": 2,
+      "workers": 10,
+      "steps": [
+        {
+          "program": "entrega/codigo/slice_fit.py",
+          "seconds": 9.53699819999747
+        },
+        {
+          "program": "entrega/codigo/comparadores/bench.py",
+          "seconds": 10.902661200001603
+        }
+      ],
+      "passed": true,
+      "comparisons": [
+        {
+          "path": "micro/test.csv",
+          "rows": 36,
+          "models": [
+            "B_GLOBAL",
+            "B_TIME",
+            "B_LOCAL",
+            "B_TS",
+            "B_ANCHOR",
+            "Z_GLOBAL",
+            "Z_TIME",
+            "Z_LOCAL",
+            "Z_TS",
+            "Z_ANCHOR",
+            "ZM_GLOBAL",
+            "ZM_TIME",
+            "ZM_LOCAL",
+            "ZM_TS",
+            "ZM_ANCHOR",
+            "SELECT"
+          ],
+          "scores": 576,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(7), np.int64(1), np.int64(10))",
+          "worst_model": "B_GLOBAL",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        },
+        {
+          "path": "comparadores/results/scores.csv",
+          "rows": 36,
+          "models": [
+            "PERS",
+            "CLIM",
+            "BAR",
+            "LNAR",
+            "ZIBAR",
+            "SMAP",
+            "SMAPLIN",
+            "GP",
+            "GPT",
+            "CLV",
+            "GBM"
+          ],
+          "scores": 396,
+          "max_absolute": 0.0,
+          "rtol": 1e-10,
+          "atol": 0.0,
+          "max_relative": 0.0,
+          "zero_mismatches": 0,
+          "mismatches": 0,
+          "worst_key": "('SA_X_0002', np.int64(0), np.int64(1), np.int64(7), np.int64(1), np.int64(10), np.int64(2), np.int64(2))",
+          "worst_model": "PERS",
+          "different_targets": 0,
+          "max_target_delta": 0.0,
+          "passed": true
+        }
+      ],
+      "seconds": 21.44805319999432
+    }
+  }
+}

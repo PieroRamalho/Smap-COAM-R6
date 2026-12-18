@@ -1,5 +1,7 @@
 # Redesigned figures
 
+For this checkout, run `python run_all.py --level 1 --only figures` at the repository root. See the [workflow](../README.md) and the [column definitions](../DICIONARIO.md). The instructions below describe the original stand-alone layout at commit 7c8e6fe. Input CSVs here are regenerated in the workspace.
+
 Plotting code and plot-ready data for the figures of *Local-likelihood S-maps for proportions*
 (revision of 18 December 2026). No model is refitted: every value comes from the CSV files in
 `data/`, which were exported with the ARMA–EDM analysis. `data/figuras/dados/DICIONARIO.md`

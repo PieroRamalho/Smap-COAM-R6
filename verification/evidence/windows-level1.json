@@ -1,0 +1,134 @@
+{
+  "git": "6ac6923d87abd72a4956ad1c72a9221d6fe22144",
+  "maps": {
+    "files": 19,
+    "macros": 170,
+    "numeric_cells": 761,
+    "sha256_lf": {
+      "artigo/benchmarks.tex": "ea8ac60baa844af2f75ba3d5ea1c4162b167b8d1a3eb54e3287c1ccd3ce5d0ac",
+      "artigo/bound.tex": "b5e7b174e88c8fc756face178e08199229f43c0e3bf7fdcc8dc8b0c481a15ed4",
+      "artigo/chosen.tex": "3c6a9f8a0637687c125c856ee6891b81c26a772a736a400778432a21f4389f47",
+      "artigo/energy_scores.tex": "7a29cc09fb2526157d0a695664d71e0483fc8e46bcbe0ac8e107c54838bd43c5",
+      "artigo/laws.tex": "57bce5d4edaf7683d751a7845940f7c179d1fe3ec40d0bdd4e47c84d2bb567f7",
+      "artigo/limits.tex": "a86f08c3d9fdc9a6610b11f2de487aa963715799ad58c2fdbc52f9185a985079",
+      "artigo/micro_contrasts.tex": "8d4a059de532bc2a85e6f0793f600578aaf636761eb906cc3518ff22060b36fb",
+      "artigo/numbers.tex": "1a8afbe7efe417353dcfbc75c365e677dc91b14d2beae472d59868a117926493",
+      "artigo/seasonal.tex": "0770809b722d5d3d7be90372cc1736f500d17f3488b617f66c4825265b48dccf",
+      "artigo/years.tex": "593b880130f1631ce4bbdf8dedf8a79f5107fc7832bf4f7a1adb26604b4ec61b",
+      "suplemento/anchor.tex": "4aec233b22d30964093487237210075c155ec6eccd3713e254754b437003ef90",
+      "suplemento/benchmark_h.tex": "f280c24f46da5f731441b364cff6718ac67d297eddc777144616724e2fd745a7",
+      "suplemento/bridge.tex": "4d4b61347f2ef3ba24e09cfdb280d28abb9f3921d145d710d63812a4f27dfea6",
+      "suplemento/energy_settings.tex": "9f1a764653856300f796eaed609c333cdd5c8c954d485caacc78c767225bd36e",
+      "suplemento/laws_control.tex": "e639aa5b25ed012c359ad4a9989af3aa2e38b201da30c36cb836daf540089833",
+      "suplemento/numbers.tex": "1a8afbe7efe417353dcfbc75c365e677dc91b14d2beae472d59868a117926493",
+      "suplemento/ribeiro.tex": "831bcd2745b4dabc3dd6d772c16fa11cf890b36e826cb75e52105e3cc57c6ca8",
+      "suplemento/support.tex": "a4b4d6d0478518be9a046b59a71e5aff3c549f7e6ffefcbe9193fc4cf66de29d",
+      "suplemento/years_full.tex": "f75e85b9e06de023cbee72702cb8ec8abc0dc08ee7d87fbcba1f85a4814eecd1"
+    },
+    "tables": 14
+  },
+  "figures": {
+    "data": {
+      "energia/contrasts.csv": {
+        "byte_equal_lf": true,
+        "sha256": "b80102c3f0eb70acf362b306ce7dd6b5370b96d9b9c280ec64fc942412344b0f"
+      },
+      "figuras/dados/0_arestas.csv": {
+        "byte_equal_lf": true,
+        "sha256": "2e6af5f812bfacc64fe73f270c69a5a32f72ac328ae069d1a5ec36d5f621375d"
+      },
+      "figuras/dados/0_vertices.csv": {
+        "byte_equal_lf": true,
+        "sha256": "f53faa5de38ab45879e9fb6b38b45bf9dbbc7bf917c693969b634f7f87694674"
+      },
+      "figuras/dados/1_biblioteca.csv": {
+        "byte_equal_lf": true,
+        "sha256": "83e24669241492b6fff23a6a66d9500c88ab636f477156e972af64d081f2cf34"
+      },
+      "figuras/dados/1_cdf.csv": {
+        "byte_equal_lf": true,
+        "sha256": "91c74168034b2f72ee0906471d5778e7f3ee93aecd853636afc8c61f23433321"
+      },
+      "figuras/dados/1_m_theta_H.csv": {
+        "byte_equal_lf": true,
+        "sha256": "b992c8eaf35f2cc68ebebd226895f136d6190565ab86ebcf2ed07cb26d5be31f"
+      },
+      "figuras/dados/1_pesos_diarios_Jr.csv": {
+        "byte_equal_lf": true,
+        "sha256": "6522d4b143f3734c16c4fa9cf584bbe374a90254c814e41ec1d153748b733e1e"
+      },
+      "figuras/dados/1_previsoes.csv": {
+        "byte_equal_lf": true,
+        "sha256": "98761b7d64443914d51a0fb042c3d48fbc7159fd1d32611c4e660fbdc5d86700"
+      },
+      "figuras/dados/1_serie_alvo.csv": {
+        "byte_equal_lf": true,
+        "sha256": "d6a230df702dfea87d4427a3b7ba0845ce617ddae5655f247c3d9739f7f43f43"
+      },
+      "figuras/dados/2_coordenadas.csv": {
+        "byte_equal_lf": true,
+        "sha256": "5d0effeae2c77dd5e0cfb91799a8bb177099a473cdf1a5f0e91abf2053443e53"
+      },
+      "figuras/dados/2_medias_ep.csv": {
+        "byte_equal_lf": true,
+        "sha256": "f92f6a14de84e3b4c351ce8dd417538360f531fceaf6e07bbe0a712eac9276fb"
+      },
+      "figuras/dados/3_contrastes.csv": {
+        "byte_equal_lf": true,
+        "sha256": "b3ea71cd803415415c28ae374fc2318026642b678120854bf94da6788fa7e416"
+      },
+      "figuras/dados/4_m_theta_H.csv": {
+        "byte_equal_lf": true,
+        "sha256": "565a3dc0ff130a174a4f43375dcdd386423231bc91cdfe5d79db10ed9173f352"
+      },
+      "figuras/dados/4_resumo.csv": {
+        "byte_equal_lf": true,
+        "sha256": "3af19d59bb5fad6f592127be642f8b402080e6007d6a85a551d66a7855f27bf8"
+      },
+      "figures/data/1_settings.csv": {
+        "byte_equal_lf": true,
+        "sha256": "5f93c479f7f78c9697d9fb31896b82bc130e945d42d9883855d0241d211832ee"
+      },
+      "figures/data/3_series.csv": {
+        "byte_equal_lf": true,
+        "sha256": "8c1ab361c07d8a6a7ab6ce1bb13512d3fde3770ef50c0884b2f1ee68ab879d82"
+      }
+    },
+    "original": {
+      "neighbourhood": {
+        "pdf_stream_match": true,
+        "sha256_no_date": "47b28cfa20f128a3c5a765c6bd543f4f6c91916ff7982da8f7105c117c5c878e"
+      },
+      "omitted": {
+        "pdf_stream_match": true,
+        "sha256_no_date": "4b727db2cc403e176858936f418a4afcaaa2ead03d0c8fd364eec0fad31ab3c1"
+      },
+      "micro_effects": {
+        "pdf_stream_match": true,
+        "sha256_no_date": "f808d9f44b031705b103a67aec0d415f0be0ff5aceacfa6b6395bbf66fe426c5"
+      }
+    },
+    "redesign": {
+      "neighbourhood": "8d3eb5388b7f6c0854a96493b1e61f357e2485edb928e7ecbe5d5ec06f747d49",
+      "omitted": "ce2051e370442676d1064ce41e4c99a2cdb85a780829bce1788efd19f24a4a07",
+      "micro_effects": "f3bfa99a0640725b3c29f02d0d7d4b21ee3f3ad145605c07a2b3a42e9f8bce33",
+      "support": "eab4f6fa75fac0ab1955a71e8ac0fb97eb452cc3f98cb0b13eba59c6c5c34a9b",
+      "energy": "fa567be36f36079beb6b4175b997a150185ec62e8ab7ba77a3dce765f934c4ab",
+      "models": "f8d7dca2022daa2ae809584f7f7faff8b4738065c717aeb1dd73b4279a72d772"
+    }
+  },
+  "comparison": {
+    "main": {
+      "pages": 21,
+      "differing_pages": [],
+      "dpi": 144,
+      "pymupdf": "2.1"
+    },
+    "ESM_1": {
+      "pages": 16,
+      "differing_pages": [],
+      "dpi": 144,
+      "pymupdf": "2.1"
+    }
+  }
+}
