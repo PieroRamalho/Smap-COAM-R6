@@ -79,4 +79,39 @@ The second command was intentionally run even after the first failed. It starts 
 
 A cold source fetch with the flags `--raw build/rep-data/test-upstream --out build/rep-data/test-rebuilt --strict-ons` checked 35 hashes in 36 s. An offline repeat verified the rebuilt inputs. See [data notes](data/README.md). Windows full-driver checks separately reproduced 250,560 simulation scores and 78,114 energy scores, including the alternative validation windows. The full microbial screening matched 1,800 folds, 13,156 candidates and 1,122,442 partition rows. Additional short-library, lag, boundary and optimiser checks were exercised on a separate fold. See [experiment checks](experiments/README.md).
 
-The entire level 3 sequence, including all microbial refits, has not been timed or certified end to end. The [time budget](REPRODUCE.md#time-and-hardware) is estimated. The original history used for matched comparisons and the dated ONS series remain explicit inputs. The [field exception register](verification/exceptions.md) lists fixed definitions and text outside the numerical gate.
+The original history used for matched comparisons and the dated ONS series remain explicit inputs. The [field exception register](verification/exceptions.md) lists fixed definitions and text outside the numerical checks.
+
+## Full Windows run
+
+On 18 December 2026 we used a clean checkout of [fa7a59f](https://github.com/PieroRamalho/Smap-COAM-R6/tree/fa7a59f42615e8b05c984b25e70732b626c2dc8d), the isolated Python environment above and the same i5-12400F. There were no tracked edits. The process started at 10:20:56 UTC and finished at 10:55:08 UTC. A first isolated attempt stopped at DNS resolution before downloading any source. The timed attempt had network access, an empty raw directory and no completed stages to reuse. An existing TeX bundle was made available before compilation. Separate analysis and a document build shared the machine during part of the run.
+
+```powershell
+git clone --no-local --branch reproducao Smap-COAM-reproducao build/l3w
+$env:TECTONIC_CACHE_DIR = "$env:LOCALAPPDATA\Tectonic\Tectonic\cache"
+$env:FONTCONFIG_FILE = (Resolve-Path build/r7tex/fonts.conf).Path
+$env:SMAP_TECTONIC_CACHED = "1"
+$env:PYTHONUTF8 = "1"
+$env:PYTHONUNBUFFERED = "1"
+$env:PYTHONDONTWRITEBYTECODE = "1"
+Push-Location build/l3w
+../repro-venv/Scripts/python.exe run_all.py --level 3 --nproc 10
+Pop-Location
+build/repro-venv/Scripts/python.exe -B Smap-COAM-reproducao/verification/check_level3.py --root build/l3w
+```
+
+The checkout was made while the branch pointed to fa7a59f. To repeat that exact checkout later, select the linked commit in a fresh clone. The measured Python command ran under a Job Object timer. The [portable Windows wrapper](verification/measure_windows.py) reproduces the timing method using the caller's TeX environment. The run consumed 12,637.171875 user seconds and 1,832.828125 kernel seconds across the process tree, totalling 14,470 CPU seconds (4.0194 CPU-hours). Wall time was 2,051.853 seconds, with exit status zero and no remaining processes. Timings exclude the independent audit and PDF comparison.
+
+| Stage | Seconds | Check |
+|---|---:|---|
+| Download and prepare | 31.335 | 35 source hashes and four rebuilt inputs matched. The study retained the 12 October ONS vintage. |
+| Energy | 101.480 | 78,114 scores, including the five validation windows and the seasonal comparisons |
+| Simulation | 81.992 | 250,560 scores for 288 panel and library combinations under five laws |
+| Microbiome | 1,723.946 | 1,593,628 scores across the main fits, eleven comparators, short-library refits and sensitivity analyses |
+| Tables | 81.138 | All 19 TeX fragments, 170 commands and 761 digit-bearing fields in 14 empirical tables passed |
+| Figures | 19.070 | 16 input files identical after newline normalisation, three original drawing streams matched and six alternative designs generated |
+| Documents | 3.751 | Article and supplement compiled. All 21 and 16 pages matched the reference in text, dimensions and pixels at 144 dpi. |
+| Other work | 9.141 | Setup, reference extraction, bookkeeping and timer overhead |
+
+[Machine-readable evidence](verification/evidence/windows-level3.json) includes all 31 comparisons, per-stage digests or counts and process timing. There were 1,895,190 integral CRPS entries and 27,112 S39 grid losses. Every paired target matched and the largest absolute score difference was zero. These entries include repeated models at shared origins. The full run used 1,781 eligible microbial fits, 1,068 comparator folds covering 40,048 paired origins and 713 short-library checks.
+
+A separate [file audit](verification/check_level3.py) matched 5,558 of 5,562 files byte for byte. Three CSVs contain measured durations. Their remaining fields matched exactly. The fourth CSV contains the historical monthly response locally. Its 30 responses matched the verified source and every retained field matched the distributed CSV. All 1,375 NPZ files matched. This verifies the Windows calculation. The Linux results above remain unresolved.

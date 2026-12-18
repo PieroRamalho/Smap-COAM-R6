@@ -64,7 +64,7 @@ For a single experiment append `--only energy`, `--only simulation` or `--only m
 
 Measurements used a Windows 11 PC with an Intel Core i5-12400F, 12 logical processors, approximately 32 GB RAM and one BLAS thread per process. The worker limit is ten by default. A worker limit does not parallelise a single serial fit. The Linux test used a local Debian container on the same host with a five-CPU quota. No GPU was used.
 
-| Stage | Observed or estimated wall time |
+| Stage | Measured wall time |
 |---|---|
 | Windows level 1, clean checkout | 163.8 s, including 119.3 s for tables and audits, 25.4 s for graphics, 5.0 s for TeX and the remaining time for setup, extraction and hashes |
 | Windows level 2, clean checkout | 57.1 s. Fits took 18.4 s for monthly energy, 5.1 s for law M and 20.8 s for microbial transfer. |
@@ -72,9 +72,11 @@ Measurements used a Windows 11 PC with an Intel Core i5-12400F, 12 logical proce
 | Linux level 1, XeLaTeX | 86 s in the final container check |
 | Linux level 2 | 30 s to run and report all three failed comparisons |
 | Full energy and simulation drivers alone | 115.2 s and 141.9 s, respectively, with five workers and prepared inputs |
-| Full level 3 | **Estimate only** of 35–65 min with ten workers. Budget roughly 4–5 worker-hours. Exact CPU-hours and end-to-end elapsed time have not been measured. |
+| Full level 3 on Windows, ten workers | 2,051.853 s (34 min 12 s), including 31.335 s for data retrieval. Total CPU time was 4.0194 hours. |
 
-The level 2 timings include process startup and cannot simply be multiplied by the number of folds. The original timing records give 4,008 s of microbial fitting, 7,037 s of comparator work, 409 s of short controls, 755 s of simulation and 217 s of direct energy and window studies. These sum to 3.45 worker-hours of elapsed task time. Allow additional time for the sensitivity fits, serial execution, aggregation, validation and I/O. The 35–65 minute estimate assumes roughly five to eight effective concurrent workers during the parallel phases. Worker elapsed time can include waits and is not measured CPU time. The complete microbial refit remains unverified in this branch.
+The [full verification](VERIFICATION.md#full-windows-run) reports all seven stages. This measurement used an empty download directory and a populated TeX cache. A separate document build and numerical checks overlapped part of the run. The worker count is an upper limit on each fitting pool. Timing will depend on the machine, network and load. The CPU total includes the process tree's user and kernel time.
+
+To measure CPU time on Windows in a fresh checkout, run `python verification/measure_windows.py` in place of the level 3 command. It launches the same runner in a Windows Job Object and prints a JSON record on exit. The normal resume rules apply, so a cached run measures reuse. For a separate read-only audit after a complete run use `python verification/check_level3.py`. It verifies the manifest, all 35 source pins, the four inputs and every archived result file, including selection and validation records. It checks the exact pinned download vintage and will flag any later ONS revision even when the fitting runner has safely quarantined it.
 
 ## Inspect or resume a run
 
