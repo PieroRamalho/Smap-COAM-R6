@@ -1,6 +1,6 @@
 # Conferência da ponte entre versões
 
-18/12/2026. Um agente distinto do autor da ponte escreveu o [verificador](audit_bridge.py). Executado neste diretório com `python -B audit_bridge.py`, sem alterar os arquivos do estudo. A [saída](audit_bridge.txt) identifica por SHA-256 a tabela avaliada.
+18/12/2026. Um agente distinto do autor da ponte escreveu o [verificador](../../exports/energia/audit_bridge.py). Executado neste diretório com `python -B audit_bridge.py`, sem alterar os arquivos do estudo. A [saída](audit_bridge.txt) identifica por SHA-256 a tabela avaliada.
 
 Conferimos por chave de série, dobra, réplica e dia a unicidade das linhas e a correspondência dos alvos. O verificador reabriu o arquivo de reprodução histórica e os resultados atuais. Recalculou médias pareadas, quartis, vitórias, empates e razões com somas de precisão estendida. As 37 linhas de comparisons.csv coincidiram nos 13 campos numéricos, com diferença máxima menor que 3,38 × 10⁻¹⁴. Também recalculamos os 27.112 escores S39 de J e T a partir das distribuições atuais de um dia. A divergência máxima ficou abaixo de 1,12 × 10⁻¹⁶.
 
@@ -13,5 +13,5 @@ Esta conferência verifica os resumos e a avaliação de previsões arquivadas. 
 
 ## Controle da dobra com aviso global
 
-Após o [registro adicional](protocolo_aviso_ma.md), o programa [aviso_ma.py](aviso_ma.py) repetiu a única dobra com aviso nas escolhas do controle MA usando o motor do estudo. As perdas originais de G, T e J foram reproduzidas. Com 3.000 iterações permitidas, memória L-BFGS-B de 50 e tolerância relativa de 10⁻¹⁰, os dois finalistas passaram a indicar sucesso na validação. A escolha de Jr na dobra passou de θ = 6 a θ = 0,032624, com diferença máxima de 0,000699 ou menor nas perdas individuais. Ao substituir apenas a dobra para diagnóstico, permaneceram idênticas as medianas e contagens de vitórias de Jr/Tr e Jr/J. [Registro de execução](aviso_ma.txt). A análise não altera o arquivo original e a repetição pontual usa o próprio motor, sem conferir sua implementação por um segundo algoritmo.
+Após o [registro adicional](../../protocol/energia/protocolo_aviso_ma.md), o programa [aviso_ma.py](../../exports/energia/aviso_ma.py) repetiu a única dobra com aviso nas escolhas do controle MA usando o motor do estudo. As perdas originais de G, T e J foram reproduzidas. Com 3.000 iterações permitidas, memória L-BFGS-B de 50 e tolerância relativa de 10⁻¹⁰, os dois finalistas passaram a indicar sucesso na validação. A escolha de Jr na dobra passou de θ = 6 a θ = 0,032624, com diferença máxima de 0,000699 ou menor nas perdas individuais. Ao substituir apenas a dobra para diagnóstico, permaneceram idênticas as medianas e contagens de vitórias de Jr/Tr e Jr/J. [Registro de execução](aviso_ma.txt). A análise não altera o arquivo original e a repetição pontual usa o próprio motor, sem conferir sua implementação por um segundo algoritmo.
 

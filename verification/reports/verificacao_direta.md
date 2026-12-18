@@ -1,6 +1,6 @@
 # Verificação independente da energia direta e da teoria sem penalização
 
-18/12/2026. Comparei os arquivos de `codigo/energy_v2` com o calendário, os dados e os critérios originais por meio de [check_direct.py](../codigo/check_direct.py). O script não importa funções dos programas que produziram os ajustes. Executei `python -B codigo/check_direct.py` a partir de `arma_edm/entrega`, usando uma thread numérica, sem alterar os resultados da pesquisa. O processo terminou com código zero. Esta nota não é a revisão dos comparadores sazonais de Ribeiro, que preparei separadamente e que precisam de outro verificador.
+18/12/2026. Comparei os arquivos de `codigo/energy_v2` com o calendário, os dados e os critérios originais por meio de [check_direct.py](../original/check_direct.py). O script não importa funções dos programas que produziram os ajustes. Executei `python -B codigo/check_direct.py` a partir de `arma_edm/entrega`, usando uma thread numérica, sem alterar os resultados da pesquisa. O processo terminou com código zero. Esta nota não é a revisão dos comparadores sazonais de Ribeiro, que preparei separadamente e que precisam de outro verificador.
 
 ## Conclusões
 
@@ -70,7 +70,7 @@ simplex_rho 7.771561172e-16
 
 ## Nova leitura das demonstrações após a retirada da âncora
 
-A [verificação matemática anterior](verificacao_teoria.md) refere-se aos textos antes da movimentação editorial. Recomparei a íntegra de [theory.tex](../artigo/theory.tex), [control.tex](../suplemento/control.tex) e [proofs.tex](../suplemento/proofs.tex) após a alteração. As assinaturas desta nota identificam essa revisão posterior. A hipótese de admissibilidade do ótimo irrestrito na proposição de risco permanece no suplemento.
+A [verificação matemática anterior](verificacao_teoria.md) refere-se aos textos antes da movimentação editorial. Recomparei a íntegra de [theory.tex](../../paper/artigo/theory.tex), [control.tex](../../paper/suplemento/control.tex) e [proofs.tex](../../paper/suplemento/proofs.tex) após a alteração. As assinaturas desta nota identificam essa revisão posterior. A hipótese de admissibilidade do ótimo irrestrito na proposição de risco permanece no suplemento.
 
 - No texto principal o critério é $L$, o diferencial do primeiro estágio reduz-se a $A\,\mathrm d\hat v=\partial_\zeta\nabla_v L[\mathrm d\zeta]$ e a identidade para a derivada em θ segue do caso sem penalização com $A=-\nabla_v^2 L$. O termo comum a todas as derivadas dos pesos cancela pela equação de estacionariedade. A derivada vale no ramo congelado. A convenção que troca para o ajuste recursivo no canto uniforme pode produzir descontinuidade. O texto revisto explicita a distinção.
 - O controle suplementar recupera o caso principal em λ=0 para a mesma recursão, com as ressalvas sobre parâmetros interiores e suporte. A ordem de perturbação conserva a hipótese de largura decrescente. As identidades da média ponderada, do risco compartilhado e do teste de Newton permanecem condicionais às suas hipóteses.

@@ -1,39 +1,41 @@
 # Local-likelihood S-maps for proportions
 
-**Unit-interval autoregression, moving-average terms and empirical dynamic modelling**
+**Unit-interval autoregression, moving-average terms and empirical dynamic modelling**  
+Piero Ruzzi Ramalho and Diego Samuel Rodrigues
 
-Piero Ruzzi Ramalho and Diego Samuel Rodrigues  
-University of Campinas · Computational and Applied Mathematics  
-ARMA–EDM revised draft for author review · 18 December 2026
+[Português](LEIA-ME.md) · [Reproduction guide](REPRODUCE.md) · [Result index](MAP.md) · [Verification](VERIFICATION.md) · [Known differences](KNOWN_DIFFERENCES.md)
 
-[Read the manuscript](manuscript.pdf) · [Read Online Resource 1](supplement.pdf) · [Download the figure data and plotting code](figure-sources.zip?raw=true)
+How much does state weighting add once a forecast can already use the calendar and past errors? The study compares local and global models on simulated processes, measured microbial communities and stored hydroelectric energy. Compare losses within the same forecast origins. A negative relative change favours the first procedure.
 
-The paper asks how much state-dependent weighting contributes to probabilistic forecasts once calendar time and past forecast errors are available. It compares local and global models in simulations, transfer between microbial replicates and chronological forecasts of stored hydroelectric energy. Online Resource 1 contains the proofs, experimental details and the sensitivity analysis for the optional global penalty.
+[Manuscript](paper/reference/artigo/main.pdf) · [Online Resource 1](paper/reference/suplemento/ESM_1.pdf) · [Model and experiment guide](experiments/README.md)
 
-## What changed in this revision
+## Reproduce the paper
 
-The manuscript now describes the forecasting algorithm in six steps and reports replicate resampling ranges for the microbial contrasts. The analysis compares boundary conventions, tests the sensitivity of the storage forecasts to four validation years and a pooled window, and examines the influence of individual simulation panels. The supplement reports the matched comparisons and numerical checks in Tables S5 and S7 and Section S13. The [first ARMA–EDM snapshot](https://github.com/PieroRamalho/Smap-COAM-R6/tree/fd76b007fa1e5a65d3ec6b47fb477484858367d9) is preserved in the repository history.
+From a fresh checkout with CPython 3.14.2 in an activated virtual environment and Tectonic or XeLaTeX on PATH, run the following commands from the repository root.
 
-## Edit and build
+```console
+python -m pip install -r environment/requirements.txt
+python run_all.py --level 1
+python run_all.py --level 2 --nproc 10
+python -m pytest -q verification
+```
 
-The two source files at the repository root contain the complete text, LaTeX tables and numerical macros of each document. Edit [main.tex](main.tex) for the paper and [ESM_1.tex](ESM_1.tex) for its supplement. The paper uses the three PDF figures below. Its formatted references are embedded in main.tex in alphabetical order. The editable [BibTeX records](referencias.bib) and the original [Springer bibliography style](sn-mathphys-ay.bst) are included for reuse. Keep the embedded entries in sync when editing the bibliography. The supplement builds independently.
+Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windows and Linux. Level 2 refits small samples and compares each origin with the archive. The Windows sample matched exactly. Native Linux refits failed the strict equivalence gate. [See the measured differences](KNOWN_DIFFERENCES.md) before interpreting a run. For the full experiment, read the [download, time and storage notes](REPRODUCE.md) before running `python run_all.py --level 3 --nproc 10`.
 
-    tectonic main.tex
-    tectonic ESM_1.tex
+## Repository map
 
-The current PDF snapshots are named manuscript.pdf and supplement.pdf. A local build writes main.pdf and ESM_1.pdf. Refresh the snapshots when revising the text or artwork.
+| Location | Purpose |
+|---|---|
+| [environment](environment/) and [config](config/) | Tested package pins, Python version, Linux image recipe, experiment settings |
+| [src/smaplocal](src/smaplocal/) | Unit-interval likelihoods, residual filters, neighbourhoods, CRPS and model selection |
+| [experiments](experiments/) | Simulation, microbial transfer, eleven comparators, energy and sensitivity runs |
+| [data](data/README.md) | Verified measured inputs, public source retrieval and the frozen ONS series |
+| [results](results/README.md) | Compressed origin scores, prediction parameters and SHA-256 index |
+| [exports](exports/) | Aggregation, resampling, numerical checks and LaTeX writers |
+| [paper](paper/) | Article and supplement sources, immutable reference outputs and PDF builder |
+| [figures](figures/README.md) | Three article figures and six separately generated redesigns |
+| [verification](verification/) | Automated tests, individual-field checks and previous audit reports |
+| [protocol](protocol/HISTORY.md) | Local protocols, hypotheses, later sensitivity checks and changes across versions |
+| [archive](archive/) | Superseded submission layouts and the previous GitHub snapshot. The active build reads neither. |
 
-## Figures
-
-| Figure | Current artwork | Content |
-|---|---|---|
-| 1 | [neighbourhood.pdf](neighbourhood.pdf) | Delay coordinates, state and time weights, and predictive distributions |
-| 2 | [omitted.pdf](omitted.pdf) | Local forecasts against global AR and ARMA benchmarks in the constant-coefficient simulation |
-| 3 | [micro_effects.pdf](micro_effects.pdf) | Median and interquartile range of within-series CRPS changes at three horizons |
-
-The [figure source archive](figure-sources.zip) contains derived plotting data and Python code. Extract it before use. To update the manuscript, replace the three vector PDFs at the repository root and recompile. Keep the original filenames or update the corresponding graphics commands.
-
-## History
-
-The repository retains its original R6 name. The [previous R7 snapshot](https://github.com/PieroRamalho/Smap-COAM-R6/tree/b8835a71b1c8c8bcd3790b6eee534225ce09d954) focused on quantile grids. The older corpo.tex, secoes/, tabs/, figs/ and sn-jnl.cls files are retained for reference. The current documents do not load them. The full research archive and author notes are maintained separately.
-
+The [MIT proposal](LICENSE) covers the authors' software. [Data and third-party terms](DATA_LICENSES.md) are separate. Cite the exact commit using [CITATION.cff](CITATION.cff). The [proposed Data and code paragraph](protocol/DATA_AND_CODE.md) awaits the authors' approval. No public release or DOI is claimed.

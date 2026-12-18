@@ -35,13 +35,13 @@ Não copiar resultados antigos. Nenhuma declaração de prioridade antes da busc
 
 ## Índice acrescentado no encerramento da rodada de 18/12/2026
 
-O conteúdo anterior à separação corresponde ao [protocolo inicial preservado](registro/protocolo-v1.md), SHA-256 `0b3dbfe765a99dc89406af0de3c991981262215efc64a84e985e791097d49f58`. Este índice retrospectivo reúne os registros locais em seus respectivos estágios.
+O conteúdo anterior à separação corresponde ao [protocolo inicial preservado](protocolo-v1.md), SHA-256 `0b3dbfe765a99dc89406af0de3c991981262215efc64a84e985e791097d49f58`. Este índice retrospectivo reúne os registros locais em seus respectivos estágios.
 
-- [Prioridade do S-map](registro/prioridade.md) antes do piloto.
-- [Orçamento e restrições](registro/ajustes-v1.md) após a triagem e antes dos ajustes extensos.
-- [Risco do oráculo e grade de quantis](registro/diagnosticos-v1.md) após o início dos ajustes e antes desses diagnósticos.
-- [Comparação sazonal e reconstituição histórica](codigo/ribeiro/protocolo.md).
-- [Retirada da penalização](registro/remocao-ancora.md) como análise posterior.
-- [Nova otimização da energia](registro/energia-v2.md) e [sensibilidade das bibliotecas curtas](registro/curtas-sensibilidade.md) motivadas pelos avisos dos primeiros ajustes.
+- [Prioridade do S-map](prioridade.md) antes do piloto.
+- [Orçamento e restrições](ajustes-v1.md) após a triagem e antes dos ajustes extensos.
+- [Risco do oráculo e grade de quantis](diagnosticos-v1.md) após o início dos ajustes e antes desses diagnósticos.
+- [Comparação sazonal e reconstituição histórica](ribeiro/protocolo.md).
+- [Retirada da penalização](remocao-ancora.md) como análise posterior.
+- [Nova otimização da energia](energia-v2.md) e [sensibilidade das bibliotecas curtas](curtas-sensibilidade.md) motivadas pelos avisos dos primeiros ajustes.
 
-A [correção da cobertura](registro/verificacao_cobertura.md) resolve um problema de precisão numérica descoberto na verificação. Manteve os critérios e as distribuições preditivas.
+A [correção da cobertura](../verification/reports/verificacao_cobertura.md) resolve um problema de precisão numérica descoberto na verificação. Manteve os critérios e as distribuições preditivas.

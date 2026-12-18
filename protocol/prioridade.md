@@ -1,0 +1,1 @@
+Em 18/12/2026, após o registro inicial e antes de cronometrar ou ajustar, Piero indicou que a âncora pode sair do artigo. Mantemos os contrastes já registrados e a variante B no suplemento. O texto principal privilegiará o S-map, a extensão com resíduos e o uso efetivo dos novos teoremas. A alteração editorial não muda o critério de nenhuma hipótese.

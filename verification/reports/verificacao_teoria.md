@@ -4,8 +4,8 @@
 
 | Texto lido | SHA-256 |
 |---|---|
-| [artigo/theory.tex](../artigo/theory.tex) | `F87F1E159C2964B0206D07BB9300BF8BAE98BF3B63E54AA41CD8BE4A8B3C7ED4` |
-| [suplemento/proofs.tex](../suplemento/proofs.tex) | `1E1B51A14B44F4DDC544E58A2235E4CB2D0B84AC418F1E652217E704841836E6` |
+| [artigo/theory.tex](../../paper/artigo/theory.tex) | `F87F1E159C2964B0206D07BB9300BF8BAE98BF3B63E54AA41CD8BE4A8B3C7ED4` |
+| [suplemento/proofs.tex](../../paper/suplemento/proofs.tex) | `1E1B51A14B44F4DDC544E58A2235E4CB2D0B84AC418F1E652217E704841836E6` |
 
 Os números de linha abaixo são os dessa leitura. Em caso de edição, usar os títulos e rótulos como referência.
 
