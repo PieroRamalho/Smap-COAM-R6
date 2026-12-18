@@ -1,0 +1,9 @@
+procedure,time,state,residual,microbial,energy
+G,0,0,0,Z_GLOBAL,B_GLOBAL
+Gr,0,0,1,ZM_GLOBAL,BM_GLOBAL
+T,1,0,0,Z_TIME,B_TIME
+Tr,1,0,1,ZM_TIME,BM_TIME
+L,0,1,0,Z_LOCAL,B_LOCAL
+Lr,0,1,1,ZM_LOCAL,BM_LOCAL
+J,1,1,0,Z_TS,B_TS
+Jr,1,1,1,ZM_TS,BM_TS

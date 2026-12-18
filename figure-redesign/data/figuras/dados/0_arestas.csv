@@ -1,0 +1,13 @@
+first,second,axis,in_original_table_3
+Gr,G,residual,1
+T,G,time,1
+Tr,Gr,time,0
+Tr,T,residual,0
+L,G,state,0
+Lr,Gr,state,0
+Lr,L,residual,1
+J,T,state,1
+J,L,time,0
+Jr,Tr,state,1
+Jr,Lr,time,0
+Jr,J,residual,1

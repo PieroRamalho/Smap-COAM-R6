@@ -10,6 +10,7 @@
 \renewcommand{\theproposition}{S\arabic{proposition}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \setlength{\emergencystretch}{4em}
 \setlength{\parskip}{1pt}
@@ -1023,6 +1024,25 @@ value, allowing the zero block to adapt. This safeguard is also
 active without a quadratic penalty. The warm-start criterion above
 is an analytical check, not a certificate of convergence for this
 truncated search.
+
+\paragraph{Effective support across the grid.}
+Figure~\ref{esm:support} plots the Kish size $m$ against $\theta$
+for several half-lives. Panel A uses the microbial query illustrated in
+the article and panel B the first test issue of each stored-energy
+horizon, with the delays selected by $J$. These are support sizes, not
+scores. In both examples $m$ decreased with $\theta$ at every half-life.
+The sensitivity theorem of the article allows an increase when $H$ is
+finite, but none occurred in these examples.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{support.pdf}
+\caption{Kish size $m$ over the state localisation $\theta$, logarithmic
+scale. (A)~Microbial query of the illustrated forecast for half-lives of
+2 to 50 days and $H=\infty$. Circles mark the settings selected by $J$
+and $J_r$. (B)~Stored energy, first test issue at each horizon, with the
+finite half-life of the search (solid) and $H=\infty$ (dashed).}
+\label{esm:support}
+\end{figure}
 
 \section{Simulation protocol and controls}
 

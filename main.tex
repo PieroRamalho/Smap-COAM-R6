@@ -230,7 +230,9 @@ model with residuals reduced mean CRPS by a median of
 Using an alternative boundary convention reduced the one-day gain
 to \altStateGain\%.
 Adding residuals to a model already localised in state and time gave
-changes of \MemOne{} and \MemThree{}. For monthly hydroelectric
+changes of \MemOne{} and \MemThree{}. In the median over series, a
+validation-selected joint fit improved on each of eleven comparators,
+by 6.07\% against the classical S-map at one day. For monthly hydroelectric
 storage, a moving-average term improved all three seasonal
 autoregressions. Seasonal beta ARMA achieved \seasonGain\% lower
 CRPS than the best validation-selected S-map. In daily storage,
@@ -296,7 +298,7 @@ bounds the effect of holding the history fixed at trial coefficients.
 We also recompute the history locally in a monthly application.
 \item \textbf{A decomposition of predictive gains.}
 We vary calendar weighting, state weighting and residual memory
-separately. At fixed delays, Theorem~\ref{ed:projection} separates
+separately (Fig.~\ref{ed:cube}). At fixed delays, Theorem~\ref{ed:projection} separates
 the cost of omitting residual information from the error of
 approximating a conditional distribution. Theorems~\ref{ed:sensitivity}
 and~\ref{ed:kish} describe how the weights and effective support
@@ -829,6 +831,23 @@ from that corner. Write
 \]
 Negative values favour $P$. For the microbial application we calculate
 this quantity separately for each target series before taking medians.
+Figure~\ref{ed:cube} arranges the eight menus as the vertices of a
+cube. Each edge switches on one option, so each edge is a contrast
+that changes a single source of information or weighting.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.9\linewidth]{models.pdf}
+\caption{The eight search menus as the vertices of a cube. Moving right
+adds calendar weights ($H<\infty$), moving up adds state weights
+($\theta>0$) and moving back adds the past forecast error as an MA
+input. Every menu contains its global corner, so a vertex names a set
+of options rather than a fitted model, and a joint search can end at a
+restricted fit. Thick edges are the six contrasts of
+Table~\ref{ed:comparisons} that change one option. Dashed edges complete
+the cube. The dotted diagonal, $L$ against $G_r$, changes two options at
+once. The classical S-map and the change of predictive family lie
+outside the cube.}\label{ed:cube}
+\end{figure}
 
 \begin{table}[htbp]\centering\small
 \caption{What changes in each comparison. All contrasts are first procedure versus second procedure.}\label{ed:comparisons}
@@ -928,15 +947,23 @@ screen cannot return at the local stage. Online Resource~1 gives
 the remaining numerical tolerances and boundary conventions.
 
 \begin{figure}[!htbp]
-\centering\includegraphics[width=.92\linewidth]{neighbourhood.pdf}
-\caption{One measured microbial forecast. The highlighted coordinates of
-the first target series form the query on day \exDay. State weights
-decrease with distance (B). Multiplication by the calendar kernel
-changes which days supply the information (C). Each curve in C sums
-to 100\% over library days. Its $m$ uses individual rows before
-aggregation. Panel D compares the global ZIB forecast $G$, the joint
-forecast $J$ and the joint forecast with an error input $J_r$. The example uses the first fold and the eligible issue
-closest to mid-experiment. It was chosen for illustration.}\label{ed:example}
+\centering\includegraphics[width=\linewidth]{neighbourhood.pdf}
+\caption{One measured microbial forecast: series SA\_X\_0002,
+replicate~1, issued on day \exDay{} in the first fold, the eligible
+issue closest to mid-experiment, chosen for illustration.
+(A)~Measured history up to the issue. The three highlighted values form
+the query state of $J_r$ ($E=3$, $\tau=2$ days). Grey bands mark missing
+samples, points on the axis are measured zeros and the star is the
+observation on the target day. (B)~State weight
+$\exp(-2\theta d_i/\bar d)$ at the selected $\theta$, with ticks at the
+573 library rows. (C)~Share of the total weight by day of the library
+target for state weights alone, calendar weights alone and their
+product, which $J_r$ uses. Bars are daily sums over the seven reference
+replicates and each strip sums to 100\%. The Kish size $m$ uses
+individual rows before aggregation. (D)~Predictive CDFs of the global
+ZIB forecast $G$, the joint forecast $J$ and $J_r$, with their CRPS for
+this target. Below 0.45 every CDF stays under 0.008. The right panel
+shows the jump $\hat\pi$ at zero.}\label{ed:example}
 \end{figure}
 
 In Fig.~\ref{ed:example} the joint fit with a residual uses
@@ -945,7 +972,8 @@ the rows nearest in state do not coincide. Their product gives
 $m=\exM$ for this query. Panel D shows why scoring the
 distribution matters. The fitted curves nearly coincide over much
 of their support even though the observations carrying most of the
-weight differ.
+weight differ. Their CRPS for this target nevertheless differ by
+about a fifth, from 0.050 for $G$ to 0.039 for $J_r$.
 
 % Source section simulation
 \section{Simulation with known information sets}\label{ed:sim}
@@ -1013,13 +1041,18 @@ generating residual. These distances include parameter estimation
 error and cannot be read as direct estimates of $\mathcal V_R$.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=.94\linewidth]{omitted.pdf}
-\caption{The same simulated panels seen against two benchmarks. Each
-point compares a local fit with the global AR on the horizontal axis
-and with the recursive global model on the vertical axis. Orange marks a lower score than global AR and a higher
-score than global ARMA. Teal marks all other outcomes. Each panel
-has its own axis limits. Panel A uses $L$ and panel B uses $L_r$. Exact ties can
-coincide on an axis.}\label{ed:panels}
+\includegraphics[width=\linewidth]{omitted.pdf}
+\caption{Law M, with constant coefficients and an MA term, seen
+against two benchmarks. Each point is one of 32 panels: the change in
+mean test CRPS of a local fit relative to the global AR (horizontal)
+and to the global ARMA (vertical). Panel A uses $L$ and panel B uses
+$L_r$. Orange triangles mark panels in which the local fit beats the
+global AR and loses to the global ARMA (shaded quadrant). Corner numbers
+count panels in each quadrant. Points on an axis are exact ties, where
+validation chose the global corner, and are counted separately. The
+square and bars give the mean of the per-panel percentages $\pm$ one
+standard error over the 32 panels, which can differ from the change in
+mean scores reported in the text. Both panels share their axes.}\label{ed:panels}
 \end{figure}
 
 
@@ -1163,7 +1196,8 @@ $L_r$ vs $G_r$ & $-11.63$ & $[-13.3,-8.4]$ & 41 & $-7.68$ & $[-10.4,-6.0]$ & 41 
 \bottomrule\end{tabular*}
 \end{table}
 
-Reversing the question changes the conclusion. The change from
+Figure~\ref{ed:microplot} shows the spread of these contrasts across
+series. Reversing the question changes the conclusion. The change from
 $J$ to $J_r$ was \MemOne{} at one day and \MemThree{} at three
 days. At seven days the residual helped the global fit
 (\GlobalMemSeven{}) but hurt the joint search (\MemSeven{}).
@@ -1174,12 +1208,16 @@ lag set or poor estimation of the first-stage residual.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{micro_effects.pdf}
-\caption{Distribution of paired changes across microbial targets.
-Points are medians and bars show the middle half of the series.
-Teal denotes a negative median, orange a nonnegative median.
-The vertical line marks zero. Negative values favour the first procedure. The last row
-compares $J_r$ with a classical S-map. These are descriptive spreads
-across series sharing communities.}\label{ed:microplot}
+\caption{Changes in mean CRPS within each of the 45 microbial target
+series, first procedure against second, grouped by the option being
+added. Small points are the series, bars span the first to third
+quartiles across series and the large marker is the median, filled when
+negative (favouring the first procedure) and open otherwise. $W$ counts
+series in which the first procedure has the lower mean CRPS. The last
+row compares $J_r$ with the classical S-map. The spreads are
+descriptive. Series share communities, and the resampling ranges of
+Tables~\ref{ed:microtab} and~\ref{ed:bench} have a different
+definition.}\label{ed:microplot}
 \end{figure}
 
 % Source section limits
@@ -1301,14 +1339,14 @@ month-end origins and monthly lags. There is no zero block.
 capacity. The daily horizons are in days and the monthly horizon
 is one month. The final column is the classical S-map with a
 censored Gaussian forecast. The order search is common to the
-direct beta procedures.}\label{ed:ear}
+direct beta procedures. Bold marks the lowest score at each horizon.}\label{ed:ear}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
-Horizon & Origins & $G$ & $T$ & $L$ & $J$ & $G_r$ & $L_r$ & $J_r$ & Classical\\\midrule
-Month & 93 & 1.578 & 1.578 & 1.560 & 1.560 & 1.581 & 1.581 & 1.581 & 1.569 \\
-7 d & 405 & 0.298 & 0.314 & 0.329 & 0.329 & 0.296 & 0.327 & 0.318 & 0.326 \\
-30 d & 401 & 1.736 & 2.319 & 1.642 & 2.296 & 1.757 & 1.638 & 2.329 & 1.643 \\
-60 d & 397 & 3.443 & 4.787 & 3.358 & 4.787 & 3.424 & 3.387 & 4.996 & 3.552 \\ 
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Horizon & Origins & $G$ & $T$ & $L$ & $J$ & $G_r$ & $T_r$ & $L_r$ & $J_r$ & Classical\\\midrule
+Month & 93 & 1.578 & 1.578 & \textbf{1.560} & \textbf{1.560} & 1.581 & 1.581 & 1.581 & 1.581 & 1.569 \\
+7 d & 405 & 0.298 & 0.314 & 0.329 & 0.329 & \textbf{0.296} & 0.322 & 0.327 & 0.318 & 0.326 \\
+30 d & 401 & 1.736 & 2.319 & 1.642 & 2.296 & 1.757 & 2.371 & \textbf{1.638} & 2.329 & 1.643 \\
+60 d & 397 & 3.443 & 4.787 & \textbf{3.358} & 4.787 & 3.424 & 4.996 & 3.387 & 4.996 & 3.552 \\ 
 \bottomrule\end{tabular}
 \end{table}
 
@@ -1344,6 +1382,21 @@ to the same $G$ were $+39.05\%$ and $-6.16\%$, respectively.
 State weighting itself was sensitive to tuning. With validation
 in 2017, $L$ raised test CRPS by 35.82\% at 60 days.
 Online Resource~1 gives all windows, including the residual models.
+Figure~\ref{ed:energyfig} summarises both analyses on a common scale.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{energy.pdf}
+\caption{Stored energy, beta family. (A)~Change in mean test CRPS
+relative to the global AR $G$ of the same horizon, test years
+2019--2026 with validation in 2018. Open circles add the MA input.
+For one month the seasonal $\beta$ARMA(2,1) of
+Table~\ref{ed:seasonal} is shown on the same 93 targets. It is
+7.43\% below the best selected S-maps, $L$ and $J$, which tie.
+(B)~The daily search repeated with each validation window. Each change
+is relative to the $G$ selected in that window, so the reference differs
+between rows. The windows share the test years and are not independent
+replications.}\label{ed:energyfig}
+\end{figure}
 
 \subsection{A fixed-order comparison with unit Burr XII}
 
@@ -1398,7 +1451,7 @@ does not order the predictive scores of these refitted models.
 \subsection{Which part of the past travelled best?}
 
 In replicate transfer the dominant contribution came from matching
-delay states. At one and three days, allowing state weights improved
+delay states (Fig.~\ref{ed:microplot}). At one and three days, allowing state weights improved
 forecasts even after the model had access to calendar time and a
 recent forecast error. How much it helped depended on the finite
 coordinate assigned to a zero. Changing this coordinate alters
@@ -1411,7 +1464,8 @@ global autoregression and lost ground in the joint search. The value
 of an error history depends on what the model can already do with
 the measured past.
 
-Monthly storage gave the clearest evidence for residual memory.
+Monthly storage gave the clearest evidence for residual memory
+(Fig.~\ref{ed:energyfig}).
 With seasonal terms and autoregressive order held fixed, adding one
 MA coefficient lowered the mean CRPS in all three families. The
 seasonal beta ARMA also outperformed the selected S-maps on the same
@@ -1462,6 +1516,11 @@ origins. Report the scores of both procedures in a contrast,
 alongside the gain. A weak reference forecast can make a
 relative gain look large. This is especially important when
 changing the validation period or the eligible delay vectors.
+The finite value assigned to the logit of a zero belongs to the
+model in the same way. In the microbial transfer it changed the
+absolute accuracy of the time-only reference more than that of the
+joint fit, so a relative gain should be reported with the reference
+scores under each convention considered.
 
 % Source section declarations
 \section*{Statements and declarations}

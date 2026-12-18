@@ -25,13 +25,18 @@ The current PDF snapshots are named manuscript.pdf and supplement.pdf. A local b
 
 ## Figures
 
-| Figure | Current artwork | Content |
+| Figure | Artwork | Content |
 |---|---|---|
-| 1 | [neighbourhood.pdf](neighbourhood.pdf) | Delay coordinates, state and time weights, and predictive distributions |
-| 2 | [omitted.pdf](omitted.pdf) | Local forecasts against global AR and ARMA benchmarks in the constant-coefficient simulation |
-| 3 | [micro_effects.pdf](micro_effects.pdf) | Median and interquartile range of within-series CRPS changes at three horizons |
+| 1 | [models.pdf](models.pdf) | The eight search menus as the vertices of a cube: calendar, state and residual options |
+| 2 | [neighbourhood.pdf](neighbourhood.pdf) | Delay coordinates, state and calendar weights, predictive distributions and the jump at zero |
+| 3 | [omitted.pdf](omitted.pdf) | Local forecasts against global AR and ARMA benchmarks in the constant-coefficient simulation |
+| 4 | [micro_effects.pdf](micro_effects.pdf) | Within-series CRPS changes grouped by component, with every series and the win counts |
+| 5 | [energy.pdf](energy.pdf) | Stored energy relative to the global AR, and the daily search under other validation windows |
+| S1 | [support.pdf](support.pdf) | Kish size over the state localisation (Online Resource 1) |
 
-The [figure source archive](figure-sources.zip) contains derived plotting data and Python code. Extract it before use. To update the manuscript, replace the three vector PDFs at the repository root and recompile. Keep the original filenames or update the corresponding graphics commands.
+The plotting code and plot-ready data are in [figure-redesign](figure-redesign). The earlier
+artwork and its data remain in [figure-sources.zip](figure-sources.zip). To update the manuscript,
+replace the vector PDFs at the repository root and recompile.
 
 ## History
 
