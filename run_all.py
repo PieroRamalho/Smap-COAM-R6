@@ -11,6 +11,8 @@ import shutil
 import subprocess
 import sys
 import time
+from types import SimpleNamespace
+from uuid import uuid4
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
@@ -91,11 +93,44 @@ def reference():
     return unpack(RUNS / ("ref-" + sha(RES / "index.json")[:12]), archives())
 
 
+def outputs_valid(step):
+    """Check every saved file before trusting a completed stage."""
+    return bool(step.get("ok") and step.get("outputs")) and all(
+        (ROOT / n).is_file() and sha(ROOT / n) == h for n,h in step["outputs"].items())
+
+
+def workspace_name(runs, level, fingerprint, force):
+    """A changed completed fit must never resume from its old 'ok' markers."""
+    key = f"l{level}-{fingerprint[:14]}"
+    index = runs / (key + ".json")
+    name = read(index)["directory"] if index.exists() else key
+    log = runs / name / "manifest.json"
+    damaged = False
+    if log.exists():
+        previous = read(log)
+        damaged = previous["fingerprint"] != fingerprint or any(
+            not outputs_valid(item) for target,item in previous["steps"].items()
+            if target in drivers.TARGETS and item.get("ok"))
+    if force or damaged:
+        name = key + "-" + uuid4().hex[:8]
+        print("Starting a clean run. Previous workspace retained.", flush=True)
+    save(index, {"directory":name})
+    return name
+
+
 def latest(level):
     pointer = RUNS / f"latest-{level}.json"
     if not pointer.is_file():
         raise FileNotFoundError(f"Run python run_all.py --level {level} first")
-    return RUNS / read(pointer)["directory"]
+    work = RUNS / read(pointer)["directory"]
+    record = read(work / "manifest.json")
+    current = provenance(drivers.configuration(), SimpleNamespace(
+        level=level,nproc=record["workers"],only=record.get("scope","all")))
+    if current["fingerprint"] != record["fingerprint"]:
+        raise FileNotFoundError("Cached run belongs to other inputs, source or environment.")
+    if not all(outputs_valid(s) for s in record["steps"].values()):
+        raise FileNotFoundError("Cached outputs are incomplete or modified.")
+    return work
 
 
 def provenance(cfg, args):
@@ -115,7 +150,8 @@ def provenance(cfg, args):
                 continue
             sources[rel.as_posix()] = sha(p)
     sources["results/index.json"] = sha(RES / "index.json")
-    identity = dict(level=args.level, configuration=cfg, sources=sources, python=sys.version,
+    identity = dict(level=args.level, scope=args.only if args.level==3 else "all",
+                    configuration=cfg, sources=sources, python=sys.version,
                     platform=platform.platform(), pip_freeze=packages, threads=1,
                     machine=platform.machine(), workers=args.nproc)
     key = digest(identity)
@@ -132,7 +168,7 @@ def execution(args):
     verify_processed()
     manifest = provenance(cfg, args)
     index = archives()
-    directory = f"l{args.level}-" + manifest["fingerprint"][:14]
+    directory = workspace_name(RUNS,args.level,manifest["fingerprint"],args.force)
     work = RUNS / directory
     code = work / "entrega/codigo"
     rev = work / "replica"
@@ -146,8 +182,7 @@ def execution(args):
 
     def stage(name, task, paths):
         prev = manifest["steps"].get(name, {})
-        if not args.force and prev.get("ok") and prev.get("outputs") and all(
-                (ROOT / k).is_file() and sha(ROOT / k) == h for k,h in prev["outputs"].items()):
+        if not args.force and outputs_valid(prev):
             print(f"[{name}] verified cached outputs", flush=True)
             return
         info = dict(ok=False, started_utc=datetime.now(timezone.utc).isoformat(),
@@ -173,13 +208,24 @@ def execution(args):
 
     if args.level == 1:
         unpack(work, index)
-    if args.level == 3:
-        stage("download", lambda:cmd("data/download.py"),
-              lambda:[p for d in ("raw","rebuilt") for p in (ROOT/"data"/d).rglob("*") if p.is_file()])
+    if args.level == 3 and args.only != "simulation":
+        def download():
+            if args.only=="all":
+                cmd("data/download.py")
+            else:
+                for source in (["fujita"] if args.only=="microbiome" else ["ons","ribeiro"]):
+                    cmd("data/download.py","--only",source)
+        stage("download", download, lambda:[p for d in ("raw","rebuilt")
+              for p in (ROOT/"data"/d).rglob("*") if p.is_file()])
         inputs = ROOT/"data/rebuilt"
-        pins = verify_processed(inputs)
-        code.mkdir(parents=True, exist_ok=True)
-        for n in pins:
+        pins = stage_inputs(code)
+        for n,expected in pins.items():
+            if args.only=="microbiome" and n=="ear.csv":
+                continue
+            if args.only=="energy" and n!="ear.csv":
+                continue
+            if sha(inputs/n)!=expected:
+                raise ValueError("Invalid rebuilt input: "+n)
             shutil.copyfile(inputs/n, code/n)
     else:
         stage_inputs(code)

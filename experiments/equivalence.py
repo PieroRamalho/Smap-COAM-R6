@@ -68,7 +68,10 @@ def compare(code, reference, target, level):
             f = pd.read_csv(root / path, float_precision="round_trip")
             for field, value in filters.items():
                 f = f.loc[f[field] == value]
-            return f.set_index(key, verify_integrity=True).sort_index()
+            paired = f.set_index(key).sort_index()
+            if not paired.index.is_unique:
+                raise AssertionError(f"{path}: duplicate origin keys")
+            return paired
         observed, expected = read(code, {}), read(reference, subset)
         if expected.empty or not observed.index.equals(expected.index):
             raise AssertionError(f"{path}: origin keys differ (got {len(observed)}, expected {len(expected)})")
