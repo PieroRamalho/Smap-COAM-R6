@@ -1,9 +1,10 @@
 \documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}
+% R7 | Manuscript | Working draft for author review
 \usepackage{amsmath,amssymb,amsthm,bm,graphicx,booktabs,array,multirow,xcolor,adjustbox,rotating}
 \usepackage{doi}
-\usepackage{xurl}
+\usepackage{url}
 \usepackage{hyperref}
-\usepackage{bookmark}
+
 \providecommand{\burl}[1]{}
 \renewcommand{\burl}[1]{\url{#1}}
 \definecolor{ink}{RGB}{18,75,95}
@@ -42,12 +43,892 @@
 \author[1]{\fnm{Diego Samuel} \sur{Rodrigues}}
 \affil[1]{\orgdiv{Institute of Mathematics, Statistics and Scientific Computing}, \orgname{University of Campinas}, \orgaddress{\city{Campinas}, \state{SP}, \country{Brazil}}}
 
-\abstract{\input{secoes/abstract}}
+\abstract{Two forecasts can exchange ranks when a single quantile level is added and the grid is redistributed, even if every reported quantile is exact. We study when a finite average of quantile losses recovers the direction of change of the continuous ranked probability score (CRPS) near a moving atom at zero. For a positive distribution with a power-law lower tail, we separate the nearest level from the regular part of the loss difference. When the crossing coefficient is nonzero, this gives a necessary and sufficient spacing condition for slope recovery on grids missing the atom. We extend the condition to weighted grids under a local mass bound. In simulations of zero-inflated beta forecasts, a 39-level grid and integral CRPS selected different fits in 41 of 320 cases. Integral selection improved test CRPS in 20 and worsened it in 21. Eight shared random shifts flagged 29 disagreements with 4 false alarms among 279 agreements. In 342 microbial transfers, 8 choices reversed strictly and 28 further choices changed because both fits reported only zeros. In 24 storage decisions with continuous forecasts, the two scores always selected the same fit.}
 \keywords{numerical quadrature, continuous ranked probability score, quantile scores, zero-inflated beta regression, S-map, probabilistic forecasting}
 \pacs[MSC Classification (2020)]{65D32, 62M20, 62G08, 62M10, 37M10}
 \maketitle
-\setlength{\bibsep}{6pt}
+\setlength{\bibsep}{3pt}
 
-\input{corpo}
-\bibliography{referencias}
+\makeatletter
+\def\ps@articlebody{\let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\hfill\thepage\hfill}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{articlebody}\thispagestyle{articlebody}
+\raggedbottom
+% R7 source file: intro.tex
+\section{Introduction}\label{sec:intro}
+Decrease the predicted probability of zero while holding the distribution of positive outcomes fixed. In the example in Section~\ref{sec:irrational}, this change improves the expected score on a grid of 19,600 exact quantiles. Redistributing the grid over one additional level reverses the preference. Neither grid contains the initial probability of zero. The second grid agrees with the integral score. What determines which grid to trust?
+
+The continuous ranked probability score (CRPS) integrates quantile losses. A finite average is itself a proper score for the reported levels \citep{laio2007verification,bracher2021}. Weighting can deliberately emphasize particular regions of a distribution \citep{gneitingranjan2011}. Here we take integral CRPS as the target and ask how a numerical approximation affects a decision. Forecasts with a point mass at zero arise, for instance, in precipitation postprocessing, where censored distributions admit analytic CRPS calculations \citep{scheuerer2015}.
+
+\citet{zamo2018} study CRPS estimation from limited information, including sets of quantiles, and warn that approximation error can change which forecast looks best. \citet[Fig.~3 and Table~2]{adachi2025} report a ranking change with sampled quantiles. Our question concerns two forecasts approaching each other. Even when the error for each forecast vanishes, the difference between them may vanish faster. The relevant quantity when tuning a parameter is the error in that difference relative to the parameter increment.
+
+In Gaussian quadrature with a fixed algebraic singularity, the error can depend on the nearest node \citep[Corollary~4.4(iii)]{lubinsky1984}. Related expansions describe grid offsets at singular endpoints \citep{sidi2004} and parameter dependence in nearly singular integrands \citep{wu2025}. In our setting the singularity moves. A level that starts below the atom can join the positive component although its initial derivative is zero.
+
+Our analysis gives four results for a positive component with lower tail proportional to $z^a$. First, a level at the atom moves on the scale $s^{1/a}$ for a first-order decrease in mass of order $s$. Second, a profile $\psi$ accounts for a nearby level on either side as the increment and mesh vanish together. Third, for $a>1$ and nonzero crossing coefficient, the uniform grid missing the atom recovers the integral slope for every vanishing increment exactly when $m|\delta_m|^{1-1/a}\to\infty$, where $\delta_m$ is the signed distance of the nearest level. A weighted version requires control of the remaining levels. Fourth, when the coefficient is nonzero and $a\ge2$, each irrational mass admits a sequence of increments for which recovery fails. For $1<a<2$, almost every mass admits recovery for all such sequences.
+
+We use a sequential locally weighted global linear map (S-map) \citep{Sugihara1994,munch2023recent} to generate fitted paths. State-weighted beta and endpoint-inflated regressions have been used to study species interactions \citep[Chap.~4, p.~56]{langendorf2018}. Varying a quadratic penalty moves both the zero probability and the positive distribution. We follow this movement from a single fitted crossing to validation decisions and their consequences on held-out data.
+% R7 source file: predictive.tex
+\section{Risk differences on a quantile grid}\label{sec:predict}
+For a forecast distribution function $F$ on $[0,1]$, write $Q(v)=\inf\{z:F(z)\ge v\}$ and $\rho_v(u)=u(v-\ind_{\{u<0\}})$. For $y\in[0,1]$ and $m$ distinct levels $\mathcal P\subset(0,1)$, compare
+\begin{align}
+ \CRPS(F,y)&=\int_0^1(F(z)-\ind_{\{y\le z\}})^2\,dz
+ =2\int_0^1\rho_v(y-Q(v))\,dv,\label{eq:crps}\\
+ S_{\mathcal P}(F,y)&=\frac{2}{m}\sum_{v\in\mathcal P}\rho_v(y-Q(v)).\label{eq:discrete}
+\end{align}
+Both are losses \citep{matheson1976scoring,gneiting2007scoring,laio2007verification}. Write $S_m$ for $\mathcal P_m=\{j/(m+1):1\le j\le m\}$. In particular, $\Qscore$ is the weighted interval score with the median and 19 central intervals at exclusion probabilities $j/20$, $1\le j\le19$, and standard weights \citep{bracher2021}. Forecasts agreeing at the reported levels tie for every outcome.
+
+\paragraph{Accuracy of a single score.}
+For $n=m+1$, a direct bound is
+\[
+ \left|\frac{m}{n}S_m(F,y)-\CRPS(F,y)\right|\le \frac1n.
+\]
+Indeed, let $k$ count grid quantiles at most $z$, so $k/n\le F(z)\le(k+1)/n$. For $z<y$, writing positive residuals as integrals over $z$ gives the integrand $2\sum_{j=1}^k j/n^2=k(k+1)/n^2$ for the rescaled score. It differs from $F(z)^2$ by at most $(k+1)/n^2$. For $z\ge y$ the same argument uses $m-k$ and $1-F(z)$. Thus an absolute mean $S_m$ gap above $2/m$ certifies the CRPS ranking on the same cases. This bound becomes uninformative for sufficiently small adjustments at a given resolution.
+
+\subsection{How far can a penalty move the forecast?}\label{sec:branch}
+Fix the forecast information and let $F_*$ be the conditional law of $Y$. For a forecast $F_x$ use $L^2[0,1]$ distance between distribution functions. Write
+$x=J^{1/2}(\bv-\hat\bv_g)$ for displacement from a global fit in a metric $J\succ0$. Section~\ref{sec:anchored} gives the S-map loss $f(x)$ to which we add $\lambda\|x\|^2/2$. \citet{zhu2021path} study regularization paths for convex losses. Here we differentiate locally on a regular branch, allowing nonconvexity.
+
+\begin{theorem}[Contraction and predictive displacement]\label{thm:path}
+Let $x_\lambda$ be a continuous branch of interior stationary points on $[a,b]$, $0\le a<b$. Suppose $f$ is $C^2$ near the branch and $H_\lambda=\nabla^2 f(x_\lambda)+\lambda I\succ0$. Let $x\mapsto F_x$ be continuously Fr\'echet differentiable there as a map into $L^2$. Put
+$R(\lambda)=\mathbb E_* \CRPS(F_{x_\lambda},Y)$ and $R_*=\mathbb E_*\CRPS(F_*,Y)$. The classical CRPS divergence \citep[Sect.~4.2]{gneiting2007scoring}, in the loss convention, and its derivative along this branch are
+\begin{align}
+R(\lambda)-R_* &= \|F_{x_\lambda}-F_*\|_2^2, \label{eq:excess}\\
+R'(\lambda)&=-2\langle F_{x_\lambda}-F_*, DF_{x_\lambda}[H_\lambda^{-1}x_\lambda]\rangle .\label{eq:grad}
+\end{align}
+Define $M_\lambda=\|DF_{x_\lambda} H_\lambda^{-1/2}\|_{\rm op}$. The change in the square root of excess risk satisfies
+\begin{equation}
+\left|\sqrt{R(b)-R_*}-\sqrt{R(a)-R_*}\right|
+\le \left(\int_a^b M_\lambda^2\,d\lambda\right)^{1/2}
+\left(\frac{\|x_a\|^2-\|x_b\|^2}{2}\right)^{1/2}.
+\label{eq:budget}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Expand the square and take the conditional expectation at each $z$. The conditional mean of the indicator is $F_*(z)$, giving \eqref{eq:excess}. The implicit function theorem applied to $\nabla f(x_\lambda)+\lambda x_\lambda=0$ gives $x'_\lambda=-H_\lambda^{-1}x_\lambda$. The chain rule gives \eqref{eq:grad}. By the reverse triangle inequality the left side of \eqref{eq:budget} is bounded by $\|F_{x_b}-F_{x_a}\|_2$. Integrating the derivative along the branch bounds this by
+\[
+ \int_a^b M_\lambda\|H_\lambda^{-1/2}x_\lambda\|\,d\lambda.
+\]
+Apply Cauchy--Schwarz and use
+$-\frac{d}{d\lambda}\|x_\lambda\|^2/2=x_\lambda^\top H_\lambda^{-1}x_\lambda$.
+\end{proof}
+
+The same formulas apply to a realized observation by setting $F_*(z)=\ind_{\{y\le z\}}$ and $R_*=0$. In particular, a measured score slope can have either sign. Inequality~\eqref{eq:budget} limits the movement even when the truth is unknown. A small change in parameter norm gives little protection if the curvature is nearly singular in a direction to which the forecast is sensitive.
+
+Active constraints, clipping or a branch switch can invalidate this calculation. Differentiability of the integral score need not carry over to the finite sum.
+
+\subsection{An exact predictive optimum for the zero component}
+Fix the positive-response distribution function $G$ and let $F_p=G+p(1-G)$. Put $A=\|1-G\|_2^2>0$ and $p^\dagger=\langle F_*-G,1-G\rangle/A$. Completing the square gives
+\begin{equation}
+ \|F_p-F_*\|_2^2=A(p-p^\dagger)^2+\|G-F_*\|_2^2-A(p^\dagger)^2.
+ \label{eq:projection}
+\end{equation}
+The optimal unconstrained coordinate $p^\dagger$ can differ from the true mass at zero when the positive law is misspecified. If the positive law is correct, $p^\dagger$ equals the true zero probability.
+
+\begin{corollary}[Intercept-only logistic path]\label{cor:zero}
+Let the local weights sum to $\neff>0$ with weighted zero fraction $q\in(0,1)$, and let $\alpha_g$ be a finite global logit, $p_g=\operatorname{logit}^{-1}(\alpha_g)\ne q$. Fit only the zero intercept with scalar metric $j>0$ and fixed $G$. The optimal predictive probability on the closed path, including its infinite-penalty limit, is the projection of $p^\dagger$ onto the interval with endpoints $q,p_g$. If it lies strictly between the endpoints, its unique penalty is
+\[
+\lambda_{\rm pred}=\frac{\neff(q-p^\dagger)}
+{j(\logit p^\dagger-\alpha_g)} .
+\]
+\end{corollary}
+\begin{proof}
+Strict concavity gives the unique finite logit $\alpha$ solving $\neff(q-p)=\lambda j(\alpha-\alpha_g)$ with $p=\operatorname{logit}^{-1}(\alpha)$. At zero penalty $p=q$. For positive penalty the root lies strictly between the two endpoint logits, and
+$\alpha'=-j(\alpha-\alpha_g)/[\neff p(1-p)+\lambda j]$.
+The probability therefore moves monotonically towards $p_g$. Minimize \eqref{eq:projection} on this interval and substitute the interior optimum into the score equation.
+\end{proof}
+
+For example, if $G(z)=z$ and $F_*(z)=2z-z^2$, then $p^\dagger=1/4$ although the true zero mass is zero. The fitted atom compensates for a misspecified positive law. When both components vary, their derivatives enter jointly through $DF=(1-G)Dp+(1-p)DG$.
+
+\subsection{When the quantile grid and the integral score disagree}
+Write $F_u=p(u)+(1-p(u))G_u$ on $[0,1]$, with $G_u$ supported on $(0,1]$. For example, a zero-inflated beta (ZIB) forecast has $G_u(z)=I_z(a(u),b(u))$, the regularized incomplete beta function. Its quantile at parameter $s$ is
+\begin{equation}
+ Q_s(v)=
+ \begin{cases}
+ 0,&v\le p(s),\\
+ I^{-1}_{(v-p(s))/(1-p(s))}(a(s),b(s)),&v>p(s),
+ \end{cases}
+ \label{eq:zibq}
+\end{equation}
+with inversion in the response argument. Throughout, the target $F_*$ is fixed and $\pi_*=F_*(0)$.
+
+\paragraph{Path assumptions.}
+On $0\le u\le u_0$ let $p$ be $C^1$ with $\tau=p(0)\in(0,1)$ and $p'(0)=-c<0$. Take $u_0$ small enough that $0<p<1$ and $p'<0$. Assume $F_u(z)$ is jointly $C^1$ for $0<z<1$, with $f_u(z)=\partial_z F_u(z)>0$ and bounded $\dot F_u(z)=\partial_u F_u(z)$. Assume, uniformly in $u$,
+\[
+ \frac{|\dot F_u(z)-p'(u)|}{f_u(z)}\to0\quad(z\downarrow0),
+ \qquad \sup_{\epsilon\le z<1}\frac{|\dot F_u(z)|}{f_u(z)}<\infty
+ \quad(0<\epsilon<1).
+\]
+For some $a\ge1$ and $\kappa>0$ suppose
+\[
+ G_0(z)\sim\kappa z^a,\qquad G_0'(z)\sim a\kappa z^{a-1}\quad(z\downarrow0).
+\]
+Put $\alpha=1/a$, $k=[(1-\tau)\kappa]^{-\alpha}$ and $C=2(\pi_*-\tau)kc^\alpha$.
+
+\begin{theorem}[A quantile crossing at zero]\label{thm:crossing}
+Under the path assumptions, let $\tau\in\mathcal P$. As $s\downarrow0$, the contribution of this level to the expected change in $S_{\mathcal P}$ is
+\[
+ \frac{C}{m}s^\alpha+o(s^\alpha).
+\]
+The remaining levels and the integral CRPS each change in expectation by $O(s)$. Thus for $a>1$ the same expansion holds for the whole grid. At $a=1$ the crossing contributes on at most the linear scale.
+\end{theorem}
+\begin{proof}
+For small $w\ge0$ set $H_u(w)=Q_u(p(u)+w)$. These quantiles tend to zero uniformly in $u$ as $w\downarrow0$ since $F_u(z)-p(u)$ has positive minimum in $u$ at every fixed $0<z<1$. For $w>0$, implicit differentiation gives
+\[
+ \partial_u H_u(w)=\frac{p'(u)-\dot F_u(H_u(w))}{f_u(H_u(w))}=o(1)
+ \quad(w\downarrow0)
+\]
+uniformly, and $H_u(0)=0$. Thus $H_s(w)=H_0(w)+o(s)$ whenever $w\to0$. As $H_0(w)\sim kw^\alpha$ and $d_s=\tau-p(s)\sim cs$, the crossing quantile $Q_s(\tau)=H_s(d_s)$ is asymptotic to $kc^\alpha s^\alpha$. Moving a quantile from $x$ to $y$ changes its expected loss $\rho_v$ by $\int_x^y(F_*(z)-v)\,dz$. Right continuity at zero gives the stated term.
+
+Lower levels stay zero. On levels bounded above $\tau$ by a positive gap, quantiles are uniformly Lipschitz in $u$ for small $u$. Indeed the interior derivative is $-\dot F_u/f_u$ at the quantile, which stays away from zero in location. At an upper atom, the quantile is continuous in $u$ by strict increase below one and continuity of $F_u(z)$ for $z<1$. The derivative bound extends to a Lipschitz bound by applying it on the open intervals where the quantile is below one and using its constant value on their complement. Finally $\dot F_u$ is bounded, so differentiation under the CRPS integral is valid.
+\end{proof}
+
+\paragraph{Beta and censored Gaussian special cases.}
+For $C^1$ positive beta shapes with $a=a(0)\ge1$ and $b=b(0)$, $\kappa=1/[aB(a,b)]$. Near zero, integrating the density and its parameter derivatives gives
+$|\dot F_u(z)-p'(u)|=O(z^{a(u)}(1+|\log z|))$. The analogous bound near one for $|\dot F_u(z)|$ uses $1-z$ and $b(u)$. The constants are uniform since the shapes range over a compact subset of $(0,\infty)^2$. Division by the density verifies both ratio assumptions and boundedness of $\dot F_u$ gives continuous differentiability into $L^2$.
+
+A Gaussian with smooth mean and positive smooth scale, censored to $[0,1]$, has a positive interior density extending continuously to both endpoints. Thus $a=1$ and $\kappa=f_0(0+)/(1-\tau)$. Smoothness of the Gaussian distribution function gives the ratio conditions. The next theorem shows why even an exact hit then loses its influence under refinement.
+
+If $\pi_*=\tau$, the leading coefficient vanishes. When $F_*(z)=\tau+d z^\gamma+o(z^\gamma)$ as $z\downarrow0$ with $d,\gamma>0$, integration up to $Q_s(\tau)$ on a fixed grid containing $\tau$ gives a contribution of order $s^{(1+\gamma)/a}$ at that level. It dominates the $O(s)$ bound for the other terms precisely when $a>1+\gamma$.
+
+\begin{corollary}[Opposite directions of improvement]\label{cor:directions}
+Under Theorem~\ref{thm:crossing}, suppose $a>1$, the positive law $G$ is fixed and neither $\pi_*$ nor $p^\dagger$ equals $\tau$. The changes in expected grid score and expected integral CRPS have opposite signs for every sufficiently small $s>0$ if and only if $\tau$ lies strictly between $\pi_*$ and $p^\dagger$.
+\end{corollary}
+\begin{proof}
+Since $p(s)=\tau-cs+o(s)$, \eqref{eq:projection} gives
+\[
+ \mathbb E_*[\CRPS(F_s,Y)-\CRPS(F_0,Y)]
+ =2Ac(p^\dagger-\tau)s+o(s).
+\]
+The leading coefficients here and in Theorem~\ref{thm:crossing} have signs given by $p^\dagger-\tau$ and $\pi_*-\tau$, respectively.
+\end{proof}
+
+With a correctly specified positive component, the two signs agree under these assumptions. When the positive law also varies along the path, its derivative enters the integral score and the criterion need no longer apply.
+
+\paragraph{An explicit reversal.}
+In Fig.~\ref{fig:crossing}, take a uniform true law, a fitted positive distribution $G(z)=z^2$ and the intercept path of Corollary~\ref{cor:zero} with $q=0.4$ and $p_g=0.1$. Let $t=\lambda j/\neff$. The zero probability falls through $\tau=6/40$ at
+\[
+ t_0=\frac{0.4-\tau}{\logit\tau-\logit(0.1)}.
+\]
+Here $\pi_*=0<\tau<p^\dagger=7/32$ by \eqref{eq:projection}. Corollary~\ref{cor:directions} therefore implies that a small increment $s=t-t_0>0$ lowers expected $\Qscore$ while raising expected CRPS. At $s=10^{-4}$ the respective changes are approximately $-2.36\times10^{-5}$ and $+6.48\times10^{-7}$ on the unit scale.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.86\linewidth]{figs/crossing.pdf}
+\caption{A fixed grid with a quantile at $0.15$. As $t$ passes $t_0$, the quantile grows as $\sqrt{t-t_0}$ (left). The expected 39-level score falls while expected CRPS rises under the same uniform law (right)}\label{fig:crossing}
+\end{figure}
+
+% R7 source file: refinement.tex
+\subsection{How fast must the grid grow?}\label{sec:refine}
+Allow $m$ distinct interior levels with positive weights $w_{mv}$ summing to one. Use
+\[
+ S_{W_m}(F,y)=2\sum_v w_{mv}\rho_v(y-Q(v)),\qquad
+ \Delta_m(s)=\mathbb E_*[S_{W_m}(F_s,Y)-S_{W_m}(F_0,Y)] .
+\]
+The level distribution $W_m$ places mass $w_{mv}$ at $v$. Let $v_m$ be a nearest level to $\tau$ (either in a tie), $w_m$ its weight and $\delta_m=v_m-\tau$. Assume $W_m$ converges weakly to the uniform law on $[0,1]$. For $a>1$, assume the remaining levels satisfy, for a common $A<\infty$,
+\begin{equation}\label{eq:localmass}
+ \sum_{v\ne v_m:\, |v-\tau|\le r} w_{mv}\le Ar\qquad(0<r\le1).
+\end{equation}
+Bound \eqref{eq:localmass} holds for the uniform interior grid with weights $1/m$ and, more generally, for spacing at least $b/m$ and weights at most $B/m$ with fixed $b,B>0$. The second closest level is then at distance at least $b/(2m)$ and the interval contains at most $1+2mr/b$ levels.
+
+\begin{theorem}[Joint limit at an arbitrary zero probability]\label{thm:refine}
+Under the path and grid assumptions above, set $d_s=\tau-p(s)$, $x_+=\max(x,0)$ and
+\[
+ \psi(y)=(1+y)_+^\alpha-y_+^\alpha,\qquad
+ T_m(s)=w_m s^\alpha\psi(\delta_m/d_s).
+\]
+For the fixed path and target law, along every sequence $s\downarrow0$ and $m\to\infty$ with exact quantiles,
+\begin{equation}\label{eq:refine}
+ \Delta_m(s)=Ds+C T_m(s)+o\big(s+T_m(s)\big),
+\end{equation}
+where $D=2\int_0^1(F_0-F_*)\dot F_0\,dz$ is the expected CRPS derivative and $C=2(\pi_*-\tau)kc^\alpha$. In particular, if $a=1$, $\Delta_m(s)/s\to D$ even on grids containing $\tau$.
+\end{theorem}
+\begin{proof}
+Weak convergence gives $\delta_m\to0$ and $w_m\to0$, by considering arbitrarily short fixed intervals about $\tau$. The inverse in Theorem~\ref{thm:crossing} satisfies
+$H'_0(w)=1/f_0(H_0(w))\sim k\alpha w^{\alpha-1}$. Replace $H_s((\delta_m+d_s)_+)$ by $H_0((\delta_m+d_s)_+)$ at cost $o(s)$, then integrate $H'_0$ from $(\delta_m)_+$ to $(\delta_m+d_s)_+$. This gives
+\[
+ Q_s(v_m)-Q_0(v_m)
+ =(k+o(1))d_s^\alpha\psi(\delta_m/d_s)+o(s).
+\]
+The equivalent for $H'_0$ holds uniformly over the shrinking integration interval, however short. Between the two quantiles $F_*(z)-v_m=\pi_*-\tau+o(1)$. Integrating and multiplying by $2w_m$ gives the term $C T_m(s)+o(s+T_m(s))$. At $\alpha=1$, $0\le\psi\le1$, so $T_m(s)=o(s)$.
+
+For the other levels consider
+\[
+ g_s(v)=\frac{2}{s}\int_{Q_0(v)}^{Q_s(v)}(F_*(z)-v)\,dz .
+\]
+We claim $|g_s(v)|\le B_0|v-\tau|^{\alpha-1}$ for $v\ne\tau$ and small $s$. Below $\tau$ only levels within $d_s$ move, by at most $H_s(d_s)=O(s^\alpha)$. Just above $\tau$, put $w=v-\tau$. The change at fixed argument from $H_0(w+d_s)$ to $H_s(w+d_s)$ is $O(s)$ by the uniform derivative bound. The argument change costs at most a constant times
+$\int_w^{w+d_s}t^{\alpha-1}\,dt\le d_s w^{\alpha-1}$. Away from $\tau$ use the Lipschitz bound in Theorem~\ref{thm:crossing}.
+
+Let $U$ be uniform on $(0,1)$ and put $V_m=W_m^{-1}(U)$, using the distribution function of the levels. Weak convergence gives $V_m\to U$ by bracketing $U$ between any two nearby continuity points of the uniform law. For almost every $U$, $g_s(V_m)$ tends to
+\[
+ g_0(U)=2\{F_*(Q_0(U))-U\}\dot Q_0(U)
+ \quad\text{if }\tau<U<F_0(1-),
+\]
+and to zero elsewhere. Indeed, in the interior the quantile derivative is continuous and $Q_0$ strictly increasing, so only countably many jumps of $F_*$ need be excluded. Outside this interval the quantile is locally constant at an endpoint since $F_u(1-)$ is continuous in $u$ by boundedness of $\dot F_u$. Deleting the nearest level has no effect on this pointwise limit.
+
+For $a>1$, the contribution in absolute value from the remaining levels with $0<|v-\tau|\le r$ is at most
+\[
+ B_0 A\sum_{j\ge0} (2^{-j-1}r)^{\alpha-1}\,2^{-j}r=O(r^\alpha)
+\]
+by \eqref{eq:localmass}. For $a=1$ the bound on $g_s$ is constant. Bounded convergence away from $\tau$, followed by $r\downarrow0$, now gives
+\[
+ \sum_{v\ne v_m}w_{mv}g_s(v)\longrightarrow
+ \int_\tau^{F_0(1-)}g_0(v)\,dv=D,
+\]
+using $v=F_0(z)$ and $\dot Q_0(v)=-\dot F_0(z)/f_0(z)$. This proves the expansion.
+\end{proof}
+
+\paragraph{Alignment and distance.}
+Suppose $a>1$. The profile vanishes for $y\le-1$, reaches its maximum of one at zero and then decreases. On the uniform grid at exact alignment, if $ms^{1-\alpha}\to L\in(0,\infty]$, the limiting slope is $D+C/L$. For $L=0$ and $C\ne0$, the sign is eventually that of $C$. When $CD<0$ the threshold is $L=-C/D$, with the sign at equality undetermined. If $C=0$ and $T_m(s)/s$ diverges, the expansion alone does not determine the limiting slope. Online Resource~1 (Section~S1) treats this case for a power-law target tail on uniform grids.
+
+\begin{corollary}[Grids missing the initial zero probability]\label{cor:gap}
+Under Theorem~\ref{thm:refine}, let $a>1$ and $C\ne0$. Fix a sequence of grids missing $\tau$. Then $\Delta_m(s_m)/s_m\to D$ for every sequence $s_m\downarrow0$ if and only if
+\[
+ \frac{w_m}{|\delta_m|^{1-\alpha}}\longrightarrow0.
+\]
+For equal weights this is $m|\delta_m|^{1-\alpha}\to\infty$.
+\end{corollary}
+\begin{proof}
+Concavity on the positive half-line gives $\psi(y)\le y^{\alpha-1}$ for $y>0$. For $y<0$ use $\psi(y)\le1$ on $[-1,0)$ and zero below. Hence $T_m(s)/s=O(w_m/|\delta_m|^{1-\alpha})$. Conversely, if this weight ratio stays bounded away from zero on a subsequence, take $s=2|\delta_m|/c$ there, passing to strictly decreasing distances and interpolating monotonically between these indices. The argument of $\psi$ approaches the set $\{-1/2,1/2\}$, where $\psi$ is positive. Thus $T_m(s)/s$ stays bounded away from zero on the subsequence. Dividing \eqref{eq:refine} after subtraction of $Ds$ by $T_m(s)$ gives a limit $C\ne0$, precluding recovery.
+\end{proof}
+
+Weak convergence alone cannot justify a test using just one level. Online Resource~1 (Section~S1) constructs a grid where a second nearby level survives after the nearest level has become negligible. In the remainder of this section we return to the uniform interior grid $v=j/(m+1)$, $w_m=1/m$, $h=1/(m+1)$.
+
+\paragraph{An arithmetic threshold.}
+For $\tau=r/d$ in lowest terms, every miss has $|\delta_m|\ge h/d$, so the condition holds. For irrational $\tau$ there are infinitely many $n=m+1$ with $|\delta_m|<n^{-2}$. Indeed, two of the $N+1$ fractional parts of $j\tau$, $0\le j\le N$, lie in the same one of $N$ equal subintervals, giving $|n\tau-k|<1/N$ for some $1\le n\le N$ and integer $k$. Irrationality forces these $n$ to be unbounded. Thus for $a\ge2$ and any irrational mass with $C\ne0$, there are sequences along which the grid slope fails to converge to $D$. If $a>2$ and $ms^{1-\alpha}\to L\in(0,\infty)$, then on this subsequence $|\delta_m|/d_s=O(m^{-2+1/(1-\alpha)})\to0$. The limiting slope is $D+C/L$ even without an exact hit.
+
+Conversely, fix $1<a<2$ and put $q=a/(a-1)>2$. For any positive integer $K$, the set of $\tau$ with $|\delta_m|\le K m^{-q}$ has length at most $2K m^{1-q}$. This bound is summable over $m$. For almost every $\tau$ only finitely many such events occur for each $K$, so $m^q|\delta_m|\to\infty$. This is exactly the gap condition. Thus below the threshold almost every initial mass admits recovery for every sequence of increments. At and above it every irrational mass admits a failing sequence when $C\ne0$.
+
+\paragraph{A rational level.}
+In Fig.~\ref{fig:crossing}, $\tau=3/20$, $\alpha=1/2$, $C\approx-0.09670$ and $D\approx0.006476$. The limiting threshold for $m\sqrt{s}$ is about $14.93$ (Fig.~\ref{fig:refine}). At $s=10^{-6}$ the grid slopes are $-0.005371$ for $m=7{,}999$ and $+0.006574$ for $m=8{,}009$. The first grid contains $0.15$ and the second places it halfway between grid points. On the finer grid of $31{,}999$ levels the crossing is present, yet the slope is positive ($+0.003574$).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{figs/refinement.pdf}
+\caption{Change in expected grid score per unit increase in scaled penalty at $s=10^{-6}$. Each curve joins grids with the same position of the crossing level relative to adjacent grid points. The vertical line marks $m=(-C/D)/\sqrt{s}$, the asymptotic sign threshold for grids containing $0.15$. The horizontal dashed line is the derivative of expected integral CRPS}\label{fig:refine}
+\end{figure}
+
+\paragraph{A reversal without exact alignment.}\label{sec:irrational}
+Take $\tau=1/\sqrt{50}$, $p(s)=\tau-s$, $G(z)=z^2$ and a uniform true law. Here $D=2(8/15)(7/32-\tau)>0$ and $C=-2\tau/\sqrt{1-\tau}$. Define integers $q_n,j_n$ by
+\[
+ q_n+j_n\sqrt{50}=(7+\sqrt{50})^n,\qquad n\ge1.
+\]
+Then $q_n^2-50j_n^2=(-1)^n$. On the grid with $m=q_n-1$ levels the nearest node is $j_n/q_n$, and
+\[
+ \delta_m=\frac{(-1)^{n+1}}{50q_n^2(j_n/q_n+\tau)}.
+\]
+Choose $s_n=2|\delta_m|$. Then $m\sqrt{s_n}\to\sqrt{\tau}$ and the argument of $\psi$ is $(-1)^{n+1}/2$. The limiting slopes along odd and even indices are therefore
+$D+C\psi(1/2)/\sqrt{\tau}\approx-0.338$ and
+$D+C\psi(-1/2)/\sqrt{\tau}\approx-0.491$, respectively.
+On the adjacent grid of $q_n$ levels the nearest index is still $j_n$ for large $n$, and its distance to $\tau$ is asymptotic to $\tau/q_n$. Corollary~\ref{cor:gap} gives the positive limit $D\approx0.0825$ for the same increments. For instance, at $n=4$ the slopes computed from exact expected losses are $-0.48991$ and $+0.08385$ for 19,600 and 19,601 levels. Neither grid contains $\tau$. Omitting the nearest level in each comparison gives slopes of $+0.08405$ and $+0.08385$, both close to $D$.
+
+\subsection{Checking the influence of grid placement}\label{sec:diagnostic}
+The proof of Theorem~\ref{thm:refine} gives a local diagnostic. Delete the same level $v_m$ from both forecasts and average over the remaining $m-1$ levels. The resulting slope converges to $D$ along every joint sequence, since the remaining terms contribute $Ds+o(s)$ before renormalization by $m/(m-1)$. This also holds for $C=0$ and exact hits.
+
+\begin{corollary}[Two consecutive grids]\label{cor:two}
+Under Theorem~\ref{thm:refine}, use the uniform interior grids and choose $k\in\{m,m+1\}$ maximizing $(k+1)|\delta_k|$. Then $\Delta_k(s)/s\to D$ along every joint sequence, even if $C=0$. If $D\ne0$, whenever the two grid slopes agree in sign sufficiently far along the sequence, that sign is the integral direction.
+\end{corollary}
+\begin{proof}
+For $a=1$ the theorem suffices. For $a>1$ and large $m$, $(m+1)|\delta_m|$ is the distance of $(m+1)\tau$ to the integers. By the triangle inequality the two consecutive distances sum to at least $\min(\tau,1-\tau)$. Hence $k|\delta_k|^{1-\alpha}$ grows at least as a positive constant times $k^\alpha$. The sufficiency bound in Corollary~\ref{cor:gap} gives $T_k(s)=o(s)$ independently of $C$.
+\end{proof}
+
+Both diagnostics concern a fixed path and a single initial mass. Choosing levels from the forecasts being evaluated carries no general guarantee of propriety. When arbitrary quantiles are available, the following alternative keeps the levels independent of the forecasts.
+
+\begin{proposition}[A common random shift]\label{prop:shift}
+Let $U$ be uniform on $(0,1)$, independent of forecasts and outcomes. Evaluate both forecasts at the same levels $(j+U)/m$, $0\le j<m$ \citep[cf.][]{cranley1976}. The score is proper for these levels conditional on $U$ and its mean over $U$ equals CRPS. Under Theorem~\ref{thm:refine}, the score difference $\Delta_m^U(s)$ averaged over $Y\sim F_*$ conditional on $U$ satisfies
+\[
+ \mathbb E_U\left|\Delta_m^U(s)/s-D\right|\longrightarrow0
+\]
+along every deterministic joint sequence.
+\end{proposition}
+\begin{proof}
+Each quantile loss is proper for its level. The shifted average $A_m g=m^{-1}\sum_{j=0}^{m-1}g((j+U)/m)$ satisfies $\mathbb E_U A_m g=\int_0^1g(v)\,dv$ by integrating on each cell. Apply this to \eqref{eq:crps}. For the slope, the integrable bound and almost everywhere convergence in the proof of Theorem~\ref{thm:refine} give $g_s\to g_0$ in $L^1(0,1)$ with $\int g_0=D$. For continuous $g$ on $[0,1]$, $A_mg\to\int g$ uniformly in the shift. By density and $\mathbb E_U|A_m g|\le\|g\|_1$ this convergence holds in $L^1(U)$ for $g_0$. Apply the same inequality to $g_s-g_0$ and use $\Delta_m^U(s)/s=A_m g_s$.
+\end{proof}
+
+The random shift controls mean absolute error over the shift. Particular realizations can still produce a reversal. For a finite validation menu, the performance of either diagnostic must be assessed empirically.
+% R7 source file: method.tex
+\section{A fitted path through a zero atom}\label{sec:method}\label{sec:anchored}
+For a forecast $h$ days ahead, the library supplies $N$ states $\bx_i$ and responses $y_i$. We use $E$ consecutive clipped logits, most recent first, minus a library mean or seasonal offset. States stay within a trajectory. At a query $\bx_*$ write $d_i=\|\bx_i-\bx_*\|_2$ and $\bar d=N^{-1}\sum_i d_i$. The S-map multiplies a least-squares row by $\exp(-\theta d_i/\bar d)$ \citep{Sugihara1994}. We use the corresponding squared weights in a local likelihood \citep{tibshirani1987local}, with optional discounting by target time $t_i$ relative to the query target $t_*$,
+\[
+ w_i=e^{-2\theta d_i/\bar d}2^{-|t_i-t_*|/H},\qquad
+ \neff=\frac{(\sum_i w_i)^2}{\sum_i w_i^2},\qquad
+ \tilde w_i=\neff w_i/\sum_jw_j .
+\]
+Here $\theta\ge0$ and $0<H\le\infty$. For synchronized trajectories the time factor rewards a match in experimental day. The effective size measures weight concentration \citep{kish1965survey}.
+
+Let $\bz_i$ contain an intercept and the standardized state, $o_i$ the target offset and $\delta_i=\ind_{\{y_i=0\}}$. With $\logit\pi_i=\bz_i^\top\bm\alpha$, $\logit\mu_i=o_i+\bz_i^\top\bc$ and $\phi=e^\rho$, the positive component has beta shapes $\mu_i\phi,(1-\mu_i)\phi$. The ZIB log-likelihood contribution \citep{ferrari2004beta,ospina2012general} is
+\[
+ \ell_i=\delta_i\log\pi_i+(1-\delta_i)\{\log(1-\pi_i)+\log f_{\rm B}(y_i;\mu_i,\phi)\}.
+\]
+Only positive observations enter the beta term. The energy control uses a beta law alone.
+
+For $\bv=(\bm\alpha^\top,\bc^\top,\rho)^\top$ let $\hat\bv_g$ denote the equal-weight fit and $J$ a positive definite block metric from its likelihood scores. Maximize
+\[
+ Q_\lambda(\bv)=\tilde L(\bv)-\tfrac{\lambda}{2}(\bv-\hat\bv_g)^\top J(\bv-\hat\bv_g),
+ \qquad \tilde L=\sum_i\tilde w_i\ell_i .
+\]
+Thus $f(x)=-\tilde L(\hat\bv_g+J^{-1/2}x)$ in Theorem~\ref{thm:path}. The penalty acts on the log-precision as well as the regression coefficients. For interior stationary solutions define $\bar{\bJ}$ as the negative Hessian of $\tilde L$ averaged along the segment from $\hat\bv_0$ to $\hat\bv_\lambda$ and divided by $\neff$. Integrating the gradient along the segment gives
+\[
+ (\neff\bar{\bJ}+\lambda J)\hat\bv_\lambda
+ =\neff\bar{\bJ}\hat\bv_0+\lambda J\hat\bv_g .
+\]
+In a direction of positive relative curvature $r$ of $J^{-1/2}\bar{\bJ}J^{-1/2}$, the global weight in transformed coordinates is $\lambda/(\lambda+\neff r)$. The curvature itself depends on the solution. Substitution rules and changes of branch can interrupt the path. Online Resource~1, Section~S3 gives the fitting conventions.
+
+\paragraph{An integral reference for each fit.}
+For a beta forecast with shapes $a,b$ and mean $\mu=a/(a+b)$ set
+\[
+ D_y=\mu-y+2\{y I_y(a,b)-\mu I_y(a+1,b)\},\quad
+ V=\frac{2 B(2a,2b)}{(a+b) B(a,b)^2}.
+\]
+These are the mean absolute error against $y$ and half the mean distance between independent beta draws \citep{jordan2019}. Expanding $\mathbb E|X-y|-\tfrac12\mathbb E|X-X'|$ for two independent mixture draws gives
+\begin{equation}\label{eq:closed}
+ \CRPS(F,y)=\pi y+(1-\pi)D_y-\pi(1-\pi)\mu-(1-\pi)^2V .
+\end{equation}
+This expression lets us change the validation score while keeping every fitted distribution fixed. The declaration on generative AI details the assistance used for derivations, programming and analysis.
+% R7 source file: simulation.tex
+\section{What changes when the grid drives selection?}\label{sec:sim}
+We generated 40 panels of eight 110-day replicates under each of four ZIB autoregressions. The level of the positive component was constant (G), time varying (T), state dependent (S), or both time and state dependent (TS). The probability of zero depended on the previous state in every law. Online Resource~1, Section~S3 specifies the laws and numerical protocols.
+
+For one-day forecasts with two lags we evaluated 54 even-day origins per replicate. Validation predicted replicate 1 from replicates 2--4 or 2--7. Testing predicted replicate 0 from replicates 1--3 or 1--7, respectively. The 320 comparisons thus share 160 test trajectories. We crossed $\theta\in\{0,1,2,4,8\}$, $H\in\{\infty,20,10,5\}$ days and $\lambda\in\{0,5,25,100\}$. Counting the equal-weight fit once leaves 77 candidates. We compare the same validation forecasts under each score. All comparisons are descriptive.
+% R7 source file: observations.tex
+\subsection{A fitted crossing and a continuous search}
+We searched for a crossing in law S, panel 19, at day 54 of replicate zero with seven references, $\theta=4$ and $H=10$. At $\lambda_0\approx 7.351584$ the fitted zero mass reached $13/40$, above the true mass $0.17494$. The fitted first shape was $4.21145$ and $p'(\lambda_0)\approx -0.001162$. For a penalty increase of $0.01$, the change in expected $S_{39}$ was $-1.974\times 10^{-5}$, of which level $13/40$ contributed $-1.982\times 10^{-5}$. Expected integral CRPS changed by $+2.390\times 10^{-8}$. The expectation uses the true conditional law with the initial crossing quantile set exactly to zero. This deliberately selected example shows a reversal along a fitted path.
+
+Would continuous tuning encounter a difference without first locating a crossing? We fixed the same kernel in the first eight panels of each law, with seven test references, and searched $0.25\le\lambda\le100$ separately under each score. We used nine initial points and a bounded refinement in log penalty, starting each fit at the global coefficients. The two validation differences between $25-0.01$ and $25+0.01$ agreed in sign in all 32 cases. The searches returned different penalties in 20 cases, with a larger-to-smaller ratio above 1.05 in 12. The remaining 12 pairs agreed at the boundary. Moving from grid to integral selection reduced test CRPS in 8 cases and increased it in 12. The mean relative change across all 32 was $+0.044\%$ and the median was zero.
+
+\subsection{Ranking a finite set of forecasts}
+Let $g$ and $c$ minimize mean validation $S_{39}$ and CRPS over the same candidates. They differed in 41 of 320 cases spanning 37 panels. The median validation excess in CRPS of $g$ over $c$ among switches was $0.057\%$. On test data, changing from $g$ to $c$ improved CRPS in 20 cases and worsened it in 21, with a median change of $+0.032\%$ relative to $g$. The typical effect was small, although 19 changes exceeded $1\%$ in magnitude and the range was $-12.62\%$ to $+5.54\%$.
+
+In 11 switches only the penalty changed. Let $\mathcal Z$ contain the origin--level pairs for which exactly one fitted quantile is zero. For twice the quantile loss $\ell_{tj}$, decompose
+\[
+ D_{39}=D_{\mathcal Z}+D_{\mathcal Z^c},\qquad
+ D_{\mathcal A}=\frac{1}{54\cdot39}\sum_{(t,j)\in\mathcal A}
+ \{\ell_{tj}(g)-\ell_{tj}(c)\} .
+\]
+Of 23{,}166 terms, 319 changed zero status. The full difference favoured $g$ in each comparison. Removing those terms while keeping the denominator fixed favoured $c$ in 9 (Fig.~\ref{fig:switches}). Neither fit used the low-support substitution at these origins. This finite accounting does not imply a smooth path between estimates.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{figs/switches.pdf}
+\caption{The 11 switches at fixed neighbourhoods. Circles show the full validation gap and diamonds the gap after removing terms that change zero status. Negative values favour the grid winner. Labels specify law, panel, test library size and the two penalties}\label{fig:switches}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Validation disagreements with CRPS. The first row compares penalties 0 and 25 at $\theta=4$, $H=10$ in all 320 cases. The second follows the 41 discordant pairs from the original grid. Both count strict reversals. The other rows allow any of 77 candidates to win. New disagreements occurred outside the original 41. Excess measures the percentage above the minimum validation CRPS among switches}\label{tab:resolution}
+\setlength{\tabcolsep}{3.4pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}\toprule
+Levels & 39 & 40 & 79 & 80 & 159 & 319\\\midrule
+Fixed penalties, fixed kernel & 1 & 1 & 1 & 1 & 1 & 0\\
+Original discordant pairs & 41 & 21 & 17 & 11 & 7 & 4\\
+Different winners & 41 & 35 & 23 & 22 & 11 & 5\\
+New disagreements & 0 & 13 & 4 & 8 & 3 & 0\\
+Median excess (\%) & 0.0572 & 0.0734 & 0.0342 & 0.0239 & 0.0178 & 0.0038\\ 
+\bottomrule\end{tabular}
+\end{adjustbox}
+\end{table}
+% R7 source file: diagnostics.tex
+\subsection{Can a second grid flag a disagreement?}
+Increasing resolution reduced the disagreement count to 5 at 319 levels (Table~\ref{tab:resolution}). The sufficient margin $2/m$ certified none of the 1{,}920 winner--runner-up comparisons. We therefore assessed two diagnostics motivated by Corollary~\ref{cor:two} and Proposition~\ref{prop:shift}. Their limits concern a fixed path. Here we measure their performance in a finite search.
+
+The first alarm compares winners at 39 and 40 levels among all 77 candidates. The second compares only the two best candidates under $S_{39}$ and flags a preference for the runner-up on shifted grids. We shared each shift across both candidates and all validation origins. For both alarms the reference event is disagreement of the 39-level and integral winners among all 77 candidates (Table~\ref{tab:alarm}). Averaging eight shifts missed 12 switches. In 11 of the 41 switches the integral winner lay outside the initial pair. An alarm can therefore prompt rescoring without identifying the optimal candidate.
+\begin{table}[htbp]\centering\small
+\caption{Alarms for a change in the validation winner from $S_{39}$ to CRPS. Detection is conditional on disagreement. False alarms are conditional on agreement}\label{tab:alarm}
+\begin{tabular}{lrrrr}\toprule
+ & \multicolumn{2}{c}{Detection} & \multicolumn{2}{c}{False alarms}\\
+Check & Count & \% & Count & \%\\\midrule
+$S_{39}$ versus $S_{40}$ & 26/41 & 63.4 & 13/279 & 4.7\\
+One shift & 23/41 & 56.1 & 11/279 & 3.9\\
+Mean of eight shifts & 29/41 & 70.7 & 4/279 & 1.4\\ 
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Does the score change the case for penalization?}
+% R7 source file: value.tex
+Compare the full menu with the same search restricted to $\lambda=0$. Table~\ref{tab:penalty} separates changing the test score from changing both selection and evaluation. The median paired change was zero in every setting under all three comparisons. With integral CRPS throughout, the searches selected identical fits in 202 cases. Of the remaining 118, 52 favoured the full menu and 66 the restriction. The ties explain the medians and leave room for losses or gains in particular panels. The earlier expectation E4 that joint state and time tuning would improve on time weighting in TS also failed (Online Resource~1, Section~S3).
+\begin{table}[htbp]\centering\small
+\caption{Mean percentage change in test loss from offering the penalty, relative to tuning only state and time weights. Negative favours the full menu. Grid uses $S_{39}$ twice. Rescore changes only testing to CRPS. Reselect uses CRPS twice. W/T/L counts wins, ties and losses of the full menu after reselection}\label{tab:penalty}
+\begin{tabular}{lrrrrr}\toprule
+Law & References & Grid & Rescore & Reselect & W/T/L\\\midrule
+G & 3 & $+0.165$ & $+0.167$ & $+0.190$ & 10/22/8\\
+G & 7 & $+0.008$ & $-0.002$ & $+0.023$ & 6/26/8\\
+S & 3 & $-0.164$ & $-0.178$ & $+0.030$ & 4/24/12\\
+S & 7 & $-0.050$ & $-0.058$ & $+0.526$ & 4/24/12\\
+T & 3 & $+0.354$ & $+0.395$ & $+0.329$ & 5/27/8\\
+T & 7 & $+0.045$ & $+0.054$ & $+0.094$ & 4/30/6\\
+TS & 3 & $-0.801$ & $-0.815$ & $-0.848$ & 11/25/4\\
+TS & 7 & $-0.409$ & $-0.410$ & $-0.321$ & 8/24/8\\ 
+\bottomrule\end{tabular}
+\end{table}
+% R7 source file: transfer.tex
+\section{Grid and integral selection in two applications}
+Table~\ref{tab:apps} compares selection rules within each forecast family. We use identical origins for the two rules and average test losses over origins. Online Resource~1, Sections~S4 and S5 give the protocols.
+\subsection{Microbial abundance with observed zeros}
+% R7 source file: microbial.tex
+We compared one-day forecasts of relative abundance in 45 retrospectively selected microbial series \citep{fujita2023alternative,fujita2023dados}. Each fold used completed reference cultures, measured lags and targets, and separate validation and test cultures. The 342 eligible folds shared observations and training libraries.
+
+Of 36 ZIB selection changes, 8 were strict reversals. In the other 28 folds both winners reported zero at every validation level and origin. Once the fitted mass reaches $39/40$, $S_{39}$ cannot distinguish positive tails. Among strict reversals, 184 of 10,803 terms changed zero status. Omitting these terms produced one tie and no reversal of the grid preference. The censored Gaussian S-map gave one strict reversal and one change due to rounding.
+
+Switching from $S_{39}$ to integral validation improved test CRPS in 24 ZIB folds and worsened it in 12. Mean test CRPS increased by $8.87\%$ among strict reversals and fell by $3.91\%$ among changes on grid ties. Across all 24,483 paired test origins the reduction from using integral validation was only $0.076\%$.
+\subsection{A continuous control without a zero atom}
+% R7 source file: energy.tex
+We fitted continuous beta forecasts to daily hydroelectric storage as a fraction of capacity in Brazil's Southeast/Centre-West subsystem \citep{ONS}. We compared 58 configurations at horizons of 7, 30 and 60 days in each issue year from 2019 to 2026. Both scores used the same validation dates in the preceding year.
+
+The two scores ranked 44 of 39,672 candidate pairs in opposite orders across these decisions. These comparisons share forecasts and observations. This example excludes crossings at zero, although other differences between the two applications preclude attributing their contrast to the atom alone. In all 24 decisions, $S_{39}$ and integral CRPS selected the same configuration and therefore gave identical test forecasts.
+\begin{table}[htbp]\centering\small
+\caption{Test scores in percentage points. A switch is a different winning configuration, including changes on ties. Each pair of columns holds the test metric fixed and varies the validation criterion. Compare within rows and within pairs}\label{tab:apps}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}\toprule
+& & & \multicolumn{2}{c}{Test $S_{39}$} & \multicolumn{2}{c}{Test CRPS}\\
+Family or horizon & Switches & Origins & Grid & Integral & Grid & Integral\\\midrule
+Microbial ZIB & 36/342 & 24{,}483 & 1.89930 & 1.89783 & 1.85635 & 1.85493\\
+Censored normal & 2/342 & 24{,}483 & 1.98759 & 1.98874 & 1.94434 & 1.94545\\
+Storage, 7 d & 0/8 & 2{,}835 & 0.34015 & 0.34015 & 0.33250 & 0.33250\\
+Storage, 30 d & 0/8 & 2{,}812 & 1.73744 & 1.73744 & 1.69721 & 1.69721\\
+Storage, 60 d & 0/8 & 2{,}782 & 3.41912 & 3.41912 & 3.33933 & 3.33933\\ 
+\bottomrule\end{tabular}
+\end{adjustbox}
+\end{table}
+% R7 source file: discussion.tex
+\section{Discussion}
+A grid can obscure a distinction in two ways. A newly positive quantile can dominate a small change in expected loss. Alternatively, every reported quantile can stay at zero while the two unreported tails differ. In the simulation, deleting the terms that changed zero status often reversed the preference at fixed neighbourhoods. In the microbial data, the more frequent problem was indistinguishable reports. The second mechanism requires no singular slope.
+
+The joint limit describes a smooth path at fixed forecast information. Replacing a fitted block, changing the neighbourhood or crossing an optimization boundary can break that interpretation. Even where the path is smooth, the direction of the expected change need not match the change on a finite validation sample. The continuous search illustrates the distinction between a noticeable shift in a tuning parameter and a small change in test loss. More accurate integration resolves the validation objective without guaranteeing a better forecast on new data.
+
+For a decision targeting integral CRPS we recommend three checks.
+\begin{enumerate}
+\item With a parametric forecast, evaluate CRPS in closed form when available, as in \eqref{eq:closed}. If only the reported quantiles matter, their own proper score defines a different target.
+\item With exact quantiles on the uniform interior grid and responses and forecasts in $[0,1]$, compare the absolute mean gap with $2/m$. A larger gap certifies the sign. Restore the scale factor for a different bounded interval.
+\item Below or at this bound, request the adjacent grid or common random shifts if the forecaster can supply additional levels. On an alarm, rescore the full candidate set. Agreement leaves residual uncertainty. When only a fixed set of quantiles survives, a tail above the highest reported level cannot be recovered from those reports alone.
+\end{enumerate}
+% R7 source file: declarations.tex
+\section*{Statements and declarations}\label{sec:statements}
+\paragraph{Funding.} This study was financed in part by the Coordenação de Aperfeiçoamento de Pessoal de Nível Superior -- Brasil (CAPES) -- Finance Code 001, and by the Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq).
+
+\paragraph{Competing interests.} The authors have no relevant financial or non-financial interests to disclose.
+
+\paragraph{Ethics approval.} Not applicable. The study uses previously published, publicly available data on laboratory microbial communities and publicly available operational data of the Brazilian electricity system.
+
+\paragraph{Supplementary information.} Online Resource~1 gives additional proofs, numerical checks and experimental protocols. Online Resource~2 contains the analysis code and replication records.
+
+\paragraph{Data availability.} The microbial observations come from \citet{fujita2023dados} (CC BY 4.0), described by \citet{fujita2023alternative}. Storage observations come from the Brazilian National System Operator \citep{ONS}. Online Resource~2 includes the analysis extracts, simulation seeds and score tables.
+
+\paragraph{Code availability.} Online Resource~2 includes Python scripts for scoring, selection, numerical experiments and verification.
+
+\paragraph{Author contributions.} P.R.R. and D.S.R. developed the study concept and methodology. P.R.R. contributed software, formal analysis, investigation and the original draft. D.S.R. contributed supervision, review and editing.
+
+\paragraph{Use of generative AI.} Claude (Anthropic) assisted with the initial code, calculations and drafting. OpenAI Codex developed mathematical derivations and proofs, including the joint expansion, the weighted extension and the diagnostics. It also wrote and executed analysis and verification code, produced plots from numerical results, audited the data and revised the manuscript and supplement. Separate AI agents checked proofs and calculations and supplied internal critiques. These checks do not constitute external peer review.
+% R7 source file: references.tex
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{24}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+\raggedright\interlinepenalty=10000\relax
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Adachi et~al.}{2025}]{adachi2025}
+\begin{bchapter}
+\bauthor{\bsnm{Adachi}, \binits{M.}},
+\bauthor{\bsnm{Fujisawa}, \binits{M.}},
+\bauthor{\bsnm{Osborne}, \binits{M.A.}}:
+\bctitle{Fixing the pitfalls of probabilistic time-series forecasting
+  evaluation by kernel quadrature}.
+In: \bbtitle{Proceedings of the First International Conference on Probabilistic
+  Numerics}.
+\bsertitle{Proceedings of Machine Learning Research},
+vol. \bseriesno{271},
+pp. \bfpage{1}--\blpage{11}
+(\byear{2025}).
+\burl{https://proceedings.mlr.press/v271/adachi25a.html}
+\end{bchapter}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Bracher et~al.}{2021}]{bracher2021}
+\begin{barticle}
+\bauthor{\bsnm{Bracher}, \binits{J.}},
+\bauthor{\bsnm{Ray}, \binits{E.L.}},
+\bauthor{\bsnm{Gneiting}, \binits{T.}},
+\bauthor{\bsnm{Reich}, \binits{N.G.}}:
+\batitle{Evaluating epidemic forecasts in an interval format}.
+\bjtitle{PLoS Computational Biology}
+\bvolume{17}(\bissue{2}),
+\bfpage{1008618}
+(\byear{2021})
+\doiurl{10.1371/journal.pcbi.1008618}
+\end{barticle}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Cranley and Patterson}{1976}]{cranley1976}
+\begin{barticle}
+\bauthor{\bsnm{Cranley}, \binits{R.}},
+\bauthor{\bsnm{Patterson}, \binits{T.N.L.}}:
+\batitle{Randomization of number theoretic methods for multiple integration}.
+\bjtitle{SIAM Journal on Numerical Analysis}
+\bvolume{13}(\bissue{6}),
+\bfpage{904}--\blpage{914}
+(\byear{1976})
+\doiurl{10.1137/0713071}
+\end{barticle}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Ferrari and
+  Cribari-Neto}{2004}]{ferrari2004beta}
+\begin{barticle}
+\bauthor{\bsnm{Ferrari}, \binits{S.L.P.}},
+\bauthor{\bsnm{Cribari-Neto}, \binits{F.}}:
+\batitle{Beta regression for modelling rates and proportions}.
+\bjtitle{Journal of Applied Statistics}
+\bvolume{31}(\bissue{7}),
+\bfpage{799}--\blpage{815}
+(\byear{2004})
+\doiurl{10.1080/0266476042000214501}
+\end{barticle}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Fujita et~al.}{2022}]{fujita2023dados}
+\begin{botherref}
+\oauthor{\bsnm{Fujita}, \binits{H.}},
+\oauthor{\bsnm{Ushio}, \binits{M.}},
+\oauthor{\bsnm{Suzuki}, \binits{K.}},
+\oauthor{\bsnm{Abe}, \binits{M.S.}},
+\oauthor{\bsnm{Yamamichi}, \binits{M.}},
+\oauthor{\bsnm{Iwayama}, \binits{K.}},
+\oauthor{\bsnm{Hayashi}, \binits{I.}},
+\oauthor{\bsnm{Fukushima}, \binits{K.}},
+\oauthor{\bsnm{Fukuda}, \binits{S.}},
+\oauthor{\bsnm{Kiers}, \binits{E.T.}},
+\oauthor{\bsnm{Toju}, \binits{H.}}:
+Alternative stable states, nonlinear behavior, and predictability of microbiome
+  dynamics [data and code].
+figshare, version 1, licence CC BY 4.0
+(2022).
+\doiurl{10.6084/m9.figshare.20653440.v1}
+\end{botherref}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Fujita et~al.}{2023}]{fujita2023alternative}
+\begin{barticle}
+\bauthor{\bsnm{Fujita}, \binits{H.}},
+\bauthor{\bsnm{Ushio}, \binits{M.}},
+\bauthor{\bsnm{Suzuki}, \binits{K.}},
+\bauthor{\bsnm{Abe}, \binits{M.S.}},
+\bauthor{\bsnm{Yamamichi}, \binits{M.}},
+\bauthor{\bsnm{Iwayama}, \binits{K.}},
+\bauthor{\bsnm{Canarini}, \binits{A.}},
+\bauthor{\bsnm{Hayashi}, \binits{I.}},
+\bauthor{\bsnm{Fukushima}, \binits{K.}},
+\bauthor{\bsnm{Fukuda}, \binits{S.}},
+\bauthor{\bsnm{Kiers}, \binits{E.T.}},
+\bauthor{\bsnm{Toju}, \binits{H.}}:
+\batitle{Alternative stable states, nonlinear behavior, and predictability of
+  microbiome dynamics}.
+\bjtitle{Microbiome}
+\bvolume{11},
+\bfpage{63}
+(\byear{2023})
+\doiurl{10.1186/s40168-023-01474-5}
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Gneiting and
+  Raftery}{2007}]{gneiting2007scoring}
+\begin{barticle}
+\bauthor{\bsnm{Gneiting}, \binits{T.}},
+\bauthor{\bsnm{Raftery}, \binits{A.E.}}:
+\batitle{Strictly proper scoring rules, prediction, and estimation}.
+\bjtitle{Journal of the American Statistical Association}
+\bvolume{102}(\bissue{477}),
+\bfpage{359}--\blpage{378}
+(\byear{2007})
+\doiurl{10.1198/016214506000001437}
+\end{barticle}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Gneiting and
+  Ranjan}{2011}]{gneitingranjan2011}
+\begin{barticle}
+\bauthor{\bsnm{Gneiting}, \binits{T.}},
+\bauthor{\bsnm{Ranjan}, \binits{R.}}:
+\batitle{Comparing density forecasts using threshold- and quantile-weighted
+  scoring rules}.
+\bjtitle{J Bus Econ Stat}
+\bvolume{29},
+\bfpage{411}--\blpage{422}
+(\byear{2011})
+\doiurl{10.1198/jbes.2010.08110}
+\end{barticle}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Jordan et~al.}{2019}]{jordan2019}
+\begin{barticle}
+\bauthor{\bsnm{Jordan}, \binits{A.}},
+\bauthor{\bsnm{Kr{\"u}ger}, \binits{F.}},
+\bauthor{\bsnm{Lerch}, \binits{S.}}:
+\batitle{Evaluating probabilistic forecasts with {scoringRules}}.
+\bjtitle{Journal of Statistical Software}
+\bvolume{90}(\bissue{12}),
+\bfpage{1}--\blpage{37}
+(\byear{2019})
+\doiurl{10.18637/jss.v090.i12}
+\end{barticle}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Kish}{1965}]{kish1965survey}
+\begin{bbook}
+\bauthor{\bsnm{Kish}, \binits{L.}}:
+\bbtitle{Survey Sampling}.
+\bpublisher{Wiley},
+\blocation{New York}
+(\byear{1965})
+\end{bbook}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Laio and Tamea}{2007}]{laio2007verification}
+\begin{barticle}
+\bauthor{\bsnm{Laio}, \binits{F.}},
+\bauthor{\bsnm{Tamea}, \binits{S.}}:
+\batitle{Verification tools for probabilistic forecasts of continuous
+  hydrological variables}.
+\bjtitle{Hydrology and Earth System Sciences}
+\bvolume{11}(\bissue{4}),
+\bfpage{1267}--\blpage{1277}
+(\byear{2007})
+\doiurl{10.5194/hess-11-1267-2007}
+\end{barticle}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Langendorf}{2018}]{langendorf2018}
+\begin{botherref}
+\oauthor{\bsnm{Langendorf}, \binits{R.E.}}:
+Mechanical inference in dynamic ecosystems.
+PhD thesis,
+University of Colorado Boulder
+(2018).
+Chapter 4, Section 4.2.2, p. 56.
+\url{https://www.rlangendorf.com/_files/ugd/0728d6_f0ee2952ee5e4ba88956e8fe3d05009b.pdf}
+\end{botherref}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Lubinsky and Rabinowitz}{1984}]{lubinsky1984}
+\begin{barticle}
+\bauthor{\bsnm{Lubinsky}, \binits{D.S.}},
+\bauthor{\bsnm{Rabinowitz}, \binits{P.}}:
+\batitle{Rates of convergence of {Gaussian} quadrature for singular
+  integrands}.
+\bjtitle{Mathematics of Computation}
+\bvolume{43}(\bissue{167}),
+\bfpage{219}--\blpage{242}
+(\byear{1984})
+\doiurl{10.1090/S0025-5718-1984-0744932-2}
+\end{barticle}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Matheson and
+  Winkler}{1976}]{matheson1976scoring}
+\begin{barticle}
+\bauthor{\bsnm{Matheson}, \binits{J.E.}},
+\bauthor{\bsnm{Winkler}, \binits{R.L.}}:
+\batitle{Scoring rules for continuous probability distributions}.
+\bjtitle{Management Science}
+\bvolume{22}(\bissue{10}),
+\bfpage{1087}--\blpage{1096}
+(\byear{1976})
+\doiurl{10.1287/mnsc.22.10.1087}
+\end{barticle}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Munch et~al.}{2023}]{munch2023recent}
+\begin{barticle}
+\bauthor{\bsnm{Munch}, \binits{S.B.}},
+\bauthor{\bsnm{Rogers}, \binits{T.L.}},
+\bauthor{\bsnm{Sugihara}, \binits{G.}}:
+\batitle{Recent developments in empirical dynamic modelling}.
+\bjtitle{Methods in Ecology and Evolution}
+\bvolume{14}(\bissue{3}),
+\bfpage{732}--\blpage{745}
+(\byear{2023})
+\doiurl{10.1111/2041-210X.13983}
+\end{barticle}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{{Operador Nacional do Sistema El{\'e}trico
+  (ONS)}}{2024}]{ONS}
+\begin{botherref}
+\oauthor{\bsnm{{Operador Nacional do Sistema El{\'e}trico (ONS)}}}:
+{EAR} Di{\'a}rio por Subsistema.
+(2024). Data through 12 October 2026.
+\url{https://dados.ons.org.br/dataset/ear-diario-por-subsistema}
+\end{botherref}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Ospina and Ferrari}{2012}]{ospina2012general}
+\begin{barticle}
+\bauthor{\bsnm{Ospina}, \binits{R.}},
+\bauthor{\bsnm{Ferrari}, \binits{S.L.P.}}:
+\batitle{A general class of zero-or-one inflated beta regression models}.
+\bjtitle{Computational Statistics \& Data Analysis}
+\bvolume{56}(\bissue{6}),
+\bfpage{1609}--\blpage{1623}
+(\byear{2012})
+\doiurl{10.1016/j.csda.2011.10.005}
+\end{barticle}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Scheuerer and Hamill}{2015}]{scheuerer2015}
+\begin{barticle}
+\bauthor{\bsnm{Scheuerer}, \binits{M.}},
+\bauthor{\bsnm{Hamill}, \binits{T.M.}}:
+\batitle{Statistical postprocessing of ensemble precipitation forecasts by
+  fitting censored, shifted gamma distributions}.
+\bjtitle{Mon Weather Rev}
+\bvolume{143},
+\bfpage{4578}--\blpage{4596}
+(\byear{2015})
+\doiurl{10.1175/MWR-D-15-0061.1}
+\end{barticle}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Sidi}{2004}]{sidi2004}
+\begin{barticle}
+\bauthor{\bsnm{Sidi}, \binits{A.}}:
+\batitle{{Euler--Maclaurin} expansions for integrals with endpoint
+  singularities: a new perspective}.
+\bjtitle{Numerische Mathematik}
+\bvolume{98},
+\bfpage{371}--\blpage{387}
+(\byear{2004})
+\doiurl{10.1007/s00211-004-0539-4}
+\end{barticle}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Sugihara}{1994}]{Sugihara1994}
+\begin{barticle}
+\bauthor{\bsnm{Sugihara}, \binits{G.}}:
+\batitle{Nonlinear forecasting for the classification of natural time series}.
+\bjtitle{Philosophical Transactions of the Royal Society of London. Series A:
+  Physical and Engineering Sciences}
+\bvolume{348}(\bissue{1688}),
+\bfpage{477}--\blpage{495}
+(\byear{1994})
+\doiurl{10.1098/rsta.1994.0106}
+\end{barticle}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Tibshirani and
+  Hastie}{1987}]{tibshirani1987local}
+\begin{barticle}
+\bauthor{\bsnm{Tibshirani}, \binits{R.}},
+\bauthor{\bsnm{Hastie}, \binits{T.}}:
+\batitle{Local likelihood estimation}.
+\bjtitle{Journal of the American Statistical Association}
+\bvolume{82}(\bissue{398}),
+\bfpage{559}--\blpage{567}
+(\byear{1987})
+\doiurl{10.1080/01621459.1987.10478466}
+\end{barticle}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Wu}{2025}]{wu2025}
+\begin{barticle}
+\bauthor{\bsnm{Wu}, \binits{B.}}:
+\batitle{An extension of the {Euler--Maclaurin} summation formula to functions
+  with near singularity}.
+\bjtitle{SIAM Journal on Numerical Analysis}
+\bvolume{63}(\bissue{5}),
+\bfpage{2119}--\blpage{2132}
+(\byear{2025})
+\doiurl{10.1137/24M1697530}
+\end{barticle}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Zamo and Naveau}{2018}]{zamo2018}
+\begin{barticle}
+\bauthor{\bsnm{Zamo}, \binits{M.}},
+\bauthor{\bsnm{Naveau}, \binits{P.}}:
+\batitle{Estimation of the continuous ranked probability score with limited
+  information and applications to ensemble weather forecasts}.
+\bjtitle{Math Geosci}
+\bvolume{50},
+\bfpage{209}--\blpage{234}
+(\byear{2018})
+\doiurl{10.1007/s11004-017-9709-7}
+\end{barticle}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Zhu and Liu}{2021}]{zhu2021path}
+\begin{barticle}
+\bauthor{\bsnm{Zhu}, \binits{Y.}},
+\bauthor{\bsnm{Liu}, \binits{R.}}:
+\batitle{An algorithmic view of {$L_2$} regularization and some path-following
+  algorithms}.
+\bjtitle{Journal of Machine Learning Research}
+\bvolume{22}(\bissue{138}),
+\bfpage{1}--\blpage{62}
+(\byear{2021})
+\end{barticle}
+\endbibitem
+
+\end{thebibliography}
+
 \end{document}
