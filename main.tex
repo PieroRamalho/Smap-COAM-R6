@@ -1,0 +1,53 @@
+\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}
+\usepackage{amsmath,amssymb,amsthm,bm,graphicx,booktabs,array,multirow,xcolor,adjustbox,rotating}
+\usepackage{doi}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\providecommand{\burl}[1]{}
+\renewcommand{\burl}[1]{\url{#1}}
+\definecolor{ink}{RGB}{18,75,95}
+\hypersetup{bookmarksdepth=2,pdftitle={When quantile grids reverse forecast rankings in zero-inflated beta models},pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues},colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Qscore}{S_{39}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bZ}{\mathbf{Z}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\CRPS}{\mathrm{CRPS}}
+\newcommand{\neff}{n_{\mathrm{eff}}}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\let\table\tableorg
+\let\endtable\endtableorg
+\let\sidewaystable\sidewaystableorg
+\let\endsidewaystable\endsidewaystableorg
+\begin{document}
+\lefthyphenmin=2\relax\righthyphenmin=3\relax\hyphenpenalty=800\relax
+\title{When quantile grids reverse forecast rankings in zero-inflated beta models}
+\author*[1]{\fnm{Piero Ruzzi} \sur{Ramalho}}\email{p223547@dac.unicamp.br}
+\author[1]{\fnm{Diego Samuel} \sur{Rodrigues}}
+\affil[1]{\orgdiv{Institute of Mathematics, Statistics and Scientific Computing}, \orgname{University of Campinas}, \orgaddress{\city{Campinas}, \state{SP}, \country{Brazil}}}
+
+\abstract{\input{secoes/abstract}}
+\keywords{numerical quadrature, continuous ranked probability score, quantile scores, zero-inflated beta regression, S-map, probabilistic forecasting}
+\pacs[MSC Classification (2020)]{65D32, 62M20, 62G08, 62M10, 37M10}
+\maketitle
+\setlength{\bibsep}{6pt}
+
+\input{corpo}
+\bibliography{referencias}
+\end{document}

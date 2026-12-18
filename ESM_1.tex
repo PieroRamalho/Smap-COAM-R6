@@ -1,0 +1,380 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=23mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm,booktabs,array,tabularx,xcolor,fancyhdr}
+\usepackage{graphicx,adjustbox,multirow,rotating}
+\usepackage[round,authoryear]{natbib}
+\usepackage{doi,xurl,hyperref,bookmark}
+\usepackage[labelfont=bf,labelsep=space,font=small]{caption}
+\renewcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Qscore}{S_{39}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bZ}{\mathbf{Z}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\CRPS}{\mathrm{CRPS}}
+\newcommand{\neff}{n_{\mathrm{eff}}}
+\newtheorem{proposition}{Proposition}
+
+\definecolor{ink}{HTML}{193945}\definecolor{accent}{HTML}{10655D}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=ink,pdftitle={When quantile grids reverse forecast rankings in zero-inflated beta models - Online Resource 1},pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Anchored local-likelihood S-map}\rhead{\small\color{ink}Supplementary analyses}
+\cfoot{\small\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\major}[1]{\par{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\minor}[1]{\par\smallskip{\large\bfseries\color{accent}#1}\par}
+\newcommand{\capline}[1]{\par\smallskip{\small\bfseries #1}\par}
+\newcommand{\duration}[1]{\textbf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+% BEGIN C2 observed scores
+\newcommand{\cmedall}{18,806}
+\newcommand{\cmedkept}{12,098}
+\newcommand{\cmedseries}{45}
+\newcommand{\cmedmeanSpline}{1.9901}
+\newcommand{\cmedmeanAnchor}{1.8380}
+\newcommand{\cmedmedianAnchor}{5.95}
+\newcommand{\cmedwinsAnchor}{7}
+\newcommand{\cmedmeanTime}{1.9223}
+\newcommand{\cmedmedianTime}{2.20}
+\newcommand{\cmedwinsTime}{12}
+\newcommand{\emitSelector}{0}
+\newcommand{\emitTotal}{55,186}
+\newcommand{\emitNominal}{8,415}
+\newcommand{\emitLibrary}{17}
+\newcommand{\emitQuery}{4,442}
+\newcommand{\emitPass}{42,312}
+\newcommand{\emitLater}{54,946}
+\newcommand{\pilotMeasuredNoForecast}{3}
+\newcommand{\pilotE}{1}
+\newcommand{\pilotDays}{55}
+\newcommand{\pilotForecast}{49}
+\newcommand{\pilotScored}{46}
+\newcommand{\pilotCut}{55}
+\newcommand{\pilotPenSmap}{100}
+\newcommand{\pilotPenSpline}{1}
+\newcommand{\pilotSmap}{8.3885}
+\newcommand{\pilotSpline}{9.1024}
+\newcommand{\pilotZero}{7.9274}
+\newcommand{\pilotWinsFull}{19}
+\newcommand{\pilotWinsZero}{27}
+\newcommand{\pilotTheta}{2}
+\newcommand{\pilotHalf}{10}
+\newcommand{\boundSplineGrid}{+0.713894}
+\newcommand{\boundSplineLow}{-0.006520}
+\newcommand{\boundSplineHigh}{+1.399058}
+\newcommand{\boundSmapGrid}{+0.461092}
+\newcommand{\boundSmapLow}{-0.225342}
+\newcommand{\boundSmapHigh}{+1.124746}
+\newcommand{\integralSpline}{8.926396}
+\newcommand{\integralChosen}{8.226159}
+\newcommand{\integralZero}{7.768460}
+\newcommand{\calCount}{37}
+\newcommand{\calFirstIssue}{18}
+\newcommand{\calLastIssue}{54}
+\newcommand{\calFirstTarget}{19}
+\newcommand{\calLastTarget}{55}
+\newcommand{\calTestTarget}{56}
+% END C2 observed scores
+\begin{document}
+{\small\bfseries\color{accent} ONLINE RESOURCE 1}\par
+{\LARGE\bfseries\color{ink} When quantile grids reverse forecast rankings in zero-inflated beta models}\par
+\smallskip
+{\small\textit{Computational and Applied Mathematics}\\
+Piero Ruzzi Ramalho (corresponding author) and Diego Samuel Rodrigues\\
+Institute of Mathematics, Statistics and Scientific Computing, University of Campinas, Campinas, SP, Brazil\\
+\href{mailto:p223547@dac.unicamp.br}{p223547@dac.unicamp.br}}\par
+Sections S1--S6 document earlier experiments, S7--S10 give proofs and numerical checks, and S11--S13 detail the simulations, microbial transfer and energy forecasts. Transfer comparisons use $S_{39}$, twice the average quantile loss over the 39 interior levels $j/40$. Section S4 also reports integral CRPS. Table S4 compares earlier protocols on their common dates. The article's one-day comparison of neighbour orderings uses a different set of origins.
+\pdfbookmark[1]{S1. Spline comparison}{S1}
+\minor{S1. A time-varying distributional competitor}
+The competitor models the probability of a zero, the conditional mean of positive abundance, and its precision. An intercept and lag predictors enter the first two components with coefficients varying over the scheduled target day. Precision also varies over time. A clamped cubic B-spline with one interior knot supplies five basis functions. Validation chose one of three penalty strengths. For each of eight outer replicates, six other replicates supplied the tuning library. Incorporating the validation replicate brought the final library to seven.
+
+\capline{Table S1. Forecast performance by horizon on the historical panel}
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}\toprule
+& & \multicolumn{3}{c}{Mean $S_{39}\times 100$} & \multicolumn{2}{c}{Spline wins vs.} & Median change$^{a}$\\
+Days & Forecasts & Spline & Anchor & Time & Anchor & Time & Spline / Anchor\\\midrule
+1 & 18,806 & 1.937 & 1.768 & 1.867 & 6/45 & 13/45 & $+6.61\%$\\
+3 & 18,536 & 2.275 & 2.087 & 2.169 & 7/45 & 10/45 & $+4.98\%$\\
+7 & 17,844 & 2.755 & 2.610 & 2.653 & 14/45 & 13/45 & $+2.38\%$\\\bottomrule
+\end{tabular}\end{center}
+{\small $^{a}$ Within each amplicon sequence variant (ASV), relative change is $100(S_\mathrm{A}/S_\mathrm{B}-1)$. A lower score is better. Reported means give each of the 45 ASV series equal weight. Scores use twice the average pinball loss at 39 fixed quantiles to approximate the continuous ranked probability score (CRPS). A win is a strict reduction.}
+
+The spline had a higher mean score than both procedures at all three horizons, but improved on the Anchor procedure for 14 series at seven days. Time in Table S1 uses temporal localization. The article separately compares the Anchor and TimeState menus to measure the value of offering anchoring during selection. A penalty-only contrast fixes origins, family, library, state and time localization, and the numerical rule while varying only $\lambda$. All 1,080 outer fits finished; five of 8,631 candidate or final optimization attempts failed to converge, all during validation. Each fold retained a converged candidate.
+
+Both procedures used completed reference cultures. Every processed library included a response from another replicate on the target day and responses after issue. For \emitLater{} targets it also included later responses. Entries could be interpolated. Assuming simultaneous cultures and same-day release, \emitNominal{} test origins failed the nominal library minima. Checking interpolation sources excluded \emitLibrary{} more for insufficient training data and \emitQuery{} more for unavailable query lags despite an adequate library. With the historical interpolation rule, $E$ and origins fixed, \emitPass{} of \emitTotal{} passed both checks. Of these, \emitSelector{} had every training and validation input for the historical spline penalty choice by issue time. Eventual target availability helped define the retrospective origins. The full concurrent panel has no prospective score. S4 reports the distinct one-fold pilot.
+
+
+At one day, \cmedkept{} of \cmedall{} test origins had a measured target and all lags measured. Restricting the archived losses to these origins gave mean $S_{39}$ $\times100$ of \cmedmeanSpline{} (spline), \cmedmeanAnchor{} (Anchor ZIB) and \cmedmeanTime{} (Time ZIB), weighting each of \cmedseries{} series equally. The median within-series excess for the spline was \cmedmedianAnchor\% versus Anchor and \cmedmedianTime\% versus Time. The spline won in \cmedwinsAnchor{} and \cmedwinsTime{} series, respectively. The fits and validation choices still used the original processed libraries. This restriction changes which forecasts are scored; the measured-only refit in S2 answers a different question.
+
+\newpage
+\pdfbookmark[1]{S2. Direct measurement}{S2}
+\major{S2. Direct measurement and the value of state}
+A measured ASV value required both a sample marked present in the original quality-control record and a finite pre-interpolation abundance for that series. A measured zero remained zero. Of 5,280 treatment--replicate--day combinations, 519 carried a missing-sample flag in that record; 506 of these had finite values for all selected ASVs after preprocessing. In the one-day historical predictions, at least one lag used a later measurement in 1,722 forecast origins, including 1,457 where the target itself supplied the later measurement. Counts refer to series-specific predictions.
+
+\capline{Table S2. One-day state-plus-time versus time-only localization with historical fits}
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Evaluation set & Origins & State + time & Time only & Median change\\\midrule
+All historical targets & 18,806 & .017698 & .018669 & $-3.78\%$\\
+Measured target & 17,000 & .018298 & .019265 & $-3.38\%$\\
+Measured target and lags & 12,098 & .018416 & .019223 & $-3.90\%$\\
+Target without direct measurement & 1,806 & .012897 & .013546 & $-5.91\%$\\\bottomrule
+\end{tabular}\end{center}
+Scores in Tables S2--S4 are in the original abundance units. State plus time improved scores for 37/45 series on each of the first three sets and 31/45 on the last. Restricting both targets and lags retained 64.3\% of historical origins and shifted the median target day from 57 to 49. About 44\% of targets were zero in all three main sets. Changes in absolute scores across rows also reflect the composition of the retained sample.
+
+\minor{Refitting on measured inputs}
+The next comparison used measured values throughout lag selection, hyperparameter selection, fitting and scoring. A common set of 11,513 origins allowed a direct comparison with the historical pipeline. Twenty-two of 360 folds had insufficient support and one had no admissible candidate. Final test libraries retained 67.5\% of historical rows. The selected lag dimension changed in 26 series.
+
+\capline{Table S3. Refitting and scoring at the same one-day origins}
+\begin{center}\small\begin{tabular}{llrrr}\toprule
+Contrast A / B & Training & Mean A / B & Median [quartiles], \% & A wins\\\midrule
+State + time / time & Historical & .018493 / .019198 & $-4.53$ [$-10.34$,$-0.79$] & 36/45\\
+State + time / time & Measured & .019292 / .019557 & $-1.73$ [$-5.94$,$+1.48$] & 27/44\\
+Anchor / state + time & Historical & .018510 / .018493 & $0.00$ [$-0.89$,$+0.76$] & 21/44\\
+Anchor / state + time & Measured & .019211 / .019292 & $-0.05$ [$-1.10$,$+0.51$] & 26/44\\\bottomrule
+\end{tabular}\end{center}
+Absolute means include all 45 series. One series had zero scores in both arms of three comparisons; its percentage change was undefined in those rows. Quartiles describe the series distribution. The attenuated state advantage is consistent with sensitivity to the training data and selection procedure. Shared communities and changed support limit population inference.
+
+\newpage
+\pdfbookmark[1]{S3. Lag dimension}{S3}
+\major{S3. Learning the lag dimension within each fold}
+The original analysis estimated a dimension $E$ on the first training library and shared it across folds. We restricted dimension selection to the six training replicates of each outer fold, reserving one replicate for tuning and another for test. Replacing both reserved replicates' abundances left all dimension-selection indices and correlations unchanged. Hyperparameters were retuned for the chosen dimension. A shared-$E$ control followed the same fixed calendar of even origin days in validation and all eligible measured days for test.
+
+\capline{Table S4. Lag selection on the common set of 11,422 one-day forecasts}
+\begin{center}\small\begin{tabular}{llrrr}\toprule
+Selection procedure & Contrast A / B & Median [quartiles], \% & A wins & Ties\\\midrule
+Prior masked refit & State + time / time & $-1.73$ [$-6.68$,$+1.49$] & 28/44 & 0\\
+Shared $E$, fixed calendar & State + time / time & $-1.92$ [$-6.25$,$+1.08$] & 31/44 & 0\\
+Fold-specific $E$ & State + time / time & $-1.19$ [$-4.39$,$+1.99$] & 28/44 & 0\\[2pt]
+Prior masked refit & Anchor / state + time & $-0.084$ [$-1.11$,$+0.51$] & 26/44 & 2\\
+Shared $E$, fixed calendar & Anchor / state + time & $-0.000769$ [$-0.85$,$+0.76$] & 23/44 & 3\\
+Fold-specific $E$ & Anchor / state + time & $-0.225$ [$-1.90$,$+0.63$] & 23/44 & 4\\\bottomrule
+\end{tabular}\end{center}
+The intersection represented 336 folds across 45 series. All procedures scored zero on the 30 common origins for \code{WC\_X\_0063}. These losses enter absolute means, leaving 44 defined ratios. The three procedures separately supplied 11,513, 24,694 and 24,341 eligible origins from 337, 340 and 341 folds, respectively. The first uses the earlier validation calendar. Comparing the second with the third isolates the change of dimension selection and the associated retuning on the common calendar. The fold-specific dimension differed from the shared dimension in 168 folds across 39 series. The common set had median target day 49 and 43.8\% zero targets.
+
+For the state-after-time contrast, taking differences within each series between nested and shared selection gave a median change of zero percentage points. Of the 44 series, 19 improved, 19 worsened, and six were tied. The difference between the two reported medians is a different statistic. The apparent incremental advantage of anchoring remained small and heterogeneous.
+
+\minor{Archived dimensions in the measured one-day comparison}
+For the measured one-day comparison in the article, three ways of choosing $E$ share the same calendar rule. Only one uses the archived within-fold dimensions from Table S4. These dimensions differ from the original shared $E$. With the archived choices, 13 WC and five WA folds lacked validation or test dates. Validation sizes in the 342 eligible folds ranged from 1 to 54 (median 39.5). Five WA folds had one origin and seven other folds had four to nine. SELECT chose zero-inflated beta (ZIB) in 237 folds and beta in 105.
+
+On 24,365 paired origins, including 10,787 zeros, the median change for SELECT versus the classical S-map was $-5.70\%$ (quartiles $-8.39\%$ and $+1.18\%$). The pooled change was $-3.87\%$. Omitting one treatment at a time gave medians from $-5.83\%$ to $-5.02\%$. Restricting the archived and fresh partial-sort analyses to their 24,243 common origins gave respective medians of $-5.70\%$ and $-5.13\%$.
+
+The archived dimensions yielded 24,341 ZIB pairs. For test replicate 4 of \code{WC\_X\_0063} the six-reference library contained only three positive targets, below the six required for $E=2$. ZIB was unavailable at validation. This accounts for the 24 omitted pairs. ZIB ANCHOR versus the classical S-map gave $-6.85\%$, TIMESTATE versus TIME gave $-0.77\%$, and ANCHOR versus TIMESTATE gave $-0.10\%$ (quartiles $-1.19\%$ and $+0.46\%$). These medians have different denominators and cannot be added.
+
+\minor{Scope of the sensitivity analyses}
+The three horizons of Table S1 used the processed panel and the historical lag selection. The two measured-data refits in Tables S3 and S4 were run only at one day. They illuminate how retrospective processing and information sharing affect the one-day comparison. Evidence for a seven-day spline result cannot be transferred to a seven-day fully measured, fold-specific evaluation.
+
+\newpage
+\pdfbookmark[1]{S4. Chronology and reproduction}{S4}
+\major{S4. Anchor strength, chronology and reproduction}
+\minor{Calibration pilot}
+With one prespecified series at one day, $\theta=2$ and a ten-day half-life, a library-based penalty estimator and validation over $\lambda\in\{0,5,25,100\}$ forecast the same 410 origins in eight folds. Mean $S_{39}$ $\times100$ was 4.056376 (estimator) and 3.918691 (grid), a 3.51\% excess within the prespecified descriptive 5\% bound. The estimator won once and reached its cap at 101 origins; the grid chose zero in six folds. Matching short or continued optimization paths retained the 3.51\% excess. Per-fit convergence codes were unavailable, and one series cannot establish equivalence.
+
+The retrospective pilot (SA\_X\_0002, first fold, $h=1$, fixed $E=\pilotE$) assumed simultaneous starts and immediate release. The \calCount{} validation forecasts (issues \calFirstIssue{}--\calLastIssue{}, targets \calFirstTarget{}--\calLastTarget{}) allowed selection after the day-\pilotCut{} validation measurement, before forecasting day \calTestTarget{}. Integral CRPS confirmed the 39-level choices, spline~\pilotPenSpline{} and S-map~\pilotPenSmap{}, both grid maxima (validation audit in Online Resource~2). Both forecast on \pilotForecast{} of \pilotDays{} dates. Of those \pilotForecast{}, \pilotScored{} had measured targets. Another \pilotMeasuredNoForecast{} dates had measurements without forecasts. Mean $S_{39}$ ($\times100$) was \pilotSpline{} for spline~1 and \pilotSmap{} for S-map~100. A retrospective S-map~0 control held $E$, $\theta=\pilotTheta$, half-life \pilotHalf{} days and issue libraries fixed. It continued $100\to25\to5\to0$, scored \pilotZero{} and won \pilotWinsZero{} dates. S-map~100 stopped at 100 and won \pilotWinsFull{}. The spline comparison cannot isolate an anchor benefit.
+
+On these \pilotScored{} pairs, grid differences ($\times100$) were $\boundSplineGrid$ (spline~1 minus S-map~100) and $\boundSmapGrid$ (S-map~100 minus S-map~0). With support $[0,1]$ and absolute errors at most $10^{-12}$ in quantile locations and available zero masses, the corresponding bounds on mean integral CRPS differences ($\times100$) were $[\boundSplineLow,\boundSplineHigh]$ and $[\boundSmapLow,\boundSmapHigh]$, rounded outward. Probability clipping does not certify location accuracy. The conservative bounds cross zero and do not certify the sign of either difference. A replay recovered the three zero-inflated beta laws and reproduced their archived quantiles. On the same targets their mean integral CRPS ($\times100$, lower is better) was \integralSpline{} (spline~1), \integralChosen{} (validation-selected S-map~100) and \integralZero{} (retrospective S-map~0). The integral and parametric score checks are listed below.
+
+\minor{Mathematical controls}
+For scalar logistic continuation from penalty 25 to 24, the displacement was 0.00732 against a certified bound of 0.01015 (rounded up); the step from 25 to 0 did not satisfy the sufficient condition. Enumerating 16 scalar noise configurations gave squared risks $1/2,9/20,17/36,5/4$ at penalties $0,1/2,1,\infty$. Shared noise changes shrinkage risk. These controls concern their stated objectives and do not certify every beta-mixture fit.
+
+\minor{What was known before each analysis}
+After the original panel, the continuation protocol was timestamped and hashed before its run, then versioned. The risk protocol preceded enumeration. A one-series spline pilot informed the full spline panel. The measurement protocol and amendment preceded scoring but followed missingness counts. Fold-specific dimension selection was registered after the masked refit, before its own scores. The penalty rule followed the spline panel and preceded its pilot outcomes.
+
+\minor{Reproduction and access}
+The public \href{https://doi.org/10.6084/m9.figshare.20653440.v1}{Fujita archive (v1)} supplies the original QC record, read with R. Follow the separate extraction instructions in the history directory of Online Resource~2. Match forecasts by series, replicate, issue and target dates. Calculate relative contrasts from series means. The nested analysis selects $E$ within six training replicates. All three branches share origins. Means include zeros; percentage summaries omit $0/0$. See the reproduction guides.
+
+For score verification use the scripts in the extracted revision archive under \code{frentes/repro/}. The validation, bounds and exact scores correspond to \code{conferir\_crps\_validacao.py}, \code{conferir\_crps\_integral.py} and \code{conferir\_crps\_parametrico.py}. The history guide specifies the working directories and input files.
+\newpage
+\pdfbookmark[1]{S5. Neighbourhood size}{S5}
+\major{S5. How many neighbours contribute at finite library sizes?}
+For a query at the centre of a unit disk, we sampled $n$ independent points uniformly over its area. The historical state-weight routine assigned greater weight to nearby points. The Kish effective size $m=(\sum_i w_i)^2/\sum_i w_i^2$ describes how concentrated those weights are. For this design the large-library prediction is $m/(n b^2)\to C$, with $C=7.99999999954$ at the routine's cutoff. We set $b=n^{-1/4}$ in this ratio. The routine itself estimated its bandwidth from the sample mean distance as in the forecasting code.
+
+\capline{Table S5. Finite-library behaviour of $Z=m/(n b^2)$}
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+Library size $n$ & Mean $m$ & Mean $Z$ [95\% MC interval] & Bias (\%) & Relative RMSE (\%)\\\midrule
+256 & 107.2 & 6.701 [6.644, 6.758] & $-16.24$ & 17.01\\
+1,024 & 246.2 & 7.694 [7.649, 7.740] & $-3.82$ & 5.60\\
+4,096 & 508.2 & 7.941 [7.900, 7.983] & $-0.73$ & 3.78\\
+16,384 & 1,024.5 & 8.004 [7.971, 8.037] & $+0.05$ & 2.94\\
+65,536 & 2,045.2 & 7.989 [7.967, 8.011] & $-0.14$ & 1.95\\\bottomrule
+\end{tabular}\end{center}
+Each row summarizes 200 independent libraries. The intervals quantify Monte Carlo uncertainty in each mean using a Student interval with 199 degrees of freedom. Bias is $100(\overline Z/C-1)$ and relative RMSE is $100\sqrt{\operatorname{mean}[(Z/C-1)^2]}$.
+
+At $n=256$, the limiting constant overstates the effective neighbourhood: the mean ratio was 16.24\% below it. A separate calculation of the population weight moments on the finite disk gave 6.622 at this bandwidth, consistent with a boundary contribution. At the largest size the absolute mean bias was below the prespecified 5\%, and the relative RMSE was smaller than at the smallest size, as predicted. All weights in all 1,000 libraries exceeded the relative cutoff of $10^{-12}$. The experiment therefore leaves the numerical effect of actually dropping points untested.
+
+This control used synthetic coordinates and no responses. It measures approximation error in the geometry of the weights. Predictive error, interval coverage, dependence between delay vectors and the behaviour of repeated zeros require different evidence.
+
+\minor{Chronology and reproduction}
+The theoretical derivation preceded this control. Before sampling, the protocol fixed the sizes, bandwidths, 200 seeds per size and success criteria. From the study root, with the historical source, NumPy and SciPy available, run:
+\begin{quote}\small\code{python frentes/teoria/assintotica/c1/run.py}\end{quote}
+The driver writes one row per library to \code{replicates.csv} alongside \code{result.json}. A second implementation reproduced all 1,000 libraries from the radial coordinates alone and checked the theoretical constant by quadrature. To repeat that check, run:
+\begin{quote}\small\code{python frentes/repro/conferir\_c1.py}\end{quote}
+\newpage
+\pdfbookmark[1]{S6. Historical comparisons}{S6}
+\major{S6. Historical microbial comparisons and screening}
+The original experiment used 45 retrospectively selected ASV series. For each series and horizon, we chose the embedding dimension $E$ on the first six-replicate validation library and reused it across folds and library sizes. Six eventual test replicates contributed to this choice. Linear interpolation could use measurements after issue. These results describe transfer between completed cultures on processed trajectories. The article's measured-data analysis chooses $E$ within each fold and excludes interpolation throughout.
+
+\minor{Criteria recorded before the panel experiment}
+The script specified H1--H5 after the earlier screening summarized in Table S9. We compare methods A and B by $\Delta=100(\bar S_A/\bar S_B-1)$, using paired mean $S_{39}$ within each series, including zero targets. A negative change favours A. Medians summarize series. ANCHOR tunes neighbourhood and penalty, TIMESTATE tunes the neighbourhood at zero penalty, and TIME also fixes the state weight to be constant. SELECT adds a choice of beta or zero-inflated beta (ZIB) to ANCHOR. Seven references were used unless indicated.
+
+\capline{Table S6. Historical criteria on the processed panel. Interpolation could use future values and folds shared $E$. Nominal tests ignore dependence between taxa and overlap of training libraries. No decision is confirmatory.}
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{43mm}c@{}}
+\toprule
+ID & Rule & Observed summary & \shortstack{Historical\\criterion met?}\\
+\midrule
+H1a & Beta ANCHOR versus TIMESTATE. Median $\Delta\leq+0.5\%$ at 1, 3 and 7 days. &
+$-0.71\%$, $-0.32\%$, $-0.14\%$, respectively & Yes\\[4pt]
+H1b & Same contrast at one day with three references. Median $\Delta\leq-1\%$ and Wilcoxon $p<0.05$. &
+$-0.24\%$, $p=0.140$ & No\\[4pt]
+H1c & At one day, a smaller beta ANCHOR versus TIMESTATE change with three than with seven references in more than half the series. &
+18 of 45 series (40\%) & No\\[4pt]
+H2 & ZIB versus beta within ANCHOR at one day. For series with more than 30\% zeros, median $\Delta\leq-3\%$ and Wilcoxon $p<0.05$. Otherwise, $|\mathrm{median}\ \Delta|\leq2\%$. &
+31 series, $-6.01\%$, $p=1.9\times10^{-6}$.\newline
+14 series, $+0.27\%$, $p=0.952$. & Yes\\[4pt]
+H3 & SELECT versus each listed external comparator at both 1 and 3 days. Median $\Delta<0$ and Wilcoxon $p<0.05$. &
+All comparisons met both cutoffs (Table S7). & Yes\\[4pt]
+H4 & ZIB TIMESTATE versus TIME at one day. Median $\Delta\leq-2\%$, at least 15 nominal series gains at $p<0.05$ and negative median in set C. &
+$-3.78\%$, 18 gains in 45 series. Set C gave $-3.70\%$ in 18 series. & Yes\\[4pt]
+H5 & SELECT median empirical coverage of the central 90\% predictive interval in $[85\%,95\%]$ at both 1 and 3 days. &
+Closed intervals, 85.38\% and 85.47\%. Original PIT, 83.25\% and 83.09\%. & Yes (audit)\\
+\bottomrule
+\end{tabularx}\par}
+H1a is a descriptive tolerance check. It cannot establish equivalence or non-inferiority. The seven-day horizon was exploratory but entered H1a as specified. H2 uses zeros among finite original entries. Screening used all 880 scheduled positions per treatment as the denominator.
+
+\minor{H5 and the probability integral transform}
+The original program counted approximate randomized probability integral transforms (PITs) in $[0.05,0.95]$ (Gneiting et al., 2007). Median percentages of 83.25\% and 83.09\% missed the tolerance. The audit in Table S6 counts observations in $[Q_{.05},Q_{.95}]$, including both endpoints. Randomization within an atom can move a PIT outside the specified range even if the outcome belongs to this interval. Restricting only evaluation to measured targets and lags gave closed coverage of 84.57\% and 85.51\%. Passing the historical tolerance on the processed data cannot establish 90\% calibration.
+
+We interpolated the quantile grid with 0 below and 1 above. Exact matches used a shared uniform draw over the estimated jump bounded by grid midpoints, starting at 0 at the lower edge. We stored $k=\mathrm{round}(254\,\mathrm{PIT})$, reserved 255 for missing values and excluded that code from histograms and the percentage with $0.05\leq k/254\leq0.95$.
+\newpage
+\major{S6. Historical nominal tests}
+For each series, the Diebold--Mariano test (1995) used the variance estimate of Newey and West (1987) and the adjustment of Harvey, Leybourne and Newbold (1997), abbreviated DM--HLN. The extension from squared errors to quantile losses is approximate. The historical program retained every second eligible validation and test origin in each replicate. It accepted a validation mean with at most 5\% missing losses. After concatenating test folds in replicate order it retained finite pairs and required at least ten per comparison.
+
+At $h=1,3,7$ days, the Bartlett lag limits were $L=\lceil h/2\rceil-1=0,1,3$. The adjustment used $L+1$. Lags count retained positions with potentially unequal calendar spacing. At one day no lagged terms account for serial dependence. At longer horizons, pairs can span replicate boundaries. Across series, the Wilcoxon (1945) signed-rank test uses the 45 signed percentage changes. No multiplicity adjustment was applied.
+
+\capline{Table S7. SELECT versus each comparator, seven references. Interpolation using future values and shared $E$ affect all rows. Lag zero at one day, cross-replicate pairs at longer horizons, shared libraries and dependent taxa limit the nominal tests.}
+{\small $\Delta$ is the median percentage change. B/W counts lower/higher SELECT losses with nominal two-sided DM--HLN $p<0.05$. The $p$ columns give nominal Wilcoxon values. The first block fixes the family.\par}
+{\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{$h=1$ day} & \multicolumn{3}{c}{$h=3$ days} & \multicolumn{3}{c}{$h=7$ days}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & $\Delta$ (\%) & B/W & $p$ & $\Delta$ (\%) & B/W & $p$ & $\Delta$ (\%) & B/W & $p$\\
+\midrule
+ZIB ANCHOR & $+0.2$ & 3/11 & 0.013 & $+0.7$ & 0/17 & 0.002 & $+0.4$ & 0/5 & 0.075\\
+Beta ANCHOR & $-1.9$ & 18/0 & $<0.001$ & $-1.2$ & 13/3 & 0.001 & $-1.3$ & 14/1 & $<0.001$\\
+\midrule
+Persistence & $-13.9$ & 29/0 & $<0.001$ & $-15.9$ & 27/0 & $<0.001$ & $-20.7$ & 27/0 & $<0.001$\\
+Replicate climatology & $-62.9$ & 44/0 & $<0.001$ & $-53.7$ & 43/0 & $<0.001$ & $-36.0$ & 41/0 & $<0.001$\\
+$\beta$AR & $-13.6$ & 36/0 & $<0.001$ & $-11.1$ & 30/1 & $<0.001$ & $-12.1$ & 30/1 & $<0.001$\\
+AR on logit (LN-AR) & $-7.6$ & 25/2 & $<0.001$ & $-9.6$ & 21/3 & $<0.001$ & $-8.6$ & 17/2 & $<0.001$\\
+ZIB-AR (ZIBR-type) & $-6.2$ & 22/0 & $<0.001$ & $-4.7$ & 19/4 & $<0.001$ & $-3.3$ & 15/1 & $<0.001$\\
+S-map & $-5.3$ & 13/0 & $<0.001$ & $-7.7$ & 22/0 & $<0.001$ & $-10.8$ & 27/1 & $<0.001$\\
+Linear AR (S-map, $\theta=0$) & $-18.0$ & 38/0 & $<0.001$ & $-20.1$ & 39/0 & $<0.001$ & $-21.4$ & 37/0 & $<0.001$\\
+GP-EDM & $-13.6$ & 33/1 & $<0.001$ & $-12.2$ & 32/1 & $<0.001$ & $-14.1$ & 29/2 & $<0.001$\\
+GP-EDM + day & $-14.3$ & 32/1 & $<0.001$ & $-16.2$ & 36/1 & $<0.001$ & $-12.6$ & 27/1 & $<0.001$\\
+cLV & $-12.8$ & 28/0 & $<0.001$ & $-16.3$ & 32/0 & $<0.001$ & $-17.1$ & 30/0 & $<0.001$\\
+Gradient boosting & $-16.6$ & 33/1 & $<0.001$ & $-14.7$ & 28/1 & $<0.001$ & $-10.7$ & 21/0 & $<0.001$\\
+\bottomrule
+\end{tabular}
+\par}
+{\small H3 applies to the external comparators in the second block at 1 and 3 days. The analysis script also tested linear autoregression (S-map with $\theta=0$), which was absent from the original list and met both cutoffs. Its inclusion leaves the decision unchanged.\par}
+
+\capline{Table S8. One-day comparisons by library size. Future observations could enter interpolated lags, and both designs shared $E$ across folds. Lag-zero variances, overlapping libraries and dependence among taxa limit the nominal tests.}
+{\small Negative median changes favour the first method. B/W counts nominal DM--HLN gains/losses at $p<0.05$ for that method. The $p$ columns give nominal Wilcoxon values over 45 ASVs.\par}
+{\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{7 replicates} & \multicolumn{3}{c}{3 replicates}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Comparison ($h=1$) & $\Delta$ (\%) & B/W & $p$ & $\Delta$ (\%) & B/W & $p$\\
+\midrule
+Beta TIME vs.\ GLOBAL & $-4.0$ & 20/1 & $<0.001$ & $-2.4$ & 16/2 & $<0.001$\\
+Beta TIMESTATE vs.\ TIME & $-2.7$ & 16/2 & $<0.001$ & $-0.6$ & 11/5 & 0.170\\
+ZIB TIMESTATE vs.\ TIME & $-3.8$ & 18/1 & $<0.001$ & $-1.0$ & 11/5 & 0.052\\
+Beta ANCHOR vs.\ TIMESTATE & $-0.7$ & 6/1 & $<0.001$ & $-0.2$ & 10/8 & 0.140\\
+ZIB ANCHOR vs.\ TIMESTATE & $+0.0$ & 3/1 & 0.717 & $-0.4$ & 7/4 & 0.114\\
+ZIB ANCHOR vs.\ beta ANCHOR & $-3.9$ & 20/2 & $<0.001$ & $-3.0$ & 16/5 & 0.003\\
+\midrule
+SELECT vs.\ ZIB-AR & $-6.2$ & 22/0 & $<0.001$ & $-1.8$ & 10/5 & 0.100\\
+SELECT vs.\ LN-AR & $-7.6$ & 25/2 & $<0.001$ & $-2.1$ & 15/9 & 0.938\\
+SELECT vs.\ S-map & $-5.3$ & 13/0 & $<0.001$ & $-2.0$ & 12/6 & 0.147\\
+SELECT vs.\ cLV & $-12.8$ & 28/0 & $<0.001$ & $-4.6$ & 17/5 & 0.446\\
+SELECT vs.\ GP-EDM + day & $-14.3$ & 32/1 & $<0.001$ & $-22.3$ & 37/0 & $<0.001$\\
+SELECT vs.\ $\beta$AR & $-13.6$ & 36/0 & $<0.001$ & $-7.3$ & 24/3 & $<0.001$\\
+\bottomrule
+\end{tabular}
+\par}
+For the short libraries at $h=1,3$, test replicate $r$ used references $r+1$ through $r+3$ cyclically. Validation on $r+1$ used replicates $r+2$ through $r+4$. Both designs used completed references.
+
+\newpage
+\major{S6. Comparator settings and earlier screening}
+\setlength{\parskip}{4pt}
+\minor{Additional comparators in Tables S7 and S8}
+The autoregressions use global beta, logit-normal (LN-AR) or ZIB fits. The classical S-map uses a censored Gaussian law. Persistence uses logit changes and climatology uses a two-day radius around the target day.
+
+The Gaussian process (GP-EDM) stacked replicates into a single shared process. We optimized the log posterior by L-BFGS with analytic gradients on a random sample of 400 library points, then conditioned predictions on the full library. Inverse length scales started at one and had half-normal priors with scale $\pi/\sqrt{12}$. Map and noise variance fractions had Beta$(1.1,1.1)$ priors. The variant with day adds the experimental day as a predictor.
+
+The compositional Lotka--Volterra model (cLV) used the ten most abundant ASVs absent from at most 70\% of treatment samples, the target ASVs and an aggregate remainder (8--12 components). We applied additive smoothing with $\varepsilon=10^{-3}$ and used the component with the smallest library variance of daily log changes as the log-ratio denominator. Validation chose a ridge penalty from $0.1,1,10,100$ for the daily model. We shrank the residual covariance by 10\% towards its diagonal and generated 400 Monte Carlo trajectories. Inverting the smoothing step clipped predicted proportions to $[0,1]$.
+
+The scikit-learn histogram gradient boosting regressor used 300 iterations, learning rate 0.05, at most 15 leaves, at least 20 observations per leaf and an $L_2$ penalty of 1. For GP-EDM and boosting, validation selected the original or logit scale. The original-scale variants were added after the experiment began, before inspection of results, because the logit transformation could disadvantage series with many zeros.
+
+\minor{How the microbial application was selected}
+We screened beta fits for intertidal cover (Benincà et al., 2015), Brazilian reservoir volumes, microbial set A (Fujita et al., 2023) and the weighted percentage of influenza-like illness in US outpatient surveillance. Reservoirs and microbes came closest to the screening criteria. Each was retested on additional series under criteria fixed before the follow-up.
+
+\capline{Table S9. Earlier screening at the shortest horizon. Counts use archived nominal two-sided Diebold--Mariano $p<0.05$. Missing origin-level losses prevent an independent check of these probabilities. Follow-up decisions refer only to the historical criteria.}
+{\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrll@{}}\toprule
+Application & Series & Horizon & Time (\%) & State (\%) & Gains & Follow-up\\\midrule
+Rocky intertidal cover & 4 & 30 days & $+2.0$ & $+1.2$ & 0/4 & --\\
+Reservoirs & 8 & 7 days & $-5.4$ & $-0.3$ & 2/8 & $-2.9\%$, 4/8 (unmet)\\
+Microbial communities & 15 & 1 day & $-5.8$ & $-2.8$ & 5/15 & $-4.0\%$, 4/12 (met)\\
+Influenza-like illness & 11 & 1 week & $-2.0$ & $+1.5$ & 0/11 & --\\\bottomrule
+\end{tabular}\par}
+{\small Time gives the median change in $S_{39}$ for TIME versus GLOBAL. State gives the median for TIMESTATE versus TIME. Gains count nominal reductions for the latter comparison.\par}
+The archived series means reproduce all 76 pilot contrasts to displayed precision. The reservoir follow-up used the eight designated reservoirs and rounded individual results. For microbial set B, the log records a median of $-3.99\%$, four nominal gains and no nominal losses among 12 series. Individual follow-up losses and tests were unavailable. The later study used new code and a new design for sets A, B and C.
+
+\minor{References for S6}
+{\small\setlength{\parskip}{2pt}
+\href{https://doi.org/10.1073/pnas.1421968112}{Benincà E et al. (2015). Species fluctuations sustained by a cyclic succession at the edge of chaos.} PNAS 112, 6389--6394.\par
+\href{https://doi.org/10.1080/07350015.1995.10524599}{Diebold FX, Mariano RS (1995). Comparing predictive accuracy.} J Bus Econ Stat 13, 253--263.\par
+\href{https://doi.org/10.1186/s40168-023-01474-5}{Fujita H et al. (2023). Alternative stable states, nonlinear behavior, and predictability of microbiome dynamics.} Microbiome 11, 63.\par
+\href{https://doi.org/10.1111/j.1467-9868.2007.00587.x}{Gneiting T, Balabdaoui F, Raftery AE (2007). Probabilistic forecasts, calibration and sharpness.} J R Stat Soc B 69, 243--268.\par
+\href{https://doi.org/10.1016/S0169-2070(96)00719-4}{Harvey D, Leybourne S, Newbold P (1997). Testing the equality of prediction mean squared errors.} Int J Forecast 13, 281--291.\par
+\href{https://doi.org/10.2307/1913610}{Newey WK, West KD (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix.} Econometrica 55, 703--708.\par
+\href{https://doi.org/10.2307/3001968}{Wilcoxon F (1945). Individual comparisons by ranking methods.} Biometrics Bulletin 1, 80--83.\par}
+
+\clearpage
+\setcounter{section}{6}
+\setcounter{table}{9}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\input{secoes/geometry}
+\input{secoes/details}
+\input{secoes/proof-en}
+\input{secoes/controls}
+\input{secoes/support}
+\input{secoes/empirical}
+\input{secoes/energy}
+\small
+\renewcommand{\refname}{References for Sections S7--S13}
+\setlength{\bibsep}{3pt}
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+\end{document}
