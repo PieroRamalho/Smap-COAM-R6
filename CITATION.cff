@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite the study and the exact code revision you used. Credit the data producers separately."
+title: "Local-likelihood S-maps for proportions: unit-interval autoregression, moving-average terms and empirical dynamic modelling"
+type: software
+authors:
+  - family-names: Ramalho
+    given-names: Piero Ruzzi
+  - family-names: Rodrigues
+    given-names: Diego Samuel
+repository-code: "https://github.com/PieroRamalho/Smap-COAM-R6"
+license: MIT

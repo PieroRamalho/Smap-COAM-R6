@@ -1,0 +1,3 @@
+# Reavaliação dos ajustes com limites anteriores na grade antiga
+
+18/12/2026. Antes do cálculo. Após a constatação da sensibilidade do controle clip e durante a estimação de eps, reavaliar as previsões de eps também em S39 no conjunto de comparação com o reajuste antigo. A escolha continua pelo CRPS de validação. Recalcular a previsão sob a escolha já fixada para recuperar os parâmetros da distribuição e exigir coincidência com as perdas integrais salvas antes de avaliar S39. Objetivo de comparar no mesmo critério e nas mesmas origens, sem alterar escolhas. Este cálculo é exploratório e permanece distinto de uma validação retrospectiva com S39.

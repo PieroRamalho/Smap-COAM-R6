@@ -1,0 +1,68 @@
+\subsection{Reconciling the one-day transfer contrasts}
+\label{esm:bridge}
+
+An earlier measured-data refit used a single embedding dimension
+per series, a different validation calendar and $S_{39}$ for
+selection and scoring. Its median change from $T$ to $J$ was
+$-1.73\%$ over 11,513 origins and 44 defined series ratios.
+Both procedures used ZIB without a local penalty or residual.
+We matched the forecasts by series, fold, test replicate and
+issue day, checking each observed target. The first block of
+Table~\ref{esm:bridgeco} uses that intersection.
+The earlier fit is a retrospective benchmark. Its shared dimension
+could depend on held-out replicates.
+
+\begin{table}[htbp]\centering\small
+\caption{One-day sensitivity to the treatment of boundary values.
+The paired columns give mean loss per origin. Change is the median
+of the within-series percentage changes from the second model
+to the first. Wins are out of series with a defined ratio.
+The lower blocks use the full current test set.}
+\label{esm:bridgeco}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Fit and evaluation & Origins & $J$ & $T$ & Change & Wins\\\midrule
+Earlier fit, $S_{39}$ & 10,380 & 0.01887 & 0.01943 & $-2.01$ & 26/42\\
+Earlier limits, $S_{39}$ & 10,380 & 0.01908 & 0.01987 & $-3.15$ & 33/42\\
+Main limits, $S_{39}$ & 10,380 & 0.01924 & 0.02140 & $-9.46$ & 40/42\\
+Main limits, CRPS & 10,380 & 0.01880 & 0.02092 & $-9.55$ & 40/42\\
+\midrule
+Earlier limits, CRPS & 13,556 & 0.01863 & 0.01949 & $-3.92$ & 37/45\\
+Main limits, CRPS & 13,556 & 0.01881 & 0.02104 & $-8.72$ & 44/45\\
+\midrule
+Fit and evaluation & Origins & $J_r$ & $T_r$ & Change & Wins\\\midrule
+Earlier limits, CRPS & 13,556 & 0.01860 & 0.01932 & $-2.31$ & 36/45\\
+Main limits, CRPS & 13,556 & 0.01877 & 0.02064 & $-8.63$ & 40/45\\
+\bottomrule\end{tabular}
+\end{table}
+
+For the current fits, the two limits are the lower cutoffs
+for taking logits and for the positive beta likelihood, with
+symmetric upper cutoffs. The main specification uses $10^{-5}$
+for both. Restoring the earlier limits of $10^{-3}$ and $10^{-6}$
+changes the lagged predictors and the distances used to weight
+the library. In the residual comparison the logit cutoff also
+applies to the error history. We repeated selection and refitting
+with the same screened lag pairs and integral validation score.
+All outcomes retain their measured values for evaluation.
+With the earlier limits, one validation fold for the residual
+model gave an optimiser warning. The table retains its finite
+iterate. Increasing the iteration allowance in that validation
+fold restored convergence and changed the selected $\theta$ for
+$J_r$ from 6 to 0.0326. The median change and win count were
+unchanged. The global stage converged for all selected test refits.
+
+On the matched grid comparison the larger relative advantage of
+$J$ accompanies a larger increase in the average loss of $T$.
+Changing only the evaluation score of the current predictions
+has little effect. This check holds selection fixed.
+A larger relative gain need not give a lower absolute score.
+
+We also repeated the embedding search with $\tau=1$. On the
+13,163 common origins, median changes were $-9.48\%$ for unit
+spacing and $-9.23\%$ for the full delay menu. Offering $T$ the
+additional half-lives of five and twenty days at each finalist
+gave $-9.19\%$ for the original $J$ against this extended $T$.
+Allowing $J$ also to choose the extra calendar-only fits at
+validation gave $-7.73\%$. These retrospective checks vary one
+part of the design at a time. They do not allocate the difference
+between studies additively.

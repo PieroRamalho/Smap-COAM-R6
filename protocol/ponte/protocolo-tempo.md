@@ -1,0 +1,7 @@
+# Controle temporal e transformação de borda
+
+18/12/2026, após os primeiros resultados da ponte e antes destas reestimações. A versão anterior admitia H em {infinito, 5, 10, 20} dias e usava epsilon=0,001 (cfg_7rep.json). O procedimento atual usa H em {infinito,10} e epsilon=0,00001. A observação de que T piorou mais que J sob S39 nas origens comuns motivou dois controles adicionais que serão interpretados como posteriores.
+
+1. Acrescentar as meias-vidas de 5 e 20 dias ao comparador T em cada par de atrasos finalista do procedimento atual, reavaliando todos os candidatos puramente temporais pelo CRPS de validação. Escolher uma vez antes do teste e reestimar. Conferir que o subconjunto de zero desconto e dez dias reproduz T do artigo. Comparar a previsão J original com esse T ampliado. Como segundo contraste, permitir também que J selecione, por validação, esse T ampliado se superar o J original. Controla-se assim a liberdade adicional de T sem ampliar o conjunto de ajustes ponderados por estado. A questão é se um T mais forte basta para explicar o ganho relativo de J.
+2. Se o tempo permitir, reestimar a versão do artigo com o limiar numérico das coordenadas logit e da parte positiva alterado para epsilon=0,001 conforme a configuração da auditoria anterior. A regra de seleção, os dados e as origens permanecem os do artigo. Os alvos avaliados continuam intactos. A análise verifica se a transformação de borda pode alterar a comparação, sem reproduzir todos os outros aspectos do motor anterior.
+

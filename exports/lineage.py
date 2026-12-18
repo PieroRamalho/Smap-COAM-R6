@@ -1,0 +1,159 @@
+"""Field-level routing for MAP.md and the result provenance tests.
+
+Unless prefixed with replica/, data paths are relative to entrega/codigo in
+the extracted workspace. Every item maps to the script writing the final value
+and the input table(s) directly determining it.
+"""
+from pathlib import Path
+from difflib import unified_diff
+from hashlib import sha256
+import re
+P = "exports/publish.py"
+D = "exports/diagnosticos.py"
+L = "exports/limites.py"
+Y = "exports/energia/tables.py"
+B = "exports/ponte/escrever.py"
+MICRO = "micro/test.csv"
+BENCH = "comparadores/results/scores.csv"
+BOOT = f"{MICRO}, tables/unpenalised.csv, {BENCH}"
+FOLDS = "folds.csv"
+CONTRASTS = "tables/contrasts.csv"
+WINDOWS = "replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv"
+LIMITS = "micro/test.csv, replica/ponte/{eps,ma}_pred.csv"
+PAIRS = ("replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, "
+         "replica/ponte/retry_choices.csv, micro/test.csv")
+MACROS = {}
+
+
+def record(keys, source, writer=P):
+    for name in keys.split():
+        if name in MACROS:
+            raise ValueError(f"Duplicate macro mapping: {name}")
+        MACROS[name] = writer, source
+
+
+record("levelsA levelsB slopenominal slopeshifted slopeintegral", "tables/crossing.csv")
+record("exDay exE exTau exTheta exM", "tables/example.csv")
+record("panels", "simulation/test.csv")
+for axis in ("LocalAR", "AgainstMA", "LocalMA", "GlobalMA"):
+    record(f"change{axis} error{axis} wins{axis}", "simulation/test.csv")
+record("distGar distLar distGma distLma diffQuad", "tables/oracle_distance.csv")
+for h in ("One", "Three", "Seven"):
+    for axis in ("State", "StateMA", "Mem", "GlobalMem"):
+        key = axis + h
+        record(f"{key} wins{key} gain{key}", CONTRASTS)
+    record(f"orig{h} DM{h}", CONTRASTS)
+    record(f"coverLocal{h} coverResidual{h} coverFree{h}", "tables/cover_free.csv")
+    record(f"covered{h}", "tables/coverage.csv")
+    for group in ("All", "Low", "High"):
+        record(f"anchor{group}{h} n{group}{h}", "tables/removal.csv")
+record("numberASV newGroup seriesRare diffRare pRare diffFew shortMedian shortP", CONTRASTS)
+record("allFolds eligibleFolds validSeven maxFeasible maxShort totalLarge", FOLDS)
+record("nFlip nTied", "tables/grid_diagnosis.csv")
+record("betterShort", "tables/hypotheses.json")
+record("shortFlags", "micro/choices.csv")
+record("shortAgain shortCount shortFailures", "tables/short_check.csv")
+record("nMonth timeLong timeLongControl controlMonth", "tables/energy.csv")
+for which, suffix in (("Chosen", ""), ("Fixed", "_fixed")):
+    record(" ".join("rec" + which + c for c in "ADF"),
+           "energy_v2/monthly_1/recursive" + suffix + ".csv")
+record("freeSmapOne freeSmapThree", "tables/free_comparisons.csv")
+record("oldSmapOne oldSmapThree", CONTRASTS)
+sim = "simulation/S_*_7/{test.csv,choices.csv,forecast.npz}"
+for family in ("Time", "Joint"):
+    record(" ".join("s" + family + field for field in
+                    "Count Share Risk Low High Diff RiskDiff".split()), sim, D)
+record("sPanel sDay sJmean sLmean sObs sTheta sThetaL sLval sJval sTval sGval "
+       "sTrue sMassL sMassJ sMassTrue", sim, D)
+record("betaPp smapPp seasonDiff seasonGain", "energy_v2/test.csv, ribeiro/forecasts.csv", D)
+record("drawsUsed", BOOT, D)
+record("altStateGain", LIMITS, L)  # Separate article-only bound.tex
+
+TABLES = {
+    "artigo/laws.tex": (P, "tables/simulation.csv"),
+    "artigo/chosen.tex": (P, "tables/selection.csv"),
+    "artigo/micro_contrasts.tex": (D, BOOT + ", " + CONTRASTS),
+    "artigo/benchmarks.tex": (D, BOOT + ", tables/free_comparisons.csv"),
+    "artigo/energy_scores.tex": (P, "tables/energy.csv"),
+    "artigo/seasonal.tex": (P, "ribeiro/means.csv"),
+    "suplemento/support.tex": (P, "tables/selection.csv"),
+    "suplemento/laws_control.tex": (P, "tables/simulation.csv"),
+    "suplemento/benchmark_h.tex": (P, CONTRASTS),
+    "suplemento/anchor.tex": (P, "tables/removal.csv"),
+    "suplemento/bridge.tex": (B, PAIRS),
+    "suplemento/energy_settings.tex": (P, "energy_v2/choices.csv, energy_v2/*/screen.csv"),
+    "suplemento/years_full.tex": (Y, WINDOWS),
+    "suplemento/ribeiro.tex": (P, "ribeiro/reference.csv"),
+}
+PARAGRAPHS = {"artigo/years.tex": (Y, WINDOWS), "artigo/limits.tex": (L, LIMITS)}
+OUTPUTS = sorted([*TABLES, *PARAGRAPHS, "artigo/bound.tex",
+                  "artigo/numbers.tex", "suplemento/numbers.tex"])
+
+
+def load(folder, name):
+    """Preserve spaces, spelling and precision. Only platform line endings vary."""
+    return (Path(folder) / name).read_text(encoding="utf8")
+
+
+def definitions(directory, name="artigo/numbers.tex"):
+    result = {}
+    for line in load(directory, name).splitlines():
+        m = re.fullmatch(r"\\newcommand\{\\([A-Za-z]+)\}\{(.+)\}", line)
+        if not m or m[1] in result or not re.search(r"\d", m[2]):
+            raise ValueError(f"{name} invalid, duplicate, or incomplete macro {line!r}")
+        result[m[1]] = m[2]
+    return result
+
+
+def cells(directory, name):
+    """Yield (row, column, formatted value), including labels and compound cells."""
+    row = 0
+    for line in load(directory, name).splitlines():
+        if "&" not in line or not line.rstrip().endswith(r"\\"):
+            continue
+        row += 1
+        for j, token in enumerate(line.rstrip()[:-2].split("&"), 1):
+            yield row, j, token.strip()
+
+
+def trace(directory):
+    """Return the actual emitted macro and table fields, including grouped values."""
+    article = definitions(directory)
+    bound = definitions(directory, "artigo/bound.tex")
+    if article != definitions(directory, "suplemento/numbers.tex"):
+        raise ValueError("The two generated numbers.tex files disagree")
+    if set(bound) != {"altStateGain"} or set(article) != set(MACROS) - set(bound):
+        raise ValueError("Macro names do not match the lineage registry")
+    for key, value in {**article, **bound}.items():
+        fn = "artigo/bound.tex" if key in bound else "artigo/numbers.tex"
+        yield fn, key, value, *MACROS[key]
+    for fn, route in TABLES.items():
+        found = list(cells(directory, fn))
+        if not found:
+            raise ValueError(f"No generated cells found in {fn}")
+        for row, column, value in found:
+            if re.search(r"\d", value):
+                yield fn, f"r{row}c{column}", value, *route
+
+
+def check(candidate_dir, baseline_dir):
+    """Read-only publication gate. Fail on *any* change to a result fragment."""
+    errors = []
+    for name in OUTPUTS:
+        try:
+            candidate = load(candidate_dir, name)
+            baseline = load(baseline_dir, name)
+        except FileNotFoundError as e:
+            errors.append(f"Missing input: {e.filename}")
+            continue
+        if candidate != baseline:
+            errors.extend(unified_diff(baseline.splitlines(True), candidate.splitlines(True),
+                                       fromfile=f"reference/{name}", tofile=f"candidate/{name}",
+                                       n=0, lineterm=""))
+    if errors:
+        raise ValueError("LaTeX regression failed. Preserve the reference and report the "
+                         "discrepancy in KNOWN_DIFFERENCES.md.\n" + "\n".join(errors))
+    fields = list(trace(candidate_dir))
+    return {"files": len(OUTPUTS), "macros": len(MACROS), "tables": len(TABLES),
+            "numeric_cells": len(fields) - len(MACROS),
+            "sha256_lf": {n: sha256(load(candidate_dir, n).encode()).hexdigest() for n in OUTPUTS}}

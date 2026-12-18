@@ -1,0 +1,40 @@
+\section{Influence and conditional resampling}
+
+\paragraph{Law S.}
+For each panel compute the mean of the 54 paired score differences.
+The share of panel $i$ is its mean divided by the sum of the
+\panels{} panel means. These are signed shares of a net difference.
+Panel \sPanel{} (zero-based) had the largest contribution to both
+contrasts. In units of $10^{-4}$ CRPS the mean increase for $T-G$
+was \sTimeDiff, with leave-one-panel-out means from \sTimeLow{}
+to \sTimeHigh. For $J-L$ it was \sJointDiff, with corresponding
+limits \sJointLow{} and \sJointHigh. All selected global fits for
+these four procedures reported convergence. The positive-block
+support safeguard was inactive for $J$ in the influential panel.
+
+At issue \sDay{} the fitted zero probabilities of $J$ and $L$
+were \sMassJ{} and \sMassL{} against a true probability of
+\sMassTrue. Both overestimated that probability. Their positive
+means differed substantially, as described in the article.
+To average over the response distribution, we integrated the
+squared distance between each predictive CDF and the generating
+mixture CDF. We used Gauss--Legendre quadrature on $u\in[0,1]$
+with $z=\sin^4(\pi u/2)$ and the corresponding Jacobian,
+checking 256 against 512 nodes. In the same units the mean
+conditional risk increases were \sTimeRiskDiff{} and
+\sJointRiskDiff{}, respectively. The shares for that panel were
+\sTimeRisk\% and \sJointRisk\%. These checks were prompted by
+the high relative losses and leave all selected forecasts intact.
+
+\paragraph{Microbial series.}
+For each of the six treatments we sampled eight replicate labels
+with replacement. The vector of multiplicities was shared across
+all methods, horizons and targets in the treatment. For every
+series we recomputed each score mean over observed origins with
+those multiplicities, divided the paired means and then took the
+median percentage change across series. All \drawsUsed{} draws
+(seed 18122027) retained every series. The ranges describe the
+conditional variability of paired differences under this
+reweighting of test trajectories. Repeating model selection and
+estimation on new communities would address a different question.
+

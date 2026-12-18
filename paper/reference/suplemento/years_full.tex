@@ -1,0 +1,48 @@
+\paragraph{Changing the validation years.}
+We performed an exploratory sensitivity analysis after examining
+the 2018 selection. In each window we fitted the validation library
+to targets observed by 1 January of its first year. We scored Monday
+issues from that date with outcomes observed by 1 January immediately
+after the last year. The four-year window uses a single library
+fitted at the start of 2015. This changes both the initial training
+span and the validation sample. We repeated the lag screen, parameter
+selection and refit at the start of 2019. Each horizon uses identical
+test origins across windows. The comparisons share these observations.
+
+\begin{table}[htbp]\centering\small
+\caption{Test CRPS changes (\%) after selecting the direct beta models
+in each window. $T,L,J$ are relative to $G$, and $T_r,L_r,J_r$
+to $G_r$ selected in the same window. Negative entries indicate
+lower mean CRPS. The reference models can change across rows.
+$n_v$ counts validation origins.}\label{esm:years}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Window&Days&$n_v$&$T$&$L$&$J$&$T_r$&$L_r$&$J_r$\\\midrule
+2015 & 7 & 51 & $+2.15$ & $0.00$ & $+1.19$ & $+2.81$ & $0.00$ & $+2.81$ \\
+ & 30 & 48 & $0.00$ & $-1.57$ & $-1.57$ & $0.00$ & $0.00$ & $0.00$ \\
+ & 60 & 44 & $0.00$ & $-1.24$ & $-1.24$ & $0.00$ & $0.00$ & $0.00$ \\
+\midrule
+2016 & 7 & 51 & $+3.42$ & $0.00$ & $+2.52$ & $+9.01$ & $0.00$ & $+9.01$ \\
+ & 30 & 48 & $0.00$ & $-3.05$ & $-3.05$ & $0.00$ & $-3.28$ & $-3.28$ \\
+ & 60 & 44 & $0.00$ & $-6.21$ & $-6.21$ & $0.00$ & $-5.03$ & $-5.03$ \\
+\midrule
+2017 & 7 & 52 & $+2.16$ & $+5.71$ & $+14.81$ & $+3.30$ & $+6.62$ & $+15.75$ \\
+ & 30 & 48 & $+31.05$ & $+14.20$ & $+60.58$ & $+39.59$ & $+25.47$ & $+18.70$ \\
+ & 60 & 44 & $+41.64$ & $+35.82$ & $+55.28$ & $+41.49$ & $-3.21$ & $+48.07$ \\
+\midrule
+2018 & 7 & 52 & $+5.22$ & $+10.17$ & $+10.17$ & $+8.57$ & $+10.38$ & $+7.31$ \\
+ & 30 & 48 & $+33.53$ & $-5.43$ & $+32.20$ & $+34.98$ & $-6.72$ & $+32.60$ \\
+ & 60 & 44 & $+39.05$ & $-2.45$ & $+39.05$ & $+45.92$ & $-1.08$ & $+45.92$ \\
+\midrule
+2015--2018 & 7 & 208 & $0.00$ & $0.00$ & $0.00$ & $+5.59$ & $0.00$ & $+4.98$ \\
+ & 30 & 204 & $0.00$ & $-4.24$ & $-4.24$ & $0.00$ & $-4.29$ & $-4.29$ \\
+ & 60 & 200 & $0.00$ & $-6.16$ & $-6.16$ & $0.00$ & $-6.62$ & $-6.62$ \\
+\bottomrule\end{tabular}
+\end{table}
+
+For 30 and 60 days, both time-only searches selected uniform
+weights using 2015, 2016 or the full window. They selected the
+365-day half-life using 2017 or 2018. In the 2017 search at 60
+days, $L$ reached $\theta=10$. The support safeguard returned
+the global fit for the selected lag set at 161 of 397 origins.
+In the four-year search the joint procedures selected state
+weighting alone at both longer horizons.

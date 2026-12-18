@@ -1,0 +1,29 @@
+\begin{abstract}
+Can the S-map improve a forecast of a proportion once the model
+already uses calendar time and past forecast errors? We fit beta
+and zero-inflated beta autoregressions with weights determined by
+the delay state and the calendar. A global moving-average recursion
+supplies the error history for each local fit. We separate the
+information carried by that history from the approximation error
+of the fitted distribution under the continuous ranked probability
+score (CRPS). In a constant-coefficient simulation, a small advantage
+of a local autoregression over its global counterpart disappeared
+against a global model with a moving-average term. Across
+\numberASV{} microbial series, adding state weights to a time-weighted
+model with residuals reduced mean CRPS by a median of
+\gainStateMAOne\% at one day and \gainStateMAThree\% at three days.
+Using an alternative boundary convention reduced the one-day gain
+to \altStateGain\%.
+Adding residuals to a model already localised in state and time gave
+changes of \MemOne{} and \MemThree{}. For monthly hydroelectric
+storage, a moving-average term improved all three seasonal
+autoregressions. Seasonal beta ARMA achieved \seasonGain\% lower
+CRPS than the best validation-selected S-map. In daily storage,
+the choice between matching states and discounting the past
+depended strongly on the validation years.
+\end{abstract}
+
+\noindent\textbf{Keywords}\quad empirical dynamic modelling, S-map,
+beta autoregression, moving-average terms, local likelihood,
+probabilistic forecasting
+

@@ -1,0 +1,63 @@
+\section{Definition of the supplementary regularisation control}
+
+Our main analysis sets $\lambda=0$. In this control, a quadratic
+penalty anchors the local fit to its global counterpart. With a
+residual regressor, the centre is the recursive global fit
+(variant B). The proofs below also establish
+the identities for the wider family used in the sensitivity analysis.
+At $\lambda=0$ all penalised score equations reduce to the ones in
+the main article. Write $v_g$ for the fit on the whole library.
+
+For a parameter $v$ of dimension $P$, a library centre $v_g$
+and a positive semidefinite working matrix $G$, write
+$\|u\|_G^2=u^\top Gu$. The local likelihood
+ and its penalised form are
+\begin{equation}\label{ed:criterion}
+ L(v)=\sum_i\widetilde w_i\ell_i(v),\qquad
+ Q_\lambda(v)=L(v)-\frac{\lambda}{2}\|v-v_g\|_G^2,\qquad
+ \lambda\ge0.
+\end{equation}
+The centre is the global fit in the specified parameterisation.
+Scaling $G$ as working information per library row gives $\lambda$
+the units of a nominal number of observations, in the spirit of
+unit-information priors (Kass and Wasserman, 1995). The same library
+can supply both $G,v_g$ and the local data. As in forecast
+combination (Bates and Granger, 1969), the two estimation errors can be
+correlated. The penalty curvature
+alone cannot serve as a sampling precision.
+
+\paragraph{First-stage uncertainty.}
+Let $\zeta$ collect the first-stage parameters and keep the
+observed histories, reset indicators and weights fixed. On a
+smooth interior branch write
+$A_\lambda=-\nabla_v^2L+\lambda G\succ0$. For a perturbation of
+$\zeta$, implicit differentiation gives
+\begin{equation}\label{ed:generated}
+ A_\lambda\,\mathrm d\hat v_\lambda
+ =\partial_\zeta\nabla_v L[\mathrm d\zeta]
+   +\lambda G\,\mathrm d v_g
+   -\lambda(\mathrm dG)(\hat v_\lambda-v_g).
+\end{equation}
+The first term captures the effect of the estimated residual history.
+The last two terms only enter the supplementary penalised fit.
+
+\paragraph{A conditional bound for the regularisation control.}
+Centre the fitted predictor at the query, with coefficients
+$\gamma=(u,s)$ for query parameters and unscaled slopes. Write
+$b=b_n\to0$ for the bandwidth of the Kish theorem in the article,
+$D_b=\operatorname{diag}(I_u,bI_s)$ and let $\bar A$
+be the negative Hessian of $L$ averaged along the segment between
+the interior stationary fits $\gamma_0,\gamma_\lambda$.
+Express $G$ and the centre $\gamma_g$ in the same coordinates.
+If $D_b^{-1}\bar A D_b^{-1}/m$ is positive definite with probability
+tending to one and has inverse $O_p(1)$, and
+$\|G(\gamma_0-\gamma_g)\|=O_p(1)$, then for fixed $\lambda>0$,
+\begin{equation}\label{ed:perturb}
+ \|u_\lambda-u_0\|=O_p\{\lambda/(mb)\},\qquad
+ \|s_\lambda-s_0\|=O_p\{\lambda/(mb^2)\}.
+\end{equation}
+For $mb^2\to\infty$ the query displacement is $o_p(m^{-1/2})$.
+The curvature assumption must hold for the augmented design if a
+residual column is included. A large Kish size alone does not imply
+it. The proof follows in the section on effective support.
+

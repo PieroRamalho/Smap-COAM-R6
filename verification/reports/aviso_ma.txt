@@ -1,0 +1,14 @@
+budget None
+J max abs 0.0 decision {'E': 1, 'tau': 1, 'theta': 6.0, 'H': 10.0, 'lam': 0.0, 'val': 0.06658452757003189, 'validopt': 0, 'testopt': 1, 'fallback': 0, 'm': 133.65280945109794, 'short': 3, 'ma_coef': 0.5728253389578982}
+T max abs 0.0 decision {'E': 1, 'tau': 1, 'theta': 0.0, 'H': 10.0, 'lam': 0.0, 'val': 0.0665861078428768, 'validopt': 0, 'testopt': 1, 'fallback': 0, 'm': 162.7831178732438, 'short': 0, 'ma_coef': 0.5728253389578982}
+G max abs 0.0 decision {'E': 1, 'tau': 1, 'theta': 0.0, 'H': 0.0, 'lam': 0.0, 'val': 0.06668621459242616, 'validopt': 0, 'testopt': 1, 'fallback': 0, 'm': 393.0, 'short': 0, 'ma_coef': 0.5728253389578982}
+global success flags {(2, 3, True), (1, 1, False)}
+budget {'maxiter': 3000, 'maxcor': 50, 'ftol': 1e-10, 'maxls': 35}
+J max abs 0.0006984473970416717 decision {'E': 1, 'tau': 1, 'theta': 0.032623792124926394, 'H': 10.0, 'lam': 0.0, 'val': 0.06491793153817096, 'validopt': 1, 'testopt': 1, 'fallback': 0, 'm': 160.0591077171727, 'short': 0, 'ma_coef': 0.5728260921561964}
+T max abs 1.7880779686757498e-09 decision {'E': 1, 'tau': 1, 'theta': 0.0, 'H': 10.0, 'lam': 0.0, 'val': 0.0649192834217919, 'validopt': 1, 'testopt': 1, 'fallback': 0, 'm': 162.7831178732438, 'short': 0, 'ma_coef': 0.5728260921561964}
+G max abs 2.4284553534759112e-09 decision {'E': 1, 'tau': 1, 'theta': 0.0, 'H': 0.0, 'lam': 0.0, 'val': 0.06494658389258619, 'validopt': 1, 'testopt': 1, 'fallback': 0, 'm': 393.0, 'short': 0, 'ma_coef': 0.5728260921561964}
+global success flags {(2, 3, True), (1, 1, True)}
+median -2.3147666118361054 wins 36
+median -0.43357844283949953 wins 23
+median -2.3147666118361054 wins 36
+median -0.43357844283949953 wins 23

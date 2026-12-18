@@ -1,0 +1,3 @@
+# Complemento da transformação de borda
+
+18/12/2026. Antes de calcular a variante eps. Ao revisar e2_motor.py, verificamos que cfg_7rep.json define 0,001 para as coordenadas logit da série em Serie, mas a parte positiva de ZIB usa 0,000001 em ypos. O controle clip já em execução continua sendo uma sensibilidade com limiar único de 0,001, sem equivaler à parametrização antiga. Acrescentamos o controle eps com os dois valores históricos distintos, mantendo o novo motor, os finalistas e a validação atual. A diferença ainda combina novas coordenadas e proteção dos alvos internos do bloco positivo. O escore sempre usa os alvos intocados.

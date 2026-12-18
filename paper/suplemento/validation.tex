@@ -1,0 +1,205 @@
+\section{Original criteria and the removal of the penalty}
+
+The following criteria retain the original directions and thresholds.
+They are evaluated on measured rows with integral scoring and the
+revised search. This is a re-evaluation under the improved protocol.
+The earlier results were known. In this section $J^+$ offers
+the penalised setting in addition to the unpenalised menu $J$.
+SELECT chooses the better validation candidate across beta and ZIB
+with that option. Neither family in SELECT uses residuals. The
+article's family comparison removes all positive penalties before
+choosing the better family. Its coverage and scores are calculated
+separately. The decision to present that comparison was retrospective.
+
+For each series compare paired mean test scores. The Wilcoxon
+signed-rank test uses two-sided nominal levels across series.
+The within-series Diebold--Mariano statistic uses the
+Harvey--Leybourne--Newbold correction at effective horizon
+$a=\lceil h/2\rceil$ with Newey--West lags through $a-1$.
+At lag $j$, only covariances from issues exactly $2j$ days apart in
+the same replicate are included. The correction multiplying the
+statistic is $\{(n+1-2a+a(a-1)/n)/n\}^{1/2}$. Use the two-sided
+Student reference with $n-1$ degrees of freedom. Equal loss sequences
+supply no significant win. These are descriptive checks of the
+historical criteria. The series share libraries and compositions.
+No independent-population or familywise inference is intended.
+
+\paragraph{H1.}
+With seven replicates the median change from beta $J$ to beta $J^+$
+was zero at every horizon, satisfying the one-sided tolerance of
+$+0.5\%$ (H1a). With three replicates at one day it was
+\shortMedian{} ($p=\shortP$), missing the required median at most
+$-1\%$ with $p<0.05$ (H1b). The gain was larger with three in
+\betterShort{} of \numberASV{} series, below a majority (H1c).
+There were \shortFlags{} short-library cells with a warning from
+the global optimiser in the selected joint beta fit. Retaining
+finite iterates and repeating all short-library fits with the larger
+iteration allowance gave \shortAgain{} and \shortCount{} series,
+respectively, with \shortFailures{} warnings remaining.
+A zero median does not establish equivalence.
+
+\paragraph{H2.}
+The required improvement of ZIB $J^+$ over beta $J^+$ at one day
+was at least 3\% in the median, with $p<0.05$, above 30\% observed
+zeros, and a change within two percentage points of zero below
+or at that threshold. The \seriesRare{} high-zero series gave
+\diffRare{} ($p=\pRare$). The remaining group gave \diffFew{}.
+The joint criterion failed.
+
+\paragraph{H3.}
+Across the \numberASV{} target series, SELECT had a negative median
+change and nominal $p<0.05$ against each comparator at one and three days.
+The criterion was met. This does not imply that every series
+benefited. Table~\ref{esm:eleven} uses the original family menu.
+
+\begin{table}[htbp]\centering\small
+\caption{SELECT with the penalty option. Median paired change (\%)
+and two-sided nominal signed-rank $p$ for each comparator.}\label{esm:eleven}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{2}{c}{One day}&\multicolumn{2}{c}{Three days}&\multicolumn{2}{c}{Seven days}\\
+Comparator&Change&$p$&Change&$p$&Change&$p$\\\midrule
+\tablefile benchmark_h.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{H4.}
+With ZIB at one day, $J$ versus $T$ gave \StateOne{} with
+\DMOne{} significantly favourable series and median \newGroup{}
+in set C. This met all three criteria, a median at most $-2\%$,
+significant improvement in at least one third of the targets and
+a negative median in C.
+
+\paragraph{H5.}
+SELECT achieved median coverage \coveredOne{} and \coveredThree{}
+at one and three days for the nominal 90\% central interval.
+Both missed the 85--95\% range. At seven days coverage was
+\coveredSeven{}. At zero the randomised probability integral
+transform uses a uniform draw over the fitted mass. Coverage itself
+uses inclusive quantile endpoints.
+
+\begin{table}[htbp]\centering\small
+\caption{Offering a local penalty versus removing it. Use counts
+the validation choices of a positive penalty. Entries in the three
+change columns are percentages. Tail compares the means of the
+largest tenth of losses in each menu. W/T/L counts target series.}
+\label{esm:removal}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Menu&Days&Use&Median&Pooled&Tail&W/T/L\\\midrule
+\tablefile anchor.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Can low support justify a penalty?}
+Table~\ref{esm:removal} separates the change in the typical series
+from the change after pooling all origins. In the bottom quartile
+of folds by the unpenalised family search's median
+$m/(E+2+q)$, changes to pooled CRPS were \anchorLowOne{},
+\anchorLowThree{} and \anchorLowSeven{}. This retrospective
+diagnostic uses support at the test queries. Only \nHighOne{},
+\nHighThree{} and \nHighSeven{} folds, respectively, selected
+$E\ge5$ in that search. There is little information on behaviour
+in a genuinely high-dimensional microbial state. Positive shrinkage
+occasionally helped individual fits, without providing a repeatable
+benefit at the two primary horizons. The unpenalised procedure still
+uses global initialisation and the support safeguard.
+
+\input{bridge}
+
+\section{Stored-energy protocols}
+
+Weekly issues on the daily series occur on Mondays. Direct libraries
+contain Monday rows whose targets were observed by the cutoff.
+Validation issues begin in 2018 and must have outcomes by the start
+of 2019. Test issues begin in 2019 and end at the last feasible
+Monday for each horizon. Validation parameters are fitted at the
+start of 2018. Refit once at the start of 2019. Calendar distance
+is measured in days. Histories and lag coordinates use daily
+measurements, including days without a scored forecast. In the
+monthly design the first validation target is January 2016, the
+last is December 2018, and the test targets run from January 2019
+to September 2026. The observed mean of a month is available only
+after that month ends. Monthly delays are one, two and three months.
+The direct beta models use zero offset. Temporal half-lives are
+infinite or 365 days for daily data and infinite or 12 months for
+monthly data. All direct energy fits use the enlarged global
+optimisation budget after the first timing run exhibited convergence
+warnings. The limit is 3,000 iterations with 50 L-BFGS corrections.
+The global solver in the other experiments allows 130 iterations.
+The local Fisher budget is unchanged.
+
+\begin{table}[htbp]\centering\small
+\caption{Joint choices in the direct beta family. MA adds one
+lagged residual. The last column gives the simplex choice by
+validation correlation on the corresponding feasible lag sets.}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Horizon&Fit&$E$&$\tau$&$\theta$&$H$&Median $m$&Simplex $(E,\tau)$\\\midrule
+\tablefile energy_settings.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Supplementary controls.}
+At the 60-day horizon allowing the penalty changed the beta joint
+score by \timeLongControl{}, but the result still exceeded the global
+AR score. In monthly data the corresponding change was
+\controlMonth{}. The monthly search with a residual selected the
+uniform corner. Re-optimising the full recursive likelihood at that
+corner gave \recChosenD{}, compared to \recChosenA{} for the selected
+recursive global fit. Regressing on its frozen column instead gave
+\recChosenF{}. With fixed $\theta=1$ and $H=\infty$, the matched
+optimisations gave \recFixedD{} for full recursion and \recFixedF{}
+for the frozen column. The frozen Fisher fit gave \recFixedA{}.
+The bound in the frozen-history lemma was checked at the recursive
+trial coefficients at each monthly origin. The calculation uses
+the maximum design norm over the preceding trajectory. The experiment
+did not use residuals as additional distance coordinates.
+
+\input{years_full}
+
+\paragraph{Seasonal and historical designs.}
+In the seasonal comparison the predictor is
+\[
+ \eta_t=\alpha+x_t^\top\beta+
+ \sum_{j=1}^2 b_j(u_{t-j}-x_{t-j}^\top\beta)+d r_{t-1}.
+\]
+The regressors are annual sine and cosine terms. The first two
+observations condition the fit. The coefficient $d$ is either zero
+or estimated. For Kumaraswamy and unit Burr XII, integrate the CDF
+and survival function squared on the two sides of the observation
+by adaptive quadrature. A separate integration checks all three
+families. Scores use the same monthly targets as the direct models.
+
+The historical reconstruction uses the monthly values released with
+the code of Ribeiro et al. (2024), from May 2000 through August 2019.
+A calendar indicator for years before 2002 or from 2013 onwards
+joins the harmonics. Fit the first 222 months. Follow the final
+order-two, zero-MA restriction in the central forecast script.
+Predict the last ten months recursively from one origin. These are
+a beta mean or a Kumaraswamy or unit Burr XII median. They answer
+a point-forecast question on a different series vintage. The
+calculation is a reconstruction from the public implementation,
+without a claim of identity with a printed table.
+
+\begin{table}[htbp]\centering\small
+\caption{Point-forecast errors accumulated over the single
+ten-month path. The labels identify the model families.
+All three moving-average orders in this historical check are zero.}
+\begin{tabular}{@{}lrr@{}}\toprule
+Family&Mean squared error&Mean absolute percentage error (\%)\\\midrule
+\tablefile ribeiro.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Earlier screening and the population of forecasts}
+
+The original screening considered intertidal cover, reservoir
+volume, microbial abundance and the proportion of outpatient visits
+for influenza-like illness. Each application compared a global
+beta regression with time weighting and then state weighting.
+The microbial targets include a set examined in screening, a
+subsequent set and a further set C. The reservoir analysis
+motivated the use of a longer storage record. This history matters
+for interpretation of the selected applications. The screen did
+not randomly sample scientific domains. We retain its design as
+context and do not pool its losses with the measured transfer
+experiment or use them to claim independent confirmation.
+

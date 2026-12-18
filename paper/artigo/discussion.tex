@@ -1,0 +1,70 @@
+\section{Discussion}
+
+\subsection{Which part of the past travelled best?}
+
+In replicate transfer the dominant contribution came from matching
+delay states. At one and three days, allowing state weights improved
+forecasts even after the model had access to calendar time and a
+recent forecast error. How much it helped depended on the finite
+coordinate assigned to a zero. Changing this coordinate alters
+the separation between zeros and small positive responses before
+standardisation. It affects the regression in both procedures and
+the geometry of the neighbourhood in the S-map. In the reverse
+comparison the residual produced
+small changes of opposite signs. At seven days, the residual helped the
+global autoregression and lost ground in the joint search. The value
+of an error history depends on what the model can already do with
+the measured past.
+
+Monthly storage gave the clearest evidence for residual memory.
+With seasonal terms and autoregressive order held fixed, adding one
+MA coefficient lowered the mean CRPS in all three families. The
+seasonal beta ARMA also outperformed the selected S-maps on the same
+months. In the daily series even the choice of which observations
+to weight depended on the validation period. A short calendar
+memory can perform well in one year and miss informative states
+observed several seasons earlier.
+
+\subsection{What a nested comparison diagnoses}
+
+The comparisons in Table~\ref{ed:comparisons} measure the value of
+giving a forecast procedure one more option. For example,
+$J_r$ against $T_r$ asks what state weights add when both
+procedures have access to the same kind of error history. In M,
+a local AR appeared competitive with a global AR even though the
+coefficients were constant. In S, a validation choice placed most
+weight on the calendar despite genuine state dependence. The
+first example concerns an omitted input and the second concerns
+selection under limited replication. Retaining both global
+benchmarks and the time-only restriction makes these distinctions
+visible.
+
+A fitted slope describes the plane at the query. Perturbing the
+query changes its neighbours and may change the residual as well.
+Attributing the response of a whole fitted surface to an individual
+interaction \citep{deyle2016tracking} therefore requires additional
+assumptions, especially for relative abundances. The sensitivity
+formula in Theorem~\ref{ed:sensitivity} makes one source of this
+variation explicit. Nearby dates and similar states can favour
+different observations, so $\theta$ alone does not determine the
+effective support.
+
+\subsection{Scope and practical implications}
+
+The microbial series were chosen retrospectively and several
+share communities. Replicate resampling quantifies the impact of
+the observed test mix. A bootstrap for a new experiment would
+need to repeat the lag search, recursion and local fitting on new
+reference libraries as well. The storage comparisons share one
+test period and one data vintage. The validation windows are
+sensitivity analyses on this record.
+
+For a new series, the empirical question is whether matching
+states remains useful with a credible calendar model and an
+explicit error history. Fit the global AR and ARMA first, then
+compare the local and time-weighted alternatives on the same
+origins. Report the scores of both procedures in a contrast,
+alongside the gain. A weak reference forecast can make a
+relative gain look large. This is especially important when
+changing the validation period or the eligible delay vectors.
+

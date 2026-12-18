@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}\ifPDFTeX\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\usepackage{amsmath,amsthm,amssymb,booktabs,array,graphicx}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\usepackage[round,authoryear]{natbib}
+\usepackage{doi,url,hyperref}
+\providecommand{\bibcommenthead}{\raggedright\interlinepenalty=10000\relax}
+\providecommand{\burl}[1]{\url{#1}}
+\renewcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+\definecolor{ink}{HTML}{153348}
+\definecolor{accent}{HTML}{046E69}
+\hypersetup{pdftitle={Local-likelihood S-maps for proportions},pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues},colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+
+
+\setlength{\bibsep}{2pt}
+\renewcommand{\floatpagefraction}{.75}
+\setlength{\emergencystretch}{3em}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.90}\renewcommand{\textfraction}{.08}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local-likelihood S-maps for proportions}
+\fancyhead[R]{\small\color{ink}Ramalho and Rodrigues}
+\fancyfoot[C]{\thepage}
+\raggedbottom
+\makeatletter\let\tablefile\@@input\makeatother
+\input{numbers}
+\input{bound}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{accent}\bfseries COMPUTATIONAL AND APPLIED MATHEMATICS\par}
+\vspace{10pt}
+{\LARGE\color{ink}\bfseries Local-likelihood S-maps for proportions\par}
+\vspace{4pt}
+{\Large Unit-interval autoregression, moving-average terms and empirical dynamic modelling\par}
+\vspace{12pt}
+{\large Piero Ruzzi Ramalho and Diego Samuel Rodrigues\par}
+\vspace{4pt}
+{\small Institute of Mathematics, Statistics and Scientific Computing, University of Campinas, Campinas, Brazil\par
+Correspondence to \href{mailto:p223547@dac.unicamp.br}{p223547@dac.unicamp.br}\par}
+\input{abstract}
+\input{introduction}
+\input{theory}
+\input{design}
+\input{simulation}
+\input{microbiology}
+\input{electricity}
+\input{discussion}
+\input{declarations}
+\small
+\input{references}
+\end{document}

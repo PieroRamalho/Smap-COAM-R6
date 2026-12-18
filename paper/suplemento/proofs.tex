@@ -1,0 +1,644 @@
+\section{Residual histories, localisation and forecast risk}\label{edp:residuals}
+
+All calculations are conditional on the choice of admissible rows
+unless a probability law is specified. The regression in the local
+fit and the distance need not use the same coordinates. For
+instance, a lagged error may enter the former alone.
+
+\subsection{Proof of the lemma on frozen histories}
+
+Write $v=(c,d,\ldots)$ for the coefficients and any additional
+parameters. At fixed offsets and fixed histories, put
+\[
+ e_{t+h}=\eta_{t+h}(v)-\eta_{t+h}(v_g),\qquad
+ b_{t+h}=z_t^\top(c-c_g)+(d-d_g)r_t^g .
+\]
+The frozen forecast differs from the global one by $b_{t+h}$.
+Since $r_t(v)-r_t^g=-I_t e_t$ on every usable history,
+\[
+ e_{t+h}=b_{t+h}-d I_t e_t.
+\]
+A missing predecessor multiplies the recursive term by zero.
+Iterating to the last reset gives a finite sum of terms bounded
+by $\kappa^j B\|v-v_g\|_2$ at depth $j$. Removing the term with
+$j=0$ leaves the discrepancy from freezing. The sum over $j\ge1$
+is bounded by $\kappa B\|v-v_g\|_2/(1-\kappa)$, proving the lemma.
+This result needs no distributional assumption. An initial
+residual depending on $v$ would introduce an extra term.
+
+\paragraph{Why the first-stage optimum can change.}
+Let $b_t(v)=\nabla_{(c,d)}\eta_t(v)$, using the symbol $b_t(v)$
+here for a vector derivative. Then
+\[
+ b_{t+h}(v)=\binom{z_t}{r_t(v)}-d I_t b_t(v).
+\]
+The recursive regression score multiplies the scalar score
+$\ell_{\eta,t+h}$ by this derivative. At $v_g$ the frozen
+regression keeps only the first vector on the right.
+For example, when $d_g\ne0$ a nonzero sum of
+$I_t b_t(v_g)\ell_{\eta,t+h}(v_g)$ over unweighted rows prevents
+the frozen regression score from vanishing even if the recursive
+score is zero. For the generated-regressor derivative in the
+article, differentiate
+$\nabla_vL(\hat v_\lambda,\zeta)-\lambda G(\zeta)
+(\hat v_\lambda-v_g(\zeta))=0$ along the first-stage perturbation.
+Collecting the terms involving $\mathrm d\hat v_\lambda$ gives
+the displayed perturbation equation above by invertibility of
+$-\nabla_v^2 L+\lambda G$. This derivative concerns a regular
+branch with unchanged indicators and does not differentiate
+model selection.
+
+\subsection{Proof of the theorem on residual information}
+
+For each $z$, the conditional mean of
+$\mathbf 1_{\{Y\le z\}}$ given $\mathcal A$ is
+$F_{\mathcal A}(z)$. Expanding the squared score under this
+conditioning and integrating proves the CRPS divergence identity.
+The tower property gives
+$\mathbb E[F_{\mathcal B}(z)\mid\mathcal A]=F_{\mathcal A}(z)$,
+so the cross term between $F-F_{\mathcal A}$ and
+$F_{\mathcal A}-F_{\mathcal B}$ has expectation zero. Integrate
+to obtain the risk decomposition. These exchanges of expectation
+and integration involve bounded functions.
+
+Given $\mathcal A$, take two independent copies $R,R'$ from the
+conditional residual law and denote their conditional predictive
+CDFs by $F_R,F_{R'}$. The conditional mean and precision of the
+positive beta component are $\sigma(B_0+dR)$ and $\phi$.
+The variance identity for independent copies gives
+\[
+ \mathcal V_R=\tfrac12\mathbb E\|F_R-F_{R'}\|_2^2 .
+\]
+Cauchy--Schwarz on an interval of length one gives
+\begin{align*}
+ \|F_R-F_{R'}\|_2
+ &\ge\left|\int_0^1(F_R-F_{R'})(z)\,\mathrm dz\right|\\
+ &=(1-\pi)|\sigma(B_0+dR)-\sigma(B_0+dR')|\\
+ &\ge(1-\pi)\sigma'(M)|d|\,|R-R'|.
+\end{align*}
+The equality uses $\mathbb E Y=\int_0^1(1-F(z))\,\mathrm dz$,
+and the last inequality uses the minimum of the logistic derivative
+on $[-M,M]$.
+
+For the upper bound let $G_{\eta,\phi}$ be the positive beta CDF
+and set $C=\sup_{\eta,\phi}\|\partial_\eta G_{\eta,\phi}\|_2$
+over the given compact parameter range. Both shape parameters lie
+in a compact subinterval of $(0,\infty)$. For some $l>0$ and $K<\infty$,
+the density derivative in $\eta$ is bounded by
+\[
+ K z^{l-1}(1-z)^{l-1}\{1+|\log z|+|\log(1-z)|\},\qquad 0<z<1.
+\]
+This follows by differentiating the beta density and taking $l$ no
+larger than the smallest shape. The envelope is integrable, so
+$C<\infty$. Integrating the derivative in $\eta$ yields
+$\|F_R-F_{R'}\|_2\le (1-\pi)C|d|\,|R-R'|$. Square both bounds,
+take expectations and use
+$\mathbb E[(R-R')^2\mid\mathcal A]=2\operatorname{Var}(R\mid\mathcal A)$.
+If the zero probability also depends on $R$, the common factor
+$1-\pi$ used in both bounds need no longer exist.
+
+\subsection{Proof of the theorem on sensitivity to the S-map parameter}
+
+Write $S_j=\sum_i w_i^j$ and $D_i=2d_i/\bar d$ with the article's
+convention for coincident states. On a fixed set of retained rows,
+$S_j'=-j S_j\overline D_j$. Taking logarithmic derivatives of
+$m=S_1^2/S_2$ and $\widetilde w_i=m w_i/S_1$ gives
+\[
+ \partial_\theta\log m=2(\overline D_2-\overline D_1),\qquad
+ \partial_\theta\log\widetilde w_i
+ =2(\overline D_2-\overline D_1)+\overline D_1-D_i
+\]
+for retained $i$. Under probabilities $p_i=w_i/S_1$,
+$\overline D_2-\overline D_1=\operatorname{Cov}_p(D,w)/
+\mathbb E_p w$. When time weights are equal and $\theta>0$,
+\[
+ 2\operatorname{Cov}_p(D,w)=\sum_{i,j}p_ip_j(D_i-D_j)(w_i-w_j)
+\]
+is negative unless all retained distances coincide. For unequal
+time factors, the two-row construction in the article has
+$D=(0,4)$ and weights $(1/2,\exp(-4\theta))$.
+Before the weights coincide the covariance is positive.
+
+Differentiate the stationarity equation of the penalised fit.
+The derivative through the parameter is $-A_\lambda\hat v_\lambda'$,
+and the explicit derivative is
+$\sum_i\widetilde w_i'\nabla\ell_i(\hat v_\lambda)$.
+Invertibility gives the claimed expression. The implicit function
+theorem justifies local differentiability under the stated
+conditions. Differentiating the squared $L^2$ residual gives
+the validation derivative. At $\lambda=0$, stationarity cancels
+both terms in the weight derivative that are common to all rows.
+This cancellation need not hold in a penalised fit.
+
+\section{Effective support and weak directions}\label{edp:asymptotics}
+
+\subsection{Proof of the Kish size theorem}
+
+For one mark $s$ and a bounded measurable function $g_0$ with
+compact support, put
+$U_i=\mathbf 1_{\{S_i=s\}}g_0((X_i-x)/b_n)$.
+By a change of variables and continuity of $f_s$ at $x$,
+\[
+ \mathbb E U_i/b_n^E\to f_s(x)\int_{\mathbb R^E}g_0(z)\,\mathrm dz,
+ \qquad \mathbb E U_i^2=O(b_n^E).
+\]
+Let the strong mixing coefficients be bounded by
+$C\exp(-d k)$ and choose $q_n=\lceil K\log n\rceil$ with $Kd>3$.
+For lags at most $k_0$ the covariance is $O(b_n^E)$ by
+Cauchy--Schwarz. For $k_0<k\le q_n$ it is $O(b_n^{2E})$
+uniformly by the joint-density bound, also after restricting to
+a mark. For larger lags, bounded variables with bound $B$ have
+absolute covariance at most $4B^2\alpha(k)$ by integrating
+indicator covariances. Summing over lags gives
+\[
+ \operatorname{Var}\left(\frac{\sum_{i=1}^n U_i}{nb_n^E}\right)
+ =O\left(\frac1{nb_n^E}+\frac{q_n}{n}
+                 +\frac{n^{-3}}{n b_n^{2E}}\right)=o(1).
+\]
+This proves a local law of large numbers for fixed compact kernels.
+
+Let $\widehat b_n=\bar d/(2\theta_n)$ and
+$W_i=a_{S_i}\exp(-\|X_i-x\|/\widehat b_n)$.
+Strong mixing implies ergodicity, so $\widehat b_n/b_n\to1$ in
+probability. For any $\varepsilon>0$, the local law for a ball
+shows that with probability tending to one a mark with
+$a_s=a_*$ and $f_s(x)>0$ occurs within $\varepsilon b_n$ of
+the query. On that event
+$a_*\exp(-\varepsilon b_n/\widehat b_n)\le\max_i W_i\le a_*$.
+Thus $\max_i W_i/a_*\to1$ in probability.
+
+For fixed $\delta\in(0,1)$, with probability tending to one
+$\widehat b_n/b_n\in[1-\delta,1+\delta]$ and
+$\max_iW_i/a_*\in[1-\delta,1]$. Bound
+$w_i^j=W_i^j\mathbf 1_{\{W_i>c_0\max_kW_k\}}$ from below using
+bandwidth $(1-\delta)b_n$ and threshold $c_0a_*$ and from above
+using bandwidth $(1+\delta)b_n$ and threshold $(1-\delta)c_0a_*$.
+For $c_0>0$ these bounds use fixed compact kernels in scaled coordinates.
+Apply the local law and take $\delta\downarrow0$. The boundaries
+are spheres or singletons of Lebesgue measure zero. Radial
+integration yields
+\[
+ \frac{\sum_i w_i^j}{nb_n^E}\xrightarrow{p}
+ E V_E\sum_s f_s(x)a_s^j
+ \int_0^{[\log(a_s/(c_0a_*))]_+} e^{-ju}u^{E-1}\,\mathrm du=M_j .
+\]
+Both limits are positive by the assumption on one maximising
+mark. Taking the ratio proves the result for $c_0>0$.
+
+For no truncation ($c_0=0$), apply the same argument after first
+restricting to $\|X_i-x\|\le Rb_n$. Outside this ball, on
+$\widehat b_n\le2b_n$, each weight to power $j$ is bounded by
+$a_*^j\exp(-j\|X_i-x\|/(2b_n))$. The expected sum of these upper
+bounds divided by $nb_n^E$ is at most
+\[
+ C\int_R^\infty u^{E-1}e^{-ju/2}\,\mathrm du+
+ a_*^j b_n^{-E}\exp(-j\varepsilon/(2b_n)),
+\]
+by boundedness of the density on a sufficiently small fixed
+$\varepsilon$-ball and a uniform bound beyond it. The second term
+vanishes as $n\to\infty$ and the first vanishes as $R\to\infty$.
+Markov's inequality and $\widehat b_n/b_n\to1$ complete the
+extension.
+
+\subsection{Perturbation of a query-centred regression}
+
+In the notation of the article, subtract the two stationary
+equations and integrate the unpenalised Hessian on the segment.
+This gives
+\[
+ (\bar A+\lambda G)(\gamma_\lambda-\gamma_0)
+       =-\lambda G(\gamma_0-\gamma_g).
+\]
+After multiplication on both sides of the matrix by $D_b^{-1}$,
+the inverse has norm $O_p(1/m)$ because $\lambda G$ is positive
+semidefinite. The right side multiplied by $D_b^{-1}$ has norm
+$O_p(\lambda/b)$. Hence
+$\|D_b(\gamma_\lambda-\gamma_0)\|=O_p(\lambda/(mb))$.
+Recovering unscaled slopes costs a further factor $b^{-1}$.
+For a fixed penalty and $mb^2\to\infty$ the resulting change in
+any locally Lipschitz function of the query parameters, with
+Lipschitz constant bounded in probability along the segment, is
+$o_p(m^{-1/2})$. This bound is conditional on curvature and does
+not prove consistency of the original estimator.
+
+For example, consider a quadratic negative log likelihood centred
+at zero with Hessian
+$m\bigl(\begin{smallmatrix}1&\rho b\\\rho b&b^2\end{smallmatrix}\bigr)$,
+$0<|\rho|<1$, $G=I$ and $\gamma_g=(0,1)^\top$. For $b=m^{-1/2}$
+and $\lambda>0$, inversion gives
+\[
+ \sqrt m\,u_\lambda\to-\frac{\rho\lambda}{1+\lambda-\rho^2},
+ \qquad s_\lambda\to\frac{\lambda}{1+\lambda-\rho^2}.
+\]
+Thus a weak slope coupled to the intercept can change the
+first-order behaviour at the query even when $m\to\infty$.
+
+\section{Scores at a moving boundary}\label{edp:crps}
+
+\subsection{Integral identities and endpoint conventions}
+
+Let $U,U'$ be independent with distribution $F$ on $[0,1]$.
+Integrating disagreements of the indicators $\mathbf 1_{\{U\le z\}}$
+and $\mathbf 1_{\{y\le z\}}$ gives $\mathbb E|U-y|$.
+Subtracting $\int_0^1 F(z)(1-F(z))\,\mathrm dz
+=\tfrac12\mathbb E|U-U'|$ gives $S(F,y)$. If $U$ is beta with
+mean $\mu=a/(a+b)$ and density $f$, integration below $y$ gives
+$\mathbb E[U\mathbf 1_{\{U\le y\}}]=\mu I_y(a+1,b)$.
+Also
+\[
+ \tfrac12\mathbb E|U-U'|
+ =\mathbb E\{U(2F(U)-1)\}
+ =2\int_0^1(z-\mu)F(z)f(z)\,\mathrm dz.
+\]
+Use $(z-\mu)f(z)=-[z(1-z)f(z)]'/(a+b)$.
+Integration by parts gives
+$2\int_0^1z(1-z)f(z)^2\,\mathrm dz/(a+b)$,
+which is $2\mathrm B(2a,2b)/\{(a+b)\mathrm B(a,b)^2\}$.
+Adding a zero atom with mass $\pi$ contributes $\pi y$ to the
+first term and $\pi(1-\pi)\mu$ to the half-distance between draws
+through pairs with exactly one zero.
+
+Let $F$ be the distribution of a normal variate with mean $\mu_N$
+and standard deviation $s_N>0$ censored to $[0,1]$. Write
+$\Phi,\varphi$ for the standard normal CDF and density, and define
+\[
+ J_0(u)=u\Phi(u)^2+2\Phi(u)\varphi(u)-\Phi(\sqrt2 u)/\sqrt\pi.
+\]
+Differentiation gives $J_0'=\Phi^2$. Integrating on either side
+of $y$ yields, with $t=(y-\mu_N)/s_N$,
+\[
+ S(F,y)=s_N\{J_0(t)-J_0(-\mu_N/s_N)
+                 +J_0(-t)-J_0((\mu_N-1)/s_N)\}.
+\]
+If $s_N=0$ use the absolute error of the censored location.
+
+For $n$ ordered draws $u_{(i)}$, the half-distance term of the
+equal-weight empirical law is $\sum_{i=1}^n(2i-n-1)u_{(i)}/n^2$
+by counting smaller and larger indices. Independent simulation
+from a specified law instead uses denominator $n(n-1)$, $n>1$,
+to exclude self-pairs. This estimates the population half-distance
+without bias. Ordered quantiles of a fitted forecast are dependent
+and do not justify the independent-draw correction.
+
+\subsection{Proof of the crossing and recovery theorem}
+
+Write $Q_s(v)=F_s^{-1}(v)$, $p_0=p(0)$, $d_s=p_0-p(s)\sim cs$,
+$\alpha_0=1/a(0)$ and $K=\{a(0)\mathrm B(a(0),b(0))/
+(1-p_0)\}^{\alpha_0}$. Let a dot denote the path derivative,
+and write $f_s$ for the density on $(0,1)$. We show that
+the nearest grid node contributes the only potentially anomalous term.
+Use the signed distance $\delta_J=v_*-p_0$ for a nearest node
+$v_*$. Put
+\[
+ \Psi(y)=(1+y)_+^{\alpha_0}-y_+^{\alpha_0},\qquad
+ T_J(s)=J^{-1}s^{\alpha_0}\Psi(\delta_J/d_s).
+\]
+Along every joint sequence $J\to\infty$, $s\downarrow0$, including
+sequences of exact hits, we prove
+\begin{equation}\label{edp:joint}
+ \Delta_J(s)=Ds+C_0 T_J(s)+o\{s+T_J(s)\},\qquad
+ D=2\int_0^1(F_0-F_*)\dot F_0\,\mathrm dz .
+\end{equation}
+
+\paragraph{Boundary regularity.}
+For $s$ in a sufficiently small compact interval the shapes are
+bounded away from zero and $p'(s)<0$. Differentiating the
+integral of the beta density shows, uniformly near zero,
+\[
+ |\dot F_s(z)-p'(s)|=O\{z^{a(s)}(1+|\log z|)\}.
+\]
+Indeed differentiation introduces bounded coefficients and
+logarithms of $z$ and $1-z$ in the density. Integrate the bound
+on $[0,z]$ using the uniform lower shape bound. Using the survival
+function gives the corresponding bound for $|\dot F_s(z)|$
+near one with $1-z$ and $b(s)$. Thus $\dot F_s$ is bounded,
+$(\dot F_s(z)-p'(s))/f_s(z)\to0$ uniformly at zero and
+$|\dot F_s(z)/f_s(z)|$ is uniformly bounded on each
+$[\varepsilon,1)$ with $\varepsilon>0$. Differentiating the integral score
+under expectation gives the displayed value of $D$.
+
+For $w\ge0$ small define $H_s(w)=Q_s(p(s)+w)$.
+These quantiles tend to zero uniformly in $s$ as $w\downarrow0$.
+For each fixed interior $z>0$, $F_s(z)-p(s)$ has a positive
+minimum on the interval. Also $H_s(0)=0$, and for $w>0$
+\[
+ \partial_s H_s(w)=
+ \frac{p'(s)-\dot F_s(H_s(w))}{f_s(H_s(w))}=o(1)
+ \quad(w\downarrow0)
+\]
+uniformly. Thus $H_s(w)-H_0(w)=o(s)$ whenever $w\to0$.
+Direct beta-tail integration gives
+$H_0(w)\sim K w^{\alpha_0}$ and
+$H_0'(w)=1/f_0(H_0(w))\sim K\alpha_0 w^{\alpha_0-1}$.
+
+\paragraph{The nearest node.}
+The expected change in the quantile loss $\rho_v$ as a quantile
+moves from $x$ to $y$ is
+$\int_x^y(F_*(z)-v)\,\mathrm dz$, by integration of its
+one-sided derivative. At an exact hit
+$Q_s(p_0)=H_s(d_s)\sim Kc^{\alpha_0}s^{\alpha_0}$.
+The same calculation gives order $s$ for the crossing quantile
+when $a(0)=1$. For $a(0)>1$, right continuity of $F_*$ gives the fixed-grid expansion since
+all remaining nodes change by at most $O(s)$ and $\alpha_0<1$.
+For joint refinement, replace $H_s$ by $H_0$ at argument
+$(\delta_J+d_s)_+$, with error $o(s)$. Integrating the preceding
+equivalent for $H_0'$ between $(\delta_J)_+$ and
+$(\delta_J+d_s)_+$ gives
+\[
+ Q_s(v_*)-Q_0(v_*)=(K+o(1))d_s^{\alpha_0}
+                         \Psi(\delta_J/d_s)+o(s).
+\]
+The ratio in the derivative equivalent converges uniformly on the
+shrinking positive interval, even when its length is much smaller
+than its distance from zero. When both arguments vanish the
+increment is zero. The integrand $F_*(z)-v_*$ between these
+quantiles tends uniformly to $F_*(0)-p_0$. Multiplying by $2/J$
+proves that this node contributes $C_0T_J(s)+o(s+T_J(s))$.
+
+\paragraph{All other nodes.}
+For $v\ne p_0$ put
+\[
+ g_s(v)=\frac2s\int_{Q_0(v)}^{Q_s(v)}(F_*(z)-v)\,\mathrm dz .
+\]
+There is a constant $K_1$ with
+$|g_s(v)|\le K_1|v-p_0|^{\alpha_0-1}$. Below $p_0$ only
+nodes within $d_s$ move, and by at most $O(s^{\alpha_0})$.
+Immediately above $p_0$, writing $w=v-p_0$, the quantile change
+is bounded by $O(s)$ plus a constant times
+$\int_w^{w+d_s}t^{\alpha_0-1}\,\mathrm dt
+\le d_s w^{\alpha_0-1}$. Farther above $p_0$ use the bounded
+quantile derivative $-\dot F_s/f_s$ at the quantile.
+
+Excluding the nearest node, the $k$th smallest distance from $p_0$
+among the remaining nodes is at least $k/\{2(J+1)\}$ by spacing.
+The sum of $|g_s(v)|/J$ within distance $r$ after exclusion
+is therefore $O(r^{\alpha_0})$ uniformly, by summing
+$k^{\alpha_0-1}$ up to $2r(J+1)$. Away from that interval,
+couple a uniform grid draw to a uniform $U\in(0,1)$ using
+$v=\lceil JU\rceil/(J+1)$. For almost every $U>p_0$ the
+quantile and its derivative are continuous at $(0,U)$ and
+$F_*$ is continuous at $Q_0(U)$, since there are only countably
+many jumps and $Q_0$ is strictly increasing there. Hence
+$g_s(v)$ converges to
+$2\{F_*(Q_0(U))-U\}\dot Q_0(U)$. The limit below $p_0$ is zero.
+Use bounded convergence away from the interval and then let
+$r\downarrow0$. The resulting integral equals $D$ by
+$v=F_0(z)$ and $\dot Q_0(v)=-\dot F_0(z)/f_0(z)$.
+This proves \eqref{edp:joint}.
+
+\paragraph{The criterion for grids missing $p_0$.}
+For $y>0$ concavity gives $\Psi(y)\le y^{\alpha_0-1}$.
+For $-1<y<0$ use $\Psi(y)\le1$ and for $y\le-1$ use zero.
+Consequently $T_J(s)/s=O\{1/(J|\delta_J|^{1-\alpha_0})\}$,
+which proves sufficiency. If the denominator fails to diverge,
+choose a subsequence where it is bounded and take
+$s_J=2|\delta_J|/c$ there. Distances tend to zero, so pass to
+strictly decreasing distances and interpolate monotonically between
+the selected indices. The arguments of $\Psi$ approach the set
+$\{-1/2,1/2\}$ where $\Psi$ is positive. Hence $T_J(s_J)/s_J$
+is bounded below by a positive constant on the subsequence.
+Dividing \eqref{edp:joint} after subtracting $Ds_J$ by
+$T_J(s_J)$ gives $C_0\ne0$, which precludes recovery.
+If $C_0=0$, the remainder in \eqref{edp:joint} may still be large
+relative to $s$ when $T_J(s)/s$ diverges.
+
+\section{Properties of the optional global penalty}\label{edp:anchor}
+
+For a fixed library and query write $L(v)=\sum_i\widetilde w_i
+\ell_i(v)$ and $Q_\lambda=L-\lambda\|v-v_g\|_G^2/2$,
+$m=\sum_i\widetilde w_i$. Denote an optimum by $\hat v_\lambda$
+and put $\hat v_\ell=\hat v_0$ when it exists. The metric $G$ is
+positive semidefinite. Claims requiring positive definiteness
+state that condition. All statements below treat the residual
+column as fixed unless the recursive likelihood is explicitly
+specified. They concern the exact smooth objective. Numerical
+ridge terms, parameter bounds, early stopping and support rules
+can affect the returned estimates.
+
+\subsection{Limits and coordinates}
+
+\begin{proposition}[Global and local restrictions]
+With $\theta=0$ and $H=\infty$, if $v_g$ uniquely maximises the
+same unweighted likelihood used in $Q_\lambda$, then $v_g$ is the
+unique maximiser for every $\lambda\ge0$. With $\lambda=0$ the
+criterion is local likelihood. For arbitrary weights, assume
+$G\succ0$, a closed feasible set containing $v_g$ and continuous
+$L$ with finite supremum. For every $\lambda>0$ a maximiser exists
+and any such maximiser satisfies
+\[
+ \|\hat v_\lambda-v_g\|_G^2
+ \le \frac{2}{\lambda}\{\sup L-L(v_g)\}.
+\]
+\end{proposition}
+\begin{proof}
+Uniform weights give $\widetilde w_i=1$.
+Then $Q_\lambda(v)\le L(v)\le L(v_g)=Q_\lambda(v_g)$ under
+the stated common-objective hypothesis. For general weights,
+the penalty forces the objective to tend to minus infinity
+as $\|v\|\to\infty$ within the feasible set. Comparing its maximum
+with the value at $v_g$ gives the bound. Positive beta targets
+strictly smaller than one and precision in a compact positive
+interval ensure a bounded supremum. For each fixed target the
+beta density tends to zero at either limiting mean, uniformly over
+that interval, and the Bernoulli log likelihood is nonpositive.
+\end{proof}
+
+For the frozen column the centre may come from a different
+likelihood. Only the large-penalty bound then applies without
+further conditions. Logistic separation may preclude a finite
+unpenalised optimum. Singular $G$ cannot control directions in
+its kernel.
+
+\begin{proposition}[Affine invariance]
+For nonsingular $A$, transform $v=Au+b$, the feasible set by
+the same map, the centre to $u_g=A^{-1}(v_g-b)$ and the metric
+to $A^\top G A$. Hold the weights fixed. The maximiser sets
+correspond under $v=Au+b$, with identical predictions for
+corresponding points.
+\end{proposition}
+\begin{proof}
+Substitute $v-v_g=A(u-u_g)$ into the quadratic penalty and use
+$\ell_i'(u)=\ell_i(Au+b)$ for the transformed contributions.
+The objectives coincide and the map is bijective. Scores in
+the new coordinates are $A^\top$ times the original scores, so
+the same transformation holds for their second moments.
+\end{proof}
+
+This invariance covers recoding an intercept and the columns of
+a regression, including a fixed generated column. It requires that
+the residuals computed at the centre agree and that any block
+structure of the metric be carried through the transformation.
+Rescaling the coordinates used in the kernel can change the
+weights. Reapplying the same numerical ridge after recoding is
+also a different operation.
+
+\subsection{Directional shrinkage and its risk}
+
+\begin{proposition}[Information-weighted average]
+Let the unpenalised and penalised estimates be interior stationary
+points and let $L$ be twice continuously differentiable on a
+neighbourhood of their joining segment. Set
+\[
+ J=-\frac1m\int_0^1\nabla^2L\{\hat v_\ell+s(\hat v_\lambda-\hat v_\ell)\}\,
+                       \mathrm ds .
+\]
+Then $(mJ+\lambda G)\hat v_\lambda=mJ\hat v_\ell+\lambda G v_g$.
+If $J,G\succ0$, let $(\nu_j,u_j)$ be orthonormal eigenpairs of
+$G^{-1/2}JG^{-1/2}$ and set $\xi_j(v)=u_j^\top G^{1/2}v$.
+Then
+\[
+ \xi_j(\hat v_\lambda)=(1-\omega_j)\xi_j(\hat v_\ell)
+                 +\omega_j\xi_j(v_g),\qquad
+ \omega_j=\frac{\lambda}{\lambda+m\nu_j}.
+\]
+\end{proposition}
+\begin{proof}
+Subtract the stationary equations and integrate the Hessian to get
+$-mJ(\hat v_\lambda-\hat v_\ell)=\lambda G(\hat v_\lambda-v_g)$.
+Rearrange and left-multiply by $u_j^\top G^{-1/2}$.
+\end{proof}
+
+The $G$-norm displacement from $\hat v_\ell$ is bounded by
+$\max_j\omega_j\,\|\hat v_\ell-v_g\|_G$. The distance from $v_g$
+is bounded by $\max_j(1-\omega_j)\,\|\hat v_\ell-v_g\|_G$.
+These follow by summing the squares of the transformed coordinates.
+This is the usual precision-weighted algebra of a quadratic
+approximation with the exact segment curvature substituted.
+In a nonquadratic model $J$ can depend on the solution itself.
+
+\begin{proposition}[Fixed-centre optimum for parameter risk]
+Let $L$ be quadratic with negative Hessian $mJ$, $J,G\succ0$,
+and take fixed $G,J,m,v_g$. Maximise over $\mathbb R^P$, or
+assume the unrestricted maximiser is admissible almost surely
+for every $\lambda\ge0$. Suppose $\hat v_\ell$ is unbiased
+for $v_*$ with covariance $(mJ)^{-1}$. Put $a_j=m\nu_j$,
+$D_j=\xi_j(v_*-v_g)^2$ and $D=\sum_j D_j$.
+The squared $G$-norm risk of $\hat v_\lambda$ is a sum of terms
+\[
+ R_j(\lambda)=\frac{a_j+\lambda^2D_j}{(a_j+\lambda)^2}.
+\]
+Each is minimised at $1/D_j$, with $1/0=\infty$. Any common
+minimiser of the total risk lies in
+$[1/\max_jD_j,1/\min_jD_j]$. If $D>0$ it improves strictly on both
+endpoints $0$ and $\infty$ of the penalty path. If $D_j=D/P$
+for all $P$ coordinates, the optimum is $P/D$.
+\end{proposition}
+\begin{proof}
+In direction $j$ the transformed local error has variance
+$1/a_j$. The squared bias after shrinkage is $\omega_j^2D_j$
+and the variance is $(1-\omega_j)^2/a_j$. Differentiation gives
+$R_j'=2a_j(\lambda D_j-1)/(a_j+\lambda)^3$ and the minimum value
+$D_j/(1+a_jD_j)$. Outside the displayed interval all derivatives
+have the same sign. The total derivative is negative at zero and,
+for $D>0$, asymptotic to $2\lambda^{-2}\sum_j a_jD_j>0$ at infinity.
+Equal discrepancies give a common optimum. For $D=0$ all
+directions favour the global endpoint.
+\end{proof}
+
+For independent, correctly specified scores with information
+$I_i$ at fixed design, the weighted linearisation has covariance
+$A^{-1}B A^{-1}$, with $A=\sum_i\widetilde w_iI_i$ invertible and
+$B=\sum_i\widetilde w_i^2I_i$. Equal row information gives $A=B$
+by Kish scaling. Information varying with the state, serial
+correlation or generated residuals can invalidate that simplification.
+Parameter risk and predictive CRPS need not have the same minimum.
+
+\paragraph{A centre estimated from the same library.}
+For a fixed curvature $a>0$, write $U$ for a local estimate of
+$t$, $V$ for the global estimate and $w=\lambda/(a+\lambda)$.
+Let $A=\mathbb E(U-t)^2$, $B=\mathbb E(V-t)^2$ and
+$C=\mathbb E[(U-t)(V-t)]$ be finite. The risk of $(1-w)U+wV$
+is $A(1-w)^2+2Cw(1-w)+Bw^2$. If $A+B-2C>0$, differentiating
+gives the projection of $(A-C)/(A+B-2C)$ onto $[0,1]$. An interior
+solution has $\lambda_*=a(A-C)/(B-C)$. Otherwise the corresponding
+endpoint minimises risk. If $A+B-2C=0$, $U=V$ almost surely.
+
+For example let independent observations $Y_i$ have fixed means
+$\mu_i$ and unit variance, $p_i$ be deterministic nonnegative
+weights summing to one, $U=\sum_i p_i Y_i$, $V=N^{-1}\sum_iY_i$,
+$t=\sum_i p_i\mu_i$, $a=1/\sum_i p_i^2<N$. Then
+$A=1/a$, $B=1/N+D$, $C=1/N$ with $D=(\mathbb EV-t)^2$.
+Hence $\lambda_*=(1-a/N)/D$ for $D>0$. For $D=0$ the best
+weight is one. This example shows how sharing the data changes
+the fixed-centre optimum.
+
+\subsection{The zero and positive components}
+
+\begin{proposition}[Separation of the ZIB criterion]
+Suppose the zero model and positive model have distinct parameters,
+the frozen residual column is given, the feasible set is a product
+and $G=\operatorname{diag}(G_\alpha,G_\beta)$. The ZIB objective
+is the sum of separate penalised Bernoulli and beta objectives.
+If $G_\alpha\succ0$ and $\lambda>0$, the logistic block has a
+unique optimum on the unrestricted coefficient space.
+\end{proposition}
+\begin{proof}
+The contributions and the quadratic penalty separate by direct
+substitution. The logistic Hessian is
+$-\sum_i\widetilde w_i\pi_i(1-\pi_i)z_i z_i^\top-\lambda G_\alpha$,
+which is negative definite. The Bernoulli likelihood is bounded
+above by zero and the negative quadratic penalty ensures bounded
+upper level sets. This proves existence and uniqueness.
+\end{proof}
+
+For $N_+>0$ positive rows let $G_\beta^+$ be the average
+working information over those rows. Setting
+$G_\beta=(N_+/N)G_\beta^+$ expresses the same sum per library
+row. In particular the positive rows keep their original
+$\widetilde w_i$ from the entire library. A separate calculation
+of their Kish size can diagnose support without renormalising
+the likelihood. In the absence of a positive row the unpenalised
+positive block is unidentified. With a nonzero active penalty and
+a positive definite external metric it returns its centre.
+
+\section{Continuation as a numerical check}\label{edp:continuation}
+
+Assume $G\succ0$ and use coordinates $x=G^{1/2}(v-v_g)$.
+Minimise $F_\lambda(x)=f(x)+\lambda\|x\|^2/2$, where
+$f(x)=-L(v_g+G^{-1/2}x)$ before division by any weight sum.
+Suppose the feasible set is closed and contains a neighbourhood
+of zero, $f$ is continuous and bounded below, and $f$ is $C^2$
+near zero. For large $\lambda$, comparison with zero puts every
+global minimiser in a fixed interior ball of bounded Hessian.
+There $F_\lambda$ is strictly convex for sufficiently large
+$\lambda$, so the minimiser is unique. The stationary equation
+$x_\lambda=-\nabla f(x_\lambda)/\lambda$ and bounded gradient
+first give $x_\lambda=O(\lambda^{-1})$ and then
+$x_\lambda=-\lambda^{-1}\nabla f(0)+O(\lambda^{-2})$.
+At an interior stationary point with $f$ locally $C^2$ and
+$H_\lambda=\nabla^2 f(x_\lambda)+\lambda I\succ0$, implicit
+differentiation gives a locally unique branch of strict local
+minima with $x_\lambda'=-H_\lambda^{-1}x_\lambda$. Changes of
+active constraints or competing minima may interrupt the branch.
+
+\paragraph{A sufficient test for an exact Newton warm start.}
+Let $x_o$ be an approximate fit at the old penalty $\lambda_o$.
+For the new penalty $\lambda_n$ define
+\[
+ g_n=\nabla F_{\lambda_o}(x_o)+(\lambda_n-\lambda_o)x_o,\qquad
+ \mu=\lambda_{\min}(\nabla^2 F_{\lambda_n}(x_o)).
+\]
+Assume the closed ball of radius $r$ about $x_o$ lies in the smooth
+interior, and the Hessian of $f$ is Lipschitz there with constant
+$L_H$. If
+\[
+ m_0=\mu-L_H r>0,\qquad \|g_n\|<m_0r/2,\qquad L_H r<4m_0,
+\]
+the new loss has exactly one stationary point $x_n$ in the ball.
+Its distance from $x_o$ is at most $\|g_n\|/m_0$.
+Indeed the Hessian on the ball dominates $m_0 I$ and the outward
+radial derivative on the boundary is at least
+$m_0r-\|g_n\|>0$. The minimum lies in the interior and strong
+convexity ensures uniqueness. Strong monotonicity of the gradient
+gives the distance bound. For an exact Newton iteration, the
+integral of the Hessian difference on $[x_n,x_k]$ yields
+\[
+ \|x_{k+1}-x_n\|\le \frac{L_H}{2m_0}\|x_k-x_n\|^2 .
+\]
+The initial error is less than $r/2$, so the smaller ball around
+$x_n$ of that radius is inside the original ball and each step
+decreases any nonzero error by the last inequality. This certifies
+only the exact Newton iteration under the stated bounds. It does
+not certify truncated Fisher scoring, projections or support
+substitutions.
+

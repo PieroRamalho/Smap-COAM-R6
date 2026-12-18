@@ -1,0 +1,102 @@
+\section{Simulation with known information sets}\label{ed:sim}
+
+\subsection{Five ways to generate a proportion}
+
+The important comparison in this experiment holds the two delays
+fixed. An S-map can change how it estimates a function of those
+delays, but it cannot ask for a third observation. A model with a
+residual can use earlier history through the recursive filter.
+This makes the distinction in Theorem~\ref{ed:projection} operational.
+
+We simulate \panels{} panels for each of five laws, with eight
+replicates observed for 110 days per panel. The first four specify
+a zero probability $\sigma\{-2-0.35(u_{t-1}+1.9)\}$ and a conditional
+beta precision of 60. The positive mean satisfies
+\begin{equation}\label{ed:law}
+ g(\mu_t)=c_t+0.40(u_{t-1}-c_t)+0.10(u_{t-2}-c_t).
+\end{equation}
+In G the reference level $c_t$ is constant. In T the level moves
+smoothly with day, in S it switches smoothly with the previous state,
+and in TS the state transition also moves with day. In M the response
+is beta with no atom, $c_t=-1.9$ and the right-hand side of
+\eqref{ed:law} includes $0.55r_{t-1}$. Coefficients in M do not depend
+on the reconstructed state. Online Resource~1 specifies the
+transitions, initialisation and validation protocol.
+
+\begin{table}[htbp]\centering\small
+\caption{Test CRPS relative to the oracle. The oracle column gives
+the mean score in proportion units. Other columns give the percentage
+excess of the procedure mean over that mean. Models use ZIB for
+G through TS and beta for M. All use the true lag set.}\label{ed:simtab}
+\setlength{\tabcolsep}{4.7pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Law & Oracle & $G$ & $T$ & $L$ & $J$ & $G_r$ & $T_r$ & $L_r$ & $J_r$\\\midrule
+\tablefile laws.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{A local gain with constant coefficients}
+
+In M we expected $L$ to beat $G$ on average and lose that advantage
+against $G_r$. Both inequalities hold in Table~\ref{ed:simtab}, with
+different margins. In units of $10^{-4}$ CRPS the paired change
+$L-G$ is $\changeLocalAR$ with Monte Carlo standard error
+$\errorLocalAR$, while $L-G_r$ is $\changeAgainstMA$ with standard
+error $\errorAgainstMA$. A local AR therefore provided at most
+weak evidence of a systematic advantage over the global AR.
+Adding the residual to the global AR gave $\changeGlobalMA$ with
+standard error $\errorGlobalMA$. Panel variation remains substantial
+(Fig.~\ref{ed:panels}).
+
+There is a check that removes noise from the realised target.
+For each test history we integrate the squared distance from the
+fitted CDF to the generating conditional CDF. By the CRPS identity
+this is conditional excess risk. In the same $10^{-4}$ units its
+averages for $G,L,G_r,L_r$ are $\distGar$, $\distLar$,
+$\distGma$ and $\distLma$. This ordering agrees with the realised
+score comparison. The fitted residual is only a proxy for the
+generating residual. These distances include parameter estimation
+error and cannot be read as direct estimates of $\mathcal V_R$.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{omitted.pdf}
+\caption{The same simulated panels seen against two benchmarks. Each
+point compares a local fit with the global AR on the horizontal axis
+and with the recursive global model on the vertical axis. Orange marks a lower score than global AR and a higher
+score than global ARMA. Teal marks all other outcomes. Each panel
+has its own axis limits. Panel A uses $L$ and panel B uses $L_r$. Exact ties can
+coincide on an axis.}\label{ed:panels}
+\end{figure}
+
+
+\subsection{Why calendar weighting can obscure state dependence}
+
+In T, $L$ improved on $G$ even though the coefficients change only
+with time. A state can identify the stage of a common transition.
+In TS, $J$ improved on $T$, but $T$ lost to $G$. The expected
+two successive gains in TS therefore failed. These contrasts
+diagnose which forecast restriction costs accuracy in a given
+library. Several mechanisms can produce the same ordering.
+
+Law S makes the distinction concrete. The state-only fit beat
+the global fit, yet both searches that allowed calendar weighting
+had high mean losses relative to the oracle. We traced the excess
+in a post hoc analysis of all \panels{} panels. The time-only search
+selected a finite half-life in \sTimeCount{} panels and the joint
+search in \sJointCount{}. A single panel accounted for
+\sTimeShare\% of the net score increase from $G$ to $T$ and
+\sJointShare\% of that from $L$ to $J$.
+
+In that panel the validation scores were \sJval{} for $J$ and
+\sLval{} for $L$. Validation thus favoured a ten-day half-life
+and weak state weighting ($\theta=\sTheta$) over the state-only
+fit ($\theta=\sThetaL$). At the issue with the largest loss
+difference, day \sDay, their fitted positive means were
+\sJmean{} and \sLmean{}, respectively. The generating positive
+mean was \sTrue{} and the next observation was \sObs{}. Even
+after averaging over possible outcomes conditional on each history,
+this panel contributed \sJointRisk\% of the net excess risk of
+$J$ over $L$. The failure reflects the transfer of a validation
+choice to a distinct trajectory. Table~\ref{ed:simtab} retains
+the panel. Online Resource~1 reports its influence on the average.
+

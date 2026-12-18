@@ -1,0 +1,204 @@
+\section{From lag sets to paired forecasts}
+
+\paragraph{Measured trajectories.}
+The six treatment tables are aligned to the quality file by
+treatment, replicate and day. Retain an abundance only when the sample
+is marked present and the value is finite. Each lag and the target
+must be available, but unused intervening days need not be observed.
+A zero is eligible. Neither interpolated values nor all-replicate
+choice of dimension is used. The series list and its A, B and C labels
+were retained from the retrospective design. The fraction of zeros is
+recomputed among measured observations. Predictions use the original
+targets for scoring, including zeros. Within the transfer design,
+knowing that a target was measured determines inclusion and does not
+supply the value to the predictor.
+
+\paragraph{Splits.}
+The eight possible test replicates are indexed cyclically. At library
+size seven, validate on the next replicate with the six remaining
+replicates. At size three, validate on the next replicate using the
+second through fourth successors, then predict the excluded replicate
+using the first three successors. Library issues use every available
+day. Validation and test use even issue days in the day-one convention.
+We use horizons of one and three days, and an exploratory seven-day
+horizon only with size seven. Of \allFolds{} potential cells across
+both designs, \eligibleFolds{} had a usable split. The seven-replicate
+experiment supplied \validSeven{} cells and \totalLarge{} test origins
+counted across series and horizons. The short-library design was used
+for the beta control. The largest feasible dimensions were
+\maxFeasible{} and \maxShort{}, respectively.
+
+\paragraph{Lag selection.}
+For each fold consider $E=1,\ldots,20$ and
+$\tau=1,2,3,5,7$ days, counting the one-dimensional state once.
+Each candidate requires at least $E+4$ training rows, a nonempty
+validation set and at least 80\% of baseline origins in each part.
+Order the candidates by the CRPS of a censored Gaussian linear fit
+with least-squares coefficients and mean squared residual variance.
+Ties are broken by dimension then lag. Retain the best and the first
+runner-up satisfying joint coverage, if one exists. For each part
+use the common measured rows of the finalists. Test availability
+never promotes another lag set. The simple screening scores on
+candidate-specific origins may reflect different missingness patterns.
+For the separate simplex diagnostic use the $E+1$ nearest Euclidean
+states, ordered stably by distance, replicate and day. Successors
+receive weights $\exp\{-d_i/\max(d_{\min},10^{-12})\}$. Compute
+validation correlation only when both series vary.
+
+\begin{table}[htbp]\centering\small
+\caption{Diagnostics of the ZIB joint selections. Agreement counts
+exact matches to the simplex dimension and lag. Short counts test
+origins with replacement of the positive block. Fallback counts
+whole-fold substitutions of a continuous beta model for ZIB.
+Converged counts successful global beta optimisations at refit.}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Model&Days&Folds&Agreement&$E=20$&Short&Fallback&Converged\\\midrule
+\tablefile support.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Fitting.}
+The logit clips at $10^{-5}$ and $1-10^{-5}$. Standardise each
+logit coordinate on the reference library with a lower scale bound
+of $10^{-4}$. In the direct experiments the offset is zero. Distance
+uses the standardised coordinates without the residual. In a ZIB
+fit the Bernoulli block uses all rows and the beta block uses
+positive rows. If fewer than $E+4$ are positive use the clipped beta
+model. The global beta block uses bounded L-BFGS-B with bounds
+$[-25,25]$ for delay coefficients and intercept, $[-0.95,0.95]$
+for the recursive coefficient and $[-2,16]$ for log precision.
+The logistic coefficients are bounded by 20 in absolute value.
+Small numerical quadratic terms in the global negative log likelihood
+have multipliers $5\cdot10^{-7}$ for beta and $5\cdot10^{-6}$
+for logistic. The logistic model for zero has no MA input. The direct
+residual travels by $h$ steps, including measured intermediate
+updates outside the set of scored issues. Reset if the required
+previous forecast is unavailable or a positive-block outcome is zero.
+No predecessor outside the same trajectory supplies an innovation.
+The daily model at $h>1$ is consequently a direct model on interleaved
+histories, not an iterated daily ARMA.
+
+\paragraph{Numerical search.}
+Use $H=\infty$ or 10 days in the replicate experiments. The state
+grid runs from zero to two by 0.1, then uses $2.5,3,4,5,6,8,10$.
+Each retained lag set contributes the global fit and the best
+one-step proposal for each of time only, state only, joint, and
+the supplementary positive penalty. The latter uses $\lambda=25$
+and the global block Fisher matrix divided by total rows, computed
+on the frozen design. It does not influence the shortlist for any
+unpenalised menu. The best iterated unpenalised joint fit determines
+the lag set and half-life for bounded refinement between adjacent
+grid points, capped at ten evaluations with absolute tolerance 0.015.
+The final score minimum is taken over compatible evaluated candidates
+for each menu. A one-step minimum is not automatically a final choice.
+
+The local regression starts at the global coefficients. We solve
+the Fisher scoring system with $10^{-7}$ diagonal stabilisation and
+limit the largest absolute update to 1.25, with up to eight updates.
+The positive-block coefficient box is $[-25,25]$ including the
+coefficient on the frozen error, which has no recursive stability
+requirement. The positive-block Kish size must reach the number of
+design columns plus two. Otherwise keep that block at its global
+value, allowing the zero block to adapt. This safeguard is also
+active without a quadratic penalty. The warm-start criterion above
+is an analytical check, not a certificate of convergence for this
+truncated search.
+
+\section{Simulation protocol and controls}
+
+For the four laws with a zero mass, put
+$v_t=\sigma((t-45)/8)$ and $u=u_{t-1}$. The reference levels are
+\[
+\begin{array}{ll}
+{\rm G}: -1.9,&{\rm T}: -2.9+2v_t,\\
+{\rm S}: -2.9+2\sigma(3(u+2)),&
+{\rm TS}: d_t+2\sigma(3(u-d_t-0.9)),\quad d_t=-3.7+1.6v_t.
+\end{array}
+\]
+The fifth law M uses the constant level, no zero inflation, and
+the recursive coefficient 0.55. Each trajectory starts with equal
+lag values on the logit scale, at the initial level plus a Gaussian
+perturbation of standard deviation 0.4. Simulate 30 observations
+with time held at zero before the recorded 110 days. Set the
+initial residual to zero. The data generator and predictors use
+the same logit clipping convention. The true conditional beta mean
+and zero mass for every recorded target give the oracle score.
+The oracle knows the initial history. The fitted filter starts at
+the first usable measured state.
+
+We hold out replicate one, validate on two and use $h=1,E=2,\tau=1$.
+The generating family is known in the main comparison. The classical
+S-map control uses the untransformed states and the weighted
+maximum-likelihood residual variance. The nonzero grid is compared
+with $\theta=0$ for the original state-dependence check.
+Draws use NumPy generators with base seed 18122026, adding 1000 times
+the zero-based law index in order G, T, S, TS, M and the zero-based
+panel index. All procedures share each simulated target. Monte Carlo
+standard errors in the article use panel means as the independent
+units. In M, increasing Gauss--Legendre order from 256 to 512
+changed the conditional excess risk by at most
+$\diffQuad\cdot10^{-8}$ across panel and method combinations.
+
+\begin{table}[htbp]\centering\small
+\caption{Simulation controls. Entries are percentage excess over
+the oracle for seven reference replicates. $J$ and $J^+$ denote
+the generating response family without and with the option of
+a positive penalty. The M row uses beta for both beta and $J$.}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Law&Linear&S-map&Beta $J$&$J$&$J^+$&$J_r$&$J_r^+$\\\midrule
+\tablefile laws_control.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+The pre-existing expectations are retained. In G, E1 anticipated
+no gain for time, state or joint localisation. The small advantage
+of state alone prevents a literal confirmation. In T the expected
+state-only gain and lack of further improvement over time were
+observed (E2). In S the joint search did not improve on time
+weighting (E3). In TS, time did not improve on global (E4).
+E5 concerns whether shrinkage helps most in the tightest
+neighbourhoods and shortest libraries. Selected penalties do not
+identify the performance of every fixed setting, so we leave that
+claim unresolved. ZIB had smaller joint scores than clipped beta
+in the four processes with zeros (E6). A classical S-map allowing
+positive state weights improved on its linear version in G (E7).
+The generator clips more deeply into the lower tail than the earlier
+pilot design. For that reason these results concern the specified
+rerun, including its zero persistence.
+
+\section{Eleven comparison procedures}
+
+Persistence adds an empirical library change to the current logit
+and maps the sum back to proportions. Climatology uses target
+observations within two calendar days of the target date, expanding
+to the nearest available day when necessary. Beta AR, logit-normal
+AR and ZIB-AR use the common first screening pair. These independent
+global benchmarks use the original likelihood routines, unlike the
+global restrictions of the local estimator, which participate in
+second-stage selection. The linear S-map and the classical S-map
+use a Gaussian distribution censored at zero and one. In this
+application the classical comparator uses a residual variance
+correction for effective size and a relative weight cutoff of
+$10^{-12}$. Its grid includes zero and is refined in validation.
+
+The GP-EDM fits share a process across replicates, with and without
+experimental day. MAP hyperparameters use a training subsample
+of at most 400 rows, and prediction conditions on the full library.
+Boosting includes the day and uses 300 iterations, learning rate
+0.05, at most 15 leaves, a minimum of 20 observations per leaf
+and unit $L^2$ penalty. Three training blocks provide residuals
+for scale estimation. GP-EDM and boosting select between original
+and logit scales in validation. For logit-normal predictions
+we integrate on the normal scale by quadrature. For the cLV
+comparator, retain the target set and up to ten abundant components
+with at most 70\% zeros in the library. Combine the balance into
+a final component. Smooth by 0.001 and select the denominator of
+smallest log-change variance in the reference replicates. Only
+consecutive measured days enter fitting. Shrink the estimated
+residual covariance by 10\% towards its diagonal. Select ridge
+strength from 0.1, 1, 10 and 100. The predictive distribution uses
+400 trajectories per issue. Estimate its CRPS by the mean absolute
+error of the draws less half the mean absolute difference across
+distinct ordered pairs. This removes the finite-ensemble bias for
+independent draws before selection, not the uncertainty of selection.
+

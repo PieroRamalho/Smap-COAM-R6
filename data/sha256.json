@@ -1,0 +1,47 @@
+{
+  "fujita": {
+    "Table/sample_info.rds": "0a5875a7925840b41676a5cfa4d886aeeda38d958eefef73a9226cc46c4d43fe",
+    "Table/for.mathematica/ra_base_all.rep_SA.csv": "1c7786c12ef1436508597cd482890064d30636dd6f2966165888e840f79890bd",
+    "Table/for.mathematica/ra_base_all.rep_SB.csv": "3b931797ebe0df40bb9e86bbeac34a8787b9b8cb76a9a27c6d76c865bbe23a67",
+    "Table/for.mathematica/ra_base_all.rep_SC.csv": "3288f8d3056ad6494b8f4b8ee61f259cdc73c8a75efd392873a8c166e9bb73af",
+    "Table/for.mathematica/ra_base_all.rep_WA.csv": "84444472ab23dd6a9150f058d452008f5e8c58bda6274baa860d30ab88d3920e",
+    "Table/for.mathematica/ra_base_all.rep_WB.csv": "f155b01c3231c03d483a5d5715fff48825990cc60ece04324ef6df70d4f94336",
+    "Table/for.mathematica/ra_base_all.rep_WC.csv": "c9b51efce79bc32896e3580a5e57f3f1077ad7a47027f23423b590406321b777"
+  },
+  "ons": {
+    "ons-2000.csv": "3c3553d47c02062adb927b0bc7f9b1603ccb8d9b673065bb9519ab980132e15b",
+    "ons-2001.csv": "1e39e7c8a6d2b81f74cda2999e1ca62e9e5b94579e8d25097a4ab20a02076e36",
+    "ons-2002.csv": "499cd5732f79bc82126ecd5e17fbbccfb4dd17cf3acec3d42ac3c23c98533c27",
+    "ons-2003.csv": "d94dda132eb431c1e3399a60250302963101b221414f43d4f1b8c854fd8f5a53",
+    "ons-2004.csv": "f8a1330829726c80dcfdadfb0f123e8d697fd37a4c6cfab6144e46ad1bc3776b",
+    "ons-2005.csv": "85eac9bcfb8b2cc6019c6ba8fec9d24dd09e02a7ef054214df2ea84978ea17ab",
+    "ons-2006.csv": "534756e57de1a1da2b5b46dbeacc3df65b476d7d25962ca0a8d067febc3d647b",
+    "ons-2007.csv": "c11675957cc39d6be9c45b6a4ec848b4146b8544db9fdcf28f7ed27c5532cdd6",
+    "ons-2008.csv": "c56541c1e992f9cf5616505f11000965b5531d481456ae47fc1556d59f52615f",
+    "ons-2009.csv": "5e1ed16c73d95d601ca80ec51afa4e690135b80604038b09f0a043bd5b5c4b8b",
+    "ons-2010.csv": "f7a7b46b9047d0b397256cebb26cdab3f738fe2800cdc9dc85e68f4dca761137",
+    "ons-2011.csv": "030a982158f3cff548fbcfc10c473f8f62a53c1c15a74230a934cfdc0198c43e",
+    "ons-2012.csv": "f431486bdc6e60c26686730d98fb80d2f0e06a64abc6561a6a7443d7935c42a8",
+    "ons-2013.csv": "acc24c2a20dfee349d0d2e312e626bd4298ea66c7c3953c3f68bbb52b0a7689d",
+    "ons-2014.csv": "4bcee6df98309dfc25ef53d9c0ff919e6889b038a1770e650a8fba2106d56d0b",
+    "ons-2015.csv": "f9426c594aa3af6c2879cc0b3d3e861106d6bb3a3023b0ddbd917b370bd757c9",
+    "ons-2016.csv": "7242d863e1e16e9e58bba99c72f9de9c6bed8e92a72ae8133e3a39791d65df1d",
+    "ons-2017.csv": "c32ebc016b70b9115de77fb524d93d460032b4aa333fbd3db8a930839a370c83",
+    "ons-2018.csv": "5d7dfd6e725ee872db18defe6d01dcb0fddd060228c5e95f1930a48d29e52efc",
+    "ons-2019.csv": "ed93ef54c705132691642b8e33ba11e21c24980e7020d2c5bf74952451de104a",
+    "ons-2020.csv": "13d587339db84ce67075f7afa9e88f936ef85bdd29c89d435b15c3b6ef6ece67",
+    "ons-2021.csv": "92696e528e48c7f984d338270c4e0065c6b1b25532ec4a87539b2e0fa52f362d",
+    "ons-2022.csv": "d7e35f36bb937abcc3e0416dd09197940c4c1023e12c15bbe043aca99047df98",
+    "ons-2023.csv": "54aa64594b08a9edde3f7998e14a42ebdd94f98a698a603025d83780b2f4f601",
+    "ons-2024.csv": "b6a8b1a4b15a329d8d1b10edb3a66c8aaaafd205d3ab836bddbbbc352c2501f3",
+    "ons-2025.csv": "289726444477b5904730cc30116bf73574fa594d7481c7ec04138794eddc8b19",
+    "ons-2026.csv": "d3f3b51394cff2a74118d1acbd548c881cfe981b573221920f23142033d8d68e"
+  },
+  "ribeiro": "0bcade80f1a7cf960b7c839b92d67de71af44b82749cb7c6e40af417042054f9",
+  "processed": {
+    "ear.csv": "b5e2f287132a502c34574b2101e665ec348ea500be7d98e4cea5e1ef915356e8",
+    "inputs.sha256": "0f30df9a23fa9a81de224aef406506bd00681e29153bf69eb0951f351e3ac718",
+    "inputs.zip": "4c9c76e5b8177f91d52486579d2e271cabe73dcb868e34e6f6ed5c6fd50eb9e7",
+    "series_info.csv": "c73d98a01947bf32fc17890e71add39249291d7eb031083ceffdefa754bd9e93"
+  }
+}

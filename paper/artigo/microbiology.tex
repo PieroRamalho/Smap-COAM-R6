@@ -1,0 +1,174 @@
+\section{Transfer across microbial communities}\label{ed:micro}
+
+\subsection{What is known at the forecast origin}
+
+\citet{fujita2023alternative} followed communities from two inocula
+under three media. Each treatment has eight replicate trajectories
+on a common experimental calendar. The response is the relative
+abundance of an amplicon sequence variant (ASV). A zero can reflect
+a detection limit as well as absence. A rise in relative abundance
+can also reflect a decline in other components
+\citep{gloor2017compositional}. We forecast measured proportions
+without identifying growth rates or species interactions.
+
+We use the released tables and sample-quality flags
+\citep{fujita2023dados}. The \numberASV{} treatment--ASV targets
+were selected retrospectively in three sets. Some were examined in
+preliminary studies. We retain this target list to compare procedures
+on the same series. A sample must be marked present and the required
+values finite. A missing coordinate or target excludes the row.
+We hold out a complete replicate and use only measured values. The
+reference trajectories can contain measurements later in experimental
+time than the query. The experiment measures transfer to another
+replicate at a given stage.
+
+For each target series and horizon, a cyclic split holds out one
+replicate for test and the next for validation. We select lag sets and
+localisation with the remaining six replicates and the validation
+replicate. For test we refit using the seven reference replicates.
+Queries use every second day and the library uses every eligible
+day. We consider $\tau\in\{1,2,3,5,7\}$ days. The retention rule
+allowed at most \maxFeasible{} coordinates in the seven-replicate
+experiment. This limit comes from gaps and the loss of early
+origins. It is not an estimate of attractor dimension.
+
+\begin{table}[htbp]\centering\small
+\caption{Delay and kernel selection in the microbial application.
+Counts are by eligible fold, with the median of selected dimensions
+and the median of within-fold median Kish sizes. Edge means the largest
+dimension admissible in that fold. Several delays can have that
+dimension.}\label{ed:sel}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Model&Days&Folds&Med.\ $E$&Edge&$\tau>1$&$\theta>0$&$\theta=10$&Med.\ $m$\\\midrule
+\tablefile chosen.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+A boundary choice in Table~\ref{ed:sel} does not imply that larger
+dimensions would work on the same task. Admitting them by dropping
+more queries changes the distribution of histories. Estimated support
+is a second constraint. A library with many nearly repeated zero
+states need not obey the continuous-density approximation in
+Theorem~\ref{ed:kish}. We therefore report actual weight concentration
+and count substitutions for scarce positive observations in the
+supplement.
+
+\subsection{Does matching the state still help after fitting a residual?}
+
+Table~\ref{ed:microtab} uses the same \origOne, \origThree{} and
+\origSeven{} test origins within the respective horizons for every
+row. We use the ZIB family throughout this comparison. With time
+weighting already available, adding state matching gave median changes
+of \StateOne{} and \StateThree{} at one and three days. With a
+residual already in the predictor, the changes were \StateMAOne{}
+and \StateMAThree{}. At one day the latter comparison favoured
+state matching in \winsStateMAOne{} of \numberASV{} series.
+At three days it favoured state matching in
+\winsStateMAThree{} series.
+
+To assess sensitivity to the composition of the test set, we
+resampled whole test trajectories within each treatment. We
+kept all days, target series and forecasts for a trajectory
+together and recalculated the median of the paired percentage
+changes. The reported ranges span the 2.5th to 97.5th percentiles
+of \drawsUsed{} draws with fitted forecasts held fixed.
+The contrast $J_r$ against $T_r$ remained negative throughout
+these central ranges at all three horizons. The ranges for
+$J_r$ against $J$ included zero at each horizon. Overlapping
+training libraries and tuning uncertainty remain outside this
+calculation.
+
+\begin{table}[htbp]\centering\small
+\caption{Which step helps in measured replicate transfer?
+$\Delta$ is the median within-series percentage change in mean CRPS.
+Brackets give the conditional resampling range. W counts series
+with a strictly lower score for the first procedure.
+Seven days is exploratory.}\label{ed:microtab}
+\setlength{\tabcolsep}{2.5pt}\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{One day}&\multicolumn{3}{c}{Three days}&\multicolumn{3}{c}{Seven days}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Comparison&$\Delta$&Range&W&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
+\tablefile micro_contrasts.tex 
+\bottomrule\end{tabular*}
+\end{table}
+
+Reversing the question changes the conclusion. The change from
+$J$ to $J_r$ was \MemOne{} at one day and \MemThree{} at three
+days. At seven days the residual helped the global fit
+(\GlobalMemSeven{}) but hurt the joint search (\MemSeven{}).
+The extra regressor can have predictive value in a large library
+while making a local slope harder to estimate. The comparisons do
+not distinguish this variance cost from changes in the selected
+lag set or poor estimation of the first-stage residual.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{micro_effects.pdf}
+\caption{Distribution of paired changes across microbial targets.
+Points are medians and bars show the middle half of the series.
+Teal denotes a negative median, orange a nonnegative median.
+The vertical line marks zero. Negative values favour the first procedure. The last row
+compares $J_r$ with a classical S-map. These are descriptive spreads
+across series sharing communities.}\label{ed:microplot}
+\end{figure}
+
+\input{limits}
+
+\subsection{Comparison with other forecasters}
+
+The classical S-map uses the original abundances and a Gaussian
+forecast censored at both endpoints. We also fit its linear restriction,
+three global autoregressions, two simple empirical distributions,
+Gaussian-process EDM \citep{munch2017gp}, compositional
+Lotka--Volterra regression \citep{joseph2020compositional} and gradient
+boosting \citep{friedman2001greedy,pedregosa2011scikit}. The
+compositional model has access to other taxa. The other comparators
+use at most the target history and calendar. Each delay-based
+comparator receives the first screening choice. Local likelihoods
+can also use the second. The comparison consequently includes the
+effect of different tuning budgets.
+
+For Table~\ref{ed:bench}, validation chooses between the beta
+and ZIB versions of $J$ without a residual. We denote this
+family search by $J_{\rm sel}$. Its median change in mean CRPS was
+negative against all eleven comparators at each horizon. Against the
+classical S-map the changes were \freeSmapOne{} and
+\freeSmapThree{} at one and three days. This descriptive comparison
+includes differences in likelihood, predictor scale, calendar
+weighting and embedding. Table~\ref{ed:microtab} addresses the
+more specific question of state weighting within ZIB. Online Resource~1 reports
+the prespecified criteria, including signed-rank comparisons
+\citep{wilcoxon1945individual} and paired forecast tests
+\citep{diebold1995dm,harvey1997hln,newey1987simple}.
+
+Calibration tells a different part of the story. With a nominal
+central interval of 90\%, the median coverages of $J_r$ were
+\coverResidualOne{} and \coverResidualThree{} at one and three
+days. Those of the family search were \coverFreeOne{} and
+\coverFreeThree{}. A continuous beta fit can have a small CRPS
+for a tiny positive forecast when the observation is zero, but
+its lower central quantile still exceeds zero. Choosing a family
+by average CRPS can therefore sacrifice interval coverage.
+
+\begin{table}[htbp]\centering\small
+\caption{Family search $J_{\rm sel}$ against eleven forecasters
+on measured data. The columns have the definitions of
+Table~\ref{ed:microtab}. Each comparator is refitted on the shared
+origin design.}\label{ed:bench}
+\setlength{\tabcolsep}{2.5pt}\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{One day}&\multicolumn{3}{c}{Three days}&\multicolumn{3}{c}{Seven days}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Comparator&$\Delta$&Range&W&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
+\tablefile benchmarks.tex 
+\bottomrule\end{tabular*}
+\end{table}
+
+
+We rescored the fixed one-day $J$ and $J_r$ forecasts at the
+39 levels $j/40$. All \numberASV{} series retained the direction
+of the mean CRPS difference, with no ties. Here a finite grid
+preserved an aggregate comparison. Theorem~\ref{ed:crossing}
+addresses the more demanding task of recovering small changes
+as a fitted probability of zero moves past a grid point.
+

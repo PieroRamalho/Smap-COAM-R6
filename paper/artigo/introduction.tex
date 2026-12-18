@@ -1,0 +1,53 @@
+\section{Introduction}
+
+Two microbial communities can have similar abundances today and
+different prospects tomorrow. One may have just reached a level
+that the other has maintained for days. Even when their last few
+observations agree, an unexpected rise in one community can leave
+a forecast error that distinguishes the two histories. Which past
+observations should inform a prediction, and how much of the past
+should the predictor retain?
+
+Empirical dynamic modelling (EDM) addresses the first question
+through the S-map \citep{Sugihara1994}. At each forecast origin,
+it gives greater weight to observations close to the current state
+in delay coordinates. Unit-interval autoregressions address the
+second through lagged responses and moving-average (MA) terms.
+Their conditional laws also describe how uncertainty changes
+near the boundaries of a proportion. Combining the two approaches
+allows us to ask whether state weighting still improves a forecast
+after accounting for recent errors and the passage of time.
+
+\input{related}
+
+\paragraph{Contributions.}
+We develop and assess the combination in three steps.
+\begin{enumerate}
+\item \textbf{A residual input for a distributional S-map.}
+A global unit-interval recursion generates a history of forecast
+errors. Each local likelihood re-estimates the coefficient of this
+history alongside the autoregressive slopes. Lemma~\ref{ed:freeze}
+bounds the effect of holding the history fixed at trial coefficients.
+We also recompute the history locally in a monthly application.
+\item \textbf{A decomposition of predictive gains.}
+We vary calendar weighting, state weighting and residual memory
+separately. At fixed delays, Theorem~\ref{ed:projection} separates
+the cost of omitting residual information from the error of
+approximating a conditional distribution. Theorems~\ref{ed:sensitivity}
+and~\ref{ed:kish} describe how the weights and effective support
+change with localisation. Theorem~\ref{ed:crossing} explains our use
+of integral scores when the forecast has a moving mass at zero.
+\item \textbf{Matched forecasts across three designs.}
+A constant-coefficient process isolates the possibility that
+localisation compensates for an omitted MA term. We then compare
+forecasts on identical measured targets across microbial replicates
+and on successive dates in a storage series. The former favours
+state weighting even with a residual input. In monthly storage the
+lowest score comes from a seasonal beta ARMA.
+\end{enumerate}
+
+Sections~\ref{ed:background} and~\ref{ed:model} develop the model.
+Sections~\ref{ed:properties} and~\ref{ed:compute} give its properties
+and fitting algorithm. Sections~\ref{ed:sim}--\ref{ed:energy} follow
+the same contrasts from simulation to the two applications.
+

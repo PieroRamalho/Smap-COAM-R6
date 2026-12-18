@@ -1,0 +1,3 @@
+# Dobra com aviso no modelo com resíduo
+
+18/12/2026. A reestimação com limites antigos de borda para a versão com memória deu aviso no ajuste global de validação em WC_X_0063, dobra 3, que alimenta J, T e G. Repetir exclusivamente a busca dessa dobra com o orçamento maior no ajuste de treino para a validação, limite de 3000 iterações e memória L-BFGS de 50 vetores, mesma tolerância. Manter o orçamento original no reajuste para teste. Recalcular os contrastes após substituição em uma cópia dos dados, sem modificar o resultado da análise de sensibilidade original. Registrar se as escolhas e as medianas mudam.
