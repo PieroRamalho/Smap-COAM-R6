@@ -1,0 +1,42 @@
+At 39 levels we compared all six pairs of penalties within each of the 19 non-global neighbourhoods. The grid and integral validation gaps had strictly opposite signs in 742 of $320\cdot19\cdot6=36{,}480$ comparisons, with no ties. Among these reversals the median absolute CRPS gap was $0.051\%$ of the better validation score. For $\lambda=0$ versus 25, reversals ranged from zero to 19 of 320 across neighbourhoods.
+
+\paragraph{Selection among 77 candidates.}
+Let $g$ and $i$ denote the ANCHOR validation winners under $\Qscore$ and integral CRPS, respectively. They differed in 41 of 320 cases spanning 37 panels. Only the penalty changed in 11 cases, only the neighbourhood in 19, and both in 11. Moving from $g$ to $i$ activated a penalty five times and removed it ten times. For the 41 switches, the median excess validation CRPS of $g$ relative to $i$ was $0.057\%$. On held-out data, $i$ improved CRPS in 20 cases and worsened it in 21. The median test change relative to $g$ was $+0.032\%$ (quartiles $-0.976\%$ and $+0.923\%$).
+
+\paragraph{A margin available at validation.}
+We ranked all 320 cases by the relative gap between the two lowest validation $\Qscore$ values, using the lower value as denominator. From narrowest to widest margins, the four groups of 80 cases contained 27, 12, 2 and 0 switches. This exploratory grouping suggests where to check resolution. It supplies no universal cutoff.
+
+\paragraph{Which terms determine the preference?}
+For the 11 pairs differing only in penalty, let $\mathcal Z$ collect origin--level pairs for which exactly one fitted quantile is zero. Let $\ell_{tj}$ denote twice the quantile loss at level $j/40$ and origin $t$. Split the validation difference as
+\[
+ D_{39}=D_{\mathcal Z}+D_{\mathcal Z^c},\qquad
+ D_{\mathcal A}=\frac{1}{54\cdot39}
+ \sum_{(t,j)\in\mathcal A}\{\ell_{tj}(g)-\ell_{tj}(i)\}.
+\]
+The full difference is negative by selection. Of the $11\cdot54\cdot39=23{,}166$ terms, 319 belonged to $\mathcal Z$, spread across 266 of the 594 paired origins. Moving from $g$ to $i$, 156 quantiles became zero and 163 left zero. Neither fit invoked the low-support substitution at any of these 594 origins. In nine of the 11 comparisons $D_{\mathcal Z^c}>0$ (Fig.~\ref{fig:switches}). Thus a small subset of the reported quantiles determined the preference in these pairs. This is an accounting identity for finite changes on validation data. It does not establish a smooth path between the two fitted solutions.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth]{figs/switches.pdf}
+\caption{Penalty changes at fixed neighbourhoods in the 11 discordant pairs. A circle shows the full validation difference $D_{39}$ and a diamond shows $D_{\mathcal Z^c}$, using the same denominator. Negative values favour the candidate chosen by $\Qscore$. Labels identify the law, zero-based panel, test library size $N$ in replicates, and penalties selected by $\Qscore$ and integral CRPS}\label{fig:switches}
+\end{figure}
+
+\paragraph{What changes on a finer grid?}
+We first compared $\lambda=0$ with 25 at $\theta=4$, $H=10$ days in all 320 cases. We also tracked the 41 pairs selected for disagreement at 39 levels. Neither comparison allows a third candidate to win.
+
+We therefore refitted all 77 candidates on the same validation origins with the historical routine and repeated selection at each resolution (Table~\ref{tab:resolution}). All 640 original choices under $\Qscore$ and integral CRPS were recovered. The additional searches used validation data alone.
+
+\begin{table}[htbp]\centering\small
+\caption{Grid versus integral CRPS on validation data. The first two rows count strict reversals for fixed pairs. The remaining rows use a fresh search over 77 candidates per case. Excess is the median percentage by which the grid winner's validation CRPS exceeds the minimum, relative to that minimum, among disagreements at that resolution.}\label{tab:resolution}
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}\toprule
+Levels & 39 & 40 & 79 & 80 & 159 & 319\\\midrule
+Common pair (320 cases) & 1 & 1 & 1 & 1 & 1 & 0\\
+Selected pairs (41 cases) & 41 & 21 & 17 & 11 & 7 & 4\\\midrule
+Different winners (320 cases) & 41 & 35 & 23 & 22 & 11 & 5\\
+\quad Outside the original 41 & 0 & 13 & 4 & 8 & 3 & 0\\
+Median excess (\%) & 0.0572 & 0.0734 & 0.0342 & 0.0239 & 0.0178 & 0.0038\\\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+At 40 levels, 13 of the 35 disagreements were new. At 319 levels, four original pairs still disagreed. In a fifth case (T, panel 1, seven test references), a third candidate won. In all five the integral winner ranked second under $S_{319}$ and the relative validation excess was below $0.018\%$.

@@ -1,0 +1,109 @@
+\section{Simulation protocols and sensitivity to local support}\label{app:empirical}
+The original simulation grid used $\Qscore$. We compare it with integral CRPS in the ZIB analysis. The measured transfer experiments use $\Qscore$ and the chronological energy comparison uses integral CRPS.
+\subsection{Data generation}
+We simulate panels of $R=8$ replicates of $T=110$ days, the shape of the microbial experiment, from a zero-inflated beta autoregression of order two on the logit scale. Writing $u_t=\logit\tilde y_t$ for the clipped logit of the observation and $\mathcal F_{t-1}$ for the past,
+\begin{equation}
+\begin{gathered}
+P(y_t=0\mid\mathcal F_{t-1})=\pi_t,\quad \logit\pi_t=\alpha_0+\alpha_1(u_{t-1}-u_{\mathrm{ref}}),\\
+y_t\mid y_t>0,\mathcal F_{t-1}\sim\mathrm{Beta}(\mu_t\phi,(1-\mu_t)\phi),
+\end{gathered}
+\label{eq:dgp}
+\end{equation}
+\begin{equation}
+\logit\mu_t=c(t,u_{t-1})+\beta_1\{u_{t-1}-c(t,u_{t-1})\}+\beta_2\{u_{t-2}-c(t,u_{t-1})\},
+\label{eq:dgpmean}
+\end{equation}
+with $\beta_1=0.40$, $\beta_2=0.10$, $\phi=60$, $\alpha_0=-2.0$, $\alpha_1=-0.35$ and $u_{\mathrm{ref}}=-1.9$. The four processes differ only in the level $c$ towards which the positive component reverts.
+\begin{description}
+\item[G (constant coefficients).] $c=-1.9$. The global ZIB-AR specification has constant coefficients. Its conditional forecast still depends on the lagged observation.
+\item[T (change in time only).] $c(t)=-2.9+2.0\,\varsigma(t)$, where $\varsigma(t)=\{1+e^{-(t-45)/8}\}^{-1}$ is a smooth shift shared by all replicates. The level coefficient varies with time alone, alongside the common autoregressive dependence on the lag.
+\item[S (state dependence only).] $c(u_{t-1})=-2.9+2.0\,\{1+e^{-3(u_{t-1}+2.0)}\}^{-1}$, two levels selected by the previous value. The transition law is time-homogeneous with state-dependent coefficients, in the spirit of the smooth-transition autoregressions of \citet{haggan1981modelling} and \citet{terasvirta1994specification}.
+\item[TS (both).] $c=b(t)+2\{1+\exp[-3(u_{t-1}-b(t)-0.9)]\}^{-1}$ with $b(t)=-3.7+1.6\varsigma(t)$. Both levels and the transition threshold move.
+\end{description}
+
+We generated 40 panels per process after 30 initial iterations at day zero. The one-day design and ZIB menu are specified in the article. The classical S-map uses the original scale and $\theta\in\{0,0.5,1,2,4,8\}$ with a censored Gaussian forecast. The oracle uses the true conditional quantiles. Table~\ref{tab:sim} pools the losses before taking ratios.
+
+\begin{table}[htbp]\centering
+\caption{Percentage excess of pooled mean $\Qscore$ over the oracle. Bold marks the smallest excess per row. The two S-map columns use least squares. The last five columns use the zero-inflated beta (ZIB) family.}\label{tab:sim}
+\small\setlength{\tabcolsep}{3pt}
+\input{tabs/tab_sim}
+\end{table}
+
+\subsection{What a local advantage establishes}
+With seven references in G, the classical S-map selected $\theta>0$ in 40 of 40 panels. Its median score reduction against $\theta=0$ was 6.6\%, larger than the 5.3\% in S, which actually had a state-dependent level. With the ZIB family fixed, LOCAL improved on GLOBAL in just three panels in G, lost in 14 and tied in 23. Thus a local advantage on the observation scale can arise under fixed coefficients on the link scale.
+
+In T, LOCAL reduced the median score relative to GLOBAL by 2.1\%, although the level depended on time alone. TIME reduced it by 6.5\%. In S, adding state localization to TIME reduced the median by 2.4\%. In TS the corresponding median was zero and LOCAL attained the smallest pooled loss. Even when both effects exist, the data may not support tuning their combination. 
+
+\subsection{Simulation checks}
+The original simulation routine accepted a configuration mean if at most 5\% of its losses were missing. We therefore regenerated the test trajectories and repeated the three selected ZIB fits $A,B,C$ for each of 160 panels and two library sizes. All 54 test origins had finite scores under all three configurations in each comparison. The largest absolute difference between a recomputed mean and its archived value was below $6.8\times10^{-10}$ on the unit scale. Configuration selection was checked against the archived validation grids. For the additional reselection analysis, all 77 distinct ZIB configurations were refitted at every validation origin in all 320 panel--library settings. Each had 54 finite validation scores. The largest difference from the archived mean $\Qscore$ was below $6.7\times10^{-8}$. All 640 original ANCHOR and TIMESTATE choices agreed. Ties use the lexicographic order of the archived configuration strings. Only the required settings were replayed on test trajectories. We did not regenerate all ordinary beta candidates. Complete scores do not certify convergence to global optima.
+
+\paragraph{Additional selection experiment.}
+We kept the original fitting rule, simulation seeds and validation trajectories. For each candidate we captured both fitted components using the historical solver and its descending path $(100,25,5,0)$ within each non-global neighbourhood. We computed integral CRPS and the losses for 39, 40, 79, 80, 159 and 319 equally spaced levels. The 39-, 79- and 159-level grids nest within the 319-level grid. We checked the nested 39-level quantiles against the historical routine and evaluated 40 and 80 levels separately. We minimized each validation mean over the same 77 keys. These additional searches involved no test outcomes.
+
+The independent verifier in Online Resource~2 checks the 24,640 candidate means against the validation archive at 39 levels and for integral CRPS, reconstructs the six rankings and verifies the original pair comparisons. We used Python 3.14.2, NumPy 2.4.4, SciPy 1.17.1 and pandas 3.0.6 for this extension. The optimizer emitted numerical warnings at trial steps. All final scores were finite. No positive rescaled level required probability clipping. The largest absolute differences from the archived validation means were below $6.55\times10^{-8}$ for $\Qscore$ and $4.84\times10^{-8}$ for integral CRPS. The 640 original winners and all 36,480 within-neighbourhood reversal indicators agreed.
+
+\paragraph{Historical expectations.}
+The authors chose parameters in pilot simulations with different seeds. Expectations E1--E7 were recorded in the simulation script before the main runs.
+\begin{description}
+\item[E1] In G, TIME, LOCAL and TIMESTATE are not better than GLOBAL, and cost little.
+\item[E2] In T, LOCAL is better than GLOBAL although the level coefficient has no state dependence, and TIMESTATE is not better than TIME.
+\item[E3] In S, TIMESTATE is better than TIME, and TIME is not better than GLOBAL.
+\item[E4] In TS, TIME is better than GLOBAL and TIMESTATE is better than TIME.
+\item[E5] The anchor matters most for the most localized fits and for libraries of three replicates.
+\item[E6] The zero-inflated family is better than the beta family in every process.
+\item[E7] In G, the classical S-map with $\theta>0$ is better than its linear version, although the dynamics are linear on the link scale.
+\end{description}
+
+The comparisons with seven references were consistent with E1--E3 and E6--E7. E4 failed in TS. The evidence for E5 concerns strongly localized fixed configurations. The procedure-level gain was small. In particular, with three references in TS, the pooled excess losses differ from the panelwise median contrast because a few large losses affect the pooled mean. The complete ZIB comparisons above cover the selected test configurations and the full validation grid. For configurations available only as historical means, including the unreplayed ordinary beta candidates, those means cannot establish that the same origins were valid for every candidate. Warm starts can also affect the comparison if convergence is incomplete. The zero medians in the article refer specifically to ZIB. For ordinary beta under $\Qscore$ in T, the median changes of ANCHOR against TIMESTATE were $-0.909\%$ and $-0.093\%$ with three and seven references, respectively.
+
+\subsection{Removing the penalty at a fixed neighbourhood}
+For each panel and family, let $A$ denote the test score for validation-selected ANCHOR. Let $B$ keep its selected $(\theta,H)$ and set $\lambda=0$. Let $C$ be the score for independently tuned TIMESTATE. For $C>0$,
+\[
+ 100(A-C)/C = 100(A-B)/C + 100(B-C)/C.
+\]
+The first term compares the implemented procedures in the same neighbourhood. At zero penalty the software can return to the global beta component if positive observations carry too little effective weight. The first term therefore combines a change in penalization with any change in that rule. The second term changes the neighbourhood at zero penalty. The decomposition is descriptive and depends on the order of these operations. Each neighbourhood follows the same descending penalty schedule.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{figs/penalty.pdf}
+\caption{Mean panelwise changes in $\Qscore$ for the ZIB simulations. Negative values favour the first procedure. Bars separate the fixed-neighbourhood and neighbourhood-change terms. The first includes low-support substitutions. Diamonds show their sum. Intervals are pointwise bootstrap percentiles from 10,000 resamples of 40 panels within each setting}\label{fig:decomp}
+\end{figure}
+
+In S with three references, validation selected a positive penalty in 15 of 40 panels. The score fell in 12 of these 15 relative to $B$. Averaged over all 40 panels, the two terms were $-4.30$ and $+4.14$ percentage points, leaving $-0.16\%$ (exploratory 95\% interval $[-1.03,0.53]\%$). In T with seven references, the score rose in six of nine activations. The median net contrast was zero in every ZIB setting. All eight bootstrap intervals for mean changes included zero (Fig.~\ref{fig:decomp}). This does not establish equivalence.
+
+\paragraph{When the fitting rule changes.}
+The 123 comparisons with a positive penalty in $A$ contained 6,642 test origins, counting the two library sizes separately. At 819 origins across 59 comparisons, the positive component in $B$ had effective size below five and the routine used the global beta fit. The same rule applied to 139 origins in $C$. In the most influential panel (S, index 1, three references), the 33 origins below the threshold in $B$ contributed $-115.75$ points to the first term and the other 21 contributed $+0.31$. All contributions use the same denominator, the sum of scores in $C$. Omitting this panel changed the mean first term from $-4.30$ to $-1.45$ points. The mean net contrast changed from $-0.16\%$ to $-0.26\%$.
+
+To assess sensitivity to the substitution rule, we retained the zero probability and validation choices of $A$. Wherever the rule applied in $B$, we gave $A$ the same global beta component as $B$. Denote this forecast by $A'$. In S the mean contrast against $C$ changed sign at both library sizes, from $-0.16\%$ to $+1.27\%$ with three references and from $-0.05\%$ to $+0.20\%$ with seven (Table~\ref{tab:guard}).
+
+With three references, panels 1 and 28 had the two largest absolute changes under this substitution. Omitting panel 1 gave mean contrasts of $-0.260\%$ for $A$ and $+0.160\%$ for $A'$. Omitting both gave $-0.408\%$ and $-0.443\%$, respectively. These post hoc omissions show how strongly two panels influenced the reversal. The main comparison retains all 40 panels. The calculation for $A'$ holds selection fixed. Section~\ref{sec:common} repeats selection under the modified rule.
+
+Even the fixed contrast at $\theta=8,H=5$ in TS with three references, where pooled excess loss above the oracle fell from 38.0\% to 10.5\% at $\lambda=25$, involved 1,423 substitutions in 2,160 unpenalized forecasts.
+
+\begin{table}[htbp]\centering\small
+\caption{Sensitivity to substituting the global positive component. Counts refer to the origins with positive penalty in $A$ and the low-support rule in $B$ or $C$. The next two columns split $100(A-B)/C$ by support in $B$. Each is a contribution to the overall mean, with all 40 panels retained. The final columns give mean percentage changes against $C$.}\label{tab:guard}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}\toprule
+Law & Refs. & Origins & Low $B$ & Low $C$ & Low & Other & $A$ vs $C$ & $A'$ vs $C$\\\midrule
+\input{tabs/support}
+\end{tabular}
+\end{table}
+
+\subsection{Applying the same support rule during selection and testing}\label{sec:common}
+The reversal in Table~\ref{tab:guard} prompted an exploratory check. We used the global positive component whenever the local effective size of positive responses was below five, at \emph{every} penalty. We repeated validation for all 77 ZIB configurations and evaluated the selected procedures on the same test trajectories. The unpenalized choices and their test scores agreed with the original analysis to numerical precision.
+
+Relative to the original fitting rule, the common rule changed the selected ANCHOR configuration in 62 of 320 comparisons under each score, with 54 changes in common. Under $\Qscore$, ANCHOR won 70 times against TIMESTATE, tied 187 times and lost 63 times. Under integral CRPS the corresponding counts were 68, 189 and 63. The median contrast remained zero in all eight settings under both scores. In S with three references, the mean $\Qscore$ contrast was $+2.24\%$ after reselection, compared with $+1.27\%$ for the fixed choices in Table~\ref{tab:guard}. Panel 38 had the largest absolute change, from zero to $+61.475\%$. Omitting it in a post hoc check reversed the ordering of the means, with $+0.726\%$ after reselection and $+1.301\%$ for fixed choices. Table~\ref{tab:common} retains all panels.
+
+Switching the validation score under the common rule again changed 41 ANCHOR choices. Only 29 of those comparisons also changed under the original rule. The aggregate count therefore conceals sensitivity to the fitting convention.
+\paragraph{Replication details.}\label{app:rule}
+We removed the condition $\lambda=0$ from the rule that substitutes the global beta component when the effective number of positive responses is too small. We retained the original seeds, fitting order, validation folds, candidate grid and tie policy. All $320\times77$ validation configurations had 54 finite losses for each score. We also evaluated the original choices under the common rule. For $\Qscore$, their contrasts reproduced the fixed-choice substitution in Table~\ref{tab:guard} to within $10^{-4}$ percentage points. The two columns headed \emph{Changed} in Table~\ref{tab:common} compare fitting rules at a fixed selection score.
+
+\begin{table}[htbp]\centering\small
+\caption{Common support rule. Each row uses 40 simulated panels. For each score we count changes to the ANCHOR choice relative to the original rule, and report wins, ties and losses against independently tuned TIMESTATE and the mean percentage change in test loss. Negative means favour ANCHOR. Both procedures use the indicated score for selection and testing.}\label{tab:common}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}\toprule
+& &\multicolumn{3}{c}{$\Qscore$}&\multicolumn{3}{c}{Integral CRPS}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Law & Refs. & Changed & W/T/L & Mean & Changed & W/T/L & Mean\\\midrule
+\input{tabs/common}
+\end{tabular}
+\end{table}

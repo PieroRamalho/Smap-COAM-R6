@@ -1,0 +1,36 @@
+\section{From a fitted crossing to model selection}\label{sec:sim}
+\subsection{Simulation design}
+We generated 40 panels for each of four ZIB autoregressions. A panel has eight replicates of 110 days. With $u_t=\logit\tilde y_t$, the conditional probability of zero and the positive mean obey
+\[
+ \logit\pi_t=-2-0.35(u_{t-1}+1.9),\qquad
+ \logit\mu_t=0.5c+0.4u_{t-1}+0.1u_{t-2}.
+\]
+Precision is 60. The level $c$ is constant (G), shifts smoothly with time (T), depends on the preceding state (S), or varies with both (TS). Online Resource~1 (Section~S11) gives the transition functions and comparisons with the true conditional forecast.
+
+For one-day prediction with two lags, each replicate supplied 54 even-day origins from day 2 to 108. Validation predicted replicate 1 from replicates 2--4 or 2--7. Testing predicted replicate 0 from replicates 1--3 or 1--7, respectively. Thus 320 cases share 160 test trajectories. The ANCHOR menu crossed $\theta\in\{0,1,2,4,8\}$, $H\in\{\infty,20,10,5\}$ days and $\lambda\in\{0,5,25,100\}$. The global corner has one fit, leaving $19\cdot4+1=77$ choices. We broke ties by configuration key. All scores were finite at all 54 validation origins for every ZIB candidate. The comparisons reuse panels, forecasts and outcomes and are descriptive.
+
+\subsection{A crossing on an estimated penalty path}\label{sec:oracle}
+We first checked \eqref{eq:grad} for one query per panel, predicting day 55 from day 54 of replicate 0 (zero-based days) with seven references, $\theta=4$, $H=10$ days and $\lambda=25$. Both ZIB components varied. Analytic conditional CRPS derivatives and central differences from refits at $25\pm0.01$ agreed in sign in all 160 panels. The largest discrepancy was below $4.7\times10^{-10}$ percentage points per unit penalty. Substituting the realized outcome for the true conditional law reversed the sign in 65 panels.
+
+To exhibit a crossing we searched the continuous path in S, panel 19 (seed 20263130), at this query and neighbourhood. At $\lambda_0\approx7.351584$, outside the validation menu, the fitted mass was $13/40$, the true mass $0.17494$, the first shape $a=4.21145$ and $p'(\lambda_0)\approx-0.001162$. The smallest eigenvalue of the penalized loss Hessian in the original coordinates was $0.475$.
+
+With $s=\lambda-\lambda_0=0.01$, refitting both blocks changed expected $\Qscore$ by $-1.974\times10^{-5}$ and expected CRPS by $+2.390\times10^{-8}$. We integrated under the conditional law with the initial quantile at $13/40$ set exactly to zero. This level alone contributed $-1.982\times10^{-5}$. For each expected change $\Delta$, successive tenfold reductions to $0.001$ and $0.0001$ gave slopes $\log_{10}|\Delta(s)/\Delta(s/10)|$ of $0.242$ and $0.241$ for the grid, close to $1/a=0.237$, and $1.000$ for CRPS to three decimals. This selected example checks the mechanism in Theorem~\ref{thm:crossing}. Its frequency requires a different design.
+
+\subsection{How often does the score change the choice?}\label{sec:rescore}
+\input{secoes/validation}
+
+\subsection{Incremental value of penalization}\label{sec:common}
+Let $A$ denote the test score of ANCHOR, $B$ its score after removing the penalty at the selected neighbourhood, and $C$ the score of separately tuned TIMESTATE. We decompose $100(A-C)/C$ into a fixed-neighbourhood term $100(A-B)/C$ and a neighbourhood term $100(B-C)/C$. The first includes any change in the low-support rule. In S with three references, the mean terms under $\Qscore$ were $-4.30$ and $+4.14$ percentage points, leaving $-0.16\%$. In the 123 cases with a positive selected penalty, $B$ used the global beta component at 819 of 6,642 test origins.
+
+Changing only the test score to integral CRPS (Table~\ref{tab:retune}) reversed the sign of $A-C$ in three cases. Using integral CRPS for both selection and testing, ANCHOR and TIMESTATE chose identical configurations in 202 cases, including 22--30 of the 40 panels in each setting. These ties force the median change to zero. Of the other 118 cases, 52 favoured ANCHOR and 66 favoured TIMESTATE.
+
+\begin{table}[htbp]\centering\small
+\caption{ZIB simulations. Mean percentage changes of ANCHOR relative to TIMESTATE across 40 panels. Grid uses $\Qscore$ for validation and testing. Rescore uses integral CRPS for testing and Reselect uses it for both steps. The exploratory 95\% interval for Reselect uses 10,000 panel resamples within each law, paired across library sizes. W/T/L counts ANCHOR wins, ties and losses after reselection.}\label{tab:retune}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}\toprule
+Law & Refs. & Grid & Rescore & Reselect & Interval & W/T/L\\\midrule
+\input{tabs/retune}
+\end{tabular}
+\end{table}
+
+Applying the same low-support substitution at every penalty and repeating selection changed 62 of 320 ANCHOR choices under each score. Under this common rule, switching scores again changed 41 choices, only 29 of them in the original set of 41. In all eight settings the median incremental change was zero under both rules and both scores. A zero median does not establish equivalence. Online Resource~1 (Section~S11) reports the support and influence analyses.

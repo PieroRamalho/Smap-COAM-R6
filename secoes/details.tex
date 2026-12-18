@@ -1,0 +1,203 @@
+\section{Model identities and numerical checks}\label{app:technical}
+
+\subsection{Gaussian fits and changes of coordinates}
+
+For a Gaussian response of fixed variance $\sigma^2$, the negative local log-likelihood equals $\sum_i\tilde w_i(y_i-\bz_i^\top\bc)^2/(2\sigma^2)$ up to a constant. Here $\bz_i$ contains the intercept and standardized delay coordinates. At $\lambda=0$ and infinite time half-life this gives the classical S-map on the same design and retained rows. With both localization factors disabled, the global fit maximizes the penalized criterion for every $\lambda\ge0$.
+
+\paragraph{Logit-normal comparator.}
+For the clipped responses and offsets in the article let $a_i=\logit\tilde y_i-o_i$ and model $a_i$ conditionally as $N(\bz_i^\top\bc,\sigma^2)$. Let $\bZ$ have rows $\bz_i^\top$, $\tilde\bW=\mathrm{diag}(\tilde w_i)$, $\bm a=(a_i)_i$ and $\mathbf M=\bZ^\top\bZ/N$. A penalty $\lambda\|\bc-\hat\bc_g\|_{\mathbf M}^2/(2\sigma^2)$ gives, for an invertible system,
+\begin{equation}
+ \hat\bc=(\bZ^\top\tilde\bW\bZ+\lambda\mathbf M)^{-1}
+ (\bZ^\top\tilde\bW\bm a+\lambda\mathbf M\hat\bc_g).
+ \label{eq:ln}
+\end{equation}
+This is \eqref{eq:media} for fixed variance and $\neff\bar\bJ=\bZ^\top\tilde\bW\bZ/\sigma^2$. The global normal equations give
+\[
+ \|\bc-\hat\bc_g\|_{\mathbf M}^2
+  =N^{-1}\bigl(\|\bm a-\bZ\bc\|^2-\|\bm a-\bZ\hat\bc_g\|^2\bigr).
+\]
+After division by $\neff+\lambda$, the penalized sum of squares thus mixes the normalized local and global squared errors with global weight $\lambda/(\neff+\lambda)$, up to a constant \citep{hrustemovic2008}. The beta score metric generally lacks this global-loss representation.
+
+\begin{proposition}[Affine reparametrization]\label{prop:inv}
+Let $T(\bu)=\bA\bu+\mathbf b$ with $\bA$ nonsingular. Keep the kernel weights fixed, use $\ell_i'=\ell_i\circ T$, the inverse image of the feasible domain under $T$, the centre $\hat\bu_g=T^{-1}(\hat\bv_g)$ and the metric $\bar\bI_g'=\bA^\top\bar\bI_g\bA$, including any stabilization. Then the two sets of maximizers correspond under $T$ and yield the same set of predictive distributions.
+\end{proposition}
+\begin{proof}
+The score transforms as $\nabla\ell_i'(\bu)=\bA^\top\nabla\ell_i(T(\bu))$, so the raw score product transforms by congruence. Transporting the working metric, including the stabilizer, gives $\|\bu-\hat\bu_g\|_{\bar\bI_g'}^2=\|T(\bu)-\hat\bv_g\|_{\bar\bI_g}^2$. Thus the transformed criterion equals $Q_\lambda(T(\bu))$ on the transported domain.
+\end{proof}
+
+For example, replacing $\bz_i$ by $\mathbf B\bz_i$ with $\mathbf B$ nonsingular corresponds to $\bc=\mathbf B^\top\bc'$ with log-precision unchanged. Individual forecasts agree for corresponding solutions or when the maximizing distribution is unique. Recomputing an isotropic ridge or diagonal stabilizer in the new coordinates can change the fit, as can changing the state distances used in the kernel.
+
+\subsection{Beta scores and the two-part fit}
+
+Let $y\in(0,1)$ denote a response after the model-specific clipping used for fitting. Write $\eta=\logit\mu=o+\bz^\top\bc$, $\phi=e^\rho$, $a=\mu\phi$, $b=(1-\mu)\phi$, $y^\star=\log\{y/(1-y)\}$ and $\mu^\star=\psi(a)-\psi(b)$, where $\psi$ is the digamma function. The beta log-density and its scalar scores are
+\begin{equation}
+\begin{aligned}
+\ell&=\log\Gamma(\phi)-\log\Gamma(a)-\log\Gamma(b)+(a-1)\log y+(b-1)\log(1-y),\\
+\partial_\eta\ell&=\phi\,(y^\star-\mu^\star)\,\mu(1-\mu),\\
+\partial_\rho\ell&=\phi\bigl\{\mu(y^\star-\mu^\star)+\log(1-y)-\psi(b)+\psi(\phi)\bigr\}.
+\end{aligned}
+\label{eq:scores}
+\end{equation}
+
+For the zero-inflated beta (ZIB) family let $\delta_i$ indicate a recorded zero and $\logit\pi_i=\bz_i^\top\bm\alpha$. The log-likelihood contribution is
+\[
+ \delta_i\log\pi_i+(1-\delta_i)\log(1-\pi_i)+(1-\delta_i)\ell_i^{\mathrm B}(\bc,\rho),
+\]
+where the beta term is evaluated only on positive responses.
+
+\begin{proposition}[Separation of the ZIB fit]\label{prop:zib}
+With a block-diagonal metric $\mathrm{diag}(\bar\bI_\alpha,p_+\bar\bI_\beta^+)$ the logistic and beta objectives can be maximized separately. Here $p_+$ is the library fraction of positive targets and $\bar\bI_\beta^+$ is the metric per positive target. If $\bar\bI_\alpha\succ0$ and $\lambda>0$, the smooth penalized logistic criterion has a unique maximizer.
+\end{proposition}
+\begin{proof}
+Both the likelihood and the penalty separate in $\bm\alpha$ and $(\bc,\rho)$. The logistic Hessian is
+\[
+ -\sum_i\tilde w_i\pi_i(1-\pi_i)\bz_i\bz_i^\top-\lambda\bar\bI_\alpha\prec0 .
+\]
+The unpenalized log-likelihood is nonpositive, so the penalty bounds the upper level sets. Each zero contributes zero to the beta score product. Multiplication by $p_+$ expresses the average over positives on the scale of one mixture observation.
+\end{proof}
+
+Complete separation can preclude a finite unpenalized logistic estimate. The directional calculation in Section~\ref{sec:theory} requires the stated interior solutions and curvature conditions.
+
+\subsection{Optimal penalty for a fixed centre}\label{sec:fixed-centre}
+
+\begin{proposition}[Quadratic risk]\label{prop:lambda}
+Let $\tilde L(\bv)=\tilde L(\hat\bv_\ell)-\tfrac{\neff}{2}\|\bv-\hat\bv_\ell\|^2_{\bar\bJ}$ with $\bar\bJ\succ0$. Assume all unconstrained solutions under comparison are feasible almost surely, including any log-precision coordinate. Fix the weights, metric, curvature, eigenbasis and centre, or condition jointly on them. Suppose $\hat\bv_\ell$ has mean $\bv_*$ and covariance $(\neff\bar\bJ)^{-1}$ under these conditions. Using the coordinates of Proposition~\ref{prop:media}, put $D_j=[\xi_j(\bv_*-\hat\bv_g)]^2$, $D=\sum_j D_j$ and $a_j=\neff m_j$. Then
+\begin{equation}
+ R(\lambda)=\mathbb E\|\hat\bv_\lambda-\bv_*\|^2_{\bar\bI_g}=\sum_{j=1}^P R_j(\lambda),
+ \qquad R_j(\lambda)=\frac{a_j+\lambda^2D_j}{(a_j+\lambda)^2}.
+ \label{eq:risco}
+\end{equation}
+Each $R_j$ is minimized at $1/D_j$, with $1/0=\infty$. All minimizers of $R$ lie in $[1/\max_j D_j,1/\min_j D_j]$, including the limiting fit at infinity. When $D>0$ the minimum is strictly below both endpoint risks. If all $D_j=D/P$, the optimal penalty is $P/D$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:omegaj}, the directional error has variance $(1-\omega_j)^2/a_j$ and squared bias $\omega_j^2 D_j$. This proves \eqref{eq:risco}. Differentiation gives
+\[
+ R_j'(\lambda)=\frac{2a_j(\lambda D_j-1)}{(a_j+\lambda)^3},\qquad
+ R_j(1/D_j)=\frac{D_j}{1+a_jD_j}.
+\]
+The derivatives have a common sign outside the stated interval. For $D>0$, $R'(0)<0$ and $R'(\lambda)\sim2\lambda^{-2}\sum_j a_jD_j>0$ at infinity. Equal directional discrepancies give the same optimum in every direction.
+\end{proof}
+
+The covariance assumption requires care. For fixed weights and design, independent correctly specified rows with centred scores and information $I_i$ have linearized covariance $A^{-1}BA^{-1}$, where $A=\sum_i\tilde w_i I_i$ is nonsingular and $B=\sum_i\tilde w_i^2 I_i$. For common $I_i$, Kish scaling gives $A=B$. Heterogeneous information, temporal dependence and random design require separate arguments. Proposition~\ref{prop:shared-anchor} illustrates the effect of estimating the centre. The parameter-risk optimum need not minimize predictive risk.
+
+\subsection{Continuation and a residual bound}\label{sec:anchor-path-certificate}
+
+For the fixed library and query of Section~\ref{sec:theory}, set $J=\bar\bI_g$, $x=J^{1/2}(\bv-\hat\bv_g)$ and $f(x)=-\tilde L(\hat\bv_g+J^{-1/2}x)$. Minimize $F_\lambda(x)=f(x)+\lambda\|x\|^2/2$. Use Euclidean and induced operator norms. All derivatives below refer to the objective before any division by the sum of weights.
+
+\begin{proposition}[Large penalties and continuation]\label{prop:anchor-path}
+Suppose the feasible set is closed and contains a neighbourhood of zero. Assume $f$ is continuous and bounded below on this set and twice continuously differentiable near zero. For sufficiently large $\lambda$ the global minimizer is unique, interior and satisfies
+\[
+ x_\lambda=-\lambda^{-1}\nabla f(0)+O(\lambda^{-2}).
+\]
+At any interior stationary point where $f$ is $C^2$ locally and $H_\lambda=\nabla^2 f(x_\lambda)+\lambda I\succ0$, a locally unique differentiable branch of strict local minima exists with $x_\lambda'=-H_\lambda^{-1}x_\lambda$.
+\end{proposition}
+\begin{proof}
+For $\lambda>0$ coercivity ensures existence. Since $\lambda\|x_\lambda\|^2/2\le f(0)-\inf f$, all minimizers eventually enter a closed interior ball around zero with bounded Hessian. Once $\lambda$ exceeds that bound, $F_\lambda$ is strictly convex on the ball. Stationarity gives $x_\lambda=-\nabla f(x_\lambda)/\lambda$. Boundedness and then Lipschitz continuity of the gradient yield $x_\lambda=O(\lambda^{-1})$ and the expansion. The branch statement follows from the implicit function theorem applied to $\nabla f(x)+\lambda x=0$.
+\end{proof}
+
+A change of active constraints, singular curvature or competing minima can interrupt a minimizing branch before it reaches zero penalty.
+
+\begin{proposition}[A sufficient warm-start test]\label{prop:anchor-step}
+Let \(x_o\) be an approximate solution at \(\lambda_o\). At the new
+penalty \(\lambda_n\ge0\) define
+\[
+ g=\nabla F_{\lambda_o}(x_o)+(\lambda_n-\lambda_o)x_o,\qquad
+ \mu=\lambda_{\min}(\nabla^2 F_{\lambda_n}(x_o)).
+\]
+Suppose the closed ball \(B(x_o,r)\) lies in the smooth interior of the
+feasible set, and that \(\nabla^2 f\) is Lipschitz there with constant \(L\).
+Write \(m=\mu-Lr\). If
+\[
+ m>0,\qquad \|g\|<mr/2,\qquad Lr<4m ,
+\]
+the ball contains a unique stationary point \(x_n\), which minimizes the
+new loss in the ball. Its distance from \(x_o\) is at most
+\(\|g\|/m\). Exact Newton iterations at the new penalty starting at
+\(x_o\) remain in the ball and satisfy
+\[
+ \|x_{k+1}-x_n\|\le\frac{L}{2m}\|x_k-x_n\|^2 .
+\]
+\end{proposition}
+\begin{proof}
+Throughout the ball the Hessian is bounded below by \(mI\). On its
+boundary the outward radial derivative multiplied by \(r\) is at least
+\(mr^2-r\|g\|>0\), by integrating the Hessian on the radius. A minimum
+over the compact ball therefore lies inside it, where its gradient
+vanishes. Strong convexity implies uniqueness. Strong monotonicity of
+the gradient between \(x_o\) and \(x_n\) yields
+\(e_0=\|x_o-x_n\|\le\|g\|/m<r/2\).
+The ball about \(x_n\) of radius \(e_0\) lies inside \(B(x_o,r)\).
+Subtracting the integrated Hessian along \([x_n,x_k]\) from the Hessian
+at \(x_k\) in the Newton update gives
+\(e_{k+1}\le Le_k^2/(2m)\). Since \(Le_0/(2m)<1\), induction keeps
+every iterate in the smaller ball and gives convergence.
+\end{proof}
+
+For the Bernoulli zero component with the ordinary logistic link and
+whitened design \(a_i=J^{-1/2}z_i\), one admissible global constant is
+\[
+ L=\frac{1}{6\sqrt{3}}\sum_i\tilde w_i\|a_i\|^3 .
+\]
+Indeed the scalar third derivative of the Bernoulli negative log-likelihood
+is \(p(1-p)(1-2p)\), with maximum absolute value \(1/(6\sqrt3)\).
+Multiplication by the three design factors and the triangle inequality
+give the bound. The quadratic penalty contributes no third derivative.
+For a beta block a finite local bound exists on compact interior balls
+of the smooth objective, but its value must be bounded separately before
+the step test can certify a particular fit. Endpoint clipping of a
+logistic predictor, projection of log-precision, Hessian modifications
+and fallback fits require separate handling in code. This test gives a
+sufficient condition for the exact Newton map. Coverage of the historical forecast grid has not been measured.
+
+\subsection{Implementation and validation checks}\label{app:impl}
+
+\paragraph{Coincident states.}
+The historical \texttt{pesos\_locais} routine divides by the mean query distance $\bar d_*$ when $\theta>0$. If all states equal the query it encounters $0/0$. Version 0.1.2 uses a unit state factor and retains time discounting. In a unit test with all distances zero, $\theta=3$, $H=2$ and absolute time differences $(0,2,4,80)$, the last weight falls below the cutoff. The retained weights have ratio $4:2:1$, giving $\neff=7/3$. Both implementations encode infinite half-life as zero.
+
+\paragraph{Local ZIB conventions.}
+For libraries with zeros and positive targets let $f_0=\sum_i\tilde w_i\delta_i/\neff$. At $\lambda=0$ the code sets $\pi=0$ if $f_0<10^{-10}$ and $\pi=1$ if $f_0>1-10^{-10}$. Otherwise it fits the logistic block to all retained rows. Finite coefficients under the smooth logistic model cannot attain the boundary values.
+
+The beta likelihood keeps the original $\tilde w_i$ for the positive rows. Their separate Kish size, defined as zero for an empty set, determines whether the global beta component replaces the unpenalized local fit. The sensitivity analysis in the article applies the same support check at every penalty. With no retained positives the beta log-likelihood is zero. For $\lambda>0$ a positive definite metric then selects the feasible global fit uniquely. At $\lambda=0$ this block is unidentified. Version 0.1.2 returns the global beta fit in both cases. The historical code could attempt an empty beta optimization at positive penalties.
+
+\paragraph{Newton steps.}
+Since $\eta_i=o_i+\bz_i^\top\bc$, the beta derivatives in \eqref{eq:scores} give
+\[
+ \nabla_{\bc}\tilde L=\sum_i\tilde w_i\,\partial_\eta\ell_i\,\bz_i,\quad
+ \nabla^2_{\bc\bc}\tilde L=\sum_i\tilde w_i\,\partial^2_{\eta\eta}\ell_i\,\bz_i\bz_i^\top,\quad
+ \nabla^2_{\bc\rho}\tilde L=\sum_i\tilde w_i\,\partial^2_{\eta\rho}\ell_i\,\bz_i .
+\]
+Forward differences in $\eta$ and $\rho$ with step $10^{-6}$ give the second derivatives at the cost of two extra score evaluations. Each dense Newton iteration for $n$ rows and $P$ parameters costs $O(nP^2+P^3)$. The Hessian of $-Q_\lambda$ adds $\lambda\bar\bI_g$. If Cholesky factorization fails, the routine tries diagonal shifts increasing by factors of ten \citep[Sect.~3.4]{nocedal2006numerical}, then falls back to the score outer product (BHHH) matrix \citep{berndt1974estimation}.
+
+Backtracking uses the sufficient-decrease condition of \citet{armijo1966minimization} with constant $10^{-4}$. The solver projects $\rho$ onto $[\log0.5,\log10^6]$ and divides the beta loss and penalty by the same sum of weights. A singular system or non-descent direction triggers L-BFGS-B with the same bounds. An iteration limit or failed line search can stop a fit. The ZIB logistic solver clips the predictor to $[-30,30]$ in probability calculations while using the ordinary logistic score. Proposition~\ref{prop:zib} applies to the smooth criterion. The clipped calculation requires a separate concavity check.
+
+At each $(\theta,H)$ the historical penalty sequence is $100,25,5,0$ and the chronological sequence is $300,30,0$. The global fit initializes the first step and each subsequent step starts at the preceding estimate. The numerical procedure can modify Hessians and project steps. It did not use the exact Newton test in Proposition~\ref{prop:anchor-step}.
+
+\paragraph{Numerical checks of the fit.}
+The Hessian from forward differences of analytic scores agreed with a full finite-difference Hessian of the objective to relative error $5\times10^{-7}$ in our checks. For Fig.~\ref{fig:combinacao}, eight-node Gauss--Legendre integration in \eqref{eq:Jbar} gave a maximum component discrepancy of $5\times10^{-6}$ in \eqref{eq:media} for both the beta and logistic blocks. After a random nonsingular linear change of design coordinates in the positive beta fit, the archived maximum discrepancy in the query linear predictor and fitted log-precision along the penalty path was $4\times10^{-11}$. Repeating the calculation in the audit environment gave $1\times10^{-8}$ after rounding. These residuals measure numerical agreement for the transformed criterion of Proposition~\ref{prop:inv}.
+
+\paragraph{Numerical quantiles.}
+The crossing results in the article use exact quantiles. Both implementations return zero for levels $v\le\pi$ and clip $(v-\pi)/(1-\pi)$ to $[10^{-12},1-10^{-12}]$ for $v>\pi$ before beta inversion. This floor can cause a jump in the reported quantile. For a $\mathrm{Beta}(30,1)$ component the first attainable positive value is about 0.398. In the selected historical ZIB simulation comparisons the smallest positive rescaled level exceeded $3.4\times10^{-8}$, so the lower floor did not bind.
+
+\paragraph{Integral scoring.}
+For a beta forecast with shapes $a,b$, mean $m=a/(a+b)$ and outcome $y\in[0,1]$, write $I_y$ for the regularized incomplete beta function and $B$ for the beta function. The continuous ranked probability score (CRPS) is $D-V$ \citep{jordan2019}, with
+\[
+ D=m-y+2[y I_y(a,b)-m I_y(a+1,b)],\qquad
+ V=\frac{2 B(2a,2b)}{(a+b) B(a,b)^2}.
+\]
+Mixing an atom of probability $\pi$ at zero with this beta law gives
+\[
+ \pi y+(1-\pi)D-\pi(1-\pi)m-(1-\pi)^2V .
+\]
+This follows by expanding $\mathbb E|X-y|-\tfrac12\mathbb E|X-X'|$ for independent mixture draws. Before rescoring the simulations we checked that the retained fitted blocks reproduced the historical quantiles.
+
+For all 555 ANCHOR energy forecasts at test dates on the first and fifteenth of each month, numerical integration of the squared distribution-function error agreed with the closed form within $3.4\times10^{-11}$ percentage points. The largest absolute final gradient component among selected daily fits was below $5.4\times10^{-5}$ for the objective divided by $\neff$. Fitted precisions ranged from 31 to 21,858, within the imposed bounds. Rejected trial steps could overflow in the beta score calculation. All selected scores and final gradients were finite. These checks do not establish global optimality.
+
+\paragraph{Derivatives of expected and realized scores.}
+In the simulated comparison with the known conditional law, we used analytic Hessians for both regression blocks and solved the joint stationarity equations with a block-diagonal metric. On the original weighted scale, the largest absolute gradient component at $\lambda=25$ was below $10^{-10}$ and the smallest eigenvalue of the minimized objective's Hessian exceeded 1 in all 160 checks. We integrated with 512 Gauss--Legendre nodes after $z=u^4$ to resolve the lower tail. Using 256 nodes changed reported slopes by less than $3\times10^{-12}$ percentage points per unit penalty. For realized outcomes we integrated the indicator term separately at the observed jump.
+
+For the chronological energy check, the analytic beta Hessian in the original coordinates gives
+\[
+ \hat\bv'_\lambda
+ =-[-\nabla^2\tilde L(\hat\bv_\lambda)+\lambda J]^{-1}J(\hat\bv_\lambda-\hat\bv_g).
+\]
+Dividing the objective by $\neff$ scales the likelihood and penalty derivatives equally. We used central differences with displacement $10^{-3}\hat\bv'_\lambda$ for the distribution function inside the integral and separate root solves at the perturbed penalties for the score comparison.

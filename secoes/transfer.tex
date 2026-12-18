@@ -1,0 +1,41 @@
+\section{Forecast comparisons on observed series}\label{sec:micro}
+\subsection{One-day transfer across microbial replicates}\label{sec:measured}
+We analysed relative abundances in eight replicate communities per treatment over 110 days \citep{fujita2023alternative,fujita2023dados}. We retained 45 series of amplicon sequence variants (ASVs) chosen retrospectively across six treatments using all replicates. Separate forecasts need not sum to one, and a recorded zero need not imply absence \citep{gloor2017compositional}.
+
+Each fold held out one replicate for testing and the next cyclically for validation. Six completed references supplied the training data. The final fit added the validation replicate. References can extend beyond the issue day, so this evaluates transfer from completed experiments. In the historical analysis, 1,722 of 18,806 one-day forecasts used a later observation to interpolate a lag, including 1,457 that used the target itself. We therefore required measured lags and targets throughout training, validation and testing.
+
+We chose $E\in\{1,2,3,4,6\}$ by simplex projection on training data alone \citep{sugihara1990nonlinear}. After examining earlier embedding results we adopted deterministic ordering by replicate and day for ties in distance. We validated on even origin days and tested on every eligible day. Of 360 folds, 343 were eligible, with 1--54 validation origins each (median 40). SELECT minimized mean $\Qscore$ over beta and ZIB fits on the simulation grid. The classical S-map tuned $\theta$ by the same score with a censored Gaussian forecast.
+
+\begin{table}[htbp]\centering\small
+\caption{Measured one-day transfer with deterministic neighbour ordering. For each of 45 series the change is $100(\bar S_A/\bar S_B-1)$ in mean $\Qscore$ on paired test origins. Negative values favour $A$. TIMESTATE and ANCHOR use ZIB. The last three rows use identical origins.}\label{tab:transfer}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}\toprule
+$A$ & $B$ & Paired origins & Wins for $A$ & Median (\%)\\\midrule
+SELECT & Classical S-map & 24,507 & 33 & $-5.13$\\
+TIMESTATE & Classical S-map & 24,483 & 36 & $-5.80$\\
+SELECT & TIMESTATE & 24,483 & 16 & $+1.05$\\
+ANCHOR & TIMESTATE & 24,483 & 22 & $0.00$\\\bottomrule
+\end{tabular}
+\end{table}
+
+One training fold had only three positive targets where six were required for ZIB. SELECT could use beta, accounting for the 24 extra origins in Table~\ref{tab:transfer}. The unpenalized ZIB procedure already improved on the classical S-map in 36 series. Offering a penalty within ZIB gave 22 wins, four ties and 19 losses, with quartiles $-0.69\%$ and $+0.70\%$. The pooled change was $-0.312\%$. Series share samples and training libraries overlap, so these comparisons are descriptive.
+
+A fresh partial sort reproduced 327 of 360 archived dimensions. The cause of the other 33 differences remains uncertain. The median incremental changes were $-0.14\%$ with the fresh sort and $-0.10\%$ with archived dimensions. Online Resource~1 (Section~S12) reports the alternative calendars, treatment-specific summaries and comparisons on common origins.
+
+\subsection{Chronological forecasts of stored energy}\label{sec:ear}
+As a comparison without an atom at zero, we forecast daily hydroelectric storage in Brazil's Southeast/Centre-West subsystem as a fraction of capacity \citep{ONS}. We used one data vintage from January 2000 to 12 October 2026 and assumed immediate availability. For each issue year from 2019 to 2026, the beta fits used only responses from earlier years. We chose the seasonal offset and delay dimension on the preceding year's validation dates, then tuned each procedure by mean integral CRPS on those dates. All methods were scored daily on the same issues within each horizon (Online Resource~1, Section~S13).
+
+\begin{table}[htbp]\centering
+\caption{Mean integral CRPS (percentage points) pooled over daily issues. Lower is better. All procedures use the same beta family, seasonal offset and delay dimension for a given year and horizon.}\label{tab:daily}
+\small\setlength{\tabcolsep}{5pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rrrrrrr}\toprule
+Days & Issues & GLOBAL & LOCAL & TIME & TIMESTATE & ANCHOR\\\midrule
+7 & 2,835 & 0.4841 & 0.3522 & \textbf{0.3258} & 0.3325 & 0.3325\\
+30 & 2,812 & 1.8121 & 1.6106 & \textbf{1.6048} & 1.6824 & 1.6972\\
+60 & 2,782 & 3.4744 & 3.5048 & \textbf{3.1195} & 3.3755 & 3.3393\\\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+
+Time discounting alone gave the lowest pooled mean CRPS at all three horizons (Table~\ref{tab:daily}). At 30 days its lead over state weighting alone was just 0.0058 percentage points and reversed in six of eight leave-one-year-out comparisons. Relative to TIMESTATE, offering penalization changed the score by $0.0\%$, $+0.9\%$ and $-1.1\%$ at 7, 30 and 60 days. The last two signs were sensitive to omitting one year.

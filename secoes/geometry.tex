@@ -1,0 +1,78 @@
+\section{How the global fit changes a local forecast}\label{sec:theory}
+
+Fix a query and a library of $N$ origin--target pairs. For the weights of the distributional S-map in the article, $\sum_i\tilde w_i=\sum_i\tilde w_i^2=\neff$. Write $\ell_i(\bv)$ for a log-likelihood contribution, $\hat\bv_g$ for the global fit, $\bar\bI_g\succ0$ for the working metric per library observation and $\|\bu\|_{\mathbf A}^2=\bu^\top\mathbf A\bu$. The local criterion is
+\[
+ \tilde L(\bv)=\sum_i\tilde w_i\ell_i(\bv),\qquad
+ Q_\lambda(\bv)=\tilde L(\bv)-\tfrac{\lambda}{2}\|\bv-\hat\bv_g\|_{\bar\bI_g}^2 .
+\]
+Let $\hat\bv_\lambda$ maximize $Q_\lambda$ and write $\hat\bv_\ell=\hat\bv_0$ when it exists. With interior beta responses and log-precision restricted to a compact interval, the beta and Bernoulli log-likelihoods are bounded above. For $\lambda>0$ the penalty then ensures existence on the closed feasible set. An unpenalized maximizer need not be finite.
+
+\subsection{Directional shrinkage}
+
+\begin{proposition}[Information-weighted average]\label{prop:media}
+Suppose $\tilde L$ is twice continuously differentiable along the segment between the interior maximizers $\hat\bv_\ell$ and $\hat\bv_\lambda$. Define
+\begin{equation}
+ \bar\bJ=-\frac{1}{\neff}\int_0^1\nabla^2\tilde L\bigl(\hat\bv_\ell+s(\hat\bv_\lambda-\hat\bv_\ell)\bigr)\,ds .
+ \label{eq:Jbar}
+\end{equation}
+Then
+\begin{equation}
+ (\neff\bar\bJ+\lambda\bar\bI_g)\hat\bv_\lambda
+   =\neff\bar\bJ\,\hat\bv_\ell+\lambda\bar\bI_g\,\hat\bv_g .
+ \label{eq:media}
+\end{equation}
+If $\bar\bJ\succ0$, let $(m_j,\bu_j)_{j=1}^P$ be the eigenpairs of $\bar\bI_g^{-1/2}\bar\bJ\,\bar\bI_g^{-1/2}$ in an orthonormal eigenbasis. For $\xi_j(\bv)=\bu_j^\top\bar\bI_g^{1/2}\bv$,
+\begin{equation}
+ \xi_j(\hat\bv_\lambda)=(1-\omega_j)\xi_j(\hat\bv_\ell)+\omega_j\xi_j(\hat\bv_g),
+ \qquad \omega_j=\frac{\lambda}{\lambda+\neff m_j}.
+ \label{eq:omegaj}
+\end{equation}
+Writing $m_{\min}$ and $m_{\max}$ for the extreme eigenvalues gives
+\begin{equation}
+ \begin{aligned}
+ \|\hat\bv_\lambda-\hat\bv_\ell\|_{\bar\bI_g}
+ &\le \frac{\lambda}{\lambda+\neff m_{\min}}\|\hat\bv_\ell-\hat\bv_g\|_{\bar\bI_g},\\
+ \|\hat\bv_\lambda-\hat\bv_g\|_{\bar\bI_g}
+ &\le \frac{\neff m_{\max}}{\lambda+\neff m_{\max}}\|\hat\bv_\ell-\hat\bv_g\|_{\bar\bI_g}.
+ \end{aligned}
+ \label{eq:contracao}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Integrating the Hessian along the segment and using stationarity gives
+\[
+ -\neff\bar\bJ(\hat\bv_\lambda-\hat\bv_\ell)
+ =\nabla\tilde L(\hat\bv_\lambda)-\nabla\tilde L(\hat\bv_\ell)
+ =\lambda\bar\bI_g(\hat\bv_\lambda-\hat\bv_g).
+\]
+Rearrange to obtain \eqref{eq:media} and left-multiply by $\bu_j^\top\bar\bI_g^{-1/2}$ to obtain \eqref{eq:omegaj}. Since $\|\bv\|_{\bar\bI_g}^2=\sum_j\xi_j(\bv)^2$, the largest factors $\omega_j$ and $1-\omega_j$ give \eqref{eq:contracao}.
+\end{proof}
+
+Outside the quadratic case $\bar\bJ$ generally depends on $\hat\bv_\lambda$, so the identity is implicit. If $\bar\bJ=\bar\bI_g$, the weight on the global fit is $\lambda/(\lambda+\neff)$ in every direction. In Fig.~\ref{fig:combinacao}, localization reduces 742 pairs to $\neff\approx25$, giving a nominal weight of 0.17 at $\lambda=5$. For the positive beta component, the relative eigenvalues range from 0.06 to 16.47 and the actual directional weights from 0.01 to 0.76. The weakest directions can mix slopes and intercepts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figs/fig_combinacao.pdf}
+\caption{One-day forecast for taxon \texttt{SB\_X\_0018} (44\% zeros), replicate 1, from day 60 to 61 using the other seven replicates. (a) The first two delay coordinates show library states and the query (star). Colour and size encode state weights computed in all four coordinates at $\theta=4$. (b) Rescaled weights by target day after adding a five-day half-life. (c) Predictive distribution functions for the global and both local zero-inflated beta fits and the classical S-map with a Gaussian forecast censored at zero. The jump at zero gives its forecast probability}
+\label{fig:combinacao}
+\end{figure}
+
+\subsection{A centre estimated from the same library}
+
+For a fixed quadratic direction with curvature $a=\neff m_j$, the global weight is $w=\lambda/(a+\lambda)$. A fixed centre at squared distance $D>0$ from the truth gives an optimal penalty $1/D$ when the local estimate is unbiased with variance $1/a$ (Section~\ref{sec:fixed-centre}). Sharing the library changes the calculation through the covariance of the estimates, as in forecast combination \citep{bates1969}.
+
+\begin{proposition}[A shared-library anchor]\label{prop:shared-anchor}
+Let $U$ and $G$ denote the local and global estimates of a deterministic target $t$. Assume the error moments $A=\mathbb E(U-t)^2$, $B=\mathbb E(G-t)^2$ and $C=\mathbb E[(U-t)(G-t)]$ are finite, with $A+B-2C>0$. For the linear rule $(1-w)U+wG$, the squared-error optimal weight is the projection of $(A-C)/(A+B-2C)$ onto $[0,1]$. An interior optimum corresponds to $\lambda_*=a(A-C)/(B-C)$ for fixed $a>0$.
+
+In particular, take $Y_i=\mu_i+e_i$ with fixed means and independent mean-zero errors of unit variance. For deterministic $p_i\ge0$, $\sum_i p_i=1$, let
+\[
+ K=(\textstyle\sum_i p_i^2)^{-1}<N,\quad U=\sum_i p_iY_i,\quad
+ G=N^{-1}\sum_iY_i,\quad t=\sum_i p_i\mu_i,\quad D=(\mathbb E G-t)^2.
+\]
+With an intercept-only Gaussian working likelihood of unit variance, weights $Kp_i$ and unit metric, $\lambda_*=(1-K/N)/D$ for $D>0$. For $D=0$ the global estimate minimizes risk.
+\end{proposition}
+\begin{proof}
+The risk $A(1-w)^2+2Cw(1-w)+Bw^2$ has curvature $2\mathbb E(U-G)^2>0$. Differentiation and $\lambda=aw/(1-w)$ give the first claim. The intercept fit has $a=K$, $A=1/K$, $B=D+1/N$ and $C=\sum_i p_i/N=1/N$. Substitution gives the stated penalty or the endpoint $w=1$ when $D=0$.
+\end{proof}
+
+When $K=N$ the weights are uniform and $U=G$. For $K<N$, $(U-G)^2-(1/K-1/N)$ is unbiased for $D$ but can be negative, so inversion can be unstable. Random delay vectors, serial dependence or estimated curvature require separate moment calculations. Section~\ref{app:kish-size} examines how concentration affects the influence of a fixed penalty.

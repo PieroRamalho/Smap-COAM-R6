@@ -1,0 +1,63 @@
+\section{Anchored S-maps for bounded responses}\label{sec:method}
+We fit a separate direct regression at each horizon. Beta autoregressions and inflated beta models provide global specifications for bounded time series \citep{rocha2009barma,bayer2023inflated}. In a local likelihood fit \citep{tibshirani1987local,loader1999local,dasilva2017gwbr}, observations receive more weight near a query state. We also allow the weights to depend on time, since similar states may occur on nearby dates \citep{schreiber1997detecting}.
+
+\subsection{State and time weights}\label{sec:state}
+A library contains $N$ origins with responses $h$ days ahead. For a single series we use only targets available by issue time. For transfer we use completed reference trajectories. Delay coordinates are predictors, with no assumption of deterministic reconstruction.
+
+Let $\tilde y_t$ be $y_t$ clipped to $[10^{-3},1-10^{-3}]$ and $a_t=\logit\tilde y_t-o_t$. The offset $o_t$ is a library mean on the logit scale or a fitted seasonal function. Set $\bx_t=(a_t,\ldots,a_{t-E+1})^\top$, without crossing replicate boundaries. Index library pairs by $i$, write $y_i$ for their responses, and let $\tau_i,o_i$ denote target time and offset. Distances use the unstandardized states. The regression vector $\bz_i$ contains an intercept and the $E$ coordinates centred at their library means and divided by their library standard deviations plus $10^{-12}$.
+
+For a query $\bx_*$ put $d_i=\|\bx_i-\bx_*\|_2$, $\bar d_*=N^{-1}\sum_i d_i$. The classical S-map multiplies each design and response row by $\kappa_i=\exp(-\theta d_i/\bar d_*)$ and minimizes $\sum_i\kappa_i^2(y_i-\bz_i^\top\bc)^2$ \citep{Sugihara1994}. At $\bar d_*=0$ we define $\kappa_i=1$ for all $i$, retaining any time discount. Online Resource~1 (Section~S8) documents an exception in the historical code. For target time $\tau_*$, use
+\begin{equation}
+w_i=\kappa_i^2\,2^{-|\tau_i-\tau_*|/H},\qquad
+\neff=\frac{(\sum_iw_i)^2}{\sum_iw_i^2},\qquad
+\tilde w_i=\frac{\neff w_i}{\sum_j w_j}.
+\label{eq:weights}
+\end{equation}
+Set weights at most $10^{-12}\max_j w_j$ to zero before computing $\neff$ and $\tilde w_i$. Here $\theta\ge0$ and $H\in(0,\infty]$. In a single series the time factor discounts old targets. Moving the query forward with a fixed past library multiplies all time weights by the same constant, which cancels. For synchronized reference trajectories it rewards a match in experimental day. The Kish size \citep{kish1965survey} gives $\sum_i\tilde w_i=\sum_i\tilde w_i^2=\neff$. It measures concentration and does not correct for serial correlation.
+
+
+\subsection{Response families and penalty}\label{sec:anchored}\label{sec:families}
+In the beta regression, $\logit\mu_i=o_i+\bz_i^\top\bc$ and $\phi=e^\rho$ give shapes $\mu_i\phi$ and $(1-\mu_i)\phi$ \citep{ferrari2004beta}. We fit this model to $\tilde y_i$. In ZIB the beta regression describes positive responses and $\logit\pi_i=\bz_i^\top\bm\alpha$ models the probability of zero \citep{ospina2012general,chen2016two}. With $\delta_i=\ind_{\{y_i=0\}}$ the two-part log-likelihood contribution is
+\begin{equation}
+ \ell_i(\bv)=\delta_i\log\pi_i+(1-\delta_i)\{\log(1-\pi_i)+\log f_{\rm B}(y_i;\mu_i,\phi)\},
+ \label{eq:zib}
+\end{equation}
+where $\bv=(\bm\alpha^\top,\bc^\top,\rho)^\top$. We evaluate the beta term only for positive observations, clipped to $[10^{-6},1-10^{-6}]$ for fitting. The zero indicator and evaluation scores use the recorded response. The model has no separate atom at one.
+
+Write $\hat\bv_g$ for the global fit of the same family with equal weights. The local criterion is
+\begin{equation}
+ Q_\lambda(\bv)=\underbrace{\sum_i\tilde w_i\,\ell_i(\bv)}_{\tilde L(\bv)}
+ -\frac{\lambda}{2}(\bv-\hat\bv_g)^\top J(\bv-\hat\bv_g),\qquad \lambda\ge0.
+ \label{eq:anchored}
+\end{equation}
+Thus $f(x)=-\tilde L(\hat\bv_g+J^{-1/2}x)$ in Theorem~\ref{thm:path}. The metric $J=\bar\bI_g$ uses the average outer product of individual likelihood scores at the global fit. For beta we add $10^{-10}I$. For ZIB we use separate blocks. The logistic block uses all observations and adds $10^{-8}I$. The beta block uses the positive observations, adds $10^{-10}I$ and scales the result by the fraction of positives. This separates the two optimizations even if the empirical cross block is nonzero.
+
+Global guidance of local fits has precedents in regression \citep{hjort1995nonparametric,glad1998parametrically,fan2009local,hrustemovic2008} and S-maps have been regularized in least squares \citep{cenci2019regularized}. Here the penalty also acts on log-precision. Its scale is nominal information per observation. Since the fits share data, the centre is correlated with the local estimate in general.
+
+For interior solutions let $\bar{\bJ}$ be the negative Hessian of $\tilde L$ averaged along the segment from the unpenalized to the penalized solution and divided by $\neff$. Integrating the score along this segment gives
+\[
+ (\neff\bar{\bJ}+\lambda J)\hat\bv_\lambda
+ =\neff\bar{\bJ}\hat\bv_0+\lambda J\hat\bv_g .
+\]
+In a direction of positive relative curvature $r$ of $J^{-1/2}\bar{\bJ}J^{-1/2}$, the global weight in the transformed coordinates is $\lambda/(\lambda+\neff r)$. This identity is implicit because the curvature can depend on the solution. At the query in Online Resource~1 (Section~S7), $\neff\approx25$ and $\lambda=5$ give directional weights from $0.01$ to $0.76$ for the beta block. A scalar weight of $0.17$ would hide this variation.
+
+\paragraph{Eligibility and support.}
+ZIB requires at least $E+4$ positive targets in the library. With no zeros we set $\pi=0$. At $\lambda=0$, if the Kish size among local positive targets is below $E+3$, the historical routine substitutes the global beta fit. This change of fitting rule can affect a comparison with a positive penalty. Bounds, clipping and changes of branch can also invalidate a smooth path calculation. Online Resource~1 (Sections~S7--S9) gives the optimization details, the mixture CRPS formula and conditions for a fixed penalty to have negligible effect as the neighbourhood shrinks.
+
+\subsection{What does a penalty add?}\label{sec:computation}
+Within a family we minimize mean validation loss over the following choices. Free parameters include their null values.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Procedure & State $\theta$ & Time half-life $H$ & Penalty $\lambda$\\\midrule
+GLOBAL & 0 & $\infty$ & 0\\
+TIME & 0 & free & 0\\
+LOCAL & free & $\infty$ & 0\\
+TIMESTATE & free & free & 0\\
+ANCHOR & free & free & free\\\bottomrule
+\end{tabular}
+\end{center}
+ANCHOR can select $\lambda=0$. Its comparison with TIMESTATE measures the value of offering a penalty when both procedures can choose their neighbourhood. Removing the selected penalty while holding the neighbourhood fixed answers a different question. We report both contrasts.
+
+\paragraph{Computational assistance.}
+Claude (Anthropic) and OpenAI Codex assisted with code, analysis and writing. The declaration on generative AI details their roles.

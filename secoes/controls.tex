@@ -1,0 +1,49 @@
+\section{The case of a correct initial mass and numerical controls}
+\subsection{A refined expansion when the leading coefficient vanishes}
+Use the notation and path assumptions of Theorem~3 in the article. Suppose
+\[
+ F_*(z)=\tau+d z^\gamma+o(z^\gamma)\quad (z\downarrow0),\qquad d,\gamma>0 .
+\]
+In particular, $\pi_*=\tau$ and $C=0$. Write $\alpha=1/a$, $r=\alpha(1+\gamma)$, $k=[aB(a,b)/(1-\tau)]^\alpha$ and $c=-p'(0)>0$.
+
+\begin{proposition}[Correct initial mass]\label{prop:matched}
+If $r\ge1$, then $\Delta_m(s)/s\to D$ along every joint sequence, including grids containing $\tau$. If $r<1$, set
+\[
+ T_{m,r}(s)=\frac{s^r}{m}\left[\left(1+\frac{\delta_m}{d_s}\right)_+^r-
+               \left(\frac{\delta_m}{d_s}\right)_+^r\right],
+ \qquad C_r=\frac{2d(kc^\alpha)^{1+\gamma}}{1+\gamma}.
+\]
+Then $\Delta_m(s)=Ds+C_r T_{m,r}(s)+o(s+T_{m,r}(s))$. For grids missing $\tau$, recovery of $D$ for every sequence of positive increments tending to zero is equivalent to $m|\delta_m|^{1-r}\to\infty$.
+\end{proposition}
+\begin{proof}
+The levels other than $v_m$ contribute $Ds+o(s)$ by the proof of Theorem~3. Write $w_0=(\delta_m)_+$, $w_1=(\delta_m+d_s)_+$, where $d_s=\tau-p(s)\sim cs$. Replacing $H_s(w_1)$ by $H_0(w_1)$ in that proof costs $o(s)$ in the quantile and hence in the loss. Before division by $m$, the nearest level contributes
+\[
+ 2\int_{w_0}^{w_1}\big(F_*(H_0(w))-\tau-\delta_m\big)H_0'(w)\,dw + o(s).
+\]
+Since $H_0(w)\sim k w^\alpha$ and $H_0'(w)\sim k\alpha w^{\alpha-1}$, the term in $\delta_m$ is $O(s^{1+\alpha})$ if $|\delta_m|\le2d_s$, zero if $\delta_m<-2d_s$, and $O(s\delta_m^\alpha)$ if $\delta_m>2d_s$. Each is $o(s)$. The remaining integral, including its factor two, is
+\[
+ \left(\frac{2d k^{1+\gamma}}{1+\gamma}+o(1)\right)(w_1^r-w_0^r)
+\]
+by integrating the power equivalent uniformly near zero. This formula also covers an empty interval. For $r\ge1$ the power difference is $O(s)$, which becomes $o(s)$ after averaging. For $r<1$, factor out $d_s^r$ to obtain the stated expansion. The proof of Corollary~3 in the article applies with exponent $r$ because $C_r>0$.
+\end{proof}
+The additional lower-tail assumption is essential to this argument. Equality of the initial and true zero masses alone supplies no such power equivalent.
+
+\paragraph{Numerical examples.}
+For $p(s)=0.15-s$, $G(z)=z^a$ and $F_*(z)=0.15+0.85z$, take $m=199{,}999$. With $a=4$ and $s=m^{-2}$, the grid containing $0.15$ gives a slope of $1.33601$, while the next grid gives $0.41427$. The corresponding limits are $1.33751$ and $0.41556$. With $a=2$ and $s=m^{-3}$ the two slopes are $0.19834$ and $0.19833$ with common limit $0.19833$. Online Resource~2 (\texttt{extensao/check\_math.py}) uses the exact expected loss difference and also checks the finite bound on discrete laws.
+
+\subsection{Checks on the logistic path}
+We use the intercept example in the article. The target is uniform, $G(z)=z^2$, the weighted zero fraction is $0.4$ and the global probability is $0.1$. Take $\tau=0.15$ and $s=t-t_0$, where $p(t_0)=\tau$. Write $t=\lambda j/\neff$ and $p=p(t)$, so $0.4-p=t(\logit p-\logit 0.1)$. 
+Take the logit displacement from the global centre as coordinate and divide the objective by $\neff$. Writing $h=p(1-p)$ and $A=\|1-G\|^2_2=8/15$, we have $H_t=h+t$ and $M_t^2=Ah^2/(h+t)$. The objective is strictly convex for every $t\ge0$. The scalar score equation therefore identifies the whole branch. The distribution moves by $\sqrt{A}|p(t_2)-p(t_1)|$ in $L^2$. Table~\ref{tab:sharp} compares that displacement with the risk change and the computable bound. On a short interval the latter tracks distributional movement closely. The risk can change much less, particularly if the path crosses its optimum.
+
+\begin{table}[htbp]\centering\small
+\caption{Uniform true law and positive component $G(z)=z^2$. The first numerical column is the absolute change in the square root of excess risk. The last column evaluates the bound of Theorem~1 in the article by scalar quadrature.}\label{tab:sharp}
+\begin{tabular}{lrrr}\toprule
+Interval in $t$ & Risk change & $L^2$ displacement & Upper bound\\\midrule
+$[0,0.1]$ & 0.06124 & 0.09021 & 0.09034\\
+$[0,1]$ & 0.04840 & 0.19911 & 0.20549\\
+$[0,10]$ & 0.03671 & 0.21711 & 0.24813\\
+$[0.5,0.6]$ & 0.00312 & 0.00629 & 0.00629\\\bottomrule
+\end{tabular}
+\end{table}
+
+To check the rate in Theorem~2 of the article, keep the same logistic path and true law but set $G(z)=z^a$. Under the uniform law the expected twice-pinball loss at a reported quantile $u$ of level $v$ is $u^2-2vu+v$. Dividing the exact expected change in $\Qscore$ by its leading term at $s=10^{-4}$ gives 0.976, 0.954, 0.916 and 0.661 for $a=1.5,2,3,5$, respectively. At $s=10^{-8}$ the ratios are 0.999, 1.000, 0.997 and 0.947. A larger shape can require much smaller increments before the leading term is accurate.

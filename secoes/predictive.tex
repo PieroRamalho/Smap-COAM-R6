@@ -1,0 +1,130 @@
+\section{Risk differences on a quantile grid}\label{sec:predict}
+For a forecast distribution function $F$ on $[0,1]$, write $Q(v)=\inf\{z:F(z)\ge v\}$ and $\rho_v(u)=u(v-\ind_{\{u<0\}})$. For $y\in[0,1]$ and $m$ distinct levels $\mathcal P\subset(0,1)$, compare
+\begin{align}
+ \CRPS(F,y)&=\int_0^1(F(z)-\ind_{\{y\le z\}})^2\,dz
+ =2\int_0^1\rho_v(y-Q(v))\,dv,\label{eq:crps}\\
+ S_{\mathcal P}(F,y)&=\frac{2}{m}\sum_{v\in\mathcal P}\rho_v(y-Q(v)).\label{eq:discrete}
+\end{align}
+Both are losses \citep{matheson1976scoring,gneiting2007scoring,laio2007verification}. Write $S_m$ for $\mathcal P_m=\{j/(m+1):1\le j\le m\}$. In particular, $\Qscore$ is the weighted interval score with the median and 19 central intervals at exclusion probabilities $j/20$, $1\le j\le19$, and standard weights \citep{bracher2021}. Forecasts agreeing at the reported levels tie for every outcome.
+
+\paragraph{Accuracy of a single score.}
+For $n=m+1$, a direct bound is
+\[
+ \left|\frac{m}{n}S_m(F,y)-\CRPS(F,y)\right|\le \frac1n.
+\]
+Indeed, let $k$ count grid quantiles at most $z$, so $k/n\le F(z)\le(k+1)/n$. For $z<y$, writing positive residuals as integrals over $z$ gives the integrand $2\sum_{j=1}^k j/n^2=k(k+1)/n^2$ for the rescaled score. It differs from $F(z)^2$ by at most $(k+1)/n^2$. For $z\ge y$ the same argument uses $m-k$ and $1-F(z)$. Thus an absolute mean $S_m$ gap above $2/m$ certifies the CRPS ranking on the same cases. This bound becomes uninformative for sufficiently small adjustments at a given resolution.
+
+\subsection{How far can a penalty move the forecast?}\label{sec:branch}
+Fix the data and forecast information. Write $F_*$ for the conditional law of the outcome and $F_x$ for the forecast at parameter $x$. A quadratic penalty centred at a global fit $\hat\bv_g$ with metric $J\succ0$ gives the objective $f(x)+\lambda\|x\|^2/2$ in coordinates $x=J^{1/2}(\bv-\hat\bv_g)$, where $f$ is the unpenalized loss in these coordinates. Section~\ref{sec:anchored} specifies $f$ for the S-map. We differentiate along a regular branch of a possibly nonconvex objective \citep[cf.][]{zhu2021path}. Distribution functions carry the $L^2[0,1]$ norm.
+
+\begin{theorem}[Contraction and predictive displacement]\label{thm:path}
+Let $x_\lambda$ be a continuous branch of interior stationary points on $[a,b]$, $0\le a<b$. Suppose $f$ is $C^2$ near the branch and $H_\lambda=\nabla^2 f(x_\lambda)+\lambda I\succ0$. Let $x\mapsto F_x$ be continuously Fr\'echet differentiable there as a map into $L^2$. Put
+$R(\lambda)=\mathbb E_* \CRPS(F_{x_\lambda},Y)$ and $R_*=\mathbb E_*\CRPS(F_*,Y)$. Then
+\begin{align}
+R(\lambda)-R_* &= \|F_{x_\lambda}-F_*\|_2^2, \label{eq:excess}\\
+R'(\lambda)&=-2\langle F_{x_\lambda}-F_*, DF_{x_\lambda}[H_\lambda^{-1}x_\lambda]\rangle .\label{eq:grad}
+\end{align}
+Define $M_\lambda=\|DF_{x_\lambda} H_\lambda^{-1/2}\|_{\rm op}$. The change in the square root of excess risk satisfies
+\begin{equation}
+\left|\sqrt{R(b)-R_*}-\sqrt{R(a)-R_*}\right|
+\le \left(\int_a^b M_\lambda^2\,d\lambda\right)^{1/2}
+\left(\frac{\|x_a\|^2-\|x_b\|^2}{2}\right)^{1/2}.
+\label{eq:budget}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Expand the square and take the conditional expectation at each $z$. The conditional mean of the indicator is $F_*(z)$, giving \eqref{eq:excess}. The implicit function theorem applied to $\nabla f(x_\lambda)+\lambda x_\lambda=0$ gives $x'_\lambda=-H_\lambda^{-1}x_\lambda$. The chain rule gives \eqref{eq:grad}. By the reverse triangle inequality the left side of \eqref{eq:budget} is bounded by $\|F_{x_b}-F_{x_a}\|_2$. Integrating the derivative along the branch bounds this by
+\[
+ \int_a^b M_\lambda\|H_\lambda^{-1/2}x_\lambda\|\,d\lambda.
+\]
+Apply Cauchy--Schwarz and use
+$-\frac{d}{d\lambda}\|x_\lambda\|^2/2=x_\lambda^\top H_\lambda^{-1}x_\lambda$.
+\end{proof}
+
+The same formulas apply to a realized observation by setting $F_*(z)=\ind_{\{y\le z\}}$ and $R_*=0$. In particular, a measured score slope can have either sign. Inequality~\eqref{eq:budget} limits the movement even when the truth is unknown. A small change in parameter norm gives little protection if the curvature is nearly singular in a direction to which the forecast is sensitive.
+
+For beta shapes in a compact subset of $(0,\infty)^2$, the density and its first shape derivatives are dominated by a constant times $z^{d-1}(1-z)^{d-1}(1+|\log z|+|\log(1-z)|)$ for some $d>0$. Integration and dominated convergence give continuous differentiability of the distribution function into $L^2$. The atom in a zero-inflated beta forecast is at a fixed location and its smoothly varying probability preserves this property. A branch switch, clipping or an active bound can invalidate the smooth calculation. The theorem does not apply directly to the finite sum in \eqref{eq:discrete}.
+
+\subsection{An exact predictive optimum for the zero component}
+Fix the positive-response distribution function $G$ and let $F_p=G+p(1-G)$. Put $A=\|1-G\|_2^2>0$ and $p^\dagger=\langle F_*-G,1-G\rangle/A$. Completing the square gives
+\begin{equation}
+ \|F_p-F_*\|_2^2=A(p-p^\dagger)^2+\|G-F_*\|_2^2-A(p^\dagger)^2.
+ \label{eq:projection}
+\end{equation}
+The optimal unconstrained coordinate $p^\dagger$ can differ from the true mass at zero when the positive law is misspecified. If the positive law is correct, $p^\dagger$ equals the true zero probability.
+
+\begin{corollary}[Intercept-only logistic path]\label{cor:zero}
+Let the local weights sum to $\neff>0$ with weighted zero fraction $q\in(0,1)$, and let $\alpha_g$ be a finite global logit, $p_g=\operatorname{logit}^{-1}(\alpha_g)\ne q$. Fit only the zero intercept with scalar metric $j>0$ and fixed $G$. The optimal predictive probability on the closed path, including its infinite-penalty limit, is the projection of $p^\dagger$ onto the interval with endpoints $q,p_g$. If it lies strictly between the endpoints, its unique penalty is
+\[
+\lambda_{\rm pred}=\frac{\neff(q-p^\dagger)}
+{j(\logit p^\dagger-\alpha_g)} .
+\]
+\end{corollary}
+\begin{proof}
+Strict concavity gives the unique finite logit $\alpha$ solving $\neff(q-p)=\lambda j(\alpha-\alpha_g)$ with $p=\operatorname{logit}^{-1}(\alpha)$. At zero penalty $p=q$. For positive penalty the root lies strictly between the two endpoint logits, and
+$\alpha'=-j(\alpha-\alpha_g)/[\neff p(1-p)+\lambda j]$.
+The probability therefore moves monotonically towards $p_g$. Minimize \eqref{eq:projection} on this interval and substitute the interior optimum into the score equation.
+\end{proof}
+
+For example, if $G(z)=z$ and $F_*(z)=2z-z^2$, then $p^\dagger=1/4$ although the true zero mass is zero. The fitted atom compensates for a misspecified positive law. When both components vary, their derivatives enter jointly through $DF=(1-G)Dp+(1-p)DG$.
+
+\subsection{When the quantile grid and the integral score disagree}
+A zero-inflated beta (ZIB) forecast $F_s$ assigns mass $p(s)$ to zero and has conditional positive law $\mathrm{Beta}(a(s),b(s))$. In terms of the regularized incomplete beta function $I$, its exact quantile is
+\begin{equation}
+ Q_s(v)=
+ \begin{cases}
+ 0,&v\le p(s),\\
+ I^{-1}_{(v-p(s))/(1-p(s))}(a(s),b(s)),&v>p(s),
+ \end{cases}
+ \label{eq:zibq}
+\end{equation}
+where inversion is in the response argument. The path parameter $s$ may represent a change in penalty. All expectations below keep $F_*$ fixed.
+
+\begin{theorem}[A quantile crossing at zero]\label{thm:crossing}
+Let a $C^1$ path of ZIB forecasts have zero probability $p(s)$ and positive beta shapes $a(s),b(s)>0$. Suppose $p(0)=\tau\in\mathcal P$, $p'(0)=-c<0$, $a=a(0)>1$ and $b=b(0)$. Let $\pi_*=F_*(0)$ be the true mass at zero. As $s\downarrow0$,
+\[
+\mathbb E_*[S_{\mathcal P}(F_s,Y)-S_{\mathcal P}(F_0,Y)]
+=\frac{2(\pi_*-\tau)}{m}
+ \left(\frac{a B(a,b)c}{1-\tau}\right)^{1/a}s^{1/a}
+ +o(s^{1/a}).
+\]
+Here $B$ denotes the beta function. The change in expected integral CRPS is $O(s)$.
+\end{theorem}
+\begin{proof}
+The crossing quantile $u_s=F_s^{-1}(\tau)$ satisfies
+$I_{u_s}(a(s),b(s))=(\tau-p(s))/(1-p(s))$, by \eqref{eq:zibq}. For small $u$, integration of the beta density gives $I_u(A,B')=u^A[1+O(u)]/[A B(A,B')]$, uniformly for shapes near $(a,b)$. Thus
+\[
+u_s=\left(\frac{a B(a,b)c}{1-\tau}\right)^{1/a}s^{1/a}(1+o(1)),
+\]
+since $(1/a(s)-1/a)\log s\to0$. The expected change in the loss $\rho_\tau$ from quantile zero to $u_s$ equals $\int_0^{u_s}(F_*(v)-\tau)\,dv=(\pi_*-\tau)u_s+o(u_s)$ by right continuity. Lower grid quantiles stay zero. Higher ones change by $O(s)$ by the implicit function theorem, and their losses are Lipschitz in the quantile. Since $a>1$, these changes are $o(s^{1/a})$. Differentiability in $L^2$ gives the final assertion.
+\end{proof}
+
+If $\pi_*=\tau$, the leading coefficient vanishes. When $F_*(z)=\tau+d z^\gamma+o(z^\gamma)$ as $z\downarrow0$ with $d,\gamma>0$, integration up to $u_s$ gives a contribution of order $s^{(1+\gamma)/a}$ at that level. It dominates the $O(s)$ bound for the other terms precisely when $a>1+\gamma$.
+
+\begin{corollary}[Opposite directions of improvement]\label{cor:directions}
+Under Theorem~\ref{thm:crossing}, suppose the positive law $G$ is fixed and neither $\pi_*$ nor $p^\dagger$ equals $\tau$. The changes in expected grid score and expected integral CRPS have opposite signs for every sufficiently small $s>0$ if and only if $\tau$ lies strictly between $\pi_*$ and $p^\dagger$.
+\end{corollary}
+\begin{proof}
+Since $p(s)=\tau-cs+o(s)$, \eqref{eq:projection} gives
+\[
+ \mathbb E_*[\CRPS(F_s,Y)-\CRPS(F_0,Y)]
+ =2Ac(p^\dagger-\tau)s+o(s).
+\]
+The leading coefficients here and in Theorem~\ref{thm:crossing} have signs given by $p^\dagger-\tau$ and $\pi_*-\tau$, respectively.
+\end{proof}
+
+With a correctly specified positive component, the two signs agree under these assumptions. When the positive law also varies along the path, its derivative enters the integral score and the criterion need no longer apply.
+
+\paragraph{An explicit reversal.}
+In Fig.~\ref{fig:crossing}, take a uniform true law, a fitted positive distribution $G(z)=z^2$ and the intercept path of Corollary~\ref{cor:zero} with $q=0.4$ and $p_g=0.1$. Let $t=\lambda j/\neff$. The zero probability falls through $\tau=6/40$ at
+\[
+ t_0=\frac{0.4-\tau}{\logit\tau-\logit(0.1)}.
+\]
+Here $\pi_*=0<\tau<p^\dagger=7/32$ by \eqref{eq:projection}. Corollary~\ref{cor:directions} therefore implies that a small increment $s=t-t_0>0$ lowers expected $\Qscore$ while raising expected CRPS. At $s=10^{-4}$ the respective changes are approximately $-2.36\times10^{-5}$ and $+6.48\times10^{-7}$ on the unit scale. Online Resource~1 (Section~S10) checks the rate and the bound in \eqref{eq:budget}.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.86\linewidth]{figs/crossing.pdf}
+\caption{A fixed grid with a quantile at $0.15$. As $t$ passes $t_0$, the quantile grows as $\sqrt{t-t_0}$ (left). The expected 39-level score falls while expected CRPS rises under the same uniform law (right)}\label{fig:crossing}
+\end{figure}
+
+\input{secoes/refinement}

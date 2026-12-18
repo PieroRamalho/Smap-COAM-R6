@@ -1,0 +1,47 @@
+In 1,722 of the 18,806 historical one-day forecasts, a later measurement entered an interpolated query lag. The source was the target itself in 1,457 cases and a subsequent measurement in 265. We therefore required measured inputs and targets throughout training, tuning and testing. Each entry had to be finite in the original abundance table and come from a sample marked present. We retained the same 45 series and completed references.
+
+\paragraph{Within-fold tuning.}
+We chose $E\in\{1,2,3,4,6\}$ by simplex projection \citep{sugihara1990nonlinear} on the six training replicates alone. After examining earlier embedding results, we adopted the deterministic ordering of equidistant neighbours by replicate and then day as the reference analysis (Section~\ref{app:lagchoice}). We also report the archived within-fold dimensions and a fresh run of the original partial sort. All three analyses used the same calendar rule. Validation used even-numbered origin days and testing used every eligible day. The choice of $E$ can change which dates have complete lags.
+
+Both procedures used the same $E$ and dates within a fold. We required more than 20 eligible origins in each fitting library and at least one validation and one test origin. SELECT considered up to 154 configurations and the classical S-map considered six. We required a finite loss at every validation origin and broke ties in mean loss by stored configuration order.
+
+\paragraph{Transfer with deterministic ordering.}
+Of 360 folds, 12 in WC and five in WA lacked validation or test dates. The remaining 343 had 1--54 validation origins (median 40). SELECT chose ZIB in 239 folds and beta in 104. On 24,507 paired test origins, including 10,792 zero targets, SELECT won in 33 of 45 series. The median change was $-5.13\%$ (quartiles $-8.43\%$ and $+1.18\%$). Pooling all losses before taking the ratio gave $-3.81\%$. The treatment medians favoured the classical S-map in WA and WC, the two groups with omitted folds (Table~\ref{tab:paired}a). Omitting one treatment at a time gave medians from $-5.51\%$ to $-4.66\%$.
+
+\begin{table}[htbp]\centering\small
+\caption{One-day transfer across 45 series. Negative median changes in mean $\Qscore$ favour the first procedure. (a) SELECT versus the classical S-map by treatment. The processed panel permits interpolation from future observations and shares $E$ across folds. (b) Measured data only. Each comparison uses its own paired origins. The ZIB comparison loses one fold of 24 origins under every embedding rule.}\label{tab:paired}
+\setlength{\tabcolsep}{5pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}\toprule
+\multicolumn{7}{l}{\textit{(a) Treatment medians (\%)}}\\
+Protocol & SA & SB & SC & WA & WB & WC\\\midrule
+Measured, stable sort & $-5.30$ & $-5.51$ & $-4.40$ & $+0.52$ & $-8.10$ & $+1.85$\\
+Measured, archived $E$ & $-5.70$ & $-5.51$ & $-4.10$ & $+0.52$ & $-7.24$ & $+2.54$\\
+Processed, shared $E$ & $+1.00$ & $-7.85$ & $-5.67$ & $-8.27$ & $-2.76$ & $-5.07$\\\bottomrule
+\end{tabular}\end{adjustbox}\par\medskip
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}\toprule
+\multicolumn{6}{l}{\textit{(b) Within-fold embedding rules}}\\
+& \multicolumn{3}{c}{SELECT vs S-map} & \multicolumn{2}{c}{ANCHOR vs TIMESTATE (ZIB)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Choice of $E$ & Folds & Pairs & Median (\%) & Pairs & Median (\%)\\\midrule
+Stable sort & 343 & 24,507 & $-5.13$ & 24,483 & $0.00$\\
+Fresh, partial sort & 343 & 24,496 & $-5.13$ & 24,472 & $-0.14$\\
+Archived & 342 & 24,365 & $-5.70$ & 24,341 & $-0.10$\\\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\paragraph{Why the ZIB comparison loses 24 pairs.}
+The engine requires at least $P_{\mathrm B}+2=E+4$ positive targets in the fitting library to offer ZIB. The separate threshold of $P_{\mathrm B}+1$ effective positive observations governs local unpenalized fitting. For \texttt{WC\_X\_0063}, test replicate~4, all three embedding rules chose $E=2$. Only three of 295 training targets were positive, below the required six. Adding validation replicate~5 raised the count to 68 of 380, too late to tune ZIB. SELECT could still choose beta. The 24 test origins therefore enter the SELECT comparison alone.
+
+\paragraph{What does penalization add?}
+Under stable ordering, offering penalization within ZIB gave a median change of zero on 24,483 paired origins (quartiles $-0.69\%$ and $+0.70\%$), with 22 wins, four ties and 19 losses. The pooled change was $-0.312\%$. On those same origins, unpenalized TIMESTATE (ZIB) already improved on the classical S-map in 36 of 45 series, with a median change of $-5.80\%$. Relative to TIMESTATE (ZIB), SELECT won in 16 series and the median change was $+1.05\%$.
+
+With archived dimensions the median change for ANCHOR relative to TIMESTATE within ZIB was $-0.10\%$ (24 wins, four ties and 17 losses). Of the pooled reduction of 1.352\% under those dimensions, 74.2\% came from replicate~3 of \texttt{WB\_X\_0006}. Omitting its 77 origins reduced the pooled gain to 0.358\%. We identified the fold after seeing the losses and retained it in the reported comparisons.
+
+\paragraph{Sensitivity to embedding and validation size.}
+The fresh partial sort reproduced 327 of the 360 archived dimensions. Ties at the last included neighbour occurred in at least one training query for either selected dimension in all 33 discordant and 297 concordant folds. The cause of the discrepancies remains uncertain. Stable ordering changed $E$ in 21 folds relative to the fresh run and 30 relative to the archive.
+
+SELECT won in 33 series under each rule (Table~\ref{tab:paired}b). On the 24,194 origins common to all three, the median changes were $-5.30\%$ with stable sorting, $-5.13\%$ with fresh partial sorting and $-5.54\%$ with archived dimensions. On the 24,170 common ZIB origins, the corresponding penalty contrasts were $0.000\%$, $-0.139\%$ and $-0.097\%$. The zero median under stable ordering thus persists on identical test cases.
+
+A post hoc check excluded folds with fewer than ten validation origins. Under stable ordering this removed 13 folds, six with only one validation origin. SELECT won in 32 series on the remaining 23,787 pairs (median $-5.13\%$). With archived dimensions, omitting 12 such folds left 23,727 pairs and 33 wins (median $-5.51\%$).

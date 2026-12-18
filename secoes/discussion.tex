@@ -1,0 +1,8 @@
+\section{Discussion}\label{sec:discussion}
+For decisions about the full distribution, the beta mixture permits direct evaluation of CRPS. For specific quantiles, score those levels. For decisions about zeros, check the event probability separately. Misspecifying the positive component can shift the CRPS optimum away from the true zero mass.
+
+When only a grid is available, report the margin between candidates. The finite bound in Section~\ref{sec:predict} certifies some rankings. For closer decisions, compare adjacent grids or, if arbitrary levels are available, use the common random shift of Proposition~\ref{prop:shift}. A level below the fitted mass has zero pointwise derivative yet can dominate a difference as it leaves zero. Corollary~\ref{cor:two} controls one such boundary. A single pair of grids need not resolve all the boundaries in a validation sample.
+
+In our simulations, refining the grid reduced the total number of disagreements while introducing some new ones. The near-even split of test gains and losses under reselection gives no consistent advantage to changing the validation score. In microbial transfer, a separately tuned unpenalized model already captured much of the gain over the classical S-map.
+
+The four processes vary one lag-two model. The resolution and support analyses are exploratory. Transfer uses retrospectively selected taxa and completed references. The energy comparison uses one subsystem and assumes immediate availability. Prospective evaluation would require targets specified in advance and data available at issue time.

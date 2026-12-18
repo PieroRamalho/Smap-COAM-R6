@@ -1,0 +1,57 @@
+\section{Microbial data, transfer protocols and sensitivity analyses}
+\subsection{Panel definition and measurement audit}\label{sec:data}
+\citet{fujita2023alternative} grew eight replicate communities for each combination of inoculum (soil or pond water) and medium. Medium A contained oatmeal, B contained oatmeal and peptone, and C contained peptone. Every 24~h for 110 days they sampled 200~$\mu$L per culture, replenished it with fresh medium and profiled the prokaryotes by quantitative amplicon sequencing of the 16S rRNA gene. Of 880 scheduled samples per treatment, 53 to 194 were missing after quality control \citep{fujita2023dados}.
+
+The historical preprocessing sorted each replicate by day. It used both finite endpoints of each interior gap for linear interpolation, filling at most the first three missing entries. It left edge gaps and the remainder of longer gaps unfilled. A lag could therefore depend on measurements taken after the forecast origin. Replaying this procedure on 39,600 ASV records reproduced the missingness pattern and all finite values to within $1.12\times10^{-16}$.
+
+We cross-checked the six original abundance tables against the sample quality records. Of 5,280 treatment--replicate--day records, 519 were flagged missing. Of these, 506 contained finite processed values for every selected ASV. In two flagged edge records, at least one original ASV entry was already finite and matched the adjacent measured day in that replicate. The availability audit required that donor day. In 20 unflagged records no selected ASV had a finite original value. Section~\ref{sec:measured} uses only unflagged, finite original entries. The four lag days (57--60) and target day (61) in Fig.~\ref{fig:combinacao} meet this condition, including the recorded zero on day~60.
+
+\subsection{Transfer comparators}
+The classical S-map follows \citet{fujita2023alternative} on the original abundance scale. Validation chooses $\theta\in\{0,0.5,1,2,4,8\}$. We use the weighted residual variance for a Gaussian predictive law censored at 0 and 1. Quantiles outside the unit interval move to the nearest endpoint, creating an atom at each bound with positive tail probability.
+
+The additional historical comparators used the same reference design. Persistence adds empirical quantiles of the library's $h$-day logit changes to the latest logit observation. Replicate climatology uses empirical quantiles within two days of the target day. The Gaussian process model (GP-EDM) pools the replicates as a single process, the complete-sharing case of \citet{rogers2020hidden}. The compositional Lotka--Volterra model (cLV) uses additive smoothing and the log-ratio denominator of \citet{joseph2020compositional}. Section~S6 gives the fitting details, including the gradient boosting comparator.
+
+\subsection{Within-fold choice of the embedding dimension}\label{app:lagchoice}
+For each $E\in\{1,2,3,4,6\}$ with more than 20 training origins, simplex projection predicts the next logit anomaly at each training origin. We exclude neighbours from the same replicate within $E$ days of the query. The $E+1$ nearest remaining states at Euclidean distances $d_i$ receive weights proportional to $\exp[-d_i/\max(d_1,10^{-12})]$, where $d_1$ is the nearest distance. The largest finite Pearson correlation between predicted and observed anomalies selects $E$, with the smaller dimension first in an exact tie.
+
+In Online Resource~2, \texttt{analysis/stable\_embedding.py} orders training rows by replicate identifier and then experimental day. A stable distance sort preserves this order among ties at the last neighbour. Neither test losses nor archived dimensions enter the new choice. We reused predictions for 324 eligible folds among the 339 with unchanged $E$ relative to fresh partial sorting. Of 21 changed folds, 19 provided 1,407 test origins and two lacked sufficient data (\texttt{WC\_X\_0024}).
+
+The file \texttt{stable\_dimensions.csv} records all three choices in Table~\ref{tab:paired}b. The stable and archived choices are the \texttt{E} columns in \texttt{stable\_choices.csv} and \texttt{measured\_choices.csv}, respectively. In \texttt{fold\_audit.csv}, \texttt{E\_nested} holds the archived within-fold choice and \texttt{E} the fresh partial-sort result. These are all training-only choices. The separate historical analysis in Table~S4 also varies the calendar and includes a shared dimension.
+
+\subsection{Target series}\label{app:asvs}
+Selection used the complete treatment records, including eventual test replicates. Within each treatment we selected up to three ASVs with the largest mean relative abundances at each successive upper limit on zero frequency, without replacement. Limits of 30\%, 50\% and 70\% yielded 15, 12 and 18 series in sets A, B and C (Table~\ref{tab:asvs}). The denominator was all 880 scheduled positions. Missing entries counted towards the denominator alone.
+
+Using finite original entries as the denominator instead puts 12 of the 45 series above their respective screening limits. For example, the zero fraction for \texttt{WC\_X\_0003} rises from 66.36\% to 85.13\%. Applying this alternative from the start would select 39 series. We retained all 45 original series, 31 of which exceed 30\% zeros among finite entries.
+
+\begin{table}[htbp]
+\centering
+\caption{Target ASVs by treatment and selection set. S denotes soil inoculum and W pond water. A, B and C identify the media. Columns report mean relative abundance, the percentage of zeros among all 880 scheduled positions and among finite entries, and the historical shared dimensions at 1 and 7 days.}
+\label{tab:asvs}
+\scriptsize
+\input{tabs/tab_asvs.tex}
+\end{table}
+
+\subsection{Screening history}\label{app:triagem}
+Earlier screening across four applications used set A in a pilot and set B in a follow-up. Only the microbial application met its historical criterion. Set C adds taxa from the same communities. The transfer study then used new code and a new design for all 45 ASVs. This sequence limits generalization even with within-fold tuning. Section~S6 records the screening, the original criteria H1--H5 and the limits of their nominal tests.
+
+
+\subsection{One-day transfer using measurements}\label{sec:measured}
+\input{secoes/measured}
+\subsection{Historical comparisons on processed trajectories}
+The earlier analysis used interpolated trajectories and scored every second eligible test origin at three horizons. It shared the dimension $E$ chosen on the first validation library across all folds. Six eventual test replicates therefore contributed to that choice. At each of the 55,186 test targets at least one completed reference contained an entry on the target day.
+
+\begin{table}[htbp]\centering
+\caption{Historical transfer with seven references. Interpolation could use future observations and folds shared $E$. Each cell gives the median percentage change in mean $\Qscore$ across 45 series and the range of six medians obtained by omitting one treatment at a time without refitting. Negative values favour the first procedure. The ranges describe sensitivity to treatment composition.}\label{tab:conditions}
+\small\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrr}\toprule
+Comparison & 1 day & 3 days & 7 days\\\midrule
+\input{tabs/groups}%
+\end{tabular}\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:conditions} favours SELECT over the classical S-map under every treatment omission. At one day, the median within-series percentage change for ANCHOR (ZIB) relative to ANCHOR (beta) was $-3.94\%$. Offering penalization within ZIB gave a zero median change. Allowing SELECT to choose the family yielded slightly higher median relative losses than fixing ZIB.
+
+The historical one-day change for TIMESTATE versus TIME within ZIB was $-3.78\%$. Scoring only the 12,098 origins with measured targets and lags gave $-3.90\%$ with the same fits. A separate refit restricted training and tuning to measurements as well. On its 11,513 origins shared with the historical fits, the medians were $-1.73\%$ for the refit and $-4.53\%$ for the historical fits (44 and 45 defined ratios). These contrasts depend on the protocol and the retained observations.
+
+In a separate chronological pilot all 46 scored responses were positive and the retrospective unpenalized control had the lowest mean integral CRPS (S4). That pilot gives no evidence about prediction at future zeros.

@@ -1,0 +1,147 @@
+\section{Effective neighbourhood size and perturbation by a fixed penalty}
+\label{app:kish-size}
+
+\subsection{Design and weights}
+Fix a query \(x\in\mathbb R^E\), its target day \(t_*\), and a finite
+set of optional calendar marks. The \(n\) observations are admissible
+library origins. Distances \(r_i=\|X_i-x\|_2\) use embedded logit states
+before regression standardization. Subtracting a common library offset
+leaves distances invariant. For a mark \(s\) with day \(t_s\), set
+\(a_s=2^{-|t_s-t_*|/H}\) for \(H>0\). With no time discount use a single
+mark with \(a_s=1\). The implemented weights are
+\begin{align*}
+ \widehat b_n&=\bar r_n/(2\theta_n),&
+ v_i&=a_{S_i}\exp(-r_i/\widehat b_n),\\
+ w_i&=v_i\,\mathbf{1}_{\{v_i>c\max_j v_j\}},&
+ m_n&=(\textstyle\sum_i w_i)^2/\textstyle\sum_i w_i^2,\qquad c=10^{-12}.
+\end{align*}
+The likelihood weights sum to \(m_n\). This quantity measures weight
+concentration. Serial dependence can still affect score variance.
+
+\paragraph{Assumptions.}
+The marked sequence is strictly stationary with fixed \(E\).
+Near \(x\), \(P(X_i\in dz,S_i=s)=f_s(z)\,dz\), with each \(f_s\)
+continuous at \(x\). At least one mark attaining \(a_*=\max_s a_s\)
+has \(f_s(x)>0\). Assume \(0<\mu=\mathbb E r_i<\infty\).
+The marked pairs are independent and identically distributed, or strongly
+mixing with \(\alpha(k)\le C e^{-d k}\), \(d>0\), and with the joint
+densities of \((X_0,X_k)\) uniformly bounded near \((x,x)\) for all
+\(k>k_0\). Finitely many overlapping-lag pairs may be singular. These
+conditions apply after the selection of admissible origins. Finally
+\(\theta_n\) is deterministic, \(\theta_n\to\infty\) and
+\(\theta_n=o(n^{1/E})\). Equivalently, \(b_n=\mu/(2\theta_n)\to0\) and
+\(n b_n^E\to\infty\).
+
+\paragraph{Effective size.} Put \(V_E=\pi^{E/2}/\Gamma(1+E/2)\),
+\(R_s=\max\{0,\log(a_s/(c a_*))\}\), and
+\[
+ M_p=E V_E\sum_s f_s(x)a_s^p
+             \int_0^{R_s}e^{-pu}u^{E-1}\,du,\qquad p=1,2.
+\]
+Then \(m_n/(n b_n^E)\to M_1^2/M_2>0\) in probability, also with
+\(\widehat b_n\) in the denominator. For a single mark with density \(f\), this gives
+\[
+ \frac{m_n}{n b_n^E}\xrightarrow{p}
+ f(x)\frac{J_1^2}{J_2},\qquad
+ J_p=E V_E\int_0^{\log(1/c)}e^{-p r}r^{E-1}\,dr .
+\]
+As \(c\downarrow0\), the limiting constant approaches
+\(2^E V_E\Gamma(E+1)f(x)\).
+
+\paragraph{Proof.} Fix a mark and a bounded measurable \(g\) supported
+in a fixed ball about zero. By a change of variables, the expectation
+of \(U_i=\mathbf 1_{\{S_i=s\}}g((X_i-x)/b_n)\) divided by \(b_n^E\)
+tends to \(f_s(x)\int g\). Also \(\operatorname{Var}(U_i)=O(b_n^E)\).
+For \(q_n=\lceil K\log n\rceil\), the sum of the absolute covariances
+through lag \(k_0\) is \(O(b_n^E)\). For \(k_0<k\le q_n\) each
+covariance is \(O(b_n^{2E})\) by the joint-density bound. For \(k>q_n\)
+the bounded-variable mixing inequality gives a total of \(O(e^{-d q_n})\).
+Choose \(K\) large enough that this is \(O(n^{-3})\). It follows that
+\[
+ \operatorname{Var}\!\left(\frac{\sum_i U_i}{n b_n^E}\right)
+ =O\!\left((n b_n^E)^{-1}+\frac{q_n}{n}+
+                \frac{n^{-3}}{n b_n^{2E}}\right)=o(1).
+\]
+Independence needs only the single-term variance bound. This proves the
+local law of large numbers for the fixed kernels used below.
+
+Ergodicity implies \(\widehat b_n/b_n\to1\). For every
+\(\varepsilon>0\), with probability tending to one a maximizing mark
+with positive density occurs within \(\varepsilon b_n\) of the query,
+by the local law for a ball. The raw maximum is bounded above by \(a_*\)
+and below on that event by \(a_*\exp(-\varepsilon b_n/\widehat b_n)\).
+Thus \(\max_i v_i\to a_*\) in probability. For fixed \(0<\delta<1\),
+with probability tending to one the bandwidth ratio is in
+\([1-\delta,1+\delta]\) and the maximum divided by \(a_*\) is in
+\([1-\delta,1]\). Bound \(w_i^p\) below using bandwidth
+\((1-\delta)b_n\) and raw threshold \(ca_*\), and above using
+\((1+\delta)b_n\) and threshold \(ca_*(1-\delta)\).
+Both bounds have fixed compact support in the scaled coordinates.
+Apply the local law and let \(\delta\downarrow0\). The bounding spheres
+are Lebesgue-null, including the zero-radius case \(a_s=c a_*\).
+Radial integration gives \(\sum_i w_i^p/(n b_n^E)\to M_p\).
+Both limits are positive. Taking the ratio and using
+\(\widehat b_n/b_n\to1\) proves the claim.
+
+This stationary model does not cover fixed synchronized replicate calendars
+or a shrinking continuous time bandwidth. Fixed positive \(\theta\)
+gives a positive limiting state bandwidth. Clipping microbial zeros can
+concentrate delay states on faces or atoms. At an atom with \(P(X=x)>0\),
+exact matches alone contribute order \(n\) state-only weights under
+ergodicity. A manifold can also change the local dimension. We have not
+verified the continuous design assumptions for the microbial panel.
+
+\subsection{Conditional prediction bound}
+Write \(m=m_n,\ b=b_n\), and centre the linear predictor at the query.
+Let \(\gamma=(u,s)\) contain the target-location parameters \(u\)
+(intercept and any dispersion or zero-probability intercept) and the
+unscaled slopes \(s\). Put \(D_b=\operatorname{diag}(I_u,bI_s)\).
+Assume the original design standard deviations are bounded and bounded
+away from zero in probability, with the centring transformation and its
+inverse bounded in probability. Let \(L\) denote the unpenalized negative
+log-likelihood with weights summing to \(m\). On one regular branch,
+let \(\gamma_0,\gamma_\lambda\) be exact interior stationary fits of
+\(L\) and \(L+\lambda(\gamma-\gamma_g)^TG(\gamma-\gamma_g)/2\),
+respectively, for a fixed \(\lambda\ge0\) and \(G\succeq0\).
+Assume \(L\) is twice continuously differentiable on the segment
+joining the fits. Write \(\bar H\) for its Hessian averaged along that
+segment. Suppose \(D_b^{-1}\bar H D_b^{-1}/m\) is positive definite
+with probability tending to one and its inverse is \(O_p(1)\) in operator
+norm. Also assume \(\|G(\gamma_0-\gamma_g)\|=O_p(1)\).
+The conditions require information in the positive-response component
+of the mixture and rule out a separated logistic fit.
+
+Subtracting the stationary equations gives
+\[
+ (\bar H+\lambda G)(\gamma_\lambda-\gamma_0)=-\lambda G(\gamma_0-\gamma_g).
+\]
+As \(\lambda G\succeq0\), the inverse of
+\(D_b^{-1}(\bar H+\lambda G)D_b^{-1}\) has norm \(O_p(m^{-1})\).
+The scaled right-hand side has norm \(O_p(\lambda/b)\). It follows that
+\[
+ \|u_\lambda-u_0\|=O_p(\lambda/(mb)),\qquad
+ \|s_\lambda-s_0\|=O_p(\lambda/(mb^2)).
+\]
+If \(mb^2\to\infty\), any function of \(u\) with a locally bounded
+Lipschitz constant in probability on the relevant segment changes by
+\(o_p(m^{-1/2})\). Mixture quantiles can qualify on compact regular
+parameter sets away from the transition \(p=\Pr(Y=0)\). With order-\(m\)
+curvature in every direction, setting \(D=I\) instead gives
+\(O_p(\lambda/m)\). A central limit theorem would additionally need a
+sampling result for the unpenalized estimator, its smoothing bias and
+serial variance. Active numerical bounds, limited iterations and
+fallbacks can also invalidate exact stationarity.
+
+\paragraph{Why concentration alone is insufficient.}
+Take a quadratic loss centred at \((0,0)\), with Hessian
+\(m\bigl(\begin{smallmatrix}1&\rho b\\\rho b&b^2\end{smallmatrix}\bigr)\),
+\(0<|\rho|<1\), and \(G=I,\ \gamma_g=(0,1)\). If \(b=m^{-1/2}\)
+and \(\lambda>0\), direct inversion gives
+\[
+ \sqrt m\,u_\lambda\longrightarrow
+ \frac{-\rho\lambda}{1+\lambda-\rho^2},\qquad
+ s_\lambda\longrightarrow\frac{\lambda}{1+\lambda-\rho^2}.
+\]
+Coupling to a weak slope thus leaves a shift on the prediction scale.
+A symmetric interior design may reduce that coupling. Weakening the
+sufficient condition would require a rate for the cross-information.

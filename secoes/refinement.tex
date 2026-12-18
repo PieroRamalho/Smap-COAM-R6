@@ -1,0 +1,120 @@
+\subsection{How fast must the grid grow?}\label{sec:refine}
+Let $h=1/(m+1)$ be the mesh width and write
+\[
+ \Delta_m(s)=\mathbb E_*\big[S_m(F_s,Y)-S_m(F_0,Y)\big].
+\]
+We fix the path and target law, use exact quantiles and write $\dot F_u$ for the path derivative at $u$. The closest level may lie on either side of $\tau=p(0)$. Its contribution depends on the ratio of two distances in probability space, the signed offset from $\tau$ and the amount by which the zero probability has fallen.
+
+\begin{theorem}[Joint limit at an arbitrary zero probability]\label{thm:refine}
+Let $F_s$ be a ZIB forecast with $C^1$ parameters $p(s),a(s),b(s)$, $\tau=p(0)\in(0,1)$, $p'(0)=-c<0$, $a=a(0)>1$ and $b=b(0)>0$. Write $\pi_*=F_*(0)$. Let $v_m$ be a nearest grid point to $\tau$ (either in a tie). Write $\delta_m=v_m-\tau$, $d_s=\tau-p(s)\sim cs$ and $\alpha=1/a$. With $x_+=\max(x,0)$, set
+\[
+ \psi(y)=(1+y)_+^\alpha-y_+^\alpha,\qquad
+ T_m(s)=\frac{s^\alpha}{m}\,\psi\!\left(\frac{\delta_m}{d_s}\right).
+\]
+Along every sequence with $s\downarrow0$ and $m\to\infty$,
+\begin{equation}\label{eq:refine}
+ \Delta_m(s)=Ds+C T_m(s)+o\big(s+T_m(s)\big),
+\end{equation}
+where $D=2\int_0^1(F_0-F_*)\dot F_0\,dz$ is the expected CRPS derivative and $C=2(\pi_*-\tau)[aB(a,b)c/(1-\tau)]^\alpha$.
+\end{theorem}
+\begin{proof}
+First consider $v_m$. Let $H_u:[0,1-p(u)]\to[0,1]$ invert $z\mapsto F_u(z)-p(u)$, so $Q_u(v)=H_u((v-p(u))_+)$. Near zero the mixture density $f_u$ on $(0,1)$ is comparable to $z^{a(u)-1}$. Differentiating the lower tail gives
+$|\dot F_u(z)-p'(u)|=O(z^{a(u)}(1+|\log z|))$
+uniformly for small $u$. Thus $|\partial_u H_u(w)|=O(z(1+|\log z|))$ at $z=H_u(w)>0$, tending uniformly to zero as $w\downarrow0$. Also $H_u(0)=0$. Hence at $w=(\delta_m+d_s)_+$ we may replace $H_s(w)$ by $H_0(w)$ with error $o(s)$.
+
+Put $k=[aB(a,b)/(1-\tau)]^\alpha$. The lower beta tail and density give $H'_0(w)\sim k\alpha w^{\alpha-1}$ as $w\downarrow0$. Integrating between $(\delta_m)_+$ and $(\delta_m+d_s)_+$ yields
+\[
+ Q_s(v_m)-Q_0(v_m)
+ = (k+o(1))d_s^\alpha\psi(\delta_m/d_s)+o(s).
+\]
+By right continuity at zero, $F_*(z)-v_m=\pi_*-\tau+o(1)$ uniformly between these quantiles. Multiplying the integral of this difference between the quantiles by $2/m$ gives $C T_m(s)+o(s+T_m(s))$.
+
+All remaining levels are at distance at least $h/2$ from $\tau$, by construction. Fix $0<\beta<\alpha$ and take $s$ small enough that $p$ decreases and $\beta<1/a(u)<1$ for $0\le u\le s$. Below $\tau$ only levels in $(p(s),\tau)$ move. There are $O(ms)$ such remaining levels since even one requires $d_s\ge h/2$. Their quantiles are $O(s^\beta)$ by the lower tail bound, so their total contribution is $O(s^{1+\beta})$ by Lipschitz continuity.
+
+Above $\tau$, implicit differentiation gives
+\[
+ |\dot Q_u(v)|=|\dot F_u(Q_u(v))|/f_u(Q_u(v))
+ \le B_0(v-\tau)^{\beta-1}.
+\]
+Indeed, near zero $\dot F_u$ is bounded and the reciprocal density is $O((v-p(u))^{1/a(u)-1})$. Near one the upper tail gives $|\dot F_u(z)|=O((1-z)^{b(u)}(1+|\log(1-z)|))$, leaving a bounded ratio. Compactness covers the interior.
+
+On each cell $(v-h/2,v+h/2]$ centred at a remaining $v>\tau$, put
+$g(x)=(2/s)\int_{Q_0(v)}^{Q_s(v)}(F_*(z)-v)\,dz$
+and set $g=0$ elsewhere. On these cells $0<x-\tau\le2(v-\tau)$ up to endpoints. Hence $|g(x)|\le 4B_0(x-\tau)^{\beta-1}$ for $x>\tau$. For almost every such $x$, $g(x)\to2(F_*(Q_0(x))-x)\dot Q_0(x)$ by continuity of $\dot Q$ there and strict increase of $Q_0$ above $\tau$, since $F_*$ has at most countably many jumps. Dominated convergence, $mh\to1$ and $x=F_0(z)$ give the remaining contribution divided by $s$ as
+\[
+ \frac{1}{mh}\int_\tau^1 g(x)\,dx\ \longrightarrow\
+ 2\int_\tau^1(F_*(Q_0(x))-x)\dot Q_0(x)\,dx=D .
+\]
+\end{proof}
+
+\paragraph{Alignment and distance.}
+The profile vanishes for $y\le-1$, rises to its maximum at $y=0$, then decreases. At exact alignment $\psi(0)=1$. On such grids, if $ms^{1-\alpha}\to L\in(0,\infty]$, the limiting slope is $D+C/L$. For $L=0$ and $C\ne0$, the sign is eventually that of $C$. When $CD<0$ the threshold is $L=-C/D$, with the sign at equality undetermined.
+
+If $C=0$ and $T_m(s)/s$ diverges, the remainder in \eqref{eq:refine} alone does not determine the limiting slope. Online Resource~1 (Section~S10) gives a refined criterion in this case under a power-law assumption on the true lower tail.
+
+\begin{corollary}[Grids missing the initial zero probability]\label{cor:gap}
+Under Theorem~\ref{thm:refine}, suppose $C\ne0$. Fix a sequence of grid sizes $m\to\infty$ with $\tau\notin\mathcal P_m$. Then $\Delta_m(s_m)/s_m\to D$ for every sequence $s_m\downarrow0$ if and only if
+\[
+ m|\delta_m|^{1-\alpha}\longrightarrow\infty .
+\]
+\end{corollary}
+\begin{proof}
+The bound $0\le\psi(y)\le |y|^{\alpha-1}$ for $y\ne0$ implies $T_m(s)/s=O(1/(m|\delta_m|^{1-\alpha}))$, proving sufficiency. If the product stays bounded on a subsequence, take $s=2|\delta_m|/c$ along a further subsequence where $|\delta_m|$ decreases strictly, extending monotonically between these indices. The distance from the argument of $\psi$ to the set $\{-1/2,1/2\}$ tends to zero, so $T_m(s)/s$ stays bounded away from zero. Equation~\eqref{eq:refine} then rules out convergence to $D$.
+
+\end{proof}
+
+\paragraph{An arithmetic threshold.}
+For $\tau=r/d$ in lowest terms, every miss has $|\delta_m|\ge h/d$, so the condition holds. For irrational $\tau$ there are infinitely many $n=m+1$ with $|\delta_m|<n^{-2}$. Indeed, two of the $N+1$ fractional parts of $j\tau$, $0\le j\le N$, lie in the same one of $N$ equal subintervals, giving $|n\tau-k|<1/N$ for some $1\le n\le N$ and integer $k$. Irrationality forces these $n$ to be unbounded. Thus for $a\ge2$ and any irrational mass with $C\ne0$, there are sequences along which the grid slope fails to converge to $D$. If $a>2$ and $ms^{1-\alpha}\to L\in(0,\infty)$, then on this subsequence $|\delta_m|/d_s=O(m^{-2+1/(1-\alpha)})\to0$. The limiting slope is $D+C/L$ even without an exact hit.
+
+Conversely, fix $1<a<2$ and put $q=a/(a-1)>2$. For any positive integer $K$, the set of $\tau$ with $|\delta_m|\le K m^{-q}$ has length at most $2K m^{1-q}$. This bound is summable over $m$. For almost every $\tau$ only finitely many such events occur for each $K$, so $m^q|\delta_m|\to\infty$. This is exactly the gap condition. Thus below the threshold almost every initial mass admits recovery for every sequence of increments. At and above it every irrational mass admits a failing sequence when $C\ne0$.
+
+\paragraph{A rational level.}
+In Fig.~\ref{fig:crossing}, $\tau=3/20$, $\alpha=1/2$, $C\approx-0.09670$ and $D\approx0.006476$. The limiting threshold for $m\sqrt{s}$ is about $14.93$ (Fig.~\ref{fig:refine}). At $s=10^{-6}$ the grid slopes are $-0.005371$ for $m=7{,}999$ and $+0.006574$ for $m=8{,}009$. The first grid contains $0.15$ and the second places it halfway between grid points. On the finer grid of $31{,}999$ levels the crossing is present, yet the slope is positive ($+0.003574$).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{figs/refinement.pdf}
+\caption{Change in expected grid score per unit increase in scaled penalty at $s=10^{-6}$. Each curve joins grids with the same position of the crossing level relative to adjacent grid points. The vertical line marks $m=(-C/D)/\sqrt{s}$, the asymptotic sign threshold for grids containing $0.15$. The horizontal dashed line is the derivative of expected integral CRPS}\label{fig:refine}
+\end{figure}
+
+\paragraph{A reversal without exact alignment.}\label{sec:irrational}
+Take $\tau=1/\sqrt{50}$, $p(s)=\tau-s$, $G(z)=z^2$ and a uniform true law. Here $D=2(8/15)(7/32-\tau)>0$ and $C=-2\tau/\sqrt{1-\tau}$. Define integers $q_n,j_n$ by
+\[
+ q_n+j_n\sqrt{50}=(7+\sqrt{50})^n,\qquad n\ge1.
+\]
+Then $q_n^2-50j_n^2=(-1)^n$. On the grid with $m=q_n-1$ levels the nearest node is $j_n/q_n$, and
+\[
+ \delta_m=\frac{(-1)^{n+1}}{50q_n^2(j_n/q_n+\tau)}.
+\]
+Choose $s_n=2|\delta_m|$. Then $m\sqrt{s_n}\to\sqrt{\tau}$ and the argument of $\psi$ is $(-1)^{n+1}/2$. The limiting slopes along odd and even indices are therefore
+$D+C\psi(1/2)/\sqrt{\tau}\approx-0.338$ and
+$D+C\psi(-1/2)/\sqrt{\tau}\approx-0.491$, respectively.
+On the adjacent grid of $q_n$ levels the nearest index is still $j_n$ for large $n$, and its distance to $\tau$ is asymptotic to $\tau/q_n$. Corollary~\ref{cor:gap} gives the positive limit $D\approx0.0825$ for the same increments. For instance, at $n=4$ the slopes computed from exact expected losses are $-0.48991$ and $+0.08385$ for 19,600 and 19,601 levels. Neither grid contains $\tau$. Omitting the nearest level in each comparison gives slopes of $+0.08405$ and $+0.08385$, both close to $D$.
+
+\subsection{Checking the influence of grid placement}\label{sec:diagnostic}
+The proof of Theorem~\ref{thm:refine} gives a local diagnostic. Delete the same level $v_m$ from both forecasts and average over the remaining $m-1$ levels. The resulting slope converges to $D$ along every joint sequence, since the remaining terms contribute $Ds+o(s)$ before renormalization by $m/(m-1)$. This also holds for $C=0$ and exact hits.
+
+\begin{corollary}[Two consecutive grids]\label{cor:two}
+Under Theorem~\ref{thm:refine}, choose $k\in\{m,m+1\}$ maximizing $(k+1)|\delta_k|$. Then $\Delta_k(s)/s\to D$ along every joint sequence, even if $C=0$. If $D\ne0$, whenever the two grid slopes agree in sign sufficiently far along the sequence, that sign is the integral direction.
+\end{corollary}
+\begin{proof}
+For large $m$, $(m+1)|\delta_m|$ is the distance of $(m+1)\tau$ to the integers. By the triangle inequality the two consecutive distances sum to at least $\min(\tau,1-\tau)$. Hence $k|\delta_k|^{1-\alpha}$ grows at least as a positive constant times $k^\alpha$. The sufficiency bound in Corollary~\ref{cor:gap} gives $T_k(s)=o(s)$ independently of $C$.
+\end{proof}
+
+Both diagnostics concern a fixed path and a single initial mass. Choosing levels from the forecasts being evaluated carries no general guarantee of propriety. When arbitrary quantiles are available, the following alternative keeps the levels independent of the forecasts.
+
+\begin{proposition}[A common random shift]\label{prop:shift}
+Let $U$ be uniform on $(0,1)$, independent of forecasts and outcomes. Evaluate both forecasts at the same levels $(j+U)/m$, $0\le j<m$ \citep[cf.][]{cranley1976}. The score is proper for these levels conditional on $U$ and its mean over $U$ equals CRPS. Under Theorem~\ref{thm:refine}, the score difference $\Delta_m^U(s)$ averaged over $Y\sim F_*$ conditional on $U$ satisfies
+\[
+ \mathbb E_U\left|\Delta_m^U(s)/s-D\right|\longrightarrow0
+\]
+along every deterministic joint sequence.
+\end{proposition}
+\begin{proof}
+Each quantile loss is proper for its level. The shifted average $A_m g=m^{-1}\sum_{j=0}^{m-1}g((j+U)/m)$ satisfies $\mathbb E_U A_m g=\int_0^1g(v)\,dv$ by integration on each cell. Apply this to \eqref{eq:crps}. For the slope, put
+\[
+ g_s(v)=\frac{2}{s}\int_{Q_0(v)}^{Q_s(v)}(F_*(z)-v)\,dz .
+\]
+Above $\tau$ the derivative bound in Theorem~\ref{thm:refine} gives an integrable majorant and almost everywhere convergence. Below $\tau$ the support has length $O(s)$ and $|g_s|=O(s^{\beta-1})$ for $0<\beta<\alpha$. Hence $g_s\to g_0$ in $L^1(0,1)$, where the limit has integral $D$. For continuous $g$, $A_m g\to\int g$ uniformly in the shift. By density and $\mathbb E_U|A_m g|\le\|g\|_1$ this convergence holds in $L^1(U)$ for $g_0$. The same inequality applied to $g_s-g_0$ proves the claim since $\Delta_m^U(s)/s=A_m g_s$.
+\end{proof}
+
+The random shift controls mean absolute error over the shift. Particular realizations can still produce a reversal. The experiments below use deterministic grids throughout.
