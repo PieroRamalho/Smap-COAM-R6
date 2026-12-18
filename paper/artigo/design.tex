@@ -115,21 +115,19 @@ screen cannot return at the local stage. Online Resource~1 gives
 the remaining numerical tolerances and boundary conventions.
 
 \begin{figure}[!htbp]
-\centering\includegraphics[width=.92\linewidth]{neighbourhood.pdf}
-\caption{One measured microbial forecast. The highlighted coordinates of
-the first target series form the query on day \exDay. State weights
-decrease with distance (B). Multiplication by the calendar kernel
-changes which days supply the information (C). Each curve in C sums
-to 100\% over library days. Its $m$ uses individual rows before
-aggregation. Panel D compares the global ZIB forecast $G$, the joint
-forecast $J$ and the joint forecast with an error input $J_r$. The example uses the first fold and the eligible issue
-closest to mid-experiment. It was chosen for illustration.}\label{ed:example}
+\centering\includegraphics[width=\linewidth]{neighbourhood.pdf}
+\caption{One microbial forecast from the first target and fold, issued
+on the eligible day nearest mid-experiment. In (a) orange points form
+the query on day \exDay{} and gaps indicate missing measurements.
+State weights decay with distance in (b). In (c) each curve sums to
+100\% over library days, with $m$ computed before aggregation.
+Dotted lines mark the issue day in (c) and the observed outcome in (d).}\label{ed:example}
 \end{figure}
 
 In Fig.~\ref{ed:example} the joint fit with a residual uses
 $E=\exE$, $\tau=\exTau$ and $\theta=\exTheta$. The calendar peak and
 the rows nearest in state do not coincide. Their product gives
-$m=\exM$ for this query. Panel D shows why scoring the
+$m=\exM$ for this query. Panel (d) shows why scoring the
 distribution matters. The fitted curves nearly coincide over much
 of their support even though the observations carrying most of the
 weight differ.

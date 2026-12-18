@@ -60,16 +60,21 @@ def build(work):
         program=dst/(src+".py")
         shutil.copyfile(HERE/program.name,program)
         run(program)
-    evidence = {"data":coordinates(rev),"original":{},"redesign":{}}
+    evidence = {"data":coordinates(rev),"original":{},"classic":{},"redesign":{}}
+    # Only use the freshly exported coordinates after checking them against the archive.
+    run(HERE/"classic.py",rev,rev/"classic")
     for stem in STEMS:
         f=code.parent/"artigo"/(stem+".pdf")
         ref=PAPER/"reference/artigo"/f.name
+        evidence["classic"][stem]=drawing(rev/"classic"/f.name)
         evidence["original"][stem]={"pdf_stream_match":drawing(f)==drawing(ref),
                                     "sha256_no_date":drawing(f)}
     run(HERE/"figure-redesign/redesign.py","--data",rev/"figuras/dados","--out",rev/"redesign")
     for stem in REDESIGN:
         evidence["redesign"][stem]=drawing(rev/"redesign"/(stem+".pdf"))
-    for folder,stems,out in [(code.parent/"artigo",STEMS,"original"),(rev/"redesign",REDESIGN,"redesign")]:
+    for folder,stems,out in [(code.parent/"artigo",STEMS,"original"),
+                             (rev/"classic",STEMS,"classic"),
+                             (rev/"redesign",REDESIGN,"redesign")]:
         target=PAPER/"generated/figures"/out
         target.mkdir(parents=True,exist_ok=True)
         for stem in stems:
@@ -78,7 +83,7 @@ def build(work):
     for name,entry in evidence["original"].items():
         if not entry["pdf_stream_match"]:
             print(f"REVIEW {name}: PDF stream differs. Plot coordinates passed. See figures.json.")
-    print(f"Checked {len(evidence['data'])} plot inputs. Created 3 original and 6 redesigned figures.")
+    print(f"Checked {len(evidence['data'])} plot inputs. Created 3 manuscript, 3 original and 6 alternate figures.")
 
 
 if __name__=="__main__":

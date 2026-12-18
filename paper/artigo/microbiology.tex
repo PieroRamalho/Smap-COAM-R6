@@ -64,7 +64,9 @@ residual already in the predictor, the changes were \StateMAOne{}
 and \StateMAThree{}. At one day the latter comparison favoured
 state matching in \winsStateMAOne{} of \numberASV{} series.
 At three days it favoured state matching in
-\winsStateMAThree{} series.
+\winsStateMAThree{} series. The sixth row of Fig.~\ref{ed:microplot}
+shows the spread of these changes across series. Even at one day,
+some series had higher CRPS with state matching.
 
 To assess sensitivity to the composition of the test set, we
 resampled whole test trajectories within each treatment. We
@@ -104,12 +106,12 @@ lag set or poor estimation of the first-stage residual.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{micro_effects.pdf}
-\caption{Distribution of paired changes across microbial targets.
-Points are medians and bars show the middle half of the series.
-Teal denotes a negative median, orange a nonnegative median.
-The vertical line marks zero. Negative values favour the first procedure. The last row
-compares $J_r$ with a classical S-map. These are descriptive spreads
-across series sharing communities.}\label{ed:microplot}
+\caption{Paired changes in mean CRPS, one point per microbial series.
+Boxes span the middle half of the series. Black bars mark medians.
+Rows are blue for negative medians and orange otherwise. Negative
+changes favour the first procedure. The last row compares $J_r$ with
+the classical S-map. The scale is linear within $\pm10\%$ and
+logarithmic beyond. The series share communities.}\label{ed:microplot}
 \end{figure}
 
 \input{limits}

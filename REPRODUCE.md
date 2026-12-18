@@ -39,7 +39,7 @@ Run each line from the repository root. Levels 1 and 2 are independent and use o
 
 | Command | Expected outcome |
 |---|---|
-| `python run_all.py --level 1` | Regenerate and compare 23 LaTeX fragments, including the four new signed-gap files. Recompute plot inputs. Render three original and six alternative figures. Compile `paper/main.pdf` and `paper/ESM_1.pdf`. |
+| `python run_all.py --level 1` | Regenerate and compare 23 LaTeX fragments, including the four new signed-gap files. Recompute plot inputs. Render the three current figures, their three earlier versions and six alternatives. Compile `paper/main.pdf` and `paper/ESM_1.pdf`. |
 | `python run_all.py --level 1 --only tables` | Regenerate numeric fields and run the paired audits. Stop before drawing. |
 | `python run_all.py --level 1 --only figures` | Run through the drawing stage, including its table dependencies. |
 | `python run_all.py --level 1 --only paper` | Run all dependencies and typeset both documents. Completed steps with valid hashes are reused. |
@@ -54,7 +54,7 @@ For a single experiment append `--only energy`, `--only simulation` or `--only m
 
 Level 1 now computes the post-selection analysis from the measured one-day forecasts. The [protocol](protocol/DELTA-2026-12-18.md) distinguishes the planned checks from numerical follow-up. In the run directory see `entrega/codigo/tables/delta.json`, `delta_local.csv` and `delta_fixed.csv`. The first contains all summary statistics. The two CSVs preserve the signed comparisons at the original forecast origins and the exact steps used. The [revision checks](VERIFICATION.md#signed-gap-revision) explain the relationship between the 23-page paper, the 17-page supplement and the original full Windows verification.
 
-After a successful level 1 or full level 3, run `python verification/pack_overleaf.py` to create the six-file `.runs/ARMA-EDM-delta-LaTeX.zip`. The two independent entry files include all the generated text and tables. The original PDFs of the figures are included under distinct filenames. This command performs no upload.
+After a successful level 1 or full level 3, run `python verification/pack_overleaf.py` to create the six-file `.runs/ARMA-EDM-delta-LaTeX.zip`. The two independent entry files include all the generated text and tables. The figure PDFs come from `paper/generated/figures/classic` and use the prefix `delta-` in the ZIP. This command performs no upload. See [figure reproduction](figures/README.md) for the plot-only command and the earlier renderings.
 
 ## What each fit covers
 

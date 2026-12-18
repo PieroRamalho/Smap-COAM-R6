@@ -1,6 +1,6 @@
 # From a reported result to the calculation
 
-This revision retains the three figures and 19 result fragments from
+This revision retains the plot data and 19 result fragments from
 [bd7a991](https://github.com/PieroRamalho/Smap-COAM-R6/tree/bd7a991cb2acc8dfee65d702251d2e23b917696d).
 See the [signed-gap protocol](protocol/DELTA-2026-12-18.md).
 The parallel redesign is listed separately. The setup and commands are in
@@ -75,7 +75,9 @@ A positive signed comparison indicates higher loss for the first model.
 
 ## Figures
 
-The first three use the original plotting functions. The alternate drawings
+The paper uses the classic layout. The three earlier drawings in
+`original/` are retained for regression checks against the signed-gap draft.
+The alternate drawings
 use `figures/figure-redesign/redesign.py`. Its inputs are produced afresh by
 `figures/exportar.py`, `figures/coordinates.py` and `exports/energia/tables.py`.
 The plot archive supplies regression targets only. Outputs are relative to
@@ -83,9 +85,12 @@ The plot archive supplies regression targets only. Outputs are relative to
 
 | Figure | Source data | Drawing | Output |
 |---|---|---|---|
-| 1 | Measured SA_X_0002, folds.csv, micro/SA_X_0002_0_1_7 | figures/figures.py, example | original/neighbourhood.pdf |
-| 2 | simulation/test.csv, law M | figures/figures.py, panels | original/omitted.pdf |
-| 3 | tables/series.csv, series-specific comparisons | figures/figures.py, contrast | original/micro_effects.pdf |
+| 1 | 1_serie_alvo, 1_settings, 1_biblioteca, 1_pesos_diarios_Jr, 1_cdf, 1_previsoes | figures/classic.py, neighbourhood | classic/neighbourhood.pdf |
+| 2 | 2_coordenadas, law M | figures/classic.py, omitted | classic/omitted.pdf |
+| 3 | 3_series, 3_contrastes, seven paired comparisons | figures/classic.py, micro_effects | classic/micro_effects.pdf |
+| Original 1 | Measured SA_X_0002, folds.csv, micro/SA_X_0002_0_1_7 | figures/figures.py, example | original/neighbourhood.pdf |
+| Original 2 | simulation/test.csv, law M | figures/figures.py, panels | original/omitted.pdf |
+| Original 3 | tables/series.csv, series-specific comparisons | figures/figures.py, contrast | original/micro_effects.pdf |
 | Redesign 1 | 0_vertices, 0_arestas | cube | redesign/models.pdf |
 | Redesign 2 | 1_serie_alvo, 1_previsoes, 1_cdf, 1_pesos_diarios_Jr, 1_biblioteca, 1_settings | neighbourhood | redesign/neighbourhood.pdf |
 | Redesign 3 | 2_coordenadas, 2_medias_ep | omitted | redesign/omitted.pdf |

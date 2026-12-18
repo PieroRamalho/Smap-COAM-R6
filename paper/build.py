@@ -27,7 +27,7 @@ def compile_documents(work):
             for folder_path in (PAPER/folder, PAPER/"generated"/folder):
                 for f in folder_path.glob("*.tex"):
                     shutil.copyfile(f,out/f.name)
-            for f in (PAPER/"generated/figures/original").glob("*.pdf"):
+            for f in (PAPER/"generated/figures/classic").glob("*.pdf"):
                 shutil.copyfile(f,out/f.name)
             shutil.copyfile(PAPER/(doc+".tex"),out/(doc+".tex"))
             if engine=="tectonic":

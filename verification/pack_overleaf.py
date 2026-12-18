@@ -65,7 +65,7 @@ def consolidate(paper, entry, section, assets):
     def graphic(match):
         filename = match.group(2)
         require(filename in FIGURES, f"Unexpected graphic {filename}")
-        path = paper/"generated"/"figures"/"original"/filename
+        path = paper/"generated"/"figures"/"classic"/filename
         data = path.read_bytes()
         require(data.startswith(b"%PDF-"), f"Invalid figure {filename}")
         renamed = "delta-" + filename

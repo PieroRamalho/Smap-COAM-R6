@@ -7,11 +7,11 @@ Piero Ruzzi Ramalho e Diego Samuel Rodrigues
 
 O que o estado acrescenta à previsão quando já usamos o calendário e os erros passados? O estudo compara modelos globais e locais em simulações, comunidades microbianas medidas e energia hidrelétrica armazenada. Compare os escores nas mesmas origens. Uma variação relativa negativa favorece o primeiro procedimento.
 
-[Artigo](paper/reference/artigo/main.pdf) · [Suplemento](paper/reference/suplemento/ESM_1.pdf) · [Modelos e experimentos](experiments/README.md)
+[Artigo](paper/current/main.pdf) · [Suplemento](paper/reference/suplemento/ESM_1.pdf) · [Modelos e experimentos](experiments/README.md)
 
 ## Revisão sobre a distância ao nível de quantil mais próximo
 
-A expansão conjunta está no [Teorema 4 e no Corolário 1](paper/reference/artigo/main.pdf#page=9). A [seção 7.4](paper/reference/artigo/main.pdf#page=17) separa a comparação de previsões fixas da variação controlada da probabilidade de zero. O [ESM](paper/reference/suplemento/ESM_1.pdf) traz as provas e a sensibilidade ao tamanho do passo. O [protocolo](protocol/DELTA-2026-12-18.md) e a [verificação da revisão](VERIFICATION.md#signed-gap-revision) distinguem os novos diagnósticos dos ajustes originais.
+A expansão conjunta está no [Teorema 4 e no Corolário 1](paper/current/main.pdf#page=9). A [seção 7.4](paper/current/main.pdf#page=17) separa a comparação de previsões fixas da variação controlada da probabilidade de zero. O [ESM](paper/reference/suplemento/ESM_1.pdf) traz as provas e a sensibilidade ao tamanho do passo. O [protocolo](protocol/DELTA-2026-12-18.md) e a [verificação da revisão](VERIFICATION.md#signed-gap-revision) distinguem os novos diagnósticos dos ajustes originais.
 
 ## Como executar
 
@@ -39,7 +39,7 @@ O nível 3 usa `python run_all.py --level 3 --nproc 10`. A recuperação das fon
 | [results](results/README.md) | Escores e parâmetros por origem, com SHA-256 |
 | [exports](exports/) | Agregação, reamostragem e geração do LaTeX |
 | [paper](paper/) | Fontes, versões de referência e compilação do artigo e do ESM |
-| [figures](figures/README.md) | Três figuras do artigo e seis propostas de redesenho em separado |
+| [figures](figures/README.md) | Três figuras atuais, suas versões anteriores e seis alternativas |
 | [verification](verification/) | Testes, exceções e pareceres técnicos de verificação |
 | [protocol](protocol/HISTORY.md) | Hipóteses, pré-registros locais, evolução e decisões |
 | [archive](archive/) | Estruturas antigas preservadas, sem participação na compilação atual |

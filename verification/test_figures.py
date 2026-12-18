@@ -21,12 +21,26 @@ def test_rendered_figures_and_inputs():
     assert coordinates(work/"replica")==info["data"]
     assert len(info["data"])==16
     for stem in STEMS:
+        current=drawing(ROOT/f"paper/generated/figures/classic/{stem}.pdf")
+        assert current==info["classic"][stem]
+        if sys.platform=="win32":
+            assert current==drawing(ROOT/f"paper/current/{stem}.pdf")
         value=drawing(ROOT/f"paper/generated/figures/original/{stem}.pdf")
         assert value==info["original"][stem]["sha256_no_date"]
         if sys.platform=="win32":
             assert value==drawing(ROOT/f"paper/reference/artigo/{stem}.pdf")
     for stem in REDESIGN:
         assert drawing(ROOT/f"paper/generated/figures/redesign/{stem}.pdf")==info["redesign"][stem]
+
+
+def test_overleaf_uses_current_figures():
+    from verification.pack_overleaf import consolidate
+    assets={}
+    text=consolidate(ROOT/"paper","main.tex","artigo",assets)
+    for stem in STEMS:
+        name=f"delta-{stem}.pdf"
+        assert name.encode() in text
+        assert assets[name]==(ROOT/f"paper/generated/figures/classic/{stem}.pdf").read_bytes()
 
 
 def test_paper_gate():

@@ -7,11 +7,11 @@ Piero Ruzzi Ramalho and Diego Samuel Rodrigues
 
 How much does state weighting add once a forecast can already use the calendar and past errors? The study compares local and global models on simulated processes, measured microbial communities and stored hydroelectric energy. Compare losses within the same forecast origins. A negative relative change favours the first procedure.
 
-[Manuscript](paper/reference/artigo/main.pdf) · [Online Resource 1](paper/reference/suplemento/ESM_1.pdf) · [Model and experiment guide](experiments/README.md)
+[Manuscript](paper/current/main.pdf) · [Online Resource 1](paper/reference/suplemento/ESM_1.pdf) · [Model and experiment guide](experiments/README.md)
 
 ## Signed-gap revision
 
-[Theorem 4 and Corollary 1](paper/reference/artigo/main.pdf#page=9) relate the gap to a moving probability of zero to the accuracy of a local score comparison. [Section 7.4](paper/reference/artigo/main.pdf#page=17) distinguishes the ranking of fitted models from a small perturbation of the fitted zero mass. The [supplement](paper/reference/suplemento/ESM_1.pdf) contains the proofs and sensitivity analysis. The [protocol](protocol/DELTA-2026-12-18.md) records the exploratory design. [Revision checks](VERIFICATION.md#signed-gap-revision) cover all four additional LaTeX fragments.
+[Theorem 4 and Corollary 1](paper/current/main.pdf#page=9) relate the gap to a moving probability of zero to the accuracy of a local score comparison. [Section 7.4](paper/current/main.pdf#page=17) distinguishes the ranking of fitted models from a small perturbation of the fitted zero mass. The [supplement](paper/reference/suplemento/ESM_1.pdf) contains the proofs and sensitivity analysis. The [protocol](protocol/DELTA-2026-12-18.md) records the exploratory design. [Revision checks](VERIFICATION.md#signed-gap-revision) cover all four additional LaTeX fragments.
 
 ## Reproduce the paper
 
@@ -37,7 +37,7 @@ Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windo
 | [results](results/README.md) | Compressed origin scores, prediction parameters and SHA-256 index |
 | [exports](exports/) | Aggregation, resampling, numerical checks and LaTeX writers |
 | [paper](paper/) | Article and supplement sources, immutable reference outputs and PDF builder |
-| [figures](figures/README.md) | Three article figures and six separately generated redesigns |
+| [figures](figures/README.md) | Three current figures, their earlier versions and six separate redesigns |
 | [verification](verification/) | Automated tests, individual-field checks and previous audit reports |
 | [protocol](protocol/HISTORY.md) | Local protocols, hypotheses, later sensitivity checks and changes across versions |
 | [archive](archive/) | Superseded submission layouts and the previous GitHub snapshot. The active build reads neither. |
