@@ -49,6 +49,22 @@ variation explicit. Nearby dates and similar states can favour
 different observations, so $\theta$ alone does not determine the
 effective support.
 
+\subsection{Scoring the gain from a residual}
+
+The first comparison in Section~\ref{ed:empiricalgap} measures
+the fitted MA contrast. The second isolates sensitivity to the
+scoring grid within the selected MA model. The series means compare
+two procedures after each has selected its delays and weights.
+Their agreement across scores is useful evidence about the
+reported one-day contrast. During the search, however, two
+neighbouring values of $\theta$ may move the fitted mass past a
+single level. Equation~\eqref{ed:joint} shows how that level can
+dominate a small improvement. Other origins can have identical
+grid quantiles throughout the step. Averaging can conceal both
+effects. This is why we use the integral CRPS for the search
+as well as for the final comparison. The diagnostic cannot tell
+us which settings a new search based on quantiles would select.
+
 \subsection{Scope and practical implications}
 
 The microbial series were chosen retrospectively and several

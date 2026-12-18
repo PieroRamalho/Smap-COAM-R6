@@ -1,16 +1,17 @@
 # Which numbers come from code?
 
-The frozen version of the manuscript has 169 distinct result commands in
+The original manuscript has 169 distinct result commands in
 `numbers.tex`. The supplement uses the same definitions. One additional
-command, `altStateGain`, comes from `artigo/bound.tex`. The abstract contains
+command, `altStateGain`, comes from `artigo/bound.tex`. The revised paper adds 24
+commands shared by both copies of `gap_values.tex`. The abstract contains
 no literal numerical estimates. The common definitions include some auxiliary
 results that are retained for continuity even when the prose does not use
 them.
 
 After level 1, open `replica/result-fields.csv` in the run directory identified
 by `.runs/latest-1.json`. It lists each unique command once and indexes
-the data rows and columns of all 14 empirical tables, starting at one.
-The 761 cells containing digits include row keys such as a year, a horizon
+the data rows and columns of all 16 empirical tables, starting at one.
+The 809 cells containing digits include row keys such as a year, a horizon
 or the name of the 39-level score. A cell containing a range, a pair of
 coordinates, or a count with its denominator is one field. The audit also
 compares every nonnumeric label and every sign in the generated fragments.
@@ -24,8 +25,9 @@ by dividing already rounded numbers.
 | Article, Table 4 | Law means and excess over the oracle | Oracle in proportions, five decimals. The other columns use the ratio of procedure and oracle means, in percent to two decimals. |
 | Article, Table 5 | Fold counts, dimensions and support | Integer counts and displayed median dimension. Median of within-fold median Kish sizes to one decimal. |
 | Article, Tables 6 and 7 | Median paired percent change, conditional resampling range and wins | Changes to two decimals and the 2.5th and 97.5th percentiles to one. Denominators are the series-specific comparator means. The family search is FREE, distinct from fixed ZIB and the supplementary SELECT. |
-| Article, Table 8 | Number of chronological test origins and mean scores | Multiply a score in proportions by 100 for percentage points, then display three decimals. |
-| Article, Table 9 | Seasonal mean CRPS and relative change | Score in proportions to six decimals. Change relative to the matching AR model to two decimals. |
+| Article, Table 8 | Local signed-gap checks | Absolute slope error to six decimals. Counts refer to individual forecasts. |
+| Article, Table 9 | Number of chronological test origins and mean scores | Multiply a score in proportions by 100 for percentage points, then display three decimals. |
+| Article, Table 10 | Seasonal mean CRPS and relative change | Score in proportions to six decimals. Change relative to the matching AR model to two decimals. |
 | Supplement, Tables S1 and S2 | Support counts and simulation controls | Integer counts and percentage excess relative to the oracle to two decimals. |
 | Supplement, Table S3 | Original SELECT comparisons | Changes to two decimals. Nominal signed-rank probabilities to three or a strict less-than label below 0.001. |
 | Supplement, Table S4 | Positive-penalty choices, median, pooled and tail changes, win/tie/loss counts | Integer numerators and denominators. Relative changes to two decimals. |
@@ -33,6 +35,7 @@ by dividing already rounded numbers.
 | Supplement, Table S6 | Joint choices and simplex lag pairs | E, lag, horizon and finite half-life as integers. A zero half-life code means infinity. Locality to three decimals and median support to one. |
 | Supplement, Table S7 | Validation counts and test contrasts across windows | Counts are integers. Changes use the global model in that window and residual family, to two decimals. |
 | Supplement, Table S8 | Ribeiro reconstruction | Final cumulative mean squared error to six decimals and mean absolute percentage error to two. This is a point forecast from a single origin. |
+| Supplement, Table S9 | Two alternative step caps | Same error units and counts as Table 8. |
 
 The two paragraphs `artigo/limits.tex` and `artigo/years.tex` contain computed
 values in text. The bridge and annual-window sections also include computed
@@ -60,12 +63,13 @@ bibliographic metadata stay under author review.
 | artigo/electricity.tex and suplemento/validation.tex | ONS series dates, Monday issues, fixed lag menus, validation and test calendars, seasonal orders, θ = 1 sensitivity, historical 222-month fitting interval and ten forecast months. | data/processed/ear.csv, config/energy.yaml, experiments/energy and src/smaplocal/{seasonal,recursive}.py. The daily data run through 12 October 2026. The monthly experiment drops the incomplete final month. |
 | Generated sensitivity sections | The text templates retain the labels and definitions of the earlier bounds 10⁻³ and 10⁻⁶, the common 10⁻⁵ rule, the 39 grid levels, the extra temporal options and the year windows from 2015 to 2018. The endpoint 2019 is the fixed refit date. | exports/limites.py, exports/ponte/escrever.py and exports/energia/tables.py, together with the experiment configurations. |
 | suplemento/diagnostics.tex | The 54 paired scores in each law S panel follow from the fixed lag and every-second-day issue design. Units of 10⁻⁴, quadrature orders 256 and 512, treatment count, resampling size and seed 18122027 specify the analysis. | Each simulation/S_*_7/test.csv contains 54 rows. The count is checked by exports/diagnosticos.py and verification/test_numbers.py. |
+| Signed-gap diagnostic | Fixed grid sizes, step caps, decile definition and numerical thresholds describe the exploratory calculation. | protocol/DELTA-2026-12-18.md and exports/delta.py |
 | Figure and table headers throughout | Labels such as AR(2), ARMA(2,1), one, three and seven days, θ = 10, 100% weight normalisation, probability levels and axis units describe the calculation. | Plotting programs, underlying CSVs and LaTeX captions. |
 
 ## Limits of the checks
 
 The result ledger links script outputs to their input tables. The read-only
-regression gate compares all 19 generated LaTeX fragments against the
+regression gate compares all 23 generated LaTeX fragments against the
 published-precision references before copying any of them into the paper.
 The tests also reject a deliberately altered digit in a temporary candidate.
 They verify several statements phrased in words, including the absence of

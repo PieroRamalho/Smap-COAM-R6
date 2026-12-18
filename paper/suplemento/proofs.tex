@@ -280,7 +280,7 @@ to exclude self-pairs. This estimates the population half-distance
 without bias. Ordered quantiles of a fitted forecast are dependent
 and do not justify the independent-draw correction.
 
-\subsection{Proof of the crossing and recovery theorem}
+\subsection{Proof of the nearest-quantile theorem and its corollary}
 
 Write $Q_s(v)=F_s^{-1}(v)$, $p_0=p(0)$, $d_s=p_0-p(s)\sim cs$,
 $\alpha_0=1/a(0)$ and $K=\{a(0)\mathrm B(a(0),b(0))/
@@ -401,6 +401,97 @@ Dividing \eqref{edp:joint} after subtracting $Ds_J$ by
 $T_J(s_J)$ gives $C_0\ne0$, which precludes recovery.
 If $C_0=0$, the remainder in \eqref{edp:joint} may still be large
 relative to $s$ when $T_J(s)/s$ diverges.
+
+\paragraph{Recovery when the initial mass is correct.}
+Suppose, in addition to the path assumptions above, that
+\[
+ F_*(z)=p_0+A_*z^\gamma+o(z^\gamma)
+ \quad(z\downarrow0),\qquad A_*>0,\quad\gamma>0 .
+\]
+Then $C_0=0$. Write $a=a(0)$ and put $r=\alpha_0(1+\gamma)$.
+If $r\ge1$, the slope
+$\Delta_J(s)/s$ converges to $D$ along every joint sequence
+$J\to\infty$, $s\downarrow0$, including exact hits. If $r<1$, set
+\[
+ T_{J,r}(s)=\frac{s^r}{J}
+ \left[\left(1+\frac{\delta_J}{d_s}\right)_+^r
+             -\left(\frac{\delta_J}{d_s}\right)_+^r\right],
+ \qquad
+ C_r=\frac{2A_*(Kc^{\alpha_0})^{1+\gamma}}{1+\gamma}.
+\]
+Along every such joint sequence,
+\[
+ \Delta_J(s)=Ds+C_rT_{J,r}(s)+o\bigl(s+T_{J,r}(s)\bigr).
+\]
+On grids missing $p_0$, recovery for every $s_J\downarrow0$
+is then equivalent to $J|\delta_J|^{1-r}\to\infty$.
+
+\begin{proof}
+The nodes other than $v_*$ contribute $Ds+o(s)$ as above.
+Put $w_0=(\delta_J)_+$ and $w_1=(\delta_J+d_s)_+$.
+Replacing $H_s(w_1)$ by $H_0(w_1)$ changes the loss by $o(s)$
+because the quantile loss is Lipschitz. Before division by $J$,
+the contribution at $v_*$ is therefore
+\[
+ 2\int_{w_0}^{w_1}
+ \bigl\{F_*(H_0(w))-p_0-\delta_J\bigr\}H_0'(w)\,\mathrm dw+o(s).
+\]
+The term involving $\delta_J$ is zero if $\delta_J<-2d_s$.
+It is $O(s^{1+\alpha_0})$ for $|\delta_J|\le2d_s$ by the bound
+on $H_0$, and $O(s\delta_J^{\alpha_0})$ for $\delta_J>2d_s$
+by the bound on $H_0'$. All three cases give $o(s)$.
+The remaining integrand, including the factor two, is asymptotic
+to $2A_*K^{1+\gamma}\alpha_0 w^{r-1}$ as $w\downarrow0$.
+The relative error is uniformly small for $0<w\le w_1$, giving
+\[
+ \left(\frac{2A_*K^{1+\gamma}}{1+\gamma}+o(1)\right)
+ (w_1^r-w_0^r)
+\]
+for the remaining integral, also valid when $w_1=w_0$.
+For $r\ge1$ this is $O(s)$ because $w_1-w_0\le d_s\sim cs$,
+so its contribution after averaging is $o(s)$. For $r<1$,
+factoring out $d_s^r$ gives the expansion. Since $C_r>0$,
+the preceding sufficiency bound and the subsequence construction
+with $s_J=2|\delta_J|/c$ apply with exponent $r$.
+\end{proof}
+
+For instance, a finite positive right derivative of $F_*$ at zero
+gives $\gamma=1$ and $r=2/a$ when the initial mass is correct.
+Equality of the masses alone gives no such power law.
+
+\paragraph{The arithmetic threshold for a nonzero crossing coefficient.}
+Return to $C_0\ne0$. For rational $p_0=u/v$ in lowest terms,
+every grid missing $p_0$ has $|\delta_J|\ge1/\{v(J+1)\}$,
+so the gap condition holds along all such grids. On grids
+containing $p_0$, $\Psi(0)=1$ and \eqref{edp:joint} gives
+a limiting slope of $D+C_0/L$ if $Js^{1-\alpha_0}\to L\in(0,\infty)$.
+
+For every irrational $p_0$ and $a\ge2$, there exists a sequence
+of steps for which recovery fails as the grid is refined.
+Indeed, two of the $N+1$ fractional parts of $jp_0$, $0\le j\le N$,
+lie in the same one of $N$ equal subintervals of $[0,1)$.
+Thus $|np_0-k|<1/N$ for some integer $k$ and $1\le n\le N$.
+Irrationality forces these denominators to be unbounded. For
+large such $n$, $1\le k<n$, so $J=n-1$ gives
+$|\delta_J|<n^{-2}$. Hence $J|\delta_J|^{1-\alpha_0}$
+is bounded along this subsequence when $a\ge2$. The criterion
+proves the claim. For $a>2$, choosing $Js^{1-\alpha_0}\to L\in(0,\infty)$
+along this subsequence gives $|\delta_J|/d_s\to0$ since
+$1/(1-\alpha_0)<2$. Equation~\eqref{edp:joint} then gives
+the same limiting slope $D+C_0/L$ as at exact alignment.
+
+For fixed $1<a<2$, the gap condition holds for almost every $p_0$
+with respect to Lebesgue measure. Put $q=1/(1-\alpha_0)>2$.
+For each positive integer $M$, the set of masses within
+$MJ^{-q}$ of a grid level has length at most $2MJ^{1-q}$.
+The sum over $J$ converges, so the union over $J\ge N$ has
+length tending to zero as $N\to\infty$. Outside a null set,
+for every integer $M$ we eventually have $J^q|\delta_J|>M$.
+This yields $J|\delta_J|^{1-\alpha_0}\to\infty$.
+The threshold concerns recovery for every sequence of steps.
+In the cases with limiting slope $D+C_0/L$, the grid and
+integral scores eventually rank the forecasts in opposite orders
+if $D(D+C_0/L)<0$. A zero product leaves the sign undecided.
 
 \section{Properties of the optional global penalty}\label{edp:anchor}
 

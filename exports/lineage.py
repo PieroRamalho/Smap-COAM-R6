@@ -69,11 +69,19 @@ record("betaPp smapPp seasonDiff seasonGain", "energy_v2/test.csv, ribeiro/forec
 record("drawsUsed", BOOT, D)
 record("altStateGain", LIMITS, L)  # Separate article-only bound.tex
 
+GAPS = "tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}"
+GAP_KEYS = ("gapNode gapRest gapFirst gapSecond gapOrigins gapEligible gapSeries gapPositive "
+            "gapChoice gapSmall gapLimited gapNear gapOther gapCut gapNearError gapOtherError "
+            "gapFlipA gapFlipB gapClearA gapClearB gapFlatA gapFlatB gapOpposite gapTies").split()
+record(" ".join(GAP_KEYS[:4]), "tables/delta.json, constructed uniform example", "exports/delta.py")
+record(" ".join(GAP_KEYS[4:]), GAPS, "exports/delta.py")
+
 TABLES = {
     "artigo/laws.tex": (P, "tables/simulation.csv"),
     "artigo/chosen.tex": (P, "tables/selection.csv"),
     "artigo/micro_contrasts.tex": (D, BOOT + ", " + CONTRASTS),
     "artigo/benchmarks.tex": (D, BOOT + ", tables/free_comparisons.csv"),
+    "artigo/gaps.tex": ("exports/delta.py", GAPS),
     "artigo/energy_scores.tex": (P, "tables/energy.csv"),
     "artigo/seasonal.tex": (P, "ribeiro/means.csv"),
     "suplemento/support.tex": (P, "tables/selection.csv"),
@@ -84,10 +92,12 @@ TABLES = {
     "suplemento/energy_settings.tex": (P, "energy_v2/choices.csv, energy_v2/*/screen.csv"),
     "suplemento/years_full.tex": (Y, WINDOWS),
     "suplemento/ribeiro.tex": (P, "ribeiro/reference.csv"),
+    "suplemento/gap_steps.tex": ("exports/delta.py", GAPS),
 }
 PARAGRAPHS = {"artigo/years.tex": (Y, WINDOWS), "artigo/limits.tex": (L, LIMITS)}
 OUTPUTS = sorted([*TABLES, *PARAGRAPHS, "artigo/bound.tex",
-                  "artigo/numbers.tex", "suplemento/numbers.tex"])
+                  "artigo/numbers.tex", "suplemento/numbers.tex",
+                  "artigo/gap_values.tex", "suplemento/gap_values.tex"])
 
 
 def load(folder, name):
@@ -122,11 +132,16 @@ def trace(directory):
     bound = definitions(directory, "artigo/bound.tex")
     if article != definitions(directory, "suplemento/numbers.tex"):
         raise ValueError("The two generated numbers.tex files disagree")
-    if set(bound) != {"altStateGain"} or set(article) != set(MACROS) - set(bound):
+    gap = definitions(directory, "artigo/gap_values.tex")
+    if set(gap) != set(GAP_KEYS) or gap != definitions(directory, "suplemento/gap_values.tex"):
+        raise ValueError("Inconsistent signed-gap diagnostics")
+    if set(bound) != {"altStateGain"} or set(article) != set(MACROS) - set(bound) - set(gap):
         raise ValueError("Macro names do not match the lineage registry")
     for key, value in {**article, **bound}.items():
         fn = "artigo/bound.tex" if key in bound else "artigo/numbers.tex"
         yield fn, key, value, *MACROS[key]
+    for key, value in gap.items():
+        yield "artigo/gap_values.tex", key, value, *MACROS[key]
     for fn, route in TABLES.items():
         found = list(cells(directory, fn))
         if not found:

@@ -164,11 +164,63 @@ Comparator&$\Delta$&Range&W&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
 \bottomrule\end{tabular*}
 \end{table}
 
+\subsection{Does the nearest quantile matter in these forecasts?}\label{ed:empiricalgap}
 
-We rescored the fixed one-day $J$ and $J_r$ forecasts at the
-39 levels $j/40$. All \numberASV{} series retained the direction
-of the mean CRPS difference, with no ties. Here a finite grid
-preserved an aggregate comparison. Theorem~\ref{ed:crossing}
-addresses the more demanding task of recovering small changes
-as a fitted probability of zero moves past a grid point.
+\paragraph{Comparing the fitted models.}
+We first held the one-day forecasts from the joint ZIB searches
+$J$ and $J_r$ fixed and changed only the score. Grids with 39 and
+40 interior levels both preserved the sign of the mean loss
+difference in all \numberASV{} series, without ties. At individual
+origins the picture differed. Of \gapOrigins{} paired forecasts,
+the order reversed at \gapClearA{} origins with 39 levels and
+\gapClearB{} with 40, requiring both absolute loss differences to
+exceed $10^{-12}$ as a check on rounding. At \gapFlatA{} origins
+both forecasts assigned at least $39/40$ to zero. All 39 reported
+quantiles then coincided at zero despite a difference in integral
+score. These are comparisons of two fitted distributions. Several
+parameters can differ at once.
 
+\paragraph{Isolating the moving boundary.}
+We therefore made a second, exploratory comparison after selection.
+For the fitted $J_r$ distribution at each origin we held both beta
+shapes fixed and decreased its mass $p_0$ by
+$s=\min(10^{-5},p_0/2)$. We used the \gapEligible{} origins in
+\gapSeries{} series satisfying $0<p_0<1$ and $a>1$. Taking the
+observed response as a point distribution makes this a path in
+Theorem~\ref{ed:crossing} with $c=1$. We compared the grid slope
+with the integral score change divided by the \emph{same} step.
+The calculation isolates one way in which the zero model affects
+a local comparison. It leaves the selected $\theta$ and the
+residual history unchanged.
+
+\begin{table}[htbp]\centering\small
+\caption{Effect of decreasing the fitted probability of zero at
+\gapEligible{} one-day origins. The two error columns summarise
+absolute slope error. Opposite signs and zero grid slopes are
+counts. The integral slope was nonzero throughout. The last row
+uses the larger normalised gap at the initial forecast.}
+\label{ed:gapresults}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Levels & Median & 95th percentile & Opposite signs & Zero slopes\\\midrule
+\tablefile gaps.tex
+\bottomrule\end{tabular*}
+\end{table}
+
+At 39 levels the 95th percentile of absolute error was
+\gapNearError{} for the \gapNear{} origins in the lowest decile
+of $40|\delta_{39}|$ and \gapOtherError{} for the remaining
+\gapOther{}. The distance thus distinguished the upper tail of
+the errors in this sample. It did not determine each error.
+All \gapOpposite{} sign reversals occurred among the
+\gapPositive{} positive observations. For a zero observation,
+moving quantiles upwards cannot reduce the quantile loss.
+The \gapTies{} zero slopes arose when every node remained within
+the atom after the step.
+
+Choosing the larger normalised gap selected 40 levels at
+\gapChoice{} origins. It gave the smallest 95th percentile
+in Table~\ref{ed:gapresults}, whereas the fixed 40-level grid
+gave fewer sign reversals. The asymptotic guarantee concerns
+a fixed path as both grids grow. It gives no uniform ordering
+of these finite grids across fitted distributions. Online
+Resource~1 gives the numerical checks and two other step sizes.

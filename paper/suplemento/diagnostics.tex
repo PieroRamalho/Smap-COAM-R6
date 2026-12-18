@@ -38,3 +38,64 @@ conditional variability of paired differences under this
 reweighting of test trajectories. Repeating model selection and
 estimation on new communities would address a different question.
 
+\subsection{Scoring small changes in the zero mass}\label{edp:gapmetric}
+
+The diagnostic was specified after the primary analysis. It uses
+the one-day joint ZIB forecasts with seven library replicates.
+For each grid we first computed the paired loss difference between
+$J_r$ and $J$ at each node before averaging. This avoids subtracting
+two nearly identical sums. At 39 and 40 levels the strict counts
+of signs opposite to the integral contrast were \gapFlipA{} and
+\gapFlipB{}. Some differences were close to machine precision.
+The article reports the additional check requiring both absolute
+differences to exceed $10^{-12}$. It retained \gapClearA{} and
+\gapClearB{} reversals. In \gapFlatA{} and \gapFlatB{} pairs,
+respectively, both sets of quantiles were identically zero.
+The integral contrasts had no ties. These counts give each
+forecast origin equal weight. They are descriptive, since test
+origins share series, dates and fitted libraries.
+
+\paragraph{Finite-step reference.}
+Let $G$ be the fitted beta distribution with mean $\mu$ and shapes
+$a,b$. Define $V_B=\mathbb E|U-U'|/2$ for independent draws from
+$G$. With $F_p=p\,\delta_0+(1-p)G$, where $\delta_0$ denotes
+unit mass at zero, expanding the quadratic in $p$ gives
+\[
+ \frac{S(F_{p-s},y)-S(F_p,y)}{s}
+ =[2(1-p)+s](\mu-V_B)
+ -2\{\mu I_y(a+1,b)+y[1-I_y(a,b)]\}.
+\]
+We evaluate the complementary beta probability directly.
+This identity avoids cancellation and separates quadrature error
+from the error of replacing a derivative by a finite difference.
+For the primary step, the bound $p/2$ applied at \gapLimited{}
+origins. The closest decile used $40|\delta_{39}|$ at or below
+its empirical tenth percentile (\gapCut{} to five decimals),
+including ties. Only interior grid levels were eligible. The
+two-grid diagnostic retained 39 levels on ties and used the
+chosen grid at both ends of the step.
+
+\paragraph{Numerical precision.}
+For each node $v$, split the change in quantile loss at $y$.
+For the \gapSmall{} cases with $p<2\times10^{-8}$, endpoint
+subtraction can lose the entire displacement. All levels are then
+above the atom. At displacement $t$, the quantile $Q_t(v)$ has
+derivative $(1-v)/\{(1-p+t)^2 g(Q_t(v))\}$, where $g$ is the
+density of $G$. We integrated the resulting loss derivative with
+eight Gauss--Legendre nodes and checked it against the midpoint
+rule. We computed the upper quantile complement by interchanging
+the beta shapes. These safeguards were added after discrepancies
+between two floating-point implementations. Table~\ref{edp:gapsteps}
+repeats the calculation with smaller and larger steps.
+
+\begin{table}[htbp]\centering\small
+\caption{Sensitivity to the step $s=\min(\varepsilon,p/2)$.
+Median and 95th percentile refer to absolute differences between
+grid and integral finite-step slopes on the same \gapEligible{} origins.
+Each zero grid slope corresponds to a grid entirely within the
+atom at both endpoints.}\label{edp:gapsteps}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+$\varepsilon$ & Levels & Median & 95th percentile & Opposite signs & Zero slopes\\\midrule
+\tablefile gap_steps.tex
+\bottomrule\end{tabular*}
+\end{table}

@@ -440,58 +440,104 @@ distance identity yields an exact finite sum. Independent Monte
 Carlo draws instead require distinct pairs in the second term for
 an unbiased estimate of the score of the underlying law.
 
-\subsection{Scoring forecasts with a point mass at zero}
+\subsection{When a quantile grid changes a local comparison}\label{ed:gap}
 
-A finite grid can change a model comparison
-\citep{zamo2018,adachi2025}. In a ZIB S-map a small change in
-$\theta$ can move a quantile off zero. Consider a differentiable
-path $F_s(z)=p(s)+(1-p(s))I_z(a(s),b(s))$ on $0\le z\le1$
-with $C^1$ parameters, positive shapes, $p(0)=p_0\in(0,1)$,
-$p'(0)=-c<0$ and $a=a(0)>1$. Put
-$\alpha_0=1/a$, $K=\{a\mathrm B(a,b(0))/(1-p_0)\}^{\alpha_0}$.
-For fixed truth $F_*$ let $\Delta_J(s)$ be the expected change
-from $F_0$ to $F_s$ in
-\[
- S_J(F,y)=\frac2J\sum_{j=1}^J
-  \rho_{v_j}\{y-F^{-1}(v_j)\},\qquad
- v_j=\frac{j}{J+1},\qquad \rho_v(e)=e(v-\mathbf 1_{\{e<0\}}).
-\]
-Define $C_0=2\{F_*(0)-p_0\}Kc^{\alpha_0}$ and let $D$ be
-the derivative at zero of the expected integral score.
+Theorem~\ref{ed:sensitivity} describes how a change in locality
+moves the fitted distribution. Scoring that change poses a second
+problem. Suppose two nearby values of $\theta$ give similar
+positive components but different probabilities of zero. A
+quantile that was zero at the first fit can become positive at
+the second. Even a fine grid may assign this single change enough
+weight to reverse the ordering of the fits. For related analyses
+of grid approximation see \citet{zamo2018,adachi2025}.
 
-\begin{theorem}[Crossing and recovery of the integral slope]\label{ed:crossing}
-On a fixed grid containing $p_0$,
-$\Delta_J(s)=C_0s^{\alpha_0}/J+o(s^{\alpha_0})$ as $s\downarrow0$.
-Along a sequence of grids missing $p_0$ with $J\to\infty$, write
-$\delta_J$ for the signed distance from $p_0$ to the nearest
-level, taking either in a tie. If $C_0\ne0$, then
+Consider a path of ZIB forecasts
+$F_s(z)=p(s)+(1-p(s))I_z(a(s),b(s))$ on $[0,1]$ with $C^1$
+parameters, positive shapes, $p(0)=p_0\in(0,1)$, $p'(0)=-c<0$
+and $a=a(0)>1$. Such a path can arise along a smooth branch
+of the local fit, orienting the step towards decreasing zero mass.
+Put $\alpha_0=1/a$ and $K=\{a\mathrm B(a,b(0))/(1-p_0)\}^{\alpha_0}$.
+Here $J$ counts interior quantile levels. Write
 \[
- \frac{\Delta_J(s_J)}{s_J}\to D
- \quad\mathrm{for\ every\ } s_J\downarrow0
- \quad\Longleftrightarrow\quad
- J|\delta_J|^{1-\alpha_0}\to\infty.
+ S_J(F,y)=\frac2J\sum_{j=1}^J\rho_{v_j}\{y-F^{-1}(v_j)\},
+ \qquad v_j=\frac{j}{J+1},\qquad
+ \rho_v(e)=e(v-\mathbf 1_{\{e<0\}}).
 \]
+For a fixed truth $F_*$ on $[0,1]$, let
+$\Delta_J(s)=\mathbb E_*[S_J(F_s,Y)-S_J(F_0,Y)]$.
+The integral counterpart has derivative
+$D=2\int_0^1(F_0-F_*)\dot F_0\,\mathrm dz$, where the dot
+denotes differentiation in $s$ at zero.
+
+\begin{theorem}[The nearest quantile and recovery of the integral slope]\label{ed:crossing}
+Let $v_*$ be a grid level nearest to $p_0$, taking either in a tie.
+Define the signed gap $\delta_J=v_*-p_0$, the displacement
+$d_s=p_0-p(s)\sim cs$ and $C_0=2\{F_*(0)-p_0\}Kc^{\alpha_0}$.
+With $x_+=\max(x,0)$ put
+\[
+ \Psi(x)=(1+x)_+^{\alpha_0}-x_+^{\alpha_0},\qquad
+ T_J(s)=\frac{s^{\alpha_0}}{J}\Psi\!\left(\frac{\delta_J}{d_s}\right).
+\]
+Along every joint sequence $J\to\infty$, $s\downarrow0$, including
+grids containing $p_0$,
+\begin{equation}\label{ed:joint}
+ \Delta_J(s)=Ds+C_0T_J(s)+o\{s+T_J(s)\}.
+\end{equation}
+On a fixed grid containing $p_0$, the change is
+$C_0s^{\alpha_0}/J+o(s^{\alpha_0})$ as $s\downarrow0$.
 \end{theorem}
 
-The supplement proves the joint expansion underlying this criterion.
-If $a=1$, the crossing quantile moves by $O(s)$, on the same
-scale as the regular terms of a fixed grid.
-When the initial zero mass is correct, $C_0=0$ and the criterion
-does not give a necessary condition. On an aligned grid, $C_0D<0$
-implies opposite local directions for small positive steps. This
-possibility is relevant precisely when comparing close fits in
-a line search. We therefore use the integral score for validation
-and evaluation, with \eqref{ed:zibcrps} for the beta and ZIB models.
+\begin{corollary}[A criterion for grids missing the zero mass]\label{ed:gapcriterion}
+Fix a sequence of grids missing $p_0$ with $J\to\infty$.
+If $C_0\ne0$, then
+\[
+ \frac{\Delta_J(s_J)}{s_J}\longrightarrow D
+ \quad\mathrm{for\ every\ }s_J\downarrow0
+ \quad\Longleftrightarrow\quad J|\delta_J|^{1-1/a}\longrightarrow\infty.
+\]
+\end{corollary}
+
+The proof in Online Resource~1 isolates one node. All remaining
+nodes together contribute $Ds+o(s)$. If $\delta_J\le-d_s$,
+the nearest quantile stays at zero. If $-d_s<\delta_J\le0$,
+it leaves zero. Its leading contribution to the quantile change
+is $K(\delta_J+d_s)^{1/a}$ up to a relative $o(1)$ and an additive $o(s)$. For $\delta_J>0$ it was already positive,
+but can still change rapidly. In particular, increasing $J$ can
+shrink the gap faster than the weight $1/J$ compensates. When the
+criterion fails, taking $s_J=2|\delta_J|/c$ along a suitable
+subsequence keeps the extra contribution to the slope away from zero.
+
+The coefficient matters. At exact alignment, $C_0D<0$ gives
+opposite local directions on a fixed grid. If the initial zero mass
+is correct, $C_0=0$ and the necessity argument no longer applies.
+Online Resource~1 gives a refined criterion under an additional
+lower-tail assumption and explains the threshold at $a=2$ for
+irrational masses. At $a=1$ the crossing quantile moves by $O(s)$.
+
+\paragraph{A check with two consecutive grids.}
+For a single initial forecast, choose $k\in\{J,J+1\}$ maximising
+$(k+1)|\delta_k|$. Then $\Delta_k(s)/s\to D$ along every joint
+sequence, even if $C_0=0$. Indeed, for large $J$ the two normalised
+gaps are distances of $(J+1)p_0$ and $(J+2)p_0$ to the integers.
+Their sum is at least $\min(p_0,1-p_0)$ by the triangle inequality.
+Thus $k|\delta_k|^{1-\alpha_0}$ grows at least as a positive
+constant times $k^{\alpha_0}$. The bound
+$\Psi(x)\le |x|^{\alpha_0-1}$ for $x\ne0$ yields $T_k(s)=o(s)$.
+This is a diagnostic along a fixed path. Choosing different levels
+for competing forecasts need not give a proper scoring rule.
 
 \paragraph{A constructed ranking reversal.}
 Let the truth be uniform and the forecast have positive CDF $z^2$
-and mass $p_0-s$ at zero, where $p_0=1/\sqrt{50}$. At
-$J=\levelsA$ choose $s=2|\delta_J|$. For this fixed increment,
-the expected score change divided by $s$ is $\slopenominal$ on
-that grid and $\slopeshifted$ after redistributing the levels on
-a grid of \levelsB{} points. The integral derivative is
-$\slopeintegral$. The quantiles in this example are exact.
-For the uniform truth the change in twice the expected quantile
-loss at level $v$ is $(q_s-q_0)(q_s+q_0-2v)$, giving a direct
-check independent of the asymptotic expansion.
-
+and zero mass $p_0-s$, with $p_0=1/\sqrt{50}$.
+For $J=\levelsA$ the gap is approximately
+$\gapFirst\times10^{-10}$. Set $s=2|\delta_J|$ and keep this
+step fixed throughout. The nearest node contributes $\gapNode$
+to the slope and the remaining nodes contribute $\gapRest$,
+giving $\slopenominal$. With \levelsB{} levels the gap becomes
+$\gapSecond\times10^{-6}$. The nearest quantile now stays at
+zero and the slope is $\slopeshifted$, close to the integral
+derivative $\slopeintegral$. These values use exact quantiles.
+At level $v$ the change in twice the expected quantile loss is
+$(q_s-q_0)(q_s+q_0-2v)$, where $q_s=F_s^{-1}(v)$.
+Section~\ref{ed:empiricalgap} examines how often the distinction
+matters in measured forecasts.

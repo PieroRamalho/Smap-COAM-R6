@@ -21,7 +21,7 @@ after accounting for recent errors and the passage of time.
 \input{related}
 
 \paragraph{Contributions.}
-We develop and assess the combination in three steps.
+We develop and assess the combination in four steps.
 \begin{enumerate}
 \item \textbf{A residual input for a distributional S-map.}
 A global unit-interval recursion generates a history of forecast
@@ -35,8 +35,15 @@ separately. At fixed delays, Theorem~\ref{ed:projection} separates
 the cost of omitting residual information from the error of
 approximating a conditional distribution. Theorems~\ref{ed:sensitivity}
 and~\ref{ed:kish} describe how the weights and effective support
-change with localisation. Theorem~\ref{ed:crossing} explains our use
-of integral scores when the forecast has a moving mass at zero.
+change with localisation.
+\item \textbf{Scoring a change in locality.}
+Theorem~\ref{ed:crossing} separates the integral response to a
+small change in a ZIB forecast from the contribution of the
+quantile nearest its zero mass. Corollary~\ref{ed:gapcriterion}
+gives a sharp spacing condition for grids missing the initial
+zero mass when the crossing coefficient is nonzero.
+We measure the discrepancy both for fitted forecasts and for
+controlled changes in their zero probabilities.
 \item \textbf{Matched forecasts across three designs.}
 A constant-coefficient process isolates the possibility that
 localisation compensates for an omitted MA term. We then compare

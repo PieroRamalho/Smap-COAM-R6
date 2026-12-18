@@ -96,6 +96,10 @@ Kish size is smaller than the number of design columns plus two.
 For the best iterated joint proposal, fix $E,\tau,H$ and search
 between the neighbouring grid points in $\theta$ with at most ten
 evaluations. Keep the grid solution among the candidates.
+The grid here indexes candidate values of $\theta$. Each candidate
+is scored by integration over the response distribution.
+Equation~\eqref{ed:joint} explains why using a second grid of
+quantiles could distort comparisons during this refinement.
 \item \textbf{Select and forecast.}
 Within each menu choose the lowest validation CRPS among all
 compatible evaluated settings. At uniform weights use the recursive

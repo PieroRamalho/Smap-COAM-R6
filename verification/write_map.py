@@ -16,7 +16,7 @@ ABSTRACT={
     'MemThree':'Residual increment at three days',
     'seasonGain':'Relative advantage over the best selected monthly S-map'
 }
-LOCATIONS=dict(zip(TABLES,["4","5","6","7","8","9",*[f"S{n}" for n in range(1,9)]],strict=True))
+LOCATIONS=dict(zip(TABLES,["4","5","6","7","8","9","10",*[f"S{n}" for n in range(1,10)]],strict=True))
 
 
 def render():
@@ -26,8 +26,9 @@ def render():
     assert set(re.findall(r'\\([a-zA-Z]+)',abstract)) & set(MACROS)==set(ABSTRACT)
     rows=["""# From a reported result to the calculation
 
-The primary reading order is the three figures in the main manuscript at
+This revision retains the three figures and 19 result fragments from
 [bd7a991](https://github.com/PieroRamalho/Smap-COAM-R6/tree/bd7a991cb2acc8dfee65d702251d2e23b917696d).
+See the [signed-gap protocol](protocol/DELTA-2026-12-18.md).
 The parallel redesign is listed separately. The setup and commands are in
 [REPRODUCE.md](REPRODUCE.md).
 
@@ -64,6 +65,7 @@ A positive signed comparison indicates higher loss for the first model.
 | tables/series.csv, contrasts.csv, simulation.csv, energy.csv | exports/evaluate.py | Archived origin scores and selected fits |
 | tables/removal.csv, unpenalised.csv, free_comparisons.csv | exports/removal.py | Choices and scores available to the selector without the optional penalty |
 | tables/coverage.csv and cover_free.csv | exports/calibrate.py | Origin-level distribution parameters and observed responses |
+| tables/delta.json, delta_fixed.csv, delta_local.csv | exports/delta.py | Uniform example and measured one-day ZIB forecasts with and without residuals |
 | tables/crossing.csv | exports/crossing_check.py | Exact decimal quantiles under the constructed law |
 | replica/diagnosticos/intervals.csv and lawS.csv | exports/diagnosticos.py | Replicate resampling and leave-one-panel diagnostics |
 

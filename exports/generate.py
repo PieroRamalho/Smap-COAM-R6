@@ -72,6 +72,7 @@ def main():
     run(code / "removal.py", "--full")
     run(code / "calibrate.py")
     run(code / "crossing_check.py")
+    run(HERE / "delta.py", str(code), str(code / "tables"))
     run(code / "extract.py")
     run(code / "publish.py")
     for section, tables in (("artigo", ("laws", "chosen", "energy_scores", "seasonal")),

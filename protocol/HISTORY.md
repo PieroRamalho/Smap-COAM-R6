@@ -25,3 +25,7 @@ This is a retrospective history prepared on 18 December 2026. The dated source d
 | Reproduction branch | Split code from the measured input archive, expose settings in YAML, add traceability, preserve the frozen manuscript and retain numerical failures. See [known differences](../KNOWN_DIFFERENCES.md). |
 
 The current reproduction effort does not assign a release number, change an experimental decision or approve submission.
+
+## 18 December 2026 · Signed distance to a quantile level
+
+The manuscript now states the joint expansion in Theorem 4 and the grid condition in Corollary 1. The supplement restores the matched-mass extension and the threshold at a = 2. The [new protocol](DELTA-2026-12-18.md) separates a paired re-scoring from a local mass perturbation after selection. The 19 pre-existing result fragments, the experiments, seeds, model rankings and source forecasts are retained.

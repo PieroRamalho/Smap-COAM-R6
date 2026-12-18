@@ -1,7 +1,8 @@
 # From a reported result to the calculation
 
-The primary reading order is the three figures in the main manuscript at
+This revision retains the three figures and 19 result fragments from
 [bd7a991](https://github.com/PieroRamalho/Smap-COAM-R6/tree/bd7a991cb2acc8dfee65d702251d2e23b917696d).
+See the [signed-gap protocol](protocol/DELTA-2026-12-18.md).
 The parallel redesign is listed separately. The setup and commands are in
 [REPRODUCE.md](REPRODUCE.md).
 
@@ -42,6 +43,7 @@ A positive signed comparison indicates higher loss for the first model.
 | tables/series.csv, contrasts.csv, simulation.csv, energy.csv | exports/evaluate.py | Archived origin scores and selected fits |
 | tables/removal.csv, unpenalised.csv, free_comparisons.csv | exports/removal.py | Choices and scores available to the selector without the optional penalty |
 | tables/coverage.csv and cover_free.csv | exports/calibrate.py | Origin-level distribution parameters and observed responses |
+| tables/delta.json, delta_fixed.csv, delta_local.csv | exports/delta.py | Uniform example and measured one-day ZIB forecasts with and without residuals |
 | tables/crossing.csv | exports/crossing_check.py | Exact decimal quantiles under the constructed law |
 | replica/diagnosticos/intervals.csv and lawS.csv | exports/diagnosticos.py | Replicate resampling and leave-one-panel diagnostics |
 
@@ -56,8 +58,9 @@ A positive signed comparison indicates higher loss for the first model.
 | 5 | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
 | 6 | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
 | 7 | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
-| 8 | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| 9 | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| 8 | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| 9 | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| 10 | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
 | S1 | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
 | S2 | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
 | S3 | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
@@ -66,6 +69,7 @@ A positive signed comparison indicates higher loss for the first model.
 | S6 | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
 | S7 | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
 | S8 | `exports/publish.py` | `ribeiro/reference.csv` | `suplemento/ribeiro.tex` |
+| S9 | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
 | Sensitivity analysis | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `artigo/years.tex` |
 | Sensitivity analysis | `exports/limites.py` | `micro/test.csv, replica/ponte/{eps,ma}_pred.csv` | `artigo/limits.tex` |
 
@@ -275,6 +279,30 @@ A range or a numerator and denominator can occupy one cell.
 | Macro | `seasonGain` | `exports/diagnosticos.py` | `energy_v2/test.csv, ribeiro/forecasts.csv` | `artigo/numbers.tex` |
 | Macro | `drawsUsed` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv` | `artigo/numbers.tex` |
 | Macro | `altStateGain` | `exports/limites.py` | `micro/test.csv, replica/ponte/{eps,ma}_pred.csv` | `artigo/bound.tex` |
+| Macro | `gapNode` | `exports/delta.py` | `tables/delta.json, constructed uniform example` | `artigo/gap_values.tex` |
+| Macro | `gapRest` | `exports/delta.py` | `tables/delta.json, constructed uniform example` | `artigo/gap_values.tex` |
+| Macro | `gapFirst` | `exports/delta.py` | `tables/delta.json, constructed uniform example` | `artigo/gap_values.tex` |
+| Macro | `gapSecond` | `exports/delta.py` | `tables/delta.json, constructed uniform example` | `artigo/gap_values.tex` |
+| Macro | `gapOrigins` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapEligible` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapSeries` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapPositive` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapChoice` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapSmall` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapLimited` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapNear` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapOther` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapCut` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapNearError` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapOtherError` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapFlipA` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapFlipB` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapClearA` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapClearB` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapFlatA` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapFlatB` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapOpposite` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
+| Macro | `gapTies` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gap_values.tex` |
 | Table 4 | `r1c2` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
 | Table 4 | `r1c3` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
 | Table 4 | `r1c4` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
@@ -548,54 +576,68 @@ A range or a numerator and denominator can occupy one cell.
 | Table 7 | `r11c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
 | Table 7 | `r11c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
 | Table 7 | `r11c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
-| Table 8 | `r1c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r1c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r1c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r1c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r1c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r1c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r1c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r1c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r1c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r2c1` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r2c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r2c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r2c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r2c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r2c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r2c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r2c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r2c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r2c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r3c1` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r3c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r3c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r3c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r3c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r3c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r3c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r3c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r3c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r3c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r4c1` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r4c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r4c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r4c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r4c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r4c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r4c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r4c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r4c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 8 | `r4c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
-| Table 9 | `r1c2` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
-| Table 9 | `r1c3` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
-| Table 9 | `r1c4` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
-| Table 9 | `r2c2` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
-| Table 9 | `r2c3` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
-| Table 9 | `r2c4` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
-| Table 9 | `r3c2` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
-| Table 9 | `r3c3` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
-| Table 9 | `r3c4` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 8 | `r1c1` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r1c2` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r1c3` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r1c4` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r1c5` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r2c1` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r2c2` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r2c3` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r2c4` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r2c5` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r3c2` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r3c3` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r3c4` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 8 | `r3c5` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `artigo/gaps.tex` |
+| Table 9 | `r1c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r1c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r1c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r1c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r1c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r1c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r1c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r1c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r1c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r2c1` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r2c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r2c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r2c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r2c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r2c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r2c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r2c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r2c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r2c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r3c1` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r3c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r3c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r3c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r3c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r3c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r3c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r3c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r3c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r3c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r4c1` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r4c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r4c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r4c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r4c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r4c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r4c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r4c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r4c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r4c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 10 | `r1c2` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 10 | `r1c3` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 10 | `r1c4` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 10 | `r2c2` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 10 | `r2c3` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 10 | `r2c4` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 10 | `r3c2` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 10 | `r3c3` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 10 | `r3c4` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
 | Table S1 | `r1c2` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
 | Table S1 | `r1c3` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
 | Table S1 | `r1c4` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
@@ -1036,3 +1078,37 @@ A range or a numerator and denominator can occupy one cell.
 | Table S8 | `r2c3` | `exports/publish.py` | `ribeiro/reference.csv` | `suplemento/ribeiro.tex` |
 | Table S8 | `r3c2` | `exports/publish.py` | `ribeiro/reference.csv` | `suplemento/ribeiro.tex` |
 | Table S8 | `r3c3` | `exports/publish.py` | `ribeiro/reference.csv` | `suplemento/ribeiro.tex` |
+| Table S9 | `r1c1` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r1c2` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r1c3` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r1c4` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r1c5` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r1c6` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r2c1` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r2c2` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r2c3` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r2c4` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r2c5` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r2c6` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r3c1` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r3c3` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r3c4` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r3c5` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r3c6` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r4c1` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r4c2` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r4c3` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r4c4` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r4c5` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r4c6` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r5c1` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r5c2` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r5c3` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r5c4` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r5c5` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r5c6` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r6c1` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r6c3` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r6c4` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r6c5` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
+| Table S9 | `r6c6` | `exports/delta.py` | `tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}` | `suplemento/gap_steps.tex` |
