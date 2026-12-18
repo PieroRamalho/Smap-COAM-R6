@@ -43,14 +43,16 @@ candidate-specific origins may reflect different missingness patterns.
 For the separate simplex diagnostic use the $E+1$ nearest Euclidean
 states, ordered stably by distance, replicate and day. Successors
 receive weights $\exp\{-d_i/\max(d_{\min},10^{-12})\}$. Compute
-validation correlation only when both series vary.
+validation correlation only when both series vary. Table~\ref{esm:support}
+compares the selected delays with those from the simplex diagnostic
+and records how often the fitting safeguards were used.
 
 \begin{table}[htbp]\centering\small
 \caption{Diagnostics of the ZIB joint selections. Agreement counts
 exact matches to the simplex dimension and lag. Short counts test
 origins with replacement of the positive block. Fallback counts
 whole-fold substitutions of a continuous beta model for ZIB.
-Converged counts successful global beta optimisations at refit.}
+Converged counts successful global beta optimisations at refit.}\label{esm:support}
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
 Model&Days&Folds&Agreement&$E=20$&Short&Fallback&Converged\\\midrule
 \tablefile support.tex 
@@ -138,12 +140,14 @@ standard errors in the article use panel means as the independent
 units. In M, increasing Gauss--Legendre order from 256 to 512
 changed the conditional excess risk by at most
 $\diffQuad\cdot10^{-8}$ across panel and method combinations.
+Table~\ref{esm:controls} compares the simulation controls with
+the oracle on the same panels.
 
 \begin{table}[htbp]\centering\small
 \caption{Simulation controls. Entries are percentage excess over
 the oracle for seven reference replicates. $J$ and $J^+$ denote
 the generating response family without and with the option of
-a positive penalty. The M row uses beta for both beta and $J$.}
+a positive penalty. The M row uses beta for both beta and $J$.}\label{esm:controls}
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
 Law&Linear&S-map&Beta $J$&$J$&$J^+$&$J_r$&$J_r^+$\\\midrule
 \tablefile laws_control.tex 

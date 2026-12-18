@@ -81,7 +81,8 @@ A positive signed comparison indicates higher loss for the first model.
     rows.append("""
 ## Figures
 
-The paper uses the classic layout. The three earlier drawings in
+The paper uses the classic layout. The standalone Springer sources use
+`Fig1.pdf`, `Fig2.pdf` and `Fig3.pdf` for the first three rows, in order. The three earlier drawings in
 `original/` are retained for regression checks against the signed-gap draft.
 The alternate drawings
 use `figures/figure-redesign/redesign.py`. Its inputs are produced afresh by

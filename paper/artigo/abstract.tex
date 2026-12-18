@@ -1,33 +1,32 @@
-\begin{abstract}
-Can the S-map improve a forecast of a proportion once the model
-already uses calendar time and past forecast errors? We fit beta
+\abstract{%
+Can the S-map, a locally weighted predictor, improve forecasts of
+proportions given calendar time and past errors? We fit beta
 and zero-inflated beta autoregressions with weights determined by
 the delay state and the calendar. A global moving-average recursion
-supplies the error history for each local fit. We separate the
-information carried by that history from the approximation error
-of the fitted distribution under the continuous ranked probability
-score (CRPS). For smooth zero-inflated beta paths with decreasing
+supplies the error history for each local fit. We decompose the excess expected continuous
+ranked probability score (CRPS) relative to an oracle into the
+information in past errors and distributional approximation error. For smooth zero-inflated beta paths with decreasing
 zero mass and first shape above one, we characterise when grids
 missing the initial mass recover the integral slope for every
 vanishing step, assuming a nonzero crossing coefficient.
-In a constant-coefficient simulation, a small advantage
-of a local autoregression over its global counterpart disappeared
-against a global model with a moving-average term. Across
+In a constant-coefficient simulation, a local autoregression
+slightly outperformed a global autoregression. Adding a moving-average
+term to the global model removed this advantage. Across
 \numberASV{} microbial series, adding state weights to a time-weighted
 model with residuals reduced mean CRPS by a median of
 \gainStateMAOne\% at one day and \gainStateMAThree\% at three days.
-Using an alternative boundary convention reduced the one-day gain
+An alternative boundary convention reduced the one-day gain
 to \altStateGain\%.
-Adding residuals to a model already localised in state and time gave
-changes of \MemOne{} and \MemThree{}. For monthly hydroelectric
+Adding residuals after state and time weighting changed mean CRPS
+by a median of \MemOne{} at one day and \MemThree{} at three days.
+For monthly hydroelectric
 storage, a moving-average term improved all three seasonal
-autoregressions. Seasonal beta ARMA achieved \seasonGain\% lower
-CRPS than the best validation-selected S-map. In daily storage,
+autoregressions. The seasonal beta autoregressive moving-average
+(ARMA) model achieved \seasonGain\% lower CRPS than the best
+validation-selected S-map. In daily storage,
 the choice between matching states and discounting the past
-depended strongly on the validation years.
-\end{abstract}
+depended strongly on the validation years.}
 
-\noindent\textbf{Keywords}\quad empirical dynamic modelling, S-map,
+\keywords{empirical dynamic modelling, S-map,
 beta autoregression, moving-average terms, local likelihood,
-probabilistic forecasting
-
+probabilistic forecasting}

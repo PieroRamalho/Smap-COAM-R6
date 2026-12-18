@@ -1,4 +1,9 @@
-\section*{Statements and declarations}
+\bmhead{Supplementary information}
+Online Resource~1 contains proofs, the analysis of quantiles near
+zero, the simulation and validation protocols, and sensitivity
+analyses for the microbial and energy forecasts.
+
+\section*{Statements and Declarations}
 \paragraph{Funding.}
 This study was financed in part by the Coordena\c{c}\~ao de
 Aperfei\c{c}oamento de Pessoal de N\'ivel Superior, Brasil (CAPES),
@@ -6,12 +11,17 @@ Finance Code 001, and the Conselho Nacional de Desenvolvimento
 Cient\'ifico e Tecnol\'ogico (CNPq).
 \paragraph{Competing interests.}
 The authors declare no relevant financial or non-financial interests.
-\paragraph{Data and code.}
-The analysis uses published microbial abundance and quality tables
-\citep{fujita2023dados} and operational data from \citet{ONS}.
-The computational archive contains scripts, version records and
-forecast-level checks. Redistribution of the original data is
-subject to the terms of the respective sources.
+\paragraph{Data and code availability.}
+The microbial abundance and quality tables are available from
+Figshare \citep{fujita2023dados}. The daily stored-energy records
+come from \citet{ONS}. We used the series accessed on 12 October
+2026, since the operator revises historical observations.
+The authors maintain the analysis code, processed inputs and
+forecast-level checks in the private repository
+\url{https://github.com/PieroRamalho/Smap-COAM-R6}.
+Requests for access may be directed to the corresponding author.
+Redistribution of the source data is subject to the terms of the
+respective providers. The figures were drawn with Matplotlib in Python.
 \paragraph{Author contributions.}
 P.R.R. contributed to conceptualisation, methodology, software,
 formal analysis, investigation and drafting. D.S.R. contributed to
@@ -20,7 +30,7 @@ conceptualisation, methodology, supervision and manuscript review.
 Claude (Anthropic) assisted with earlier code, calculations and
 drafting. OpenAI Codex assisted with the development of the
 mathematical arguments and proofs, literature searches, implementation,
-execution and checking of experiments, creation of figures and
+execution and checking of experiments, writing the plotting code and
 drafting and revision of the manuscript and supplement. Separate AI
 agents performed internal checks of derivations, algorithms and
 reported results. These checks do not constitute external peer review.

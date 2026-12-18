@@ -1,7 +1,9 @@
 from pathlib import Path
 import json
+import re
 import sys
 import subprocess
+from zipfile import ZipFile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -33,14 +35,43 @@ def test_rendered_figures_and_inputs():
         assert drawing(ROOT/f"paper/generated/figures/redesign/{stem}.pdf")==info["redesign"][stem]
 
 
-def test_overleaf_uses_current_figures():
-    from verification.pack_overleaf import consolidate
-    assets={}
-    text=consolidate(ROOT/"paper","main.tex","artigo",assets)
-    for stem in STEMS:
-        name=f"delta-{stem}.pdf"
-        assert name.encode() in text
-        assert assets[name]==(ROOT/f"paper/generated/figures/classic/{stem}.pdf").read_bytes()
+def test_overleaf_uses_current_figures(tmp_path):
+    from verification.pack_overleaf import write_package
+    from paper.build import publication_assets
+    paper = ROOT/"paper"
+    archive = tmp_path/"springer.zip"
+    output = tmp_path/"source"
+    write_package(paper, output, archive)
+    templates = {"sn-jnl.cls", "sn-mathphys-ay.bst"}
+    names = [f"Fig{i}.pdf" for i in range(1, 4)]
+    assets = publication_assets(paper)
+    with ZipFile(archive) as z:
+        assert set(z.namelist()) == {"main.tex", "ESM_1.tex", "README.md", *templates, *names}
+        for name in z.namelist():
+            assert (output/name).read_bytes() == z.read(name)
+        for name in templates:
+            assert z.read(name) == (paper/"springer"/name).read_bytes() == assets[name].read_bytes()
+        for name, stem in zip(names, STEMS, strict=True):
+            assert z.read(name) == (paper/"generated/figures/classic"/f"{stem}.pdf").read_bytes()
+            assert z.read(name) == assets[name].read_bytes()
+        main = z.read("main.tex").decode("utf8")
+        assert re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", main) == names
+        assert r"\begin{thebibliography}" in main
+        for text in (main, z.read("ESM_1.tex").decode("utf8")):
+            assert text.startswith(r"\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}")
+            assert not re.search(r"\\(?:input|tablefile|include|bibliography|addbibresource)\b", text)
+
+
+def test_typesetting_gate():
+    from paper.build import LOG_ERROR
+    for warning in (r"Overfull \hbox (1.2pt too wide) in paragraph at lines 35--36",
+                    r"Overfull \vbox (2pt too high) has occurred while \output is active",
+                    "Package natbib Warning: Citation 'foo' on page 1 undefined",
+                    "LaTeX Warning: There were undefined references.",
+                    "Missing character: There is no x in font foo!",
+                    "! LaTeX Error: File 'sn-jnl.cls' not found."):
+        assert LOG_ERROR.search(warning)
+    assert not LOG_ERROR.search(r"Underfull \hbox (badness 1304) in paragraph")
 
 
 def test_paper_gate():

@@ -16,17 +16,20 @@ import pandas as pd
 
 BLUE, OCHRE = "#1f4e79", "#b5651d"
 SKY, GREEN, RED = "#2a78d6", "#139669", "#d85022"
+# Design for a 119 mm printed column as well as the slightly wider sn-jnl draft.
+WIDTH = 119 / 25.4
 STYLE = {
-    "font.family": "DejaVu Serif", "font.size": 9,
+    "font.family": "DejaVu Serif", "font.size": 8.5,
     "axes.spines.top": False, "axes.spines.right": False,
-    "axes.linewidth": .55, "axes.titlesize": 10, "axes.titlepad": 5,
-    "axes.labelpad": 3, "axes.axisbelow": True,
+    "axes.linewidth": .55, "axes.titlesize": 9, "axes.titlepad": 4,
+    "axes.labelpad": 2, "axes.axisbelow": True,
     "xtick.major.width": .55, "ytick.major.width": .55,
-    "xtick.major.size": 3, "ytick.major.size": 3,
-    "xtick.labelsize": 8.5, "ytick.labelsize": 8.5,
-    "legend.frameon": False, "legend.fontsize": 7.6,
-    "legend.borderaxespad": .3, "legend.handletextpad": .5,
-    "legend.handlelength": 1.9, "legend.labelspacing": .32,
+    "xtick.major.size": 2.5, "ytick.major.size": 2.5,
+    "xtick.major.pad": 2, "ytick.major.pad": 2,
+    "xtick.labelsize": 8.2, "ytick.labelsize": 8.2,
+    "legend.frameon": False, "legend.fontsize": 8.2,
+    "legend.borderaxespad": .20, "legend.handletextpad": .34,
+    "legend.handlelength": 1.45, "legend.labelspacing": .22,
     "pdf.fonttype": 42, "pdf.use14corefonts": False,
     "path.simplify": False,
 }
@@ -39,7 +42,7 @@ def read(root, stem, *, english=False):
 
 def save(fig, out, name):
     for ext in ("pdf", "png"):
-        fig.savefig(out / f"{name}.{ext}", bbox_inches="tight", pad_inches=.055,
+        fig.savefig(out / f"{name}.{ext}", bbox_inches="tight", pad_inches=.035,
                     dpi=210, facecolor="white")
     plt.close(fig)
 
@@ -60,9 +63,9 @@ def neighbourhood(root):
     assert coords.day.tolist() == sorted(cfg.day - cfg.tau * np.arange(int(cfg.E)))
 
     # The worked example in the long manuscript used light gridlines and sans type.
-    fig, axes = plt.subplots(2, 2, figsize=(7.2, 4.64))
-    fig.subplots_adjust(left=.086, right=.988, top=.94, bottom=.105,
-                        wspace=.27, hspace=.58)
+    fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 4.18))
+    fig.subplots_adjust(left=.092, right=.975, top=.94, bottom=.098,
+                        wspace=.40, hspace=.49)
     for ax in axes.flat:
         ax.grid(color="#e4e3dd", linewidth=.45)
         ax.tick_params(colors="#474743")
@@ -70,51 +73,52 @@ def neighbourhood(root):
             spine.set_color("#5f5e5a")
 
     ax = axes[0, 0]
-    ax.plot(history.day, 100*history.abundance, "o-", color=BLUE, lw=.85,
-            ms=2.6, markeredgewidth=0)
-    ax.scatter(coords.day, 100*coords.abundance, s=24, c=RED, ec="white",
+    ax.plot(history.day, 100*history.abundance, "o-", color=BLUE, lw=.6,
+            ms=1.65, markeredgewidth=0)
+    ax.scatter(coords.day, 100*coords.abundance, marker="D", s=15, c=RED, ec="white",
                lw=.55, zorder=4)
-    ax.set(title="(a) Observed history and delays", xlabel="Day of experiment",
+    ax.set(title="(a) Delay coordinates", xlabel="Day of experiment",
            ylabel="Relative abundance (%)", xlim=(0, 61), ylim=(-4, 84),
            xticks=np.arange(0, 61, 10), yticks=np.arange(0, 81, 20))
     ax.text(.045, .90, rf"$E = {int(cfg.E)},\ \tau = {int(cfg.tau)}$ days",
             transform=ax.transAxes, va="top")
 
     ax = axes[0, 1]
-    ax.scatter(lib.relative_distance, lib.state, s=8, color=SKY, alpha=.50, lw=0)
-    ax.set(title="(b) Weight in state space", xlabel="Distance / mean distance",
+    ax.scatter(lib.relative_distance, lib.state, s=5, color=SKY, alpha=.60, lw=0)
+    ax.set(title="(b) State kernel", xlabel="Distance / mean distance",
            ylabel="State weight", xlim=(-.07, 3.25), ylim=(-.04, 1.04),
-           yticks=np.linspace(0, 1, 6))
+           xticks=np.arange(4), yticks=np.linspace(0, 1, 6))
     ax.text(.95, .90, rf"$\theta = {cfg.theta:.2f}$",
             transform=ax.transAxes, ha="right", va="top")
 
     ax = axes[1, 0]
-    ax.axvline(cfg.day, color=".25", ls=":", lw=.75)
-    for key, desc, colour, style in (("state", "State", SKY, "-"),
+    # End the issue-day line above the peak and below the legend.
+    ax.axvline(cfg.day, ymax=.69, color=".25", ls=":", lw=.75)
+    for key, desc, colour, style in (("state", "State", SKY, (0, (4, 1.5, 1, 1.5))),
                                       ("time", "Time", GREEN, "--"),
                                       ("both", "Joint", RED, "-")):
         m = cfg["m_" + key]
         np.testing.assert_allclose(lib[key].sum()**2 / (lib[key]**2).sum(), m)
         y = weights[key + "_pct"]
         np.testing.assert_allclose(y.sum(), 100)
-        ax.plot(weights.day, y, color=colour, ls=style, lw=1,
+        ax.plot(weights.day, y, color=colour, ls=style, lw=.87,
                 label=rf"{desc}, $m = {m:.1f}$")
-    ax.set(title="(c) Library weights by day", xlabel="Library day",
-           ylabel="Weight (%)", xlim=(0, 110), ylim=(-.1, 4.55),
-           xticks=np.arange(0, 101, 20), yticks=np.arange(5))
-    ax.legend(loc="upper left")
+    ax.set(title="(c) Daily weights", xlabel="Library day",
+           ylabel="Weight (%)", xlim=(0, 110), ylim=(-.1, 6.35),
+           xticks=np.arange(0, 101, 20), yticks=np.arange(0, 7, 2))
+    ax.legend(loc="upper left", borderpad=.12, labelspacing=.15)
 
     ax = axes[1, 1]
     ax.axvline(observed, color=".25", ls=":", lw=.8)
-    ax.text(observed+.018, .07, "Observed", fontsize=7.5, rotation=90, va="bottom")
-    for key, label, colour, style in (("G", r"Global AR, $G$", SKY, "-"),
-                                       ("J", r"Local AR, $J$", GREEN, "-"),
-                                       ("Jr", r"Local AR with MA, $J_r$", RED, "--")):
+    ax.text(observed+.018, .07, "Observed", fontsize=8.2, rotation=90, va="bottom")
+    for key, label, colour, style in (("G", r"Global $G$", SKY, "-"),
+                                       ("J", r"Joint $J$", GREEN, "-."),
+                                       ("Jr", r"Joint MA $J_r$", RED, "--")):
         np.testing.assert_allclose(cdf[key].iloc[0], fits.loc[key, "pi"])
         # Include the discontinuity at zero even when it is smaller than a point.
-        ax.plot(np.r_[0, cdf.z], np.r_[0, cdf[key]], lw=1.3, color=colour,
+        ax.plot(np.r_[0, cdf.z], np.r_[0, cdf[key]], lw=1.05, color=colour,
                 ls=style, label=label)
-    ax.set(title="(d) One-day-ahead forecasts", xlabel="Next-day relative abundance",
+    ax.set(title="(d) One-day forecast", xlabel="Next-day relative abundance",
            ylabel="Predictive CDF", xlim=(-.01, 1.01), ylim=(-.035, 1.045),
            xticks=np.linspace(0, 1, 6), yticks=np.linspace(0, 1, 6))
     ax.legend(loc="upper left")
@@ -124,8 +128,8 @@ def neighbourhood(root):
 def omitted(root):
     """The same axes in both panels allow direct comparisons under law M."""
     x = read(root, "2_coordenadas").query("law == 'M'")
-    fig, axes = plt.subplots(1, 2, figsize=(7.15, 2.92), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.092, right=.984, top=.89, bottom=.18, wspace=.14)
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.38), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.102, right=.985, top=.91, bottom=.174, wspace=.12)
     for ax, model, title in zip(axes, ("L", "Lr"),
                                (r"(a) State only, $L$", r"(b) State and residual, $L_r$")):
         data = x[x.local == model]
@@ -135,15 +139,15 @@ def omitted(root):
         ax.axhline(0, color="black", lw=.6)
         ax.axvline(0, color=".35", lw=.65, ls=":")
         for group, marker, face, edge, size in (
-            (~special, "o", "none", BLUE, 20), (special, "^", OCHRE, OCHRE, 28)
+            (~special, "o", "none", BLUE, 14), (special, "^", OCHRE, OCHRE, 18)
         ):
             points = data[group]
             ax.scatter(points.x_vs_G_pct, points.y_vs_Gr_pct, marker=marker,
-                       s=size, facecolor=face, edgecolor=edge, lw=.95, zorder=3)
+                       s=size, facecolor=face, edgecolor=edge, lw=.8, zorder=3)
         ax.set(title=title, xlim=(-9, 13), ylim=(-6, 15),
                xticks=np.arange(-8, 13, 4), yticks=np.arange(-4, 13, 4))
     axes[0].set_ylabel("CRPS change vs global ARMA (%)")
-    fig.supxlabel("CRPS change vs global AR (%)", x=.538, y=.005, fontsize=9)
+    fig.supxlabel("CRPS change vs global AR (%)", x=.545, y=.005, fontsize=8.5)
     return fig
 
 
@@ -152,19 +156,24 @@ def micro_effects(root):
     series = read(root, "3_series", english=True)
     checks = read(root, "3_contrastes").dropna(subset=["original_row"])
     labels = series.groupby("row", sort=True).comparison.first().replace({
-        "MA in the local model": r"MA in joint fit ($J_r$ vs $J$)",
-        "Local MA vs classical S-map": r"$J_r$ vs classical S-map",
+        "State in the classical S-map": "S-map vs linear",
+        "Time in ZIB–AR": r"Time ($T$ vs $G$)",
+        "State after time": r"State ($J$ vs $T$)",
+        "MA in the global model": r"MA ($G_r$ vs $G$)",
+        "MA in the local model": r"MA ($J_r$ vs $J$)",
+        "State after time and MA": r"State ($J_r$ vs $T_r$)",
+        "Local MA vs classical S-map": r"$J_r$ vs S-map",
     })
-    fig, axes = plt.subplots(1, 3, figsize=(8.1, 3.6), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.262, right=.994, top=.905, bottom=.173, wspace=.105)
-    for ax, days in zip(axes, (1, 3, 7)):
-        ax.set_title(rf"$h = {days}$ " + ("day" if days == 1 else "days"))
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 3.25), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.224, right=.987, top=.93, bottom=.14, wspace=.15)
+    for ax, panel, days in zip(axes, "abc", (1, 3, 7)):
+        ax.set_title(f"({panel}) {days} " + ("day" if days == 1 else "days"))
         ax.set_xscale("symlog", linthresh=10, linscale=.62)
         ax.set(xlim=(-65, 40), ylim=(len(labels)+.55, .45))
         ax.set_xticks([-50, -10, 0, 10, 30])
         ax.xaxis.set_major_formatter(ScalarFormatter())
         ax.xaxis.set_minor_locator(NullLocator())
-        ax.set_yticks(labels.index, labels.values, fontsize=9)
+        ax.set_yticks(labels.index, labels.values, fontsize=8.3)
         ax.axvline(0, color=".25", lw=.6, zorder=1)
         for row in labels.index:
             data = series[(series.days == days) & (series.row == row)].sort_values("series")
@@ -182,17 +191,18 @@ def micro_effects(root):
             offset = .46 * (((np.arange(len(values)) * 17) % len(values)) /
                             (len(values) - 1) - .5)
             ax.barh(row, hi - lo, left=lo, height=.57, color=colour, alpha=.25, zorder=2)
-            ax.scatter(values, row + offset, color=colour, s=5.3, alpha=.82,
+            ax.scatter(values, row + offset, marker="o" if med < 0 else "^",
+                       color=colour, s=3.2 if med < 0 else 5, alpha=.82,
                        linewidths=0, zorder=3)
-            ax.vlines(med, row-.29, row+.29, colors="black", lw=1.25, zorder=4)
-    fig.supxlabel("Change in mean CRPS by target series (%)", y=.005, fontsize=9.5)
+            ax.vlines(med, row-.29, row+.29, colors="black", lw=1.05, zorder=4)
+    fig.supxlabel("Change in mean CRPS by target series (%)", y=.005, fontsize=8.7)
     return fig
 
 
 def render(root, out):
     out.mkdir(parents=True, exist_ok=True)
     with plt.rc_context(STYLE):
-        with plt.rc_context({"font.family": "DejaVu Sans", "axes.titlesize": 9.7}):
+        with plt.rc_context({"font.family": "DejaVu Sans"}):
             save(neighbourhood(root), out, "neighbourhood")
         save(omitted(root), out, "omitted")
         save(micro_effects(root), out, "micro_effects")

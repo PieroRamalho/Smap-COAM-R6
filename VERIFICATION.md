@@ -142,3 +142,25 @@ Level 1 regenerated all 23 fragments, including 194 commands and 809 digit-beari
 The single timed full run above predates this addition. The new calculations were also run directly on its freshly fitted one-day predictions in a separate output directory. All three diagnostic files (delta.json, delta_fixed.csv, delta_local.csv) were byte-identical to the clean level 1 outputs. A separate implementation checked the node differences, sign counts and the tiny-step derivative by the midpoint rule. The four additional fragments generated from these calculations matched the revised reference. This links the extension to the full refit without timing a second full run. No new Linux equivalence claim is made.
 
 The six-file Overleaf package was compiled independently. Both documents had the same pagination as the modular build and the online compiler reported zero errors and zero warnings. A source export matched the package byte for byte, with all unrelated project files preserved.
+
+## Springer Nature layout, 18 December 2026
+
+The layout revision follows the signed-gap and figure revisions. The forecasts, the 23 reference fragments and the estimation code are unchanged. The two [current PDFs](paper/current/) are the unmodified pdfLaTeX exports from Overleaf. The earlier PDFs in `paper/reference/` remain available for comparison.
+
+On Windows, the study environment with a populated TeX cache ran the following commands.
+
+```powershell
+$env:SMAP_TECTONIC_CACHED = "1"
+python run_all.py --level 1
+python -m pytest -q verification/test_figures.py verification/test_numbers.py verification/test_delta.py verification/test_formulae.py
+python verification/pack_overleaf.py
+```
+
+Tables took 123.197 s, graphics 23.543 s and typesetting 4.385 s. All 23 selected tests passed. The run checked all 16 plot inputs. Both documents compiled locally and in Overleaf with 29 and 25 pages respectively. The Tectonic log recorded vertical underfill. No overflowing boxes, missing characters or unresolved references were detected. No estimation was repeated in this layout check.
+
+The independent source package contains eight files. Both standalone entries compiled with Tectonic. All 54 pages matched the corresponding modular Tectonic renders pixel for pixel at 144 dpi. After export from Overleaf, the two LaTeX files, three figures, README and bibliography style matched the generated package byte for byte. The class file differed only in line endings. The 37 pre-existing project files outside the updated entries were preserved. Both engines produced the same multiset of signed decimal strings with at least two decimal places in each PDF, covering 270 occurrences in the article and 332 in the supplement. This check complements the full precision checks on the generated source fragments.
+
+| Overleaf export | SHA256 |
+| --- | --- |
+| main.pdf | 48861c1885b204290e446bd996cfe868a32f716073220ba73eeb84f2db83f8cc |
+| ESM_1.pdf | d82718f236f24183f5d64d7b3e7673521e65dd83075b0849ed86465fc11cdf8e |

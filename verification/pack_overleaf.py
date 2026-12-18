@@ -4,29 +4,33 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 WORKSPACE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(WORKSPACE))
+from paper.build import FIGURES, SPRINGER, publication_assets
+
 BUILD = WORKSPACE / ".runs"
 ROOTS = {"main.tex": "artigo", "ESM_1.tex": "suplemento"}
-FIGURES = {"micro_effects.pdf", "neighbourhood.pdf", "omitted.pdf"}
 INPUT = re.compile(r"\\(?:input[ \t]*\{([^}]+)\}|tablefile[ \t]+([-\w]+\.tex))")
-GRAPHIC = re.compile(r"(\\includegraphics(?:\[[^\]]*\])?\{)([^}]+)(\})")
+GRAPHIC = re.compile(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}")
 ALIAS = re.compile(r"(?m)^\\makeatletter\\let\\tablefile\\@@input\\makeatother[ \t]*\n")
+CLASS = r"\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}"
 README = """# Local-likelihood S-maps for proportions
 
 Piero Ruzzi Ramalho and Diego Samuel Rodrigues
 
 Working draft for author review. The two editable LaTeX files include the text, generated values, tables and formatted references. Each file compiles independently.
 
-Select main.tex as the main document for the article or ESM_1.tex for Online Resource 1. Use XeLaTeX in Overleaf. Keep the three figure files next to main.tex.
+In Overleaf, select pdfLaTeX and set main.tex as the main document for the article. Select ESM_1.tex to compile Online Resource 1 separately. Keep the Springer Nature class sn-jnl.cls, its author–year style sn-mathphys-ay.bst and the three PDF figures in the same directory as the source files.
 
-- delta-neighbourhood.pdf
-- delta-omitted.pdf
-- delta-micro_effects.pdf
+- Fig1.pdf shows a measured microbial forecast.
+- Fig2.pdf compares two local forecasts with global AR and ARMA benchmarks.
+- Fig3.pdf shows the distribution of changes in forecast scores across microbial series.
 
-To compile locally, run latexmk -xelatex main.tex and latexmk -xelatex ESM_1.tex. Neither document needs BibTeX. The numerical workflow is maintained separately in the Smap-COAM-R6 research repository.
+The figures were drawn with Python and Matplotlib. The Smap-COAM-R6 research repository contains the plotting scripts and numerical workflow. To compile this package locally, run latexmk -pdf main.tex and latexmk -pdf ESM_1.tex. The references are embedded in the two documents. Neither document needs BibTeX.
 """
 
 
@@ -62,20 +66,16 @@ def consolidate(paper, entry, section, assets):
         stack.pop()
         return text
 
-    def graphic(match):
-        filename = match.group(2)
-        require(filename in FIGURES, f"Unexpected graphic {filename}")
-        path = paper/"generated"/"figures"/"classic"/filename
-        data = path.read_bytes()
-        require(data.startswith(b"%PDF-"), f"Invalid figure {filename}")
-        renamed = "delta-" + filename
-        assets[renamed] = data
-        return match.group(1) + renamed + match.group(3)
-
     body = ALIAS.sub("", expand(entry))
-    body = GRAPHIC.sub(graphic, body)
-    require(body.startswith(r"\documentclass") and body.rstrip().endswith(r"\end{document}"),
-            f"Expected a complete document in {entry}")
+    paths = publication_assets(paper)
+    for filename in GRAPHIC.findall(body):
+        require(filename in FIGURES, f"Unexpected graphic {filename}")
+        data = paths[filename].read_bytes()
+        require(data.startswith(b"%PDF-"), f"Invalid figure {filename}")
+        assets[filename] = data
+
+    require(body.startswith(CLASS) and body.rstrip().endswith(r"\end{document}"),
+            f"Expected a complete Springer Nature document in {entry}")
     require(not re.search(r"\\(?:tablefile|input|include|bibliography|addbibresource)\b", body),
             f"Unresolved dependency in {entry}")
     require(set(sources) == used, f"Unreferenced TeX sources in {entry}: {sorted(set(sources)-used)}")
@@ -85,9 +85,12 @@ def consolidate(paper, entry, section, assets):
 
 def write_package(paper, out, target):
     assets = {"README.md": README.encode("utf8")}
+    paths = publication_assets(paper)
+    for name in SPRINGER:
+        assets[name] = paths[name].read_bytes()
     for entry, section in ROOTS.items():
         assets[entry] = consolidate(paper, entry, section, assets)
-    expected = {*ROOTS, "README.md", *("delta-" + n for n in FIGURES)}
+    expected = {*ROOTS, "README.md", *SPRINGER, *FIGURES}
     require(set(assets) == expected, f"Missing package members {expected-set(assets)}")
     out.mkdir(parents=True, exist_ok=True)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -117,7 +120,7 @@ def write_package(paper, out, target):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--paper", type=Path, default=WORKSPACE/"paper")
-    cli.add_argument("--out", type=Path, default=BUILD/"overleaf-delta")
-    cli.add_argument("--zip", type=Path, default=BUILD/"ARMA-EDM-delta-LaTeX.zip")
+    cli.add_argument("--out", type=Path, default=BUILD/"overleaf-springer")
+    cli.add_argument("--zip", type=Path, default=BUILD/"ARMA-EDM-Springer-LaTeX.zip")
     args = cli.parse_args()
     write_package(args.paper.resolve(), args.out.resolve(), args.zip.resolve())

@@ -1,50 +1,35 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage{iftex}\ifPDFTeX\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
-\usepackage{amsmath,amsthm,amssymb,booktabs,array,graphicx}
-\usepackage[margin=27mm,headheight=15pt]{geometry}
-\usepackage{xcolor,fancyhdr}
-\usepackage[round,authoryear]{natbib}
-\usepackage{doi,url,hyperref}
-\providecommand{\bibcommenthead}{\raggedright\interlinepenalty=10000\relax}
+\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\hypersetup{bookmarksdepth=2,pdftitle={Local-likelihood S-maps for proportions},
+  pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues}}
 \providecommand{\burl}[1]{\url{#1}}
-\renewcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
-\definecolor{ink}{HTML}{153348}
-\definecolor{accent}{HTML}{046E69}
-\hypersetup{pdftitle={Local-likelihood S-maps for proportions},pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues},colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
-
-
-\setlength{\bibsep}{2pt}
-\renewcommand{\floatpagefraction}{.75}
-\setlength{\emergencystretch}{3em}
-\setcounter{topnumber}{3}
-\renewcommand{\topfraction}{.90}\renewcommand{\textfraction}{.08}
+\providecommand{\doiurl}[1]{\url{https://doi.org/#1}}
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
-\newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
-\theoremstyle{remark}\newtheorem{remark}{Remark}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{ink}Local-likelihood S-maps for proportions}
-\fancyhead[R]{\small\color{ink}Ramalho and Rodrigues}
-\fancyfoot[C]{\thepage}
-\raggedbottom
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}{Remark}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{4pt}
 \makeatletter\let\tablefile\@@input\makeatother
 \input{numbers}
 \input{gap_values}
 \input{bound}
+
 \begin{document}
-\thispagestyle{plain}
-{\small\color{accent}\bfseries COMPUTATIONAL AND APPLIED MATHEMATICS\par}
-\vspace{10pt}
-{\LARGE\color{ink}\bfseries Local-likelihood S-maps for proportions\par}
-\vspace{4pt}
-{\Large Unit-interval autoregression, moving-average terms and empirical dynamic modelling\par}
-\vspace{12pt}
-{\large Piero Ruzzi Ramalho and Diego Samuel Rodrigues\par}
-\vspace{4pt}
-{\small Institute of Mathematics, Statistics and Scientific Computing, University of Campinas, Campinas, Brazil\par
-Correspondence to \href{mailto:p223547@dac.unicamp.br}{p223547@dac.unicamp.br}\par}
+\title{Local-likelihood S-maps for proportions}
+\subtitle{Unit-interval autoregression, moving-average terms and empirical dynamic modelling}
+\author*[1]{\fnm{Piero Ruzzi} \sur{Ramalho}}\email{p223547@dac.unicamp.br}
+\author[1]{\fnm{Diego Samuel} \sur{Rodrigues}}
+\affil[1]{\orgdiv{Institute of Mathematics, Statistics and Scientific Computing},
+\orgname{University of Campinas}, \orgaddress{\city{Campinas}, \state{SP}, \country{Brazil}}}
 \input{abstract}
+\pacs[MSC Classification (2020)]{62M10, 62M20, 65D32, 65D30}
+\maketitle
+\raggedbottom
+
 \input{introduction}
 \input{theory}
 \input{design}
@@ -52,7 +37,7 @@ Correspondence to \href{mailto:p223547@dac.unicamp.br}{p223547@dac.unicamp.br}\p
 \input{microbiology}
 \input{electricity}
 \input{discussion}
+\backmatter
 \input{declarations}
-\small
 \input{references}
 \end{document}

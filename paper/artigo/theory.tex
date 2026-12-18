@@ -19,7 +19,7 @@ Write $z_t$ for an intercept and the delay coordinates, possibly
 standardised on the library. In a beta autoregression the conditional
 mean $\mu_{t+h}$ has predictor $\eta_{t+h}=g(\mu_{t+h})
 =o_{t+h}+z_t^\top c$. For $h=\tau=1$ the $E$ coordinates supply the
-consecutive lags of a beta AR model. With general $h,\tau$ the lag set
+consecutive lags of a beta autoregressive (AR) model. With general $h,\tau$ the lag set
 relative to the target is $\{h,h+\tau,\ldots,h+(E-1)\tau\}$.
 In particular a direct forecast at horizon $h$ need not be the
 $h$-step distribution obtained by iterating a one-step model.
@@ -34,13 +34,12 @@ estimate that predictor. The latter role allows local coefficients
 to vary across states, as in functional-coefficient time series
 \citep{chen1993fcar,cai2000fcr}. We use delays as forecast inputs
 without assuming that the observations reconstruct a deterministic
-attractor.
+attractor. Table~\ref{ed:dictionary} relates each choice of delay
+coordinates and weights to its role in autoregression.
 
 \begin{table}[htbp]
-\centering
 \caption{A dictionary for the two uses of the past. Correspondences
 depend on the lag set, link and prediction target.}\label{ed:dictionary}
-\small
 \begin{tabular}{@{}p{.30\linewidth}p{.63\linewidth}@{}}
 \toprule
 EDM & Autoregressive or statistical interpretation\\
@@ -241,9 +240,7 @@ a point prediction. The Gaussian coefficient identity concerns the
 uncensored fitting criterion.
 
 \begin{table}[htbp]
-\centering
 \caption{Restrictions of the same weighted likelihood. The residual can change the information set even at a fixed delay dimension.}\label{ed:hierarchy}
-\small
 \begin{tabular}{@{}p{.32\linewidth}p{.61\linewidth}@{}}
 \toprule
 Model & Choice of predictors and weights\\

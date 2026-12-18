@@ -32,7 +32,7 @@ allowed at most \maxFeasible{} coordinates in the seven-replicate
 experiment. This limit comes from gaps and the loss of early
 origins. It is not an estimate of attractor dimension.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]
 \caption{Delay and kernel selection in the microbial application.
 Counts are by eligible fold, with the median of selected dimensions
 and the median of within-fold median Kish sizes. Edge means the largest
@@ -80,13 +80,13 @@ $J_r$ against $J$ included zero at each horizon. Overlapping
 training libraries and tuning uncertainty remain outside this
 calculation.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]
 \caption{Which step helps in measured replicate transfer?
 $\Delta$ is the median within-series percentage change in mean CRPS.
 Brackets give the conditional resampling range. W counts series
 with a strictly lower score for the first procedure.
 Seven days is exploratory.}\label{ed:microtab}
-\setlength{\tabcolsep}{2.5pt}\footnotesize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
 &\multicolumn{3}{c}{One day}&\multicolumn{3}{c}{Three days}&\multicolumn{3}{c}{Seven days}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
@@ -105,13 +105,13 @@ not distinguish this variance cost from changes in the selected
 lag set or poor estimation of the first-stage residual.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{micro_effects.pdf}
+\includegraphics[width=\linewidth]{Fig3.pdf}
 \caption{Paired changes in mean CRPS, one point per microbial series.
 Boxes span the middle half of the series. Black bars mark medians.
-Rows are blue for negative medians and orange otherwise. Negative
+Circles mark rows with negative medians and triangles the other rows. Negative
 changes favour the first procedure. The last row compares $J_r$ with
 the classical S-map. The scale is linear within $\pm10\%$ and
-logarithmic beyond. The series share communities.}\label{ed:microplot}
+logarithmic beyond. The series share communities}\label{ed:microplot}
 \end{figure}
 
 \input{limits}
@@ -152,12 +152,12 @@ for a tiny positive forecast when the observation is zero, but
 its lower central quantile still exceeds zero. Choosing a family
 by average CRPS can therefore sacrifice interval coverage.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]
 \caption{Family search $J_{\rm sel}$ against eleven forecasters
 on measured data. The columns have the definitions of
 Table~\ref{ed:microtab}. Each comparator is refitted on the shared
 origin design.}\label{ed:bench}
-\setlength{\tabcolsep}{2.5pt}\footnotesize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
 &\multicolumn{3}{c}{One day}&\multicolumn{3}{c}{Three days}&\multicolumn{3}{c}{Seven days}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
@@ -195,7 +195,7 @@ The calculation isolates one way in which the zero model affects
 a local comparison. It leaves the selected $\theta$ and the
 residual history unchanged.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]
 \caption{Effect of decreasing the fitted probability of zero at
 \gapEligible{} one-day origins. The two error columns summarise
 absolute slope error. Opposite signs and zero grid slopes are

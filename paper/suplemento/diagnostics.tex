@@ -56,44 +56,39 @@ forecast origin equal weight. They are descriptive, since test
 origins share series, dates and fitted libraries.
 
 \paragraph{Finite-step reference.}
-Let $G$ be the fitted beta distribution with mean $\mu$ and shapes
-$a,b$. Define $V_B=\mathbb E|U-U'|/2$ for independent draws from
-$G$. With $F_p=p\,\delta_0+(1-p)G$, where $\delta_0$ denotes
-unit mass at zero, expanding the quadratic in $p$ gives
+Let $G$ be the fitted beta law with mean $\mu$ and shapes $a,b$.
+For independent $U,U'\sim G$, set $V_B=\mathbb E|U-U'|/2$.
+For $F_p=p\,\delta_0+(1-p)G$ with unit mass $\delta_0$ at zero,
+expansion in $p$ gives
 \[
  \frac{S(F_{p-s},y)-S(F_p,y)}{s}
  =[2(1-p)+s](\mu-V_B)
  -2\{\mu I_y(a+1,b)+y[1-I_y(a,b)]\}.
 \]
-We evaluate the complementary beta probability directly.
-This identity avoids cancellation and separates quadrature error
-from the error of replacing a derivative by a finite difference.
-For the primary step, the bound $p/2$ applied at \gapLimited{}
-origins. The closest decile used $40|\delta_{39}|$ at or below
-its empirical tenth percentile (\gapCut{} to five decimals),
-including ties. Only interior grid levels were eligible. The
-two-grid diagnostic retained 39 levels on ties and used the
-chosen grid at both ends of the step.
+Direct evaluation of the complementary beta probability avoids
+cancellation. The identity separates quadrature and finite-difference
+errors. The bound $p/2$ limited the primary step at \gapLimited{}
+origins. For interior levels, the closest decile included all
+$40|\delta_{39}|$ at or below the empirical tenth percentile
+(\gapCut{} to five decimals). The two-grid diagnostic used the same
+grid at both endpoints, choosing 39 levels on ties.
 
 \paragraph{Numerical precision.}
-For each node $v$, split the change in quantile loss at $y$.
-For the \gapSmall{} cases with $p<2\times10^{-8}$, endpoint
-subtraction can lose the entire displacement. All levels are then
-above the atom. At displacement $t$, the quantile $Q_t(v)$ has
-derivative $(1-v)/\{(1-p+t)^2 g(Q_t(v))\}$, where $g$ is the
-density of $G$. We integrated the resulting loss derivative with
-eight Gauss--Legendre nodes and checked it against the midpoint
-rule. We computed the upper quantile complement by interchanging
-the beta shapes. These safeguards were added after discrepancies
-between two floating-point implementations. Table~\ref{edp:gapsteps}
-repeats the calculation with smaller and larger steps.
+At each node $v$ we split the quantile loss change at $y$.
+In the \gapSmall{} cases with $p<2\times10^{-8}$, all levels lie
+above the atom and endpoint subtraction can erase the displacement.
+At displacement $t$, the derivative of $Q_t(v)$ is
+$(1-v)/\{(1-p+t)^2 g(Q_t(v))\}$ for beta density $g$. We integrated
+the loss derivative with eight Gauss--Legendre nodes and checked
+the result against the midpoint rule. We interchanged the beta shapes
+for the upper quantile complement. These safeguards followed discrepancies between two
+floating-point implementations. Table~\ref{edp:gapsteps} compares step sizes.
 
 \begin{table}[htbp]\centering\small
 \caption{Sensitivity to the step $s=\min(\varepsilon,p/2)$.
-Median and 95th percentile refer to absolute differences between
-grid and integral finite-step slopes on the same \gapEligible{} origins.
-Each zero grid slope corresponds to a grid entirely within the
-atom at both endpoints.}\label{edp:gapsteps}
+The median and 95th percentile summarise absolute differences between
+grid and integral slopes at the same \gapEligible{} origins.
+Each zero grid slope has all nodes in the atom at both endpoints.}\label{edp:gapsteps}
 \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
 $\varepsilon$ & Levels & Median & 95th percentile & Opposite signs & Zero slopes\\\midrule
 \tablefile gap_steps.tex

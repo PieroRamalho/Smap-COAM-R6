@@ -1,6 +1,6 @@
 # Figure reproduction
 
-Run `python run_all.py --level 1 --only figures` from the repository root. This prepares the numeric tables before drawing. Omit `--only figures` to compile the documents too. The article and the Overleaf package use `paper/generated/figures/classic`. The earlier three graphics remain in `paper/generated/figures/original` for regression against `paper/reference`.
+Run `python run_all.py --level 1 --only figures` from the repository root. This prepares the numeric tables before drawing. Omit `--only figures` to compile the documents too. The article and the Overleaf package use `paper/generated/figures/classic`. The Springer build copies the three vector PDFs to Fig1.pdf, Fig2.pdf and Fig3.pdf in article order. Lowercase panel labels, symbols and line styles distinguish the plotted series in grayscale. The earlier three graphics remain in `paper/generated/figures/original` for regression against `paper/reference`.
 
 The [current renderer](classic.py) uses the visual conventions of the 48-page draft with the current measured observations, simulated panels and fitted forecasts. Its nine inputs are among the 16 checked plot tables. The worked example shows the observed outcome only in the CDF panel. The simulation uses common limits and distinct symbols for the two outcomes. For microbial effects, only the vertical offsets of the points vary by series. The boxes and medians use the untransformed percentage changes. The symmetric log axis is linear from −10% to 10%. The horizontal positions have no added jitter.
 

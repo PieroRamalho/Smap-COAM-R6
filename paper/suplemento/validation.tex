@@ -125,12 +125,14 @@ monthly data. All direct energy fits use the enlarged global
 optimisation budget after the first timing run exhibited convergence
 warnings. The limit is 3,000 iterations with 50 L-BFGS corrections.
 The global solver in the other experiments allows 130 iterations.
-The local Fisher budget is unchanged.
+The local Fisher budget is unchanged. Table~\ref{esm:settings}
+reports the joint embedding and localisation choices alongside
+the simplex embeddings.
 
 \begin{table}[htbp]\centering\small
 \caption{Joint choices in the direct beta family. MA adds one
 lagged residual. The last column gives the simplex choice by
-validation correlation on the corresponding feasible lag sets.}
+validation correlation on the corresponding feasible lag sets.}\label{esm:settings}
 \begin{tabular}{@{}llrrrrrr@{}}\toprule
 Horizon&Fit&$E$&$\tau$&$\theta$&$H$&Median $m$&Simplex $(E,\tau)$\\\midrule
 \tablefile energy_settings.tex 
@@ -153,6 +155,8 @@ trial coefficients at each monthly origin. The calculation uses
 the maximum design norm over the preceding trajectory. The experiment
 did not use residuals as additional distance coordinates.
 
+Table~\ref{esm:years} shows how the daily comparisons change
+when the validation window moves.
 \input{years_full}
 
 \paragraph{Seasonal and historical designs.}
@@ -178,11 +182,12 @@ a beta mean or a Kumaraswamy or unit Burr XII median. They answer
 a point-forecast question on a different series vintage. The
 calculation is a reconstruction from the public implementation,
 without a claim of identity with a printed table.
+Table~\ref{esm:historical} gives the errors on this historical path.
 
 \begin{table}[htbp]\centering\small
 \caption{Point-forecast errors accumulated over the single
 ten-month path. The labels identify the model families.
-All three moving-average orders in this historical check are zero.}
+All three moving-average orders in this historical check are zero.}\label{esm:historical}
 \begin{tabular}{@{}lrr@{}}\toprule
 Family&Mean squared error&Mean absolute percentage error (\%)\\\midrule
 \tablefile ribeiro.tex 
