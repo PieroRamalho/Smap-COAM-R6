@@ -152,6 +152,40 @@
 \newcommand{\oldSmapOne}{$-6.08\%$}
 \newcommand{\freeSmapThree}{$-7.46\%$}
 \newcommand{\oldSmapThree}{$-7.60\%$}
+\newcommand{\sTimeCount}{18}
+\newcommand{\sTimeShare}{93.8}
+\newcommand{\sTimeRisk}{93.1}
+\newcommand{\sTimeLow}{0.22}
+\newcommand{\sTimeHigh}{3.69}
+\newcommand{\sTimeDiff}{3.52}
+\newcommand{\sTimeRiskDiff}{3.83}
+\newcommand{\sJointCount}{15}
+\newcommand{\sJointShare}{94.9}
+\newcommand{\sJointRisk}{98.1}
+\newcommand{\sJointLow}{0.26}
+\newcommand{\sJointHigh}{5.18}
+\newcommand{\sJointDiff}{4.99}
+\newcommand{\sJointRiskDiff}{5.05}
+\newcommand{\sPanel}{10}
+\newcommand{\sDay}{100}
+\newcommand{\sJmean}{0.074}
+\newcommand{\sLmean}{0.300}
+\newcommand{\sObs}{0.334}
+\newcommand{\sTheta}{0.091}
+\newcommand{\sThetaL}{4.0}
+\newcommand{\sLval}{0.003001}
+\newcommand{\sJval}{0.002910}
+\newcommand{\sTval}{0.002928}
+\newcommand{\sGval}{0.003055}
+\newcommand{\sTrue}{0.317}
+\newcommand{\sMassL}{0.445}
+\newcommand{\sMassJ}{0.423}
+\newcommand{\sMassTrue}{0.077}
+\newcommand{\betaPp}{1.444}
+\newcommand{\smapPp}{1.560}
+\newcommand{\seasonDiff}{0.116}
+\newcommand{\seasonGain}{7.43}
+\newcommand{\drawsUsed}{9,999}
 \raggedbottom
 \begin{document}
 {\small\color{accent}\bfseries COMPUTATIONAL AND APPLIED MATHEMATICS \quad / \quad ONLINE RESOURCE 1\par}
@@ -1219,6 +1253,76 @@ occasionally helped individual fits, without providing a repeatable
 benefit at the two primary horizons. The unpenalised procedure still
 uses global initialisation and the support safeguard.
 
+% Source section bridge
+\subsection{Reconciling the one-day transfer contrasts}
+\label{esm:bridge}
+
+An earlier measured-data refit used a single embedding dimension
+per series, a different validation calendar and $S_{39}$ for
+selection and scoring. Its median change from $T$ to $J$ was
+$-1.73\%$ over 11,513 origins and 44 defined series ratios.
+Both procedures used ZIB without a local penalty or residual.
+We matched the forecasts by series, fold, test replicate and
+issue day, checking each observed target. The first block of
+Table~\ref{esm:bridgeco} uses that intersection.
+The earlier fit is a retrospective benchmark. Its shared dimension
+could depend on held-out replicates.
+
+\begin{table}[htbp]\centering\small
+\caption{One-day sensitivity to the treatment of boundary values.
+The paired columns give mean loss per origin. Change is the median
+of the within-series percentage changes from the second model
+to the first. Wins are out of series with a defined ratio.
+The lower blocks use the full current test set.}
+\label{esm:bridgeco}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Fit and evaluation & Origins & $J$ & $T$ & Change & Wins\\\midrule
+Earlier fit, $S_{39}$ & 10,380 & 0.01887 & 0.01943 & $-2.01$ & 26/42\\
+Earlier limits, $S_{39}$ & 10,380 & 0.01908 & 0.01987 & $-3.15$ & 33/42\\
+Main limits, $S_{39}$ & 10,380 & 0.01924 & 0.02140 & $-9.46$ & 40/42\\
+Main limits, CRPS & 10,380 & 0.01880 & 0.02092 & $-9.55$ & 40/42\\
+\midrule
+Earlier limits, CRPS & 13,556 & 0.01863 & 0.01949 & $-3.92$ & 37/45\\
+Main limits, CRPS & 13,556 & 0.01881 & 0.02104 & $-8.72$ & 44/45\\
+\midrule
+Fit and evaluation & Origins & $J_r$ & $T_r$ & Change & Wins\\\midrule
+Earlier limits, CRPS & 13,556 & 0.01860 & 0.01932 & $-2.31$ & 36/45\\
+Main limits, CRPS & 13,556 & 0.01877 & 0.02064 & $-8.63$ & 40/45\\
+\bottomrule\end{tabular}
+\end{table}
+
+For the current fits, the two limits are the lower cutoffs
+for taking logits and for the positive beta likelihood, with
+symmetric upper cutoffs. The main specification uses $10^{-5}$
+for both. Restoring the earlier limits of $10^{-3}$ and $10^{-6}$
+changes the lagged predictors and the distances used to weight
+the library. In the residual comparison the logit cutoff also
+applies to the error history. We repeated selection and refitting
+with the same screened lag pairs and integral validation score.
+All outcomes retain their measured values for evaluation.
+With the earlier limits, one validation fold for the residual
+model gave an optimiser warning. The table retains its finite
+iterate. Increasing the iteration allowance in that validation
+fold restored convergence and changed the selected $\theta$ for
+$J_r$ from 6 to 0.0326. The median change and win count were
+unchanged. The global stage converged for all selected test refits.
+
+On the matched grid comparison the larger relative advantage of
+$J$ accompanies a larger increase in the average loss of $T$.
+Changing only the evaluation score of the current predictions
+has little effect. This check holds selection fixed.
+A larger relative gain need not give a lower absolute score.
+
+We also repeated the embedding search with $\tau=1$. On the
+13,163 common origins, median changes were $-9.48\%$ for unit
+spacing and $-9.23\%$ for the full delay menu. Offering $T$ the
+additional half-lives of five and twenty days at each finalist
+gave $-9.19\%$ for the original $J$ against this extended $T$.
+Allowing $J$ also to choose the extra calendar-only fits at
+validation gave $-7.73\%$. These retrospective checks vary one
+part of the design at a time. They do not allocate the difference
+between studies additively.
+
 \section{Stored-energy protocols}
 
 Weekly issues on the daily series occur on Mondays. Direct libraries
@@ -1274,6 +1378,56 @@ trial coefficients at each monthly origin. The calculation uses
 the maximum design norm over the preceding trajectory. The experiment
 did not use residuals as additional distance coordinates.
 
+% Source section years_full
+\paragraph{Changing the validation years.}
+We performed an exploratory sensitivity analysis after examining
+the 2018 selection. In each window we fitted the validation library
+to targets observed by 1 January of its first year. We scored Monday
+issues from that date with outcomes observed by 1 January immediately
+after the last year. The four-year window uses a single library
+fitted at the start of 2015. This changes both the initial training
+span and the validation sample. We repeated the lag screen, parameter
+selection and refit at the start of 2019. Each horizon uses identical
+test origins across windows. The comparisons share these observations.
+
+\begin{table}[htbp]\centering\small
+\caption{Test CRPS changes (\%) after selecting the direct beta models
+in each window. $T,L,J$ are relative to $G$, and $T_r,L_r,J_r$
+to $G_r$ selected in the same window. Negative entries indicate
+lower mean CRPS. The reference models can change across rows.
+$n_v$ counts validation origins.}\label{esm:years}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Window&Days&$n_v$&$T$&$L$&$J$&$T_r$&$L_r$&$J_r$\\\midrule
+2015 & 7 & 51 & $+2.15$ & $0.00$ & $+1.19$ & $+2.81$ & $0.00$ & $+2.81$ \\
+ & 30 & 48 & $0.00$ & $-1.57$ & $-1.57$ & $0.00$ & $0.00$ & $0.00$ \\
+ & 60 & 44 & $0.00$ & $-1.24$ & $-1.24$ & $0.00$ & $0.00$ & $0.00$ \\
+\midrule
+2016 & 7 & 51 & $+3.42$ & $0.00$ & $+2.52$ & $+9.01$ & $0.00$ & $+9.01$ \\
+ & 30 & 48 & $0.00$ & $-3.05$ & $-3.05$ & $0.00$ & $-3.28$ & $-3.28$ \\
+ & 60 & 44 & $0.00$ & $-6.21$ & $-6.21$ & $0.00$ & $-5.03$ & $-5.03$ \\
+\midrule
+2017 & 7 & 52 & $+2.16$ & $+5.71$ & $+14.81$ & $+3.30$ & $+6.62$ & $+15.75$ \\
+ & 30 & 48 & $+31.05$ & $+14.20$ & $+60.58$ & $+39.59$ & $+25.47$ & $+18.70$ \\
+ & 60 & 44 & $+41.64$ & $+35.82$ & $+55.28$ & $+41.49$ & $-3.21$ & $+48.07$ \\
+\midrule
+2018 & 7 & 52 & $+5.22$ & $+10.17$ & $+10.17$ & $+8.57$ & $+10.38$ & $+7.31$ \\
+ & 30 & 48 & $+33.53$ & $-5.43$ & $+32.20$ & $+34.98$ & $-6.72$ & $+32.60$ \\
+ & 60 & 44 & $+39.05$ & $-2.45$ & $+39.05$ & $+45.92$ & $-1.08$ & $+45.92$ \\
+\midrule
+2015--2018 & 7 & 208 & $0.00$ & $0.00$ & $0.00$ & $+5.59$ & $0.00$ & $+4.98$ \\
+ & 30 & 204 & $0.00$ & $-4.24$ & $-4.24$ & $0.00$ & $-4.29$ & $-4.29$ \\
+ & 60 & 200 & $0.00$ & $-6.16$ & $-6.16$ & $0.00$ & $-6.62$ & $-6.62$ \\
+\bottomrule\end{tabular}
+\end{table}
+
+For 30 and 60 days, both time-only searches selected uniform
+weights using 2015, 2016 or the full window. They selected the
+365-day half-life using 2017 or 2018. In the 2017 search at 60
+days, $L$ reached $\theta=10$. The support safeguard returned
+the global fit for the selected lag set at 161 of 397 origins.
+In the four-year search the joint procedures selected state
+weighting alone at both longer horizons.
+
 \paragraph{Seasonal and historical designs.}
 In the seasonal comparison the predictor is
 \[
@@ -1324,6 +1478,47 @@ not randomly sample scientific domains. We retain its design as
 context and do not pool its losses with the measured transfer
 experiment or use them to claim independent confirmation.
 
+% Source section diagnostics
+\section{Influence and conditional resampling}
+
+\paragraph{Law S.}
+For each panel compute the mean of the 54 paired score differences.
+The share of panel $i$ is its mean divided by the sum of the
+\panels{} panel means. These are signed shares of a net difference.
+Panel \sPanel{} (zero-based) had the largest contribution to both
+contrasts. In units of $10^{-4}$ CRPS the mean increase for $T-G$
+was \sTimeDiff, with leave-one-panel-out means from \sTimeLow{}
+to \sTimeHigh. For $J-L$ it was \sJointDiff, with corresponding
+limits \sJointLow{} and \sJointHigh. All selected global fits for
+these four procedures reported convergence. The positive-block
+support safeguard was inactive for $J$ in the influential panel.
+
+At issue \sDay{} the fitted zero probabilities of $J$ and $L$
+were \sMassJ{} and \sMassL{} against a true probability of
+\sMassTrue. Both overestimated that probability. Their positive
+means differed substantially, as described in the article.
+To average over the response distribution, we integrated the
+squared distance between each predictive CDF and the generating
+mixture CDF. We used Gauss--Legendre quadrature on $u\in[0,1]$
+with $z=\sin^4(\pi u/2)$ and the corresponding Jacobian,
+checking 256 against 512 nodes. In the same units the mean
+conditional risk increases were \sTimeRiskDiff{} and
+\sJointRiskDiff{}, respectively. The shares for that panel were
+\sTimeRisk\% and \sJointRisk\%. These checks were prompted by
+the high relative losses and leave all selected forecasts intact.
+
+\paragraph{Microbial series.}
+For each of the six treatments we sampled eight replicate labels
+with replacement. The vector of multiplicities was shared across
+all methods, horizons and targets in the treatment. For every
+series we recomputed each score mean over observed origins with
+those multiplicities, divided the paired means and then took the
+median percentage change across series. All \drawsUsed{} draws
+(seed 18122027) retained every series. The ranges describe the
+conditional variability of paired differences under this
+reweighting of test trajectories. Repeating model selection and
+estimation on new communities would address a different question.
+
 \section*{Additional references}
 Bates JM, Granger CWJ (1969) The combination of forecasts.
 Operational Research Quarterly 20, 451--468.
@@ -1334,3 +1529,4 @@ hypotheses and its relationship to the Schwarz criterion.
 Journal of the American Statistical Association 90, 928--934.
 \href{https://doi.org/10.1080/01621459.1995.10476592}{doi 10.1080/01621459.1995.10476592}.
 \end{document}
+

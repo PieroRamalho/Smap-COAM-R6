@@ -164,6 +164,42 @@
 \newcommand{\oldSmapOne}{$-6.08\%$}
 \newcommand{\freeSmapThree}{$-7.46\%$}
 \newcommand{\oldSmapThree}{$-7.60\%$}
+\newcommand{\sTimeCount}{18}
+\newcommand{\sTimeShare}{93.8}
+\newcommand{\sTimeRisk}{93.1}
+\newcommand{\sTimeLow}{0.22}
+\newcommand{\sTimeHigh}{3.69}
+\newcommand{\sTimeDiff}{3.52}
+\newcommand{\sTimeRiskDiff}{3.83}
+\newcommand{\sJointCount}{15}
+\newcommand{\sJointShare}{94.9}
+\newcommand{\sJointRisk}{98.1}
+\newcommand{\sJointLow}{0.26}
+\newcommand{\sJointHigh}{5.18}
+\newcommand{\sJointDiff}{4.99}
+\newcommand{\sJointRiskDiff}{5.05}
+\newcommand{\sPanel}{10}
+\newcommand{\sDay}{100}
+\newcommand{\sJmean}{0.074}
+\newcommand{\sLmean}{0.300}
+\newcommand{\sObs}{0.334}
+\newcommand{\sTheta}{0.091}
+\newcommand{\sThetaL}{4.0}
+\newcommand{\sLval}{0.003001}
+\newcommand{\sJval}{0.002910}
+\newcommand{\sTval}{0.002928}
+\newcommand{\sGval}{0.003055}
+\newcommand{\sTrue}{0.317}
+\newcommand{\sMassL}{0.445}
+\newcommand{\sMassJ}{0.423}
+\newcommand{\sMassTrue}{0.077}
+\newcommand{\betaPp}{1.444}
+\newcommand{\smapPp}{1.560}
+\newcommand{\seasonDiff}{0.116}
+\newcommand{\seasonGain}{7.43}
+\newcommand{\drawsUsed}{9,999}
+% Source section bound
+\newcommand{\altStateGain}{2.31}
 \begin{document}
 \thispagestyle{plain}
 {\small\color{accent}\bfseries COMPUTATIONAL AND APPLIED MATHEMATICS\par}
@@ -178,30 +214,30 @@
 Correspondence to \href{mailto:p223547@dac.unicamp.br}{p223547@dac.unicamp.br}\par}
 % Source section abstract
 \begin{abstract}
-When does a gain from a local autoregression reflect information in
-the reconstructed state, and when can a recent forecast error account
-for it? We formulate an S-map for proportions by weighting beta and
-zero-inflated beta log likelihoods in delay coordinates and time.
-A global moving-average recursion supplies past forecast errors to local
-regressions. We decompose the expected continuous ranked probability
-score (CRPS) into an approximation term and a term for information
-lost by omitting the residual. We also derive the sensitivity of the
-fit to localisation, the effective support of shrinking neighbourhoods
-and a condition for quantile grids to recover the direction of a
-score change at a moving atom. In a constant-coefficient simulation,
-a small average advantage of a local autoregression disappeared
-against a global model with residual memory. In transfer across
-replicated microbial communities, we added state weights to a
-time-weighted model with residuals. The median within-series
-reduction in mean CRPS was
+Can the S-map improve a forecast of a proportion once the model
+already uses calendar time and past forecast errors? We fit beta
+and zero-inflated beta autoregressions with weights determined by
+the delay state and the calendar. A global moving-average recursion
+supplies the error history for each local fit. We separate the
+information carried by that history from the approximation error
+of the fitted distribution under the continuous ranked probability
+score (CRPS). In a constant-coefficient simulation, a small advantage
+of a local autoregression over its global counterpart disappeared
+against a global model with a moving-average term. Across
+\numberASV{} microbial series, adding state weights to a time-weighted
+model with residuals reduced mean CRPS by a median of
 \gainStateMAOne\% at one day and \gainStateMAThree\% at three days.
-Adding residuals to an already local model gave changes of
-\MemOne{} and \MemThree{}, respectively. For hydroelectric storage,
-moving-average terms improved three seasonal monthly models, whereas
-the value of state weighting depended on the horizon. These comparisons
-distinguish changes in predictor information from changes in the
-neighbourhood used for estimation.
+Using an alternative boundary convention reduced the one-day gain
+to \altStateGain\%.
+Adding residuals to a model already localised in state and time gave
+changes of \MemOne{} and \MemThree{}. For monthly hydroelectric
+storage, a moving-average term improved all three seasonal
+autoregressions. Seasonal beta ARMA achieved \seasonGain\% lower
+CRPS than the best validation-selected S-map. In daily storage,
+the choice between matching states and discounting the past
+depended strongly on the validation years.
 \end{abstract}
+
 \noindent\textbf{Keywords}\quad empirical dynamic modelling, S-map,
 beta autoregression, moving-average terms, local likelihood,
 probabilistic forecasting
@@ -209,85 +245,77 @@ probabilistic forecasting
 % Source section introduction
 \section{Introduction}
 
-A microbial population can have the same relative abundance today in two
-replicates and a different chance of disappearing tomorrow. One replicate
-may be entering a stage that most communities reach later. Alternatively,
-the last few observations may conceal a recent shock. A forecasting
-method that gives extra weight to similar histories could help in both
-cases. How much evidence would that provide for state dependence?
+Two microbial communities can have similar abundances today and
+different prospects tomorrow. One may have just reached a level
+that the other has maintained for days. Even when their last few
+observations agree, an unexpected rise in one community can leave
+a forecast error that distinguishes the two histories. Which past
+observations should inform a prediction, and how much of the past
+should the predictor retain?
 
-The S-map of empirical dynamic modelling (EDM) fits a different plane at
-each query. A library point receives a large weight if its vector of
-past observations is close to the query state. A global autoregression
-for a proportion instead specifies a distribution on the observation
-space. With a separate probability of zero, that distribution can
-describe both disappearance and variation in positive abundance. The
-two operations are compatible. The delay coordinates can determine the
-mean of a beta law and the weights in the likelihood used to estimate
-that mean. The local fit also delivers a dispersion and, where applicable,
-a probability of zero.
+Empirical dynamic modelling (EDM) addresses the first question
+through the S-map \citep{Sugihara1994}. At each forecast origin,
+it gives greater weight to observations close to the current state
+in delay coordinates. Unit-interval autoregressions address the
+second through lagged responses and moving-average (MA) terms.
+Their conditional laws also describe how uncertainty changes
+near the boundaries of a proportion. Combining the two approaches
+allows us to ask whether state weighting still improves a forecast
+after accounting for recent errors and the passage of time.
 
 % Source section related
-% Insert in the Introduction, before the outline.
-\paragraph{Precedents and question.}
-A better local forecast need not imply that the autoregressive
-coefficients vary with the state. Two histories can agree
-on the most recent observations and differ in their most recent forecast
-errors. A local autoregression can then partly compensate for omitted
-moving-average (MA) dynamics. This possibility matters for proportions.
-Beta and inflated beta autoregressions already accommodate MA terms
-\citep{rocha2009barma,rocha2017errata,bayer2023inflated}, and the
-Kumaraswamy and unit Burr XII models provide alternative conditional
-laws \citep{bayer2017karma,ribeiro2024forecasting}.
+\paragraph{Closest precedents.}
+Beta and inflated beta autoregressions already accommodate MA
+terms \citep{rocha2009barma,rocha2017errata,bayer2023inflated}.
+Kumaraswamy and unit Burr XII models offer other conditional laws
+\citep{bayer2017karma,ribeiro2024forecasting}. Functional-coefficient
+models allow autoregressive slopes \citep{chen1993fcar,cai2000fcr}
+and even MA coefficients \citep{wang2008functional,chen2016fma}
+to depend on a state variable. A global model can guide a local
+quasi-likelihood \citep{fan2009local}, and beta regressions have
+been weighted by geographic distance \citep{dasilva2017gwbr}.
 
-There are precedents for each part of this comparison. Coefficients may
-depend on lagged observations in functional-coefficient autoregressions
-\citep{chen1993fcar,cai2000fcr}. Even MA coefficients may depend on a
-state variable \citep{wang2008functional,chen2016fma}. An S-map uses
-distances between reconstructed states to weight a succession of
-regressions \citep{Sugihara1994}. Weighted beta regression has been used
-with geographic distances \citep{dasilva2017gwbr}. More directly,
-\citet[Chap.~4, Eq.~(4.3)]{langendorf2018} used a weighted
-zero-and-one-inflated beta regression in an S-map analysis of plant
-cover. Thus a bounded likelihood and state weighting have already been
-used together.
+The closest EDM example is
+\citet[Chap.~4, Sect.~4.2.2]{langendorf2018}, who applied
+a zero-and-one-inflated beta regression with S-map weights to
+plant cover. This establishes a direct precedent for combining
+a bounded likelihood with state-space weights. Here a recursive
+forecast error enters the weighted regression as a predictor.
+By switching that input and each source of weighting on and off,
+we can measure what each contributes to forecast accuracy.
 
-A parametric model can also guide a local quasi-likelihood
-\citep{fan2009local}. We focus on a different role for the first fit.
-It supplies a sequence of past errors to every local regression and
-to the query. We ask whether localisation in delay coordinates
-adds predictive value once a unit-interval model accounts for
-those errors and allows time weighting.
 
-\paragraph{How to distinguish the explanations.}
-Consider two ways to improve a global beta autoregression. One can
-let its slopes vary locally. One can also hold its slopes fixed and
-pass the latest forecast error to the next prediction. We implement
-both changes separately and together. If the two models use the same
-delays, the first changes the class of functions of the state and the
-second can change the information available at that state.
-Theorem~\ref{ed:projection} separates those effects in the population
-risk. A controlled experiment with constant coefficients tests how
-often the distinction matters in a finite library.
+\paragraph{Contributions.}
+We develop and assess the combination in three steps.
+\begin{enumerate}
+\item \textbf{A residual input for a distributional S-map.}
+A global unit-interval recursion generates a history of forecast
+errors. Each local likelihood re-estimates the coefficient of this
+history alongside the autoregressive slopes. Lemma~\ref{ed:freeze}
+bounds the effect of holding the history fixed at trial coefficients.
+We also recompute the history locally in a monthly application.
+\item \textbf{A decomposition of predictive gains.}
+We vary calendar weighting, state weighting and residual memory
+separately. At fixed delays, Theorem~\ref{ed:projection} separates
+the cost of omitting residual information from the error of
+approximating a conditional distribution. Theorems~\ref{ed:sensitivity}
+and~\ref{ed:kish} describe how the weights and effective support
+change with localisation. Theorem~\ref{ed:crossing} explains our use
+of integral scores when the forecast has a moving mass at zero.
+\item \textbf{Matched forecasts across three designs.}
+A constant-coefficient process isolates the possibility that
+localisation compensates for an omitted MA term. We then compare
+forecasts on identical measured targets across microbial replicates
+and on successive dates in a storage series. The former favours
+state weighting even with a residual input. In monthly storage the
+lowest score comes from a seasonal beta ARMA.
+\end{enumerate}
 
-\paragraph{What changes as a neighbourhood narrows.}
-The S-map parameter changes the entire vector of weights. It can
-alter the fit without decreasing effective support when nearby dates
-and nearby states favour different rows. We give a derivative for
-that trade-off, derive the support rate for shrinking neighbourhoods
-under mixing, and explain a separate discontinuity in how a finite
-quantile report represents a mass at zero. These results inform how
-we refine the localisation parameter and score the resulting forecasts.
+Sections~\ref{ed:background} and~\ref{ed:model} develop the model.
+Sections~\ref{ed:properties} and~\ref{ed:compute} give its properties
+and fitting algorithm. Sections~\ref{ed:sim}--\ref{ed:energy} follow
+the same contrasts from simulation to the two applications.
 
-The empirical contrasts use two sources of variation. Microbial
-communities share an experimental calendar but provide separate
-trajectories for reconstructing a state. Stored energy in the Brazilian
-electricity system provides a single long trajectory on which recent
-observations and close states can be far apart in calendar time.
-We use replicate transfer for the former and chronological forecasts
-for the latter. A difference between their results cannot isolate the
-effect of a point mass because their information sets and sampling
-designs also differ.
 % Source section theory
 \section{Unit-interval dynamics and delay coordinates}\label{ed:background}
 
@@ -833,32 +861,71 @@ would answer a different question.
 
 \subsection{From a measured delay vector to a forecast}
 
-We use two stages. The first screens the lag sets with a linear S-map
-at $\theta=0$ and a Gaussian predictive law censored to the unit interval.
-This makes a broad search affordable. Candidate states must retain at
-least four fifths of the one-coordinate training and validation origins
-separately. We try up to twenty coordinates. We rank feasible states by
-their own validation CRPS and retain the best and, where possible, a
-second whose intersection meets the same retention requirement.
-No target on the test trajectory enters that choice. The second stage
-uses those common origins and scores each likelihood by its own
-validation CRPS. This procedure cannot recover a lag set discarded in
-the first stage. A parallel simplex choice by correlation is a
-diagnostic and does not choose the local likelihood.
 
-We use Euclidean distances in the standardised logit coordinates for
-the unit-interval fits. The global recursion is estimated by bounded
-likelihood optimisation. For each retained lag set, one Fisher update
-from that fit screens the state and calendar settings. We
-reassess the best candidates under each restriction with up to eight
-updates and refine $\theta$ between adjacent grid points in the best
-joint configuration. The search keeps the grid point and
-evaluated intermediate points. The final comparison uses the iterated
-fits on validation data. The library is then rebuilt for test and the
-selected settings are held fixed. The supplement specifies the
-numerical bounds, fallback rule and budgets. The theory concerns
-stationary points where stated. Truncated iterations need not attain
-such a point.
+\paragraph{Forecast algorithm.}
+For each horizon and validation split, carry out the following
+steps separately for each response family. The lag screen is
+shared. In the simulation we supply the true lag set and skip
+the lag screen. A library row pairs an issue state with the
+measured response $h$ steps ahead.
+\begin{enumerate}
+\item \textbf{Construct the library.}
+Form the $E$ coordinates at lags $0,\tau,\ldots,(E-1)\tau$
+for $E=1,\ldots,20$ and the application-specific delays. Exclude a
+row if any coordinate or its target is missing. Require at least
+$E+4$ training rows and retain at least 80\% of the one-coordinate
+origins in training and validation separately.
+\item \textbf{Screen delay sets.}
+Fit a linear S-map with uniform weights on the original scale.
+Use its mean squared residual as the Gaussian variance and censor
+the predictive distribution at zero and one. Rank the states by
+mean validation CRPS, breaking ties by $E$, then $\tau$.
+Retain the first and, if available, the highest-ranked alternative
+whose intersection with it meets the same coverage rule. Use
+common origins from this point on. We record the simplex choice
+by correlation separately.
+\item \textbf{Fit the global predictors.}
+Clip proportions to $[10^{-5},1-10^{-5}]$ for logits and the
+continuous beta likelihood. Retain original targets for scoring
+and for constructing the zero indicator.
+Standardise the logit coordinates with training means and standard
+deviations bounded below by $10^{-4}$. Estimate each global model
+by bounded likelihood optimisation. With MA, constrain the recursive
+coefficient to $[-0.95,0.95]$ and apply \eqref{ed:ma} separately to
+each trajectory. Freeze the resulting column of errors for local
+fitting. The zero model uses the delays alone. If fewer than $E+4$
+responses are positive, use the clipped beta fit.
+\item \textbf{Screen local weights.}
+For each query compute \eqref{ed:weights} from the standardised
+delay coordinates, excluding the residual from the distance.
+Try $\theta=0,0.1,\ldots,2$ followed by $2.5,3,4,5,6,8,10$.
+Compare $H=\infty$ with a half-life of ten days in replicate
+experiments, 365 days for daily storage or twelve months for
+monthly storage. Start at the global coefficients. Use one Fisher
+scoring update to rank the settings by validation CRPS within
+each restriction in Table~\ref{ed:comparisons}.
+\item \textbf{Refit and refine.}
+For each delay set keep the global fit and the leading time-only,
+state-only and joint proposals. Refit the local proposals with up
+to eight Fisher updates, limiting the largest coefficient step to
+1.25. Keep global positive-block coefficients when the positive
+Kish size is smaller than the number of design columns plus two.
+For the best iterated joint proposal, fix $E,\tau,H$ and search
+between the neighbouring grid points in $\theta$ with at most ten
+evaluations. Keep the grid solution among the candidates.
+\item \textbf{Select and forecast.}
+Within each menu choose the lowest validation CRPS among all
+compatible evaluated settings. At uniform weights use the recursive
+global fit when MA is present. Rebuild the reference library, refit
+the selected model and update the query state and its error up to
+issue time. Evaluate the predictive CDF at the original response
+scale using the integral CRPS.
+\end{enumerate}
+
+This search spends most likelihood evaluations on two plausible
+embeddings. Its main cost is that a lag set rejected by the linear
+screen cannot return at the local stage. Online Resource~1 gives
+the remaining numerical tolerances and boundary conventions.
 
 \begin{figure}[!htbp]
 \centering\includegraphics[width=.92\linewidth]{neighbourhood.pdf}
@@ -867,17 +934,19 @@ the first target series form the query on day \exDay. State weights
 decrease with distance (B). Multiplication by the calendar kernel
 changes which days supply the information (C). Each curve in C sums
 to 100\% over library days. Its $m$ uses individual rows before
-aggregation. Panel D compares predictive distributions for the next
-observation. The example uses the first fold and the eligible issue
+aggregation. Panel D compares the global ZIB forecast $G$, the joint
+forecast $J$ and the joint forecast with an error input $J_r$. The example uses the first fold and the eligible issue
 closest to mid-experiment. It was chosen for illustration.}\label{ed:example}
 \end{figure}
 
 In Fig.~\ref{ed:example} the joint fit with a residual uses
 $E=\exE$, $\tau=\exTau$ and $\theta=\exTheta$. The calendar peak and
 the rows nearest in state do not coincide. Their product gives
-$m=\exM$ for this query. Two fitted cumulative distributions can
-nevertheless be close. Neither concentrated weights nor an attractive
-trajectory plot establishes a gain in distributional accuracy.
+$m=\exM$ for this query. Panel D shows why scoring the
+distribution matters. The fitted curves nearly coincide over much
+of their support even though the observations carrying most of the
+weight differ.
+
 % Source section simulation
 \section{Simulation with known information sets}\label{ed:sim}
 
@@ -947,25 +1016,43 @@ error and cannot be read as direct estimates of $\mathcal V_R$.
 \includegraphics[width=.94\linewidth]{omitted.pdf}
 \caption{The same simulated panels seen against two benchmarks. Each
 point compares a local fit with the global AR on the horizontal axis
-and with the recursive global model on the vertical axis. The upper
-left quadrant marks a win against the first and a loss against the
-second. Panel A uses $L$ and panel B uses $L_r$. Exact ties can
+and with the recursive global model on the vertical axis. Orange marks a lower score than global AR and a higher
+score than global ARMA. Teal marks all other outcomes. Each panel
+has its own axis limits. Panel A uses $L$ and panel B uses $L_r$. Exact ties can
 coincide on an axis.}\label{ed:panels}
 \end{figure}
 
-\subsection{When a close state is also a close date}
+
+\subsection{Why calendar weighting can obscure state dependence}
 
 In T, $L$ improved on $G$ even though the coefficients change only
-with time. A recent state can identify the stage of the common
-transition. Allowing calendar matching directly did better. In S the
-state-only search improved on the global fit but the joint search
-failed to improve on time weighting alone. In TS the joint search
-improved on time weighting, which itself performed worse than the
-global fit. The expectation that both steps would help in TS therefore
-failed. Even G produced a small average improvement from $L$.
-The ranking of fitted procedures is an unreliable classifier of the
-generating mechanism. The large percentages for S should also be
-read alongside its small oracle score.
+with time. A state can identify the stage of a common transition.
+In TS, $J$ improved on $T$, but $T$ lost to $G$. The expected
+two successive gains in TS therefore failed. These contrasts
+diagnose which forecast restriction costs accuracy in a given
+library. Several mechanisms can produce the same ordering.
+
+Law S makes the distinction concrete. The state-only fit beat
+the global fit, yet both searches that allowed calendar weighting
+had high mean losses relative to the oracle. We traced the excess
+in a post hoc analysis of all \panels{} panels. The time-only search
+selected a finite half-life in \sTimeCount{} panels and the joint
+search in \sJointCount{}. A single panel accounted for
+\sTimeShare\% of the net score increase from $G$ to $T$ and
+\sJointShare\% of that from $L$ to $J$.
+
+In that panel the validation scores were \sJval{} for $J$ and
+\sLval{} for $L$. Validation thus favoured a ten-day half-life
+and weak state weighting ($\theta=\sTheta$) over the state-only
+fit ($\theta=\sThetaL$). At the issue with the largest loss
+difference, day \sDay, their fitted positive means were
+\sJmean{} and \sLmean{}, respectively. The generating positive
+mean was \sTrue{} and the next observation was \sObs{}. Even
+after averaging over possible outcomes conditional on each history,
+this panel contributed \sJointRisk\% of the net excess risk of
+$J$ over $L$. The failure reflects the transfer of a validation
+choice to a distinct trajectory. Table~\ref{ed:simtab} retains
+the panel. Online Resource~1 reports its influence on the average.
 
 % Source section microbiology
 \section{Transfer across microbial communities}\label{ed:micro}
@@ -987,10 +1074,10 @@ were selected retrospectively in three sets. Some were examined in
 preliminary studies. We retain this target list to compare procedures
 on the same series. A sample must be marked present and the required
 values finite. A missing coordinate or target excludes the row.
-We never interpolate. The holdout is a complete replicate. The
+We hold out a complete replicate and use only measured values. The
 reference trajectories can contain measurements later in experimental
-time than the query. This is transfer to another replicate at a given
-stage, not a real-time forecast of all communities.
+time than the query. The experiment measures transfer to another
+replicate at a given stage.
 
 For each target series and horizon, a cyclic split holds out one
 replicate for test and the next for validation. We select lag sets and
@@ -1038,28 +1125,42 @@ of \StateOne{} and \StateThree{} at one and three days. With a
 residual already in the predictor, the changes were \StateMAOne{}
 and \StateMAThree{}. At one day the latter comparison favoured
 state matching in \winsStateMAOne{} of \numberASV{} series.
-The advantage of matching states therefore persisted under a
-specific model for recent errors.
+At three days it favoured state matching in
+\winsStateMAThree{} series.
+
+To assess sensitivity to the composition of the test set, we
+resampled whole test trajectories within each treatment. We
+kept all days, target series and forecasts for a trajectory
+together and recalculated the median of the paired percentage
+changes. The reported ranges span the 2.5th to 97.5th percentiles
+of \drawsUsed{} draws with fitted forecasts held fixed.
+The contrast $J_r$ against $T_r$ remained negative throughout
+these central ranges at all three horizons. The ranges for
+$J_r$ against $J$ included zero at each horizon. Overlapping
+training libraries and tuning uncertainty remain outside this
+calculation.
 
 \begin{table}[htbp]\centering\small
 \caption{Which step helps in measured replicate transfer?
 $\Delta$ is the median within-series percentage change in mean CRPS.
-W counts series with a strictly lower score for the first procedure.
+Brackets give the conditional resampling range. W counts series
+with a strictly lower score for the first procedure.
 Seven days is exploratory.}\label{ed:microtab}
-\begin{tabular}{@{}lrrrrrr@{}}\toprule
-&\multicolumn{2}{c}{One day}&\multicolumn{2}{c}{Three days}&\multicolumn{2}{c}{Seven days}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
-Comparison&$\Delta$&W&$\Delta$&W&$\Delta$&W\\\midrule
-$T$ vs $G$ & $-3.26$ & 32 & $-3.45$ & 31 & $-3.51$ & 36 \\
-$L$ vs $G$ & $-13.21$ & 44 & $-10.19$ & 45 & $-6.89$ & 40 \\
-$J$ vs $T$ & $-8.72$ & 44 & $-7.07$ & 44 & $-4.27$ & 37 \\
-$G_r$ vs $G$ & $+0.14$ & 21 & $-0.62$ & 28 & $-3.29$ & 32 \\
-$L$ vs $G_r$ & $-12.28$ & 41 & $-8.72$ & 41 & $-4.44$ & 34 \\
-$L_r$ vs $L$ & $+0.39$ & 20 & $+1.02$ & 17 & $+0.47$ & 20 \\
-$J_r$ vs $J$ & $-0.42$ & 24 & $+0.85$ & 21 & $+1.19$ & 13 \\
-$J_r$ vs $T_r$ & $-8.63$ & 40 & $-5.03$ & 42 & $-1.69$ & 31 \\
-$L_r$ vs $G_r$ & $-11.63$ & 41 & $-7.68$ & 41 & $-4.15$ & 30 \\ 
-\bottomrule\end{tabular}
+\setlength{\tabcolsep}{2.5pt}\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{One day}&\multicolumn{3}{c}{Three days}&\multicolumn{3}{c}{Seven days}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Comparison&$\Delta$&Range&W&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
+$T$ vs $G$ & $-3.26$ & $[-4.2,-0.8]$ & 32 & $-3.45$ & $[-4.7,-1.3]$ & 31 & $-3.51$ & $[-4.8,-1.9]$ & 36 \\
+$L$ vs $G$ & $-13.21$ & $[-15.6,-9.4]$ & 44 & $-10.19$ & $[-13.9,-7.4]$ & 45 & $-6.89$ & $[-8.4,-4.9]$ & 40 \\
+$J$ vs $T$ & $-8.72$ & $[-12.0,-7.7]$ & 44 & $-7.07$ & $[-9.8,-4.9]$ & 44 & $-4.27$ & $[-6.3,-2.8]$ & 37 \\
+$G_r$ vs $G$ & $+0.14$ & $[-1.0,0.8]$ & 21 & $-0.62$ & $[-1.6,0.0]$ & 28 & $-3.29$ & $[-4.4,-1.2]$ & 32 \\
+$L$ vs $G_r$ & $-12.28$ & $[-14.9,-9.0]$ & 41 & $-8.72$ & $[-12.0,-7.0]$ & 41 & $-4.44$ & $[-6.3,-2.4]$ & 34 \\
+$L_r$ vs $L$ & $+0.39$ & $[-0.8,1.4]$ & 20 & $+1.02$ & $[-0.4,1.7]$ & 17 & $+0.47$ & $[-0.8,1.2]$ & 20 \\
+$J_r$ vs $J$ & $-0.42$ & $[-1.1,1.0]$ & 24 & $+0.85$ & $[-0.7,1.4]$ & 21 & $+1.19$ & $[-0.1,2.3]$ & 13 \\
+$J_r$ vs $T_r$ & $-8.63$ & $[-9.8,-6.0]$ & 40 & $-5.03$ & $[-7.2,-3.5]$ & 42 & $-1.69$ & $[-3.8,-0.3]$ & 31 \\
+$L_r$ vs $G_r$ & $-11.63$ & $[-13.3,-8.4]$ & 41 & $-7.68$ & $[-10.4,-6.0]$ & 41 & $-4.15$ & $[-5.2,-1.6]$ & 30 \\ 
+\bottomrule\end{tabular*}
 \end{table}
 
 Reversing the question changes the conclusion. The change from
@@ -1074,11 +1175,35 @@ lag set or poor estimation of the first-stage residual.
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{micro_effects.pdf}
 \caption{Distribution of paired changes across microbial targets.
-Points are medians, bars are interquartile ranges and the vertical line
-marks zero. Negative values favour the added component. The last row
+Points are medians and bars show the middle half of the series.
+Teal denotes a negative median, orange a nonnegative median.
+The vertical line marks zero. Negative values favour the first procedure. The last row
 compares $J_r$ with a classical S-map. These are descriptive spreads
 across series sharing communities.}\label{ed:microplot}
 \end{figure}
+
+% Source section limits
+\paragraph{How the representation of zeros changes the contrast.}
+A measured zero contributes to the Bernoulli likelihood exactly.
+Its coordinate in the delay vector, however, depends on the finite
+value assigned to its logit. We repeated the one-day fits on the
+same \origOne{} origins using bounds of $10^{-3}$ and $1-10^{-3}$
+for the logit and $10^{-6}$ and $1-10^{-6}$ for positive responses
+in the beta likelihood. These were the conventions of the earlier
+analysis. The primary implementation uses $10^{-5}$ and $1-10^{-5}$
+for both operations. Neither calculation changes the scored targets.
+
+Under the alternative convention, the median change for $J$ against
+$T$ was $-3.92\%$ (37 wins) and that for
+$J_r$ against $T_r$ was $-2.31\%$ (36 wins).
+The direction persisted, but the magnitude depended on how the
+boundary entered the regressions. The mean CRPS pooled over origins
+fell from 0.018814 to 0.018633 for $J$, and from
+0.021040 to 0.019486 for $T$. The smaller
+relative gain therefore accompanied better absolute forecasts for
+both procedures, especially the time-only reference. Online
+Resource~1 compares the two designs on shared origins and examines
+the roles of delay spacing and scoring.
 
 \subsection{Comparison with other forecasters}
 
@@ -1094,15 +1219,15 @@ comparator receives the first screening choice. Local likelihoods
 can also use the second. The comparison consequently includes the
 effect of different tuning budgets.
 
-For this table we let validation choose between the beta and ZIB
-versions of $J$, with no residual in either. This family search
-is a separate descriptive analysis from the original hypotheses
-in Online Resource~1. Against the classical S-map its median changes
-were \freeSmapOne{} and \freeSmapThree{} at one and three days.
-The fitted zero probability, scale of the regression, calendar
-weights and embedding can all differ. The corresponding comparison
-in a fixed family is the more informative one for attributing
-improvement to state weighting. Online Resource~1 reports
+For Table~\ref{ed:bench}, validation chooses between the beta
+and ZIB versions of $J$ without a residual. We denote this
+family search by $J_{\rm sel}$. Its median change in mean CRPS was
+negative against all eleven comparators at each horizon. Against the
+classical S-map the changes were \freeSmapOne{} and
+\freeSmapThree{} at one and three days. This descriptive comparison
+includes differences in likelihood, predictor scale, calendar
+weighting and embedding. Table~\ref{ed:microtab} addresses the
+more specific question of state weighting within ZIB. Online Resource~1 reports
 the prespecified criteria, including signed-rank comparisons
 \citep{wilcoxon1945individual} and paired forecast tests
 \citep{diebold1995dm,harvey1997hln,newey1987simple}.
@@ -1117,35 +1242,37 @@ its lower central quantile still exceeds zero. Choosing a family
 by average CRPS can therefore sacrifice interval coverage.
 
 \begin{table}[htbp]\centering\small
-\caption{Validation-selected beta or ZIB $J$ against eleven forecasters
+\caption{Family search $J_{\rm sel}$ against eleven forecasters
 on measured data. The columns have the definitions of
 Table~\ref{ed:microtab}. Each comparator is refitted on the shared
 origin design.}\label{ed:bench}
-\begin{tabular}{@{}lrrrrrr@{}}\toprule
-&\multicolumn{2}{c}{One day}&\multicolumn{2}{c}{Three days}&\multicolumn{2}{c}{Seven days}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
-Comparator&$\Delta$&W&$\Delta$&W&$\Delta$&W\\\midrule
-Persistence & -18.36 & 43 & -19.23 & 42 & -19.41 & 42 \\
-Climatology & -56.92 & 45 & -49.67 & 45 & -34.72 & 44 \\
-$\beta$AR & -26.57 & 44 & -17.88 & 43 & -11.53 & 40 \\
-LN-AR & -22.11 & 42 & -23.83 & 40 & -19.27 & 41 \\
-ZIB-AR & -12.71 & 44 & -11.90 & 42 & -7.32 & 41 \\
-Classical S-map & -6.07 & 35 & -7.46 & 34 & -9.68 & 39 \\
-Linear S-map & -16.83 & 42 & -18.01 & 39 & -19.28 & 42 \\
-GP-EDM & -18.44 & 42 & -17.53 & 42 & -16.89 & 43 \\
-GP-EDM with day & -20.71 & 43 & -18.83 & 44 & -20.10 & 43 \\
-cLV & -10.91 & 35 & -17.18 & 41 & -16.19 & 40 \\
-Boosting & -24.67 & 42 & -21.29 & 42 & -21.20 & 41 \\ 
-\bottomrule\end{tabular}
+\setlength{\tabcolsep}{2.5pt}\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{One day}&\multicolumn{3}{c}{Three days}&\multicolumn{3}{c}{Seven days}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Comparator&$\Delta$&Range&W&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
+Persistence & $-18.36$ & $[-21.9,-15.2]$ & 43 & $-19.23$ & $[-22.8,-16.1]$ & 42 & $-19.41$ & $[-25.0,-16.5]$ & 42 \\
+Climatology & $-56.92$ & $[-61.7,-53.5]$ & 45 & $-49.67$ & $[-55.5,-44.5]$ & 45 & $-34.72$ & $[-43.3,-31.9]$ & 44 \\
+$\beta$AR & $-26.57$ & $[-29.2,-21.2]$ & 44 & $-17.88$ & $[-21.8,-14.7]$ & 43 & $-11.53$ & $[-13.9,-9.1]$ & 40 \\
+LN-AR & $-22.11$ & $[-26.0,-19.7]$ & 42 & $-23.83$ & $[-27.1,-19.6]$ & 40 & $-19.27$ & $[-24.0,-16.3]$ & 41 \\
+ZIB-AR & $-12.71$ & $[-15.7,-10.6]$ & 44 & $-11.90$ & $[-14.6,-8.2]$ & 42 & $-7.32$ & $[-10.7,-5.6]$ & 41 \\
+Classical S-map & $-6.07$ & $[-8.4,-4.4]$ & 35 & $-7.46$ & $[-10.3,-4.8]$ & 34 & $-9.68$ & $[-15.2,-8.1]$ & 39 \\
+Linear S-map & $-16.83$ & $[-21.6,-15.4]$ & 42 & $-18.01$ & $[-22.1,-15.1]$ & 39 & $-19.28$ & $[-22.4,-15.0]$ & 42 \\
+GP-EDM & $-18.44$ & $[-19.7,-14.3]$ & 42 & $-17.53$ & $[-20.6,-15.2]$ & 42 & $-16.89$ & $[-20.0,-14.5]$ & 43 \\
+GP-EDM with day & $-20.71$ & $[-24.0,-16.6]$ & 43 & $-18.83$ & $[-22.5,-15.4]$ & 44 & $-20.10$ & $[-22.6,-14.9]$ & 43 \\
+cLV & $-10.91$ & $[-14.1,-8.2]$ & 35 & $-17.18$ & $[-20.4,-13.7]$ & 41 & $-16.19$ & $[-21.3,-13.3]$ & 40 \\
+Boosting & $-24.67$ & $[-28.1,-21.3]$ & 42 & $-21.29$ & $[-27.0,-17.5]$ & 42 & $-21.20$ & $[-24.9,-14.9]$ & 41 \\ 
+\bottomrule\end{tabular*}
 \end{table}
 
-As a check on the effect of reporting only quantiles, we rescored
-the fixed $J$ and $J_r$ forecasts at one day with the 39 levels
-$j/40$. Across series, \nFlip{} mean differences changed sign
-strictly and \nTied{} were tied on that grid. This comparison was
-made after selection. Theorem~\ref{ed:crossing} gives a reason to
-avoid the grid when optimising, even when it reproduces a particular
-aggregate comparison.
+
+We rescored the fixed one-day $J$ and $J_r$ forecasts at the
+39 levels $j/40$. All \numberASV{} series retained the direction
+of the mean CRPS difference, with no ties. Here a finite grid
+preserved an aggregate comparison. Theorem~\ref{ed:crossing}
+addresses the more demanding task of recovering small changes
+as a fitted probability of zero moves past a grid point.
+
 % Source section electricity
 \section{Stored hydroelectric energy}\label{ed:energy}
 
@@ -1185,25 +1312,38 @@ Month & 93 & 1.578 & 1.578 & 1.560 & 1.560 & 1.581 & 1.581 & 1.581 & 1.569 \\
 \bottomrule\end{tabular}
 \end{table}
 
-Table~\ref{ed:ear} shows why a single horizon can be misleading.
 At seven days, matching states alone increased the score relative
-to the corresponding global fit, with and without a residual.
+to the corresponding global fit, with and without a residual
+(Table~\ref{ed:ear}).
 At 30 and 60 days it decreased both scores. Yet the joint menu,
 which could have selected those state-only forecasts, performed
 poorly at both longer horizons. In particular, at 60 days the
 time-only procedure increased CRPS by \timeLong{} relative to $G$.
-The validation period favoured a short calendar memory that did
-not transfer to the subsequent years. Under this fixed-origin
-training design the results do not support a general advantage for
-temporal discounting.
+Validation in 2018 favoured a short calendar memory that transferred
+poorly to the subsequent years.
 
 The daily search allowed delays of one day, one week, 15 days and
 30 days. At the longer horizons the selected joint fits used
-monthly spacing. A month between observations can provide a long
-history without a large number of nearly equal adjacent coordinates.
+monthly spacing. Monthly spacing lengthens the history without adding nearly
+equal consecutive coordinates.
 At a week the joint fits reached the dimension ceiling with consecutive
-lags. This is evidence about the available menu, not evidence that
-the system has that dimension.
+lags. These choices describe the validation menu.
+
+% Source section years
+\paragraph{Sensitivity to the validation period.}
+We repeated the daily beta model search using each year from 2015 to 2018
+separately and the four years together. All searches used the same
+2019 refit cutoff and test dates. At 60 days, validation in 2018
+and in the four-year window selected the same delay vector
+$(E,\tau)=(12,30)$ for $G$ and $J$. Holding that vector fixed
+at $\theta=0$, a one-year half-life reduced validation CRPS by
+16.29\% in 2018 and raised it by 49.64\% in the longer window.
+The resulting joint forecasts used time alone in the first case
+and state alone in the second. Their changes in test CRPS relative
+to the same $G$ were $+39.05\%$ and $-6.16\%$, respectively.
+State weighting itself was sensitive to tuning. With validation
+in 2017, $L$ raised test CRPS by 35.82\% at 60 days.
+Online Resource~1 gives all windows, including the residual models.
 
 \subsection{A fixed-order comparison with unit Burr XII}
 
@@ -1229,12 +1369,15 @@ Unit Burr XII & 0.018472 & 0.017636 & $-4.52\%$ \\
 \bottomrule\end{tabular}
 \end{table}
 
-All three families benefited from allowing a past error. The
-seasonal beta ARMA had the smallest mean score among these
-forecasts. The unit Burr XII family had the largest percentage
-improvement but a higher final score. Comparing the seasonal models
-with the delay search changes the order, seasonal specification
-and the initial training rows together.
+Seasonal beta ARMA$(2,1)$ had the lowest mean CRPS. On the same
+\nMonth{} monthly observations it scored \betaPp{} percentage
+points against \smapPp{} for the best validation-selected S-map
+($L$ and $J$ tied). This is a reduction of \seasonDiff{} percentage
+points, or \seasonGain\% relative to the S-map. The comparison
+changes the order, harmonics and initial training rows together.
+The within-family comparisons in Table~\ref{ed:seasonal} isolate
+the residual term. All three improve, with the largest relative
+reduction for unit Burr XII.
 
 \subsection{Recomputing the error history locally}
 
@@ -1252,73 +1395,73 @@ does not order the predictive scores of these refitted models.
 % Source section discussion
 \section{Discussion}
 
-\subsection{What the S-map contributes}
+\subsection{Which part of the past travelled best?}
 
-The weight of a historical observation and the variables in the
-regression answer different questions. State weights specify which
-observations estimate the current response surface. A residual
-regressor can distinguish histories that the delay vector leaves
-indistinguishable. A more local fit is therefore not a general
-replacement for a moving-average term. In M, matching states
-partially compensated for omitted memory, yet the global recursive
-model had lower estimated excess risk than the local AR. In the
-measured microbial transfers, matching states remained useful after
-accounting for both experimental time and recent errors.
+In replicate transfer the dominant contribution came from matching
+delay states. At one and three days, allowing state weights improved
+forecasts even after the model had access to calendar time and a
+recent forecast error. How much it helped depended on the finite
+coordinate assigned to a zero. Changing this coordinate alters
+the separation between zeros and small positive responses before
+standardisation. It affects the regression in both procedures and
+the geometry of the neighbourhood in the S-map. In the reverse
+comparison the residual produced
+small changes of opposite signs. At seven days, the residual helped the
+global autoregression and lost ground in the joint search. The value
+of an error history depends on what the model can already do with
+the measured past.
 
-This distinction also changes how we would analyse a fitted
-coefficient. The slope of the local predictor describes its fitted
-plane. Forecasting after perturbing the query changes the weights
-and can change the entire plane. A change to the observed past may
-also change the residual. Recovering interactions from local
-coefficients \citep{deyle2016tracking} requires assumptions beyond
-those needed for a successful forecast, particularly for
-compositional measurements.
+Monthly storage gave the clearest evidence for residual memory.
+With seasonal terms and autoregressive order held fixed, adding one
+MA coefficient lowered the mean CRPS in all three families. The
+seasonal beta ARMA also outperformed the selected S-maps on the same
+months. In the daily series even the choice of which observations
+to weight depended on the validation period. A short calendar
+memory can perform well in one year and miss informative states
+observed several seasons earlier.
 
-\subsection{Why the answer depends on the library}
+\subsection{What a nested comparison diagnoses}
 
-In the microbial experiment, different communities supply states near
-the query at approximately the same experimental time. A single
-storage trajectory has no such synchronised replicates. A short
-calendar half-life can concentrate the fit on the last few seasons,
-even if the validation year makes that choice look favourable. The
-analytic derivative of effective support in
-Theorem~\ref{ed:sensitivity} is useful here. Distance and calendar
-weights can compensate for one another, so quoting the selected
-$\theta$ alone does not describe the amount of information used.
+The comparisons in Table~\ref{ed:comparisons} measure the value of
+giving a forecast procedure one more option. For example,
+$J_r$ against $T_r$ asks what state weights add when both
+procedures have access to the same kind of error history. In M,
+a local AR appeared competitive with a global AR even though the
+coefficients were constant. In S, a validation choice placed most
+weight on the calendar despite genuine state dependence. The
+first example concerns an omitted input and the second concerns
+selection under limited replication. Retaining both global
+benchmarks and the time-only restriction makes these distinctions
+visible.
 
-The simulation and both applications expose costs of letting
-validation choose more settings. A larger menu contains the smaller
-one and therefore cannot have a larger minimum validation score.
-There is no analogous implication for test scores. We would report
-the global ARMA and the time-only restriction alongside any
-state-weighted forecast. A gain against an AR alone leaves open
-both explanations considered here.
+A fitted slope describes the plane at the query. Perturbing the
+query changes its neighbours and may change the residual as well.
+Attributing the response of a whole fitted surface to an individual
+interaction \citep{deyle2016tracking} therefore requires additional
+assumptions, especially for relative abundances. The sensitivity
+formula in Theorem~\ref{ed:sensitivity} makes one source of this
+variation explicit. Nearby dates and similar states can favour
+different observations, so $\theta$ alone does not determine the
+effective support.
 
-\subsection{Limits and implications}
+\subsection{Scope and practical implications}
 
-The microbial targets were chosen after studying the data. Several
-targets belong to the same community, and the effective sample size
-of a kernel does not count independent communities. The empirical
-differences describe these targets and the specified information
-sets. At long delays the measured-data rule restricts the histories
-that can be compared. In energy the fixed training date, one vintage
-and one validation period limit extrapolation. The monthly
-fixed-order models do not exhaust seasonal or operational forecasts.
+The microbial series were chosen retrospectively and several
+share communities. Replicate resampling quantifies the impact of
+the observed test mix. A bootstrap for a new experiment would
+need to repeat the lag search, recursion and local fitting on new
+reference libraries as well. The storage comparisons share one
+test period and one data vintage. The validation windows are
+sensitivity analyses on this record.
 
-The procedure is computationally feasible because the first fit
-supplies a residual history and the second uses it as a column.
-Errors in that history can matter twice, in estimating the
-coefficients and in evaluating the query. A bootstrap that repeats
-both stages is a natural next step. The stationary support calculation
-does not establish consistency of the entire selected estimator with
-growing dimension, structural zeros or a changing calendar.
-
-For forecasting a proportion, the practical question is which
-description of the past transfers to a new observation. A
-distributional S-map allows a direct comparison at a fixed
-forecast horizon. Use the whole predictive distribution to score
-it, retain a recursive global benchmark, and assess state dependence
-after accounting for calendar time and residual memory.
+For a new series, the empirical question is whether matching
+states remains useful with a credible calendar model and an
+explicit error history. Fit the global AR and ARMA first, then
+compare the local and time-weighted alternatives on the same
+origins. Report the scores of both procedures in a contrast,
+alongside the gain. A weak reference forecast can make a
+relative gain look large. This is especially important when
+changing the validation period or the eligible delay vectors.
 
 % Source section declarations
 \section*{Statements and declarations}
@@ -1349,6 +1492,593 @@ agents performed internal checks of derivations, algorithms and
 reported results. These checks do not constitute external peer review.
 
 \small
-\bibliographystyle{sn-mathphys-ay}
-\bibliography{referencias}
+% Source section references
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{37}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+\bibitem[\protect\citeauthoryear{Adachi et~al.}{2025}]{adachi2025}
+\begin{bchapter}
+\bauthor{\bsnm{Adachi}, \binits{M.}},
+\bauthor{\bsnm{Fujisawa}, \binits{M.}},
+\bauthor{\bsnm{Osborne}, \binits{M.A.}}:
+\bctitle{Fixing the pitfalls of probabilistic time-series forecasting
+  evaluation by kernel quadrature}.
+In: \bbtitle{Proceedings of the First International Conference on Probabilistic
+  Numerics}.
+\bsertitle{Proceedings of Machine Learning Research},
+vol. \bseriesno{271},
+pp. \bfpage{1}--\blpage{11}
+(\byear{2025}).
+\burl{https://proceedings.mlr.press/v271/adachi25a.html}
+\end{bchapter}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Bayer et~al.}{2017}]{bayer2017karma}
+\begin{barticle}
+\bauthor{\bsnm{Bayer}, \binits{F.M.}},
+\bauthor{\bsnm{Bayer}, \binits{D.M.}},
+\bauthor{\bsnm{Pumi}, \binits{G.}}:
+\batitle{Kumaraswamy autoregressive moving average models for double bounded
+  environmental data}.
+\bjtitle{Journal of Hydrology}
+\bvolume{555},
+\bfpage{385}--\blpage{396}
+(\byear{2017})
+\doiurl{10.1016/j.jhydrol.2017.10.006}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Bayer et~al.}{2023}]{bayer2023inflated}
+\begin{barticle}
+\bauthor{\bsnm{Bayer}, \binits{F.M.}},
+\bauthor{\bsnm{Pumi}, \binits{G.}},
+\bauthor{\bsnm{Pereira}, \binits{T.L.}},
+\bauthor{\bsnm{Souza}, \binits{T.C.}}:
+\batitle{Inflated beta autoregressive moving average models}.
+\bjtitle{Computational and Applied Mathematics}
+\bvolume{42}(\bissue{4}),
+\bfpage{183}
+(\byear{2023})
+\doiurl{10.1007/s40314-023-02322-w}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Cai et~al.}{2000}]{cai2000fcr}
+\begin{barticle}
+\bauthor{\bsnm{Cai}, \binits{Z.}},
+\bauthor{\bsnm{Fan}, \binits{J.}},
+\bauthor{\bsnm{Yao}, \binits{Q.}}:
+\batitle{Functional-coefficient regression models for nonlinear time series}.
+\bjtitle{Journal of the American Statistical Association}
+\bvolume{95}(\bissue{451}),
+\bfpage{941}--\blpage{956}
+(\byear{2000})
+\doiurl{10.1080/01621459.2000.10474284}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Chen and Tsay}{1993}]{chen1993fcar}
+\begin{barticle}
+\bauthor{\bsnm{Chen}, \binits{R.}},
+\bauthor{\bsnm{Tsay}, \binits{R.S.}}:
+\batitle{Functional-coefficient autoregressive models}.
+\bjtitle{Journal of the American Statistical Association}
+\bvolume{88}(\bissue{421}),
+\bfpage{298}--\blpage{308}
+(\byear{1993})
+\doiurl{10.1080/01621459.1993.10594322}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2016}]{chen2016fma}
+\begin{barticle}
+\bauthor{\bsnm{Chen}, \binits{S.X.}},
+\bauthor{\bsnm{Lei}, \binits{L.}},
+\bauthor{\bsnm{Tu}, \binits{Y.}}:
+\batitle{Functional coefficient moving average model with applications to
+  forecasting {Chinese CPI}}.
+\bjtitle{Statistica Sinica}
+\bvolume{26}(\bissue{4}),
+\bfpage{1649}--\blpage{1672}
+(\byear{2016})
+\doiurl{10.5705/ss.2014.196t}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Deyle et~al.}{2016}]{deyle2016tracking}
+\begin{barticle}
+\bauthor{\bsnm{Deyle}, \binits{E.R.}},
+\bauthor{\bsnm{May}, \binits{R.M.}},
+\bauthor{\bsnm{Munch}, \binits{S.B.}},
+\bauthor{\bsnm{Sugihara}, \binits{G.}}:
+\batitle{Tracking and forecasting ecosystem interactions in real time}.
+\bjtitle{Proceedings of the Royal Society B}
+\bvolume{283}(\bissue{1822}),
+\bfpage{20152258}
+(\byear{2016})
+\doiurl{10.1098/rspb.2015.2258}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Diebold and Mariano}{1995}]{diebold1995dm}
+\begin{barticle}
+\bauthor{\bsnm{Diebold}, \binits{F.X.}},
+\bauthor{\bsnm{Mariano}, \binits{R.S.}}:
+\batitle{Comparing predictive accuracy}.
+\bjtitle{Journal of Business \& Economic Statistics}
+\bvolume{13}(\bissue{3}),
+\bfpage{253}--\blpage{263}
+(\byear{1995})
+\doiurl{10.1080/07350015.1995.10524599}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Fan et~al.}{2009}]{fan2009local}
+\begin{barticle}
+\bauthor{\bsnm{Fan}, \binits{J.}},
+\bauthor{\bsnm{Wu}, \binits{Y.}},
+\bauthor{\bsnm{Feng}, \binits{Y.}}:
+\batitle{Local quasi-likelihood with a parametric guide}.
+\bjtitle{The Annals of Statistics}
+\bvolume{37}(\bissue{6B}),
+\bfpage{4153}--\blpage{4183}
+(\byear{2009})
+\doiurl{10.1214/09-AOS713}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Ferrari and
+  Cribari-Neto}{2004}]{ferrari2004beta}
+\begin{barticle}
+\bauthor{\bsnm{Ferrari}, \binits{S.L.P.}},
+\bauthor{\bsnm{Cribari-Neto}, \binits{F.}}:
+\batitle{Beta regression for modelling rates and proportions}.
+\bjtitle{Journal of Applied Statistics}
+\bvolume{31}(\bissue{7}),
+\bfpage{799}--\blpage{815}
+(\byear{2004})
+\doiurl{10.1080/0266476042000214501}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Friedman}{2001}]{friedman2001greedy}
+\begin{barticle}
+\bauthor{\bsnm{Friedman}, \binits{J.H.}}:
+\batitle{Greedy function approximation: a gradient boosting machine}.
+\bjtitle{The Annals of Statistics}
+\bvolume{29}(\bissue{5}),
+\bfpage{1189}--\blpage{1232}
+(\byear{2001})
+\doiurl{10.1214/aos/1013203451}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Fujita et~al.}{2022}]{fujita2023dados}
+\begin{botherref}
+\oauthor{\bsnm{Fujita}, \binits{H.}},
+\oauthor{\bsnm{Ushio}, \binits{M.}},
+\oauthor{\bsnm{Suzuki}, \binits{K.}},
+\oauthor{\bsnm{Abe}, \binits{M.S.}},
+\oauthor{\bsnm{Yamamichi}, \binits{M.}},
+\oauthor{\bsnm{Iwayama}, \binits{K.}},
+\oauthor{\bsnm{Hayashi}, \binits{I.}},
+\oauthor{\bsnm{Fukushima}, \binits{K.}},
+\oauthor{\bsnm{Fukuda}, \binits{S.}},
+\oauthor{\bsnm{Kiers}, \binits{E.T.}},
+\oauthor{\bsnm{Toju}, \binits{H.}}:
+Alternative stable states, nonlinear behavior, and predictability of microbiome
+  dynamics [data and code].
+figshare, version 1, licence CC BY 4.0
+(2022).
+\doiurl{10.6084/m9.figshare.20653440.v1}
+\end{botherref}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Fujita et~al.}{2023}]{fujita2023alternative}
+\begin{barticle}
+\bauthor{\bsnm{Fujita}, \binits{H.}},
+\bauthor{\bsnm{Ushio}, \binits{M.}},
+\bauthor{\bsnm{Suzuki}, \binits{K.}},
+\bauthor{\bsnm{Abe}, \binits{M.S.}},
+\bauthor{\bsnm{Yamamichi}, \binits{M.}},
+\bauthor{\bsnm{Iwayama}, \binits{K.}},
+\bauthor{\bsnm{Canarini}, \binits{A.}},
+\bauthor{\bsnm{Hayashi}, \binits{I.}},
+\bauthor{\bsnm{Fukushima}, \binits{K.}},
+\bauthor{\bsnm{Fukuda}, \binits{S.}},
+\bauthor{\bsnm{Kiers}, \binits{E.T.}},
+\bauthor{\bsnm{Toju}, \binits{H.}}:
+\batitle{Alternative stable states, nonlinear behavior, and predictability of
+  microbiome dynamics}.
+\bjtitle{Microbiome}
+\bvolume{11},
+\bfpage{63}
+(\byear{2023})
+\doiurl{10.1186/s40168-023-01474-5}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Gloor et~al.}{2017}]{gloor2017compositional}
+\begin{barticle}
+\bauthor{\bsnm{Gloor}, \binits{G.B.}},
+\bauthor{\bsnm{Macklaim}, \binits{J.M.}},
+\bauthor{\bsnm{Pawlowsky-Glahn}, \binits{V.}},
+\bauthor{\bsnm{Egozcue}, \binits{J.J.}}:
+\batitle{Microbiome datasets are compositional: and this is not optional}.
+\bjtitle{Frontiers in Microbiology}
+\bvolume{8},
+\bfpage{2224}
+(\byear{2017})
+\doiurl{10.3389/fmicb.2017.02224}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Gneiting and
+  Raftery}{2007}]{gneiting2007scoring}
+\begin{barticle}
+\bauthor{\bsnm{Gneiting}, \binits{T.}},
+\bauthor{\bsnm{Raftery}, \binits{A.E.}}:
+\batitle{Strictly proper scoring rules, prediction, and estimation}.
+\bjtitle{Journal of the American Statistical Association}
+\bvolume{102}(\bissue{477}),
+\bfpage{359}--\blpage{378}
+(\byear{2007})
+\doiurl{10.1198/016214506000001437}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Hannan and Rissanen}{1982}]{hannan1982}
+\begin{barticle}
+\bauthor{\bsnm{Hannan}, \binits{E.J.}},
+\bauthor{\bsnm{Rissanen}, \binits{J.}}:
+\batitle{Recursive estimation of mixed autoregressive-moving average order}.
+\bjtitle{Biometrika}
+\bvolume{69}(\bissue{1}),
+\bfpage{81}--\blpage{94}
+(\byear{1982})
+\doiurl{10.1093/biomet/69.1.81}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Hannan and Rissanen}{1983}]{hannan1983errata}
+\begin{barticle}
+\bauthor{\bsnm{Hannan}, \binits{E.J.}},
+\bauthor{\bsnm{Rissanen}, \binits{J.}}:
+\batitle{Amendments and corrections to {Recursive estimation of mixed
+  autoregressive-moving average order}}.
+\bjtitle{Biometrika}
+\bvolume{70}(\bissue{1}),
+\bfpage{303}
+(\byear{1983})
+\doiurl{10.1093/biomet/70.1.303-b}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Harvey et~al.}{1997}]{harvey1997hln}
+\begin{barticle}
+\bauthor{\bsnm{Harvey}, \binits{D.}},
+\bauthor{\bsnm{Leybourne}, \binits{S.}},
+\bauthor{\bsnm{Newbold}, \binits{P.}}:
+\batitle{Testing the equality of prediction mean squared errors}.
+\bjtitle{International Journal of Forecasting}
+\bvolume{13}(\bissue{2}),
+\bfpage{281}--\blpage{291}
+(\byear{1997})
+\doiurl{10.1016/S0169-2070(96)00719-4}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Jordan et~al.}{2019}]{jordan2019}
+\begin{barticle}
+\bauthor{\bsnm{Jordan}, \binits{A.}},
+\bauthor{\bsnm{Kr{\"u}ger}, \binits{F.}},
+\bauthor{\bsnm{Lerch}, \binits{S.}}:
+\batitle{Evaluating probabilistic forecasts with {scoringRules}}.
+\bjtitle{Journal of Statistical Software}
+\bvolume{90}(\bissue{12}),
+\bfpage{1}--\blpage{37}
+(\byear{2019})
+\doiurl{10.18637/jss.v090.i12}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Joseph et~al.}{2020}]{joseph2020compositional}
+\begin{barticle}
+\bauthor{\bsnm{Joseph}, \binits{T.A.}},
+\bauthor{\bsnm{Shenhav}, \binits{L.}},
+\bauthor{\bsnm{Xavier}, \binits{J.B.}},
+\bauthor{\bsnm{Halperin}, \binits{E.}},
+\bauthor{\bsnm{Pe'er}, \binits{I.}}:
+\batitle{Compositional {L}otka--{V}olterra describes microbial dynamics in the
+  simplex}.
+\bjtitle{PLoS Computational Biology}
+\bvolume{16}(\bissue{5}),
+\bfpage{1007917}
+(\byear{2020})
+\doiurl{10.1371/journal.pcbi.1007917}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Kish}{1965}]{kish1965survey}
+\begin{bbook}
+\bauthor{\bsnm{Kish}, \binits{L.}}:
+\bbtitle{Survey Sampling}.
+\bpublisher{Wiley},
+\blocation{New York}
+(\byear{1965})
+\end{bbook}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Langendorf}{2018}]{langendorf2018}
+\begin{botherref}
+\oauthor{\bsnm{Langendorf}, \binits{R.E.}}:
+Mechanical inference in dynamic ecosystems.
+PhD thesis,
+University of Colorado Boulder
+(2018).
+Chapter 4, Section 4.2.2.
+\url{https://www.rlangendorf.com/_files/ugd/0728d6_f0ee2952ee5e4ba88956e8fe3d05009b.pdf}
+\end{botherref}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Munch et~al.}{2017}]{munch2017gp}
+\begin{barticle}
+\bauthor{\bsnm{Munch}, \binits{S.B.}},
+\bauthor{\bsnm{Poynor}, \binits{V.}},
+\bauthor{\bsnm{Arriaza}, \binits{J.L.}}:
+\batitle{Circumventing structural uncertainty: a {B}ayesian perspective on
+  nonlinear forecasting for ecology}.
+\bjtitle{Ecological Complexity}
+\bvolume{32},
+\bfpage{134}--\blpage{143}
+(\byear{2017})
+\doiurl{10.1016/j.ecocom.2016.08.006}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Newey and West}{1987}]{newey1987simple}
+\begin{barticle}
+\bauthor{\bsnm{Newey}, \binits{W.K.}},
+\bauthor{\bsnm{West}, \binits{K.D.}}:
+\batitle{A simple, positive semi-definite, heteroskedasticity and
+  autocorrelation consistent covariance matrix}.
+\bjtitle{Econometrica}
+\bvolume{55}(\bissue{3}),
+\bfpage{703}--\blpage{708}
+(\byear{1987})
+\doiurl{10.2307/1913610}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{{Operador Nacional do Sistema El{\'e}trico
+  (ONS)}}{2024}]{ONS}
+\begin{botherref}
+\oauthor{\bsnm{{Operador Nacional do Sistema El{\'e}trico (ONS)}}}:
+{EAR} Di{\'a}rio por Subsistema.
+\url{https://dados.ons.org.br/dataset/ear-diario-por-subsistema}.
+Dataset created 27 May 2024. Snapshot accessed 12 October 2026
+(2024)
+\end{botherref}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Ospina and Ferrari}{2012}]{ospina2012general}
+\begin{barticle}
+\bauthor{\bsnm{Ospina}, \binits{R.}},
+\bauthor{\bsnm{Ferrari}, \binits{S.L.P.}}:
+\batitle{A general class of zero-or-one inflated beta regression models}.
+\bjtitle{Computational Statistics \& Data Analysis}
+\bvolume{56}(\bissue{6}),
+\bfpage{1609}--\blpage{1623}
+(\byear{2012})
+\doiurl{10.1016/j.csda.2011.10.005}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Pedregosa et~al.}{2011}]{pedregosa2011scikit}
+\begin{barticle}
+\bauthor{\bsnm{Pedregosa}, \binits{F.}},
+\bauthor{\bsnm{Varoquaux}, \binits{G.}},
+\bauthor{\bsnm{Gramfort}, \binits{A.}},
+\bauthor{\bsnm{Michel}, \binits{V.}},
+\bauthor{\bsnm{Thirion}, \binits{B.}},
+\bauthor{\bsnm{Grisel}, \binits{O.}},
+\bauthor{\bsnm{Blondel}, \binits{M.}},
+\bauthor{\bsnm{Prettenhofer}, \binits{P.}},
+\bauthor{\bsnm{Weiss}, \binits{R.}},
+\bauthor{\bsnm{Dubourg}, \binits{V.}},
+\bauthor{\bsnm{Vanderplas}, \binits{J.}},
+\bauthor{\bsnm{Passos}, \binits{A.}},
+\bauthor{\bsnm{Cournapeau}, \binits{D.}},
+\bauthor{\bsnm{Brucher}, \binits{M.}},
+\bauthor{\bsnm{Perrot}, \binits{M.}},
+\bauthor{\bsnm{Duchesnay}, \binits{{\'E}.}}:
+\batitle{Scikit-learn: machine learning in {P}ython}.
+\bjtitle{Journal of Machine Learning Research}
+\bvolume{12},
+\bfpage{2825}--\blpage{2830}
+(\byear{2011})
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Ribeiro et~al.}{2024}]{ribeiro2024forecasting}
+\begin{barticle}
+\bauthor{\bsnm{Ribeiro}, \binits{T.F.}},
+\bauthor{\bsnm{Pe{\~n}a-Ram{\'\i}rez}, \binits{F.A.}},
+\bauthor{\bsnm{Guerra}, \binits{R.R.}},
+\bauthor{\bsnm{Alencar}, \binits{A.P.}},
+\bauthor{\bsnm{Cordeiro}, \binits{G.M.}}:
+\batitle{Forecasting the proportion of stored energy using the unit {Burr XII}
+  quantile autoregressive moving average model}.
+\bjtitle{Computational and Applied Mathematics}
+\bvolume{43}(\bissue{1}),
+\bfpage{27}
+(\byear{2024})
+\doiurl{10.1007/s40314-023-02513-5}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Rocha and Cribari-Neto}{2009}]{rocha2009barma}
+\begin{barticle}
+\bauthor{\bsnm{Rocha}, \binits{A.V.}},
+\bauthor{\bsnm{Cribari-Neto}, \binits{F.}}:
+\batitle{Beta autoregressive moving average models}.
+\bjtitle{TEST}
+\bvolume{18}(\bissue{3}),
+\bfpage{529}--\blpage{545}
+(\byear{2009})
+\doiurl{10.1007/s11749-008-0112-z}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Rocha and
+  Cribari-Neto}{2017}]{rocha2017errata}
+\begin{barticle}
+\bauthor{\bsnm{Rocha}, \binits{A.V.}},
+\bauthor{\bsnm{Cribari-Neto}, \binits{F.}}:
+\batitle{Erratum to: Beta autoregressive moving average models}.
+\bjtitle{TEST}
+\bvolume{26}(\bissue{2}),
+\bfpage{451}--\blpage{459}
+(\byear{2017})
+\doiurl{10.1007/s11749-017-0528-4}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{da~Silva and
+  de~Oliveira~Lima}{2017}]{dasilva2017gwbr}
+\begin{barticle}
+\bauthor{\bsnm{Silva}, \binits{A.R.}},
+\bauthor{\bsnm{Oliveira~Lima}, \binits{A.}}:
+\batitle{Geographically weighted beta regression}.
+\bjtitle{Spatial Statistics}
+\bvolume{21},
+\bfpage{279}--\blpage{303}
+(\byear{2017})
+\doiurl{10.1016/j.spasta.2017.07.011}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Sugihara and
+  May}{1990}]{sugihara1990nonlinear}
+\begin{barticle}
+\bauthor{\bsnm{Sugihara}, \binits{G.}},
+\bauthor{\bsnm{May}, \binits{R.M.}}:
+\batitle{Nonlinear forecasting as a way of distinguishing chaos from
+  measurement error in time series}.
+\bjtitle{Nature}
+\bvolume{344}(\bissue{6268}),
+\bfpage{734}--\blpage{741}
+(\byear{1990})
+\doiurl{10.1038/344734a0}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Sugihara}{1994}]{Sugihara1994}
+\begin{barticle}
+\bauthor{\bsnm{Sugihara}, \binits{G.}}:
+\batitle{Nonlinear forecasting for the classification of natural time series}.
+\bjtitle{Philosophical Transactions of the Royal Society of London. Series A:
+  Physical and Engineering Sciences}
+\bvolume{348}(\bissue{1688}),
+\bfpage{477}--\blpage{495}
+(\byear{1994})
+\doiurl{10.1098/rsta.1994.0106}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Tibshirani and
+  Hastie}{1987}]{tibshirani1987local}
+\begin{barticle}
+\bauthor{\bsnm{Tibshirani}, \binits{R.}},
+\bauthor{\bsnm{Hastie}, \binits{T.}}:
+\batitle{Local likelihood estimation}.
+\bjtitle{Journal of the American Statistical Association}
+\bvolume{82}(\bissue{398}),
+\bfpage{559}--\blpage{567}
+(\byear{1987})
+\doiurl{10.1080/01621459.1987.10478466}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Wang}{2008}]{wang2008functional}
+\begin{barticle}
+\bauthor{\bsnm{Wang}, \binits{H.-B.}}:
+\batitle{Nonlinear {ARMA} models with functional {MA} coefficients}.
+\bjtitle{Journal of Time Series Analysis}
+\bvolume{29}(\bissue{6}),
+\bfpage{1032}--\blpage{1056}
+(\byear{2008})
+\doiurl{10.1111/j.1467-9892.2008.00594.x}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Wilcoxon}{1945}]{wilcoxon1945individual}
+\begin{barticle}
+\bauthor{\bsnm{Wilcoxon}, \binits{F.}}:
+\batitle{Individual comparisons by ranking methods}.
+\bjtitle{Biometrics Bulletin}
+\bvolume{1}(\bissue{6}),
+\bfpage{80}--\blpage{83}
+(\byear{1945})
+\doiurl{10.2307/3001968}
+\end{barticle}
+\endbibitem
+
+\bibitem[\protect\citeauthoryear{Zamo and Naveau}{2018}]{zamo2018}
+\begin{barticle}
+\bauthor{\bsnm{Zamo}, \binits{M.}},
+\bauthor{\bsnm{Naveau}, \binits{P.}}:
+\batitle{Estimation of the continuous ranked probability score with limited
+  information and applications to ensemble weather forecasts}.
+\bjtitle{Mathematical Geosciences}
+\bvolume{50},
+\bfpage{209}--\blpage{234}
+(\byear{2018})
+\doiurl{10.1007/s11004-017-9709-7}
+\end{barticle}
+\endbibitem
+
+\end{thebibliography}
 \end{document}

@@ -4,15 +4,19 @@
 
 Piero Ruzzi Ramalho and Diego Samuel Rodrigues  
 University of Campinas · Computational and Applied Mathematics  
-ARMA–EDM working draft for author review · 18 December 2026
+ARMA–EDM revised draft for author review · 18 December 2026
 
 [Read the manuscript](manuscript.pdf) · [Read Online Resource 1](supplement.pdf) · [Download the figure data and plotting code](figure-sources.zip?raw=true)
 
 The paper asks how much state-dependent weighting contributes to probabilistic forecasts once calendar time and past forecast errors are available. It compares local and global models in simulations, transfer between microbial replicates and chronological forecasts of stored hydroelectric energy. Online Resource 1 contains the proofs, experimental details and the sensitivity analysis for the optional global penalty.
 
+## What changed in this revision
+
+The manuscript now describes the forecasting algorithm in six steps and reports replicate resampling ranges for the microbial contrasts. The analysis compares boundary conventions, tests the sensitivity of the storage forecasts to four validation years and a pooled window, and examines the influence of individual simulation panels. The supplement reports the matched comparisons and numerical checks in Tables S5 and S7 and Section S13. The [first ARMA–EDM snapshot](https://github.com/PieroRamalho/Smap-COAM-R6/tree/fd76b007fa1e5a65d3ec6b47fb477484858367d9) is preserved in the repository history.
+
 ## Edit and build
 
-The two source files at the repository root contain the complete text, LaTeX tables and numerical macros of each document. Edit [main.tex](main.tex) for the paper and [ESM_1.tex](ESM_1.tex) for its supplement. The paper uses [referencias.bib](referencias.bib), [sn-mathphys-ay.bst](sn-mathphys-ay.bst) and the three PDF figures below. The supplement builds independently.
+The two source files at the repository root contain the complete text, LaTeX tables and numerical macros of each document. Edit [main.tex](main.tex) for the paper and [ESM_1.tex](ESM_1.tex) for its supplement. The paper uses the three PDF figures below. Its formatted references are embedded in main.tex in alphabetical order. The editable [BibTeX records](referencias.bib) and the original [Springer bibliography style](sn-mathphys-ay.bst) are included for reuse. Keep the embedded entries in sync when editing the bibliography. The supplement builds independently.
 
     tectonic main.tex
     tectonic ESM_1.tex
