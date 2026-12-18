@@ -1,220 +1,1336 @@
-\documentclass[10pt]{article}
-% R7 | Online Resource 1 | Working draft for author review
+\documentclass[10pt,a4paper]{article}
 \usepackage{iftex}\ifPDFTeX\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
-
-\usepackage[a4paper,margin=23mm,top=21mm,bottom=21mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,bm,booktabs,array,tabularx,xcolor,fancyhdr}
-\usepackage{graphicx,adjustbox,multirow,rotating}
-\usepackage[round,authoryear]{natbib}
-\usepackage{doi,url,hyperref}
-
-\renewcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
-\setlength{\emergencystretch}{2em}
-\newcommand{\Qscore}{S_{39}}
-\newcommand{\ind}{\mathbf{1}}
-\newcommand{\logit}{\operatorname{logit}}
-\newcommand{\bx}{\mathbf{x}}
-\newcommand{\bz}{\mathbf{z}}
-\newcommand{\bc}{\mathbf{c}}
-\newcommand{\bv}{\mathbf{v}}
-\newcommand{\bu}{\mathbf{u}}
-\newcommand{\bI}{\mathbf{I}}
-\newcommand{\bJ}{\mathbf{J}}
-\newcommand{\bK}{\mathbf{K}}
-\newcommand{\bA}{\mathbf{A}}
-\newcommand{\bZ}{\mathbf{Z}}
-\newcommand{\bW}{\mathbf{W}}
-\newcommand{\CRPS}{\mathrm{CRPS}}
-\newcommand{\neff}{n_{\mathrm{eff}}}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{accent}{HTML}{046E69}
+\hypersetup{pdftitle={Local-likelihood S-maps for proportions. Online Resource 1},pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues},colorlinks=true,urlcolor=accent,linkcolor=accent}
 \newtheorem{proposition}{Proposition}
-
-\definecolor{ink}{HTML}{183C52}\definecolor{accent}{HTML}{10655D}
-\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=ink,bookmarksdepth=1}
-\pagestyle{fancy}\fancyhf{}\cfoot{\small\thepage}\setlength{\headheight}{16pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
-\raggedbottom
-\hypersetup{pdftitle={When quantile grids reverse forecast rankings in zero-inflated beta models. Online Resource 1},pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues}}
-\lhead{\footnotesize\color{ink}When quantile grids reverse forecast rankings in zero-inflated beta models}
-\rhead{\footnotesize\color{accent}Online Resource 1}
+\renewcommand{\theproposition}{S\arabic{proposition}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\theequation}{S\arabic{equation}}
-\renewcommand{\theproposition}{S\arabic{proposition}}
+\setlength{\emergencystretch}{4em}
+\setlength{\parskip}{1pt}
+
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Local-likelihood S-maps for proportions}
+\fancyhead[R]{\small\color{accent}Online Resource 1}\fancyfoot[C]{\thepage}
+% Source section numbers
+\newcommand{\levelsA}{19,600}
+\newcommand{\levelsB}{19,601}
+\newcommand{\slopenominal}{-0.48991}
+\newcommand{\slopeshifted}{0.08385}
+\newcommand{\slopeintegral}{0.08248}
+\newcommand{\exDay}{58}
+\newcommand{\exE}{3}
+\newcommand{\exTau}{2}
+\newcommand{\exTheta}{0.79}
+\newcommand{\exM}{233.2}
+\newcommand{\panels}{32}
+\newcommand{\changeLocalAR}{-0.36}
+\newcommand{\errorLocalAR}{0.70}
+\newcommand{\winsLocalAR}{11}
+\newcommand{\changeAgainstMA}{2.65}
+\newcommand{\errorAgainstMA}{1.17}
+\newcommand{\winsAgainstMA}{11}
+\newcommand{\changeLocalMA}{-0.56}
+\newcommand{\errorLocalMA}{0.59}
+\newcommand{\winsLocalMA}{16}
+\newcommand{\changeGlobalMA}{-3.01}
+\newcommand{\errorGlobalMA}{0.80}
+\newcommand{\winsGlobalMA}{24}
+\newcommand{\distGar}{6.01}
+\newcommand{\distLar}{5.68}
+\newcommand{\distGma}{3.28}
+\newcommand{\distLma}{2.98}
+\newcommand{\diffQuad}{8.43}
+\newcommand{\StateOne}{$-8.72\%$}
+\newcommand{\winsStateOne}{44}
+\newcommand{\gainStateOne}{8.72}
+\newcommand{\StateMAOne}{$-8.63\%$}
+\newcommand{\winsStateMAOne}{40}
+\newcommand{\gainStateMAOne}{8.63}
+\newcommand{\MemOne}{$-0.42\%$}
+\newcommand{\winsMemOne}{24}
+\newcommand{\gainMemOne}{0.42}
+\newcommand{\GlobalMemOne}{$0.14\%$}
+\newcommand{\winsGlobalMemOne}{21}
+\newcommand{\gainGlobalMemOne}{-0.14}
+\newcommand{\origOne}{13,556}
+\newcommand{\DMOne}{31}
+\newcommand{\StateThree}{$-7.07\%$}
+\newcommand{\winsStateThree}{44}
+\newcommand{\gainStateThree}{7.07}
+\newcommand{\StateMAThree}{$-5.03\%$}
+\newcommand{\winsStateMAThree}{42}
+\newcommand{\gainStateMAThree}{5.03}
+\newcommand{\MemThree}{$0.85\%$}
+\newcommand{\winsMemThree}{21}
+\newcommand{\gainMemThree}{-0.85}
+\newcommand{\GlobalMemThree}{$-0.62\%$}
+\newcommand{\winsGlobalMemThree}{28}
+\newcommand{\gainGlobalMemThree}{0.62}
+\newcommand{\origThree}{13,464}
+\newcommand{\DMThree}{19}
+\newcommand{\StateSeven}{$-4.27\%$}
+\newcommand{\winsStateSeven}{37}
+\newcommand{\gainStateSeven}{4.27}
+\newcommand{\StateMASeven}{$-1.69\%$}
+\newcommand{\winsStateMASeven}{31}
+\newcommand{\gainStateMASeven}{1.69}
+\newcommand{\MemSeven}{$1.19\%$}
+\newcommand{\winsMemSeven}{13}
+\newcommand{\gainMemSeven}{-1.19}
+\newcommand{\GlobalMemSeven}{$-3.29\%$}
+\newcommand{\winsGlobalMemSeven}{32}
+\newcommand{\gainGlobalMemSeven}{3.29}
+\newcommand{\origSeven}{13,028}
+\newcommand{\DMSeven}{15}
+\newcommand{\numberASV}{45}
+\newcommand{\newGroup}{$-10.44\%$}
+\newcommand{\seriesRare}{31}
+\newcommand{\diffRare}{$-2.39\%$}
+\newcommand{\pRare}{0.098}
+\newcommand{\diffFew}{$-0.75\%$}
+\newcommand{\allFolds}{1800}
+\newcommand{\eligibleFolds}{1781}
+\newcommand{\validSeven}{1068}
+\newcommand{\maxFeasible}{5}
+\newcommand{\maxShort}{6}
+\newcommand{\totalLarge}{40,048}
+\newcommand{\nFlip}{0}
+\newcommand{\nTied}{0}
+\newcommand{\betterShort}{14}
+\newcommand{\coverLocalOne}{$91.35\%$}
+\newcommand{\coverLocalThree}{$92.04\%$}
+\newcommand{\coverLocalSeven}{$91.36\%$}
+\newcommand{\coverResidualOne}{$91.48\%$}
+\newcommand{\coverResidualThree}{$91.90\%$}
+\newcommand{\coverResidualSeven}{$91.36\%$}
+\newcommand{\coverFreeOne}{$83.04\%$}
+\newcommand{\coverFreeThree}{$79.88\%$}
+\newcommand{\coverFreeSeven}{$77.78\%$}
+\newcommand{\coveredOne}{$83.44\%$}
+\newcommand{\coveredThree}{$80.78\%$}
+\newcommand{\coveredSeven}{$77.78\%$}
+\newcommand{\anchorAllOne}{$-0.22\%$}
+\newcommand{\nAllOne}{354}
+\newcommand{\anchorAllThree}{$0.14\%$}
+\newcommand{\nAllThree}{354}
+\newcommand{\anchorAllSeven}{$0.00\%$}
+\newcommand{\nAllSeven}{360}
+\newcommand{\anchorLowOne}{$-0.89\%$}
+\newcommand{\nLowOne}{89}
+\newcommand{\anchorLowThree}{$0.63\%$}
+\newcommand{\nLowThree}{89}
+\newcommand{\anchorLowSeven}{$-0.56\%$}
+\newcommand{\nLowSeven}{90}
+\newcommand{\anchorHighOne}{$7.88\%$}
+\newcommand{\nHighOne}{2}
+\newcommand{\anchorHighThree}{$0.00\%$}
+\newcommand{\nHighThree}{3}
+\newcommand{\anchorHighSeven}{$-6.94\%$}
+\newcommand{\nHighSeven}{1}
+\newcommand{\shortMedian}{$0.00\%$}
+\newcommand{\shortP}{0.687}
+\newcommand{\shortFlags}{6}
+\newcommand{\shortAgain}{$0.00\%$}
+\newcommand{\shortCount}{14}
+\newcommand{\shortFailures}{6}
+\newcommand{\nMonth}{93}
+\newcommand{\recChosenA}{0.015812}
+\newcommand{\recChosenD}{0.015812}
+\newcommand{\recChosenF}{0.015826}
+\newcommand{\recFixedA}{0.014863}
+\newcommand{\recFixedD}{0.014821}
+\newcommand{\recFixedF}{0.014863}
+\newcommand{\timeLong}{$39.05\%$}
+\newcommand{\timeLongControl}{$-17.57\%$}
+\newcommand{\controlMonth}{$5.28\%$}
+\newcommand{\freeSmapOne}{$-6.07\%$}
+\newcommand{\oldSmapOne}{$-6.08\%$}
+\newcommand{\freeSmapThree}{$-7.46\%$}
+\newcommand{\oldSmapThree}{$-7.60\%$}
+\raggedbottom
 \begin{document}
-{\small\color{accent}\bfseries COMPUTATIONAL AND APPLIED MATHEMATICS \quad / \quad ONLINE RESOURCE 1}\par
-{\LARGE\color{ink}\bfseries When quantile grids reverse forecast rankings in zero-inflated beta models}\par
-{\large Piero Ruzzi Ramalho and Diego Samuel Rodrigues}\par
-University of Campinas, Campinas, Brazil \quad \href{mailto:p223547@dac.unicamp.br}{p223547@dac.unicamp.br}
+{\small\color{accent}\bfseries COMPUTATIONAL AND APPLIED MATHEMATICS \quad / \quad ONLINE RESOURCE 1\par}
+\vspace{6pt}
+{\LARGE\color{ink}\bfseries Local-likelihood S-maps for proportions\par}
+\vspace{4pt}
+{\large Unit-interval autoregression, moving-average terms and empirical dynamic modelling\par}
+\vspace{10pt}
+Piero Ruzzi Ramalho and Diego Samuel Rodrigues\\
+University of Campinas, Brazil \quad \href{mailto:p223547@dac.unicamp.br}{p223547@dac.unicamp.br}
+\par\medskip
+The proofs cover the estimator in the article and a supplementary
+regularisation control. Sections on experimental design identify the
+model restrictions, the original decision criteria and the additional
+analyses. Symbols for horizons, lag spacing and locality follow the
+article. All references by author and year refer to its bibliography
+except the two additional references at the end of this document.
+% Source section control
+\section{Definition of the supplementary regularisation control}
 
-\section{Additional proofs}
-% R7 source file: matched.tex
-\subsection{A refined expansion when the leading coefficient vanishes}
-Use the path assumptions of Theorem~3 in the article for a beta positive component and the uniform interior grid with weights $1/m$. Here $\kappa=1/[a B(a,b)]$. Suppose
-\[
- F_*(z)=\tau+d z^\gamma+o(z^\gamma)\quad (z\downarrow0),\qquad d,\gamma>0 .
-\]
-In particular, $\pi_*=\tau$ and $C=0$. Write $\alpha=1/a$, $r=\alpha(1+\gamma)$, $k=[aB(a,b)/(1-\tau)]^\alpha$ and $c=-p'(0)>0$.
+Our main analysis sets $\lambda=0$. In this control, a quadratic
+penalty anchors the local fit to its global counterpart. With a
+residual regressor, the centre is the recursive global fit
+(variant B). The proofs below also establish
+the identities for the wider family used in the sensitivity analysis.
+At $\lambda=0$ all penalised score equations reduce to the ones in
+the main article. Write $v_g$ for the fit on the whole library.
 
-\begin{proposition}[Correct initial mass]\label{prop:matched}
-If $r\ge1$, then $\Delta_m(s)/s\to D$ along every joint sequence, including grids containing $\tau$. If $r<1$, set
+For a parameter $v$ of dimension $P$, a library centre $v_g$
+and a positive semidefinite working matrix $G$, write
+$\|u\|_G^2=u^\top Gu$. The local likelihood
+ and its penalised form are
+\begin{equation}\label{ed:criterion}
+ L(v)=\sum_i\widetilde w_i\ell_i(v),\qquad
+ Q_\lambda(v)=L(v)-\frac{\lambda}{2}\|v-v_g\|_G^2,\qquad
+ \lambda\ge0.
+\end{equation}
+The centre is the global fit in the specified parameterisation.
+Scaling $G$ as working information per library row gives $\lambda$
+the units of a nominal number of observations, in the spirit of
+unit-information priors (Kass and Wasserman, 1995). The same library
+can supply both $G,v_g$ and the local data. As in forecast
+combination (Bates and Granger, 1969), the two estimation errors can be
+correlated. The penalty curvature
+alone cannot serve as a sampling precision.
+
+\paragraph{First-stage uncertainty.}
+Let $\zeta$ collect the first-stage parameters and keep the
+observed histories, reset indicators and weights fixed. On a
+smooth interior branch write
+$A_\lambda=-\nabla_v^2L+\lambda G\succ0$. For a perturbation of
+$\zeta$, implicit differentiation gives
+\begin{equation}\label{ed:generated}
+ A_\lambda\,\mathrm d\hat v_\lambda
+ =\partial_\zeta\nabla_v L[\mathrm d\zeta]
+   +\lambda G\,\mathrm d v_g
+   -\lambda(\mathrm dG)(\hat v_\lambda-v_g).
+\end{equation}
+The first term captures the effect of the estimated residual history.
+The last two terms only enter the supplementary penalised fit.
+
+\paragraph{A conditional bound for the regularisation control.}
+Centre the fitted predictor at the query, with coefficients
+$\gamma=(u,s)$ for query parameters and unscaled slopes. Write
+$b=b_n\to0$ for the bandwidth of the Kish theorem in the article,
+$D_b=\operatorname{diag}(I_u,bI_s)$ and let $\bar A$
+be the negative Hessian of $L$ averaged along the segment between
+the interior stationary fits $\gamma_0,\gamma_\lambda$.
+Express $G$ and the centre $\gamma_g$ in the same coordinates.
+If $D_b^{-1}\bar A D_b^{-1}/m$ is positive definite with probability
+tending to one and has inverse $O_p(1)$, and
+$\|G(\gamma_0-\gamma_g)\|=O_p(1)$, then for fixed $\lambda>0$,
+\begin{equation}\label{ed:perturb}
+ \|u_\lambda-u_0\|=O_p\{\lambda/(mb)\},\qquad
+ \|s_\lambda-s_0\|=O_p\{\lambda/(mb^2)\}.
+\end{equation}
+For $mb^2\to\infty$ the query displacement is $o_p(m^{-1/2})$.
+The curvature assumption must hold for the augmented design if a
+residual column is included. A large Kish size alone does not imply
+it. The proof follows in the section on effective support.
+
+% Source section proofs
+\section{Residual histories, localisation and forecast risk}\label{edp:residuals}
+
+All calculations are conditional on the choice of admissible rows
+unless a probability law is specified. The regression in the local
+fit and the distance need not use the same coordinates. For
+instance, a lagged error may enter the former alone.
+
+\subsection{Proof of the lemma on frozen histories}
+
+Write $v=(c,d,\ldots)$ for the coefficients and any additional
+parameters. At fixed offsets and fixed histories, put
 \[
- T_{m,r}(s)=\frac{s^r}{m}\left[\left(1+\frac{\delta_m}{d_s}\right)_+^r-
-               \left(\frac{\delta_m}{d_s}\right)_+^r\right],
- \qquad C_r=\frac{2d(kc^\alpha)^{1+\gamma}}{1+\gamma}.
+ e_{t+h}=\eta_{t+h}(v)-\eta_{t+h}(v_g),\qquad
+ b_{t+h}=z_t^\top(c-c_g)+(d-d_g)r_t^g .
 \]
-Then $\Delta_m(s)=Ds+C_r T_{m,r}(s)+o(s+T_{m,r}(s))$. For grids missing $\tau$, recovery of $D$ for every sequence of positive increments tending to zero is equivalent to $m|\delta_m|^{1-r}\to\infty$.
+The frozen forecast differs from the global one by $b_{t+h}$.
+Since $r_t(v)-r_t^g=-I_t e_t$ on every usable history,
+\[
+ e_{t+h}=b_{t+h}-d I_t e_t.
+\]
+A missing predecessor multiplies the recursive term by zero.
+Iterating to the last reset gives a finite sum of terms bounded
+by $\kappa^j B\|v-v_g\|_2$ at depth $j$. Removing the term with
+$j=0$ leaves the discrepancy from freezing. The sum over $j\ge1$
+is bounded by $\kappa B\|v-v_g\|_2/(1-\kappa)$, proving the lemma.
+This result needs no distributional assumption. An initial
+residual depending on $v$ would introduce an extra term.
+
+\paragraph{Why the first-stage optimum can change.}
+Let $b_t(v)=\nabla_{(c,d)}\eta_t(v)$, using the symbol $b_t(v)$
+here for a vector derivative. Then
+\[
+ b_{t+h}(v)=\binom{z_t}{r_t(v)}-d I_t b_t(v).
+\]
+The recursive regression score multiplies the scalar score
+$\ell_{\eta,t+h}$ by this derivative. At $v_g$ the frozen
+regression keeps only the first vector on the right.
+For example, when $d_g\ne0$ a nonzero sum of
+$I_t b_t(v_g)\ell_{\eta,t+h}(v_g)$ over unweighted rows prevents
+the frozen regression score from vanishing even if the recursive
+score is zero. For the generated-regressor derivative in the
+article, differentiate
+$\nabla_vL(\hat v_\lambda,\zeta)-\lambda G(\zeta)
+(\hat v_\lambda-v_g(\zeta))=0$ along the first-stage perturbation.
+Collecting the terms involving $\mathrm d\hat v_\lambda$ gives
+the displayed perturbation equation above by invertibility of
+$-\nabla_v^2 L+\lambda G$. This derivative concerns a regular
+branch with unchanged indicators and does not differentiate
+model selection.
+
+\subsection{Proof of the theorem on residual information}
+
+For each $z$, the conditional mean of
+$\mathbf 1_{\{Y\le z\}}$ given $\mathcal A$ is
+$F_{\mathcal A}(z)$. Expanding the squared score under this
+conditioning and integrating proves the CRPS divergence identity.
+The tower property gives
+$\mathbb E[F_{\mathcal B}(z)\mid\mathcal A]=F_{\mathcal A}(z)$,
+so the cross term between $F-F_{\mathcal A}$ and
+$F_{\mathcal A}-F_{\mathcal B}$ has expectation zero. Integrate
+to obtain the risk decomposition. These exchanges of expectation
+and integration involve bounded functions.
+
+Given $\mathcal A$, take two independent copies $R,R'$ from the
+conditional residual law and denote their conditional predictive
+CDFs by $F_R,F_{R'}$. The conditional mean and precision of the
+positive beta component are $\sigma(B_0+dR)$ and $\phi$.
+The variance identity for independent copies gives
+\[
+ \mathcal V_R=\tfrac12\mathbb E\|F_R-F_{R'}\|_2^2 .
+\]
+Cauchy--Schwarz on an interval of length one gives
+\begin{align*}
+ \|F_R-F_{R'}\|_2
+ &\ge\left|\int_0^1(F_R-F_{R'})(z)\,\mathrm dz\right|\\
+ &=(1-\pi)|\sigma(B_0+dR)-\sigma(B_0+dR')|\\
+ &\ge(1-\pi)\sigma'(M)|d|\,|R-R'|.
+\end{align*}
+The equality uses $\mathbb E Y=\int_0^1(1-F(z))\,\mathrm dz$,
+and the last inequality uses the minimum of the logistic derivative
+on $[-M,M]$.
+
+For the upper bound let $G_{\eta,\phi}$ be the positive beta CDF
+and set $C=\sup_{\eta,\phi}\|\partial_\eta G_{\eta,\phi}\|_2$
+over the given compact parameter range. Both shape parameters lie
+in a compact subinterval of $(0,\infty)$. For some $l>0$ and $K<\infty$,
+the density derivative in $\eta$ is bounded by
+\[
+ K z^{l-1}(1-z)^{l-1}\{1+|\log z|+|\log(1-z)|\},\qquad 0<z<1.
+\]
+This follows by differentiating the beta density and taking $l$ no
+larger than the smallest shape. The envelope is integrable, so
+$C<\infty$. Integrating the derivative in $\eta$ yields
+$\|F_R-F_{R'}\|_2\le (1-\pi)C|d|\,|R-R'|$. Square both bounds,
+take expectations and use
+$\mathbb E[(R-R')^2\mid\mathcal A]=2\operatorname{Var}(R\mid\mathcal A)$.
+If the zero probability also depends on $R$, the common factor
+$1-\pi$ used in both bounds need no longer exist.
+
+\subsection{Proof of the theorem on sensitivity to the S-map parameter}
+
+Write $S_j=\sum_i w_i^j$ and $D_i=2d_i/\bar d$ with the article's
+convention for coincident states. On a fixed set of retained rows,
+$S_j'=-j S_j\overline D_j$. Taking logarithmic derivatives of
+$m=S_1^2/S_2$ and $\widetilde w_i=m w_i/S_1$ gives
+\[
+ \partial_\theta\log m=2(\overline D_2-\overline D_1),\qquad
+ \partial_\theta\log\widetilde w_i
+ =2(\overline D_2-\overline D_1)+\overline D_1-D_i
+\]
+for retained $i$. Under probabilities $p_i=w_i/S_1$,
+$\overline D_2-\overline D_1=\operatorname{Cov}_p(D,w)/
+\mathbb E_p w$. When time weights are equal and $\theta>0$,
+\[
+ 2\operatorname{Cov}_p(D,w)=\sum_{i,j}p_ip_j(D_i-D_j)(w_i-w_j)
+\]
+is negative unless all retained distances coincide. For unequal
+time factors, the two-row construction in the article has
+$D=(0,4)$ and weights $(1/2,\exp(-4\theta))$.
+Before the weights coincide the covariance is positive.
+
+Differentiate the stationarity equation of the penalised fit.
+The derivative through the parameter is $-A_\lambda\hat v_\lambda'$,
+and the explicit derivative is
+$\sum_i\widetilde w_i'\nabla\ell_i(\hat v_\lambda)$.
+Invertibility gives the claimed expression. The implicit function
+theorem justifies local differentiability under the stated
+conditions. Differentiating the squared $L^2$ residual gives
+the validation derivative. At $\lambda=0$, stationarity cancels
+both terms in the weight derivative that are common to all rows.
+This cancellation need not hold in a penalised fit.
+
+\section{Effective support and weak directions}\label{edp:asymptotics}
+
+\subsection{Proof of the Kish size theorem}
+
+For one mark $s$ and a bounded measurable function $g_0$ with
+compact support, put
+$U_i=\mathbf 1_{\{S_i=s\}}g_0((X_i-x)/b_n)$.
+By a change of variables and continuity of $f_s$ at $x$,
+\[
+ \mathbb E U_i/b_n^E\to f_s(x)\int_{\mathbb R^E}g_0(z)\,\mathrm dz,
+ \qquad \mathbb E U_i^2=O(b_n^E).
+\]
+Let the strong mixing coefficients be bounded by
+$C\exp(-d k)$ and choose $q_n=\lceil K\log n\rceil$ with $Kd>3$.
+For lags at most $k_0$ the covariance is $O(b_n^E)$ by
+Cauchy--Schwarz. For $k_0<k\le q_n$ it is $O(b_n^{2E})$
+uniformly by the joint-density bound, also after restricting to
+a mark. For larger lags, bounded variables with bound $B$ have
+absolute covariance at most $4B^2\alpha(k)$ by integrating
+indicator covariances. Summing over lags gives
+\[
+ \operatorname{Var}\left(\frac{\sum_{i=1}^n U_i}{nb_n^E}\right)
+ =O\left(\frac1{nb_n^E}+\frac{q_n}{n}
+                 +\frac{n^{-3}}{n b_n^{2E}}\right)=o(1).
+\]
+This proves a local law of large numbers for fixed compact kernels.
+
+Let $\widehat b_n=\bar d/(2\theta_n)$ and
+$W_i=a_{S_i}\exp(-\|X_i-x\|/\widehat b_n)$.
+Strong mixing implies ergodicity, so $\widehat b_n/b_n\to1$ in
+probability. For any $\varepsilon>0$, the local law for a ball
+shows that with probability tending to one a mark with
+$a_s=a_*$ and $f_s(x)>0$ occurs within $\varepsilon b_n$ of
+the query. On that event
+$a_*\exp(-\varepsilon b_n/\widehat b_n)\le\max_i W_i\le a_*$.
+Thus $\max_i W_i/a_*\to1$ in probability.
+
+For fixed $\delta\in(0,1)$, with probability tending to one
+$\widehat b_n/b_n\in[1-\delta,1+\delta]$ and
+$\max_iW_i/a_*\in[1-\delta,1]$. Bound
+$w_i^j=W_i^j\mathbf 1_{\{W_i>c_0\max_kW_k\}}$ from below using
+bandwidth $(1-\delta)b_n$ and threshold $c_0a_*$ and from above
+using bandwidth $(1+\delta)b_n$ and threshold $(1-\delta)c_0a_*$.
+For $c_0>0$ these bounds use fixed compact kernels in scaled coordinates.
+Apply the local law and take $\delta\downarrow0$. The boundaries
+are spheres or singletons of Lebesgue measure zero. Radial
+integration yields
+\[
+ \frac{\sum_i w_i^j}{nb_n^E}\xrightarrow{p}
+ E V_E\sum_s f_s(x)a_s^j
+ \int_0^{[\log(a_s/(c_0a_*))]_+} e^{-ju}u^{E-1}\,\mathrm du=M_j .
+\]
+Both limits are positive by the assumption on one maximising
+mark. Taking the ratio proves the result for $c_0>0$.
+
+For no truncation ($c_0=0$), apply the same argument after first
+restricting to $\|X_i-x\|\le Rb_n$. Outside this ball, on
+$\widehat b_n\le2b_n$, each weight to power $j$ is bounded by
+$a_*^j\exp(-j\|X_i-x\|/(2b_n))$. The expected sum of these upper
+bounds divided by $nb_n^E$ is at most
+\[
+ C\int_R^\infty u^{E-1}e^{-ju/2}\,\mathrm du+
+ a_*^j b_n^{-E}\exp(-j\varepsilon/(2b_n)),
+\]
+by boundedness of the density on a sufficiently small fixed
+$\varepsilon$-ball and a uniform bound beyond it. The second term
+vanishes as $n\to\infty$ and the first vanishes as $R\to\infty$.
+Markov's inequality and $\widehat b_n/b_n\to1$ complete the
+extension.
+
+\subsection{Perturbation of a query-centred regression}
+
+In the notation of the article, subtract the two stationary
+equations and integrate the unpenalised Hessian on the segment.
+This gives
+\[
+ (\bar A+\lambda G)(\gamma_\lambda-\gamma_0)
+       =-\lambda G(\gamma_0-\gamma_g).
+\]
+After multiplication on both sides of the matrix by $D_b^{-1}$,
+the inverse has norm $O_p(1/m)$ because $\lambda G$ is positive
+semidefinite. The right side multiplied by $D_b^{-1}$ has norm
+$O_p(\lambda/b)$. Hence
+$\|D_b(\gamma_\lambda-\gamma_0)\|=O_p(\lambda/(mb))$.
+Recovering unscaled slopes costs a further factor $b^{-1}$.
+For a fixed penalty and $mb^2\to\infty$ the resulting change in
+any locally Lipschitz function of the query parameters, with
+Lipschitz constant bounded in probability along the segment, is
+$o_p(m^{-1/2})$. This bound is conditional on curvature and does
+not prove consistency of the original estimator.
+
+For example, consider a quadratic negative log likelihood centred
+at zero with Hessian
+$m\bigl(\begin{smallmatrix}1&\rho b\\\rho b&b^2\end{smallmatrix}\bigr)$,
+$0<|\rho|<1$, $G=I$ and $\gamma_g=(0,1)^\top$. For $b=m^{-1/2}$
+and $\lambda>0$, inversion gives
+\[
+ \sqrt m\,u_\lambda\to-\frac{\rho\lambda}{1+\lambda-\rho^2},
+ \qquad s_\lambda\to\frac{\lambda}{1+\lambda-\rho^2}.
+\]
+Thus a weak slope coupled to the intercept can change the
+first-order behaviour at the query even when $m\to\infty$.
+
+\section{Scores at a moving boundary}\label{edp:crps}
+
+\subsection{Integral identities and endpoint conventions}
+
+Let $U,U'$ be independent with distribution $F$ on $[0,1]$.
+Integrating disagreements of the indicators $\mathbf 1_{\{U\le z\}}$
+and $\mathbf 1_{\{y\le z\}}$ gives $\mathbb E|U-y|$.
+Subtracting $\int_0^1 F(z)(1-F(z))\,\mathrm dz
+=\tfrac12\mathbb E|U-U'|$ gives $S(F,y)$. If $U$ is beta with
+mean $\mu=a/(a+b)$ and density $f$, integration below $y$ gives
+$\mathbb E[U\mathbf 1_{\{U\le y\}}]=\mu I_y(a+1,b)$.
+Also
+\[
+ \tfrac12\mathbb E|U-U'|
+ =\mathbb E\{U(2F(U)-1)\}
+ =2\int_0^1(z-\mu)F(z)f(z)\,\mathrm dz.
+\]
+Use $(z-\mu)f(z)=-[z(1-z)f(z)]'/(a+b)$.
+Integration by parts gives
+$2\int_0^1z(1-z)f(z)^2\,\mathrm dz/(a+b)$,
+which is $2\mathrm B(2a,2b)/\{(a+b)\mathrm B(a,b)^2\}$.
+Adding a zero atom with mass $\pi$ contributes $\pi y$ to the
+first term and $\pi(1-\pi)\mu$ to the half-distance between draws
+through pairs with exactly one zero.
+
+Let $F$ be the distribution of a normal variate with mean $\mu_N$
+and standard deviation $s_N>0$ censored to $[0,1]$. Write
+$\Phi,\varphi$ for the standard normal CDF and density, and define
+\[
+ J_0(u)=u\Phi(u)^2+2\Phi(u)\varphi(u)-\Phi(\sqrt2 u)/\sqrt\pi.
+\]
+Differentiation gives $J_0'=\Phi^2$. Integrating on either side
+of $y$ yields, with $t=(y-\mu_N)/s_N$,
+\[
+ S(F,y)=s_N\{J_0(t)-J_0(-\mu_N/s_N)
+                 +J_0(-t)-J_0((\mu_N-1)/s_N)\}.
+\]
+If $s_N=0$ use the absolute error of the censored location.
+
+For $n$ ordered draws $u_{(i)}$, the half-distance term of the
+equal-weight empirical law is $\sum_{i=1}^n(2i-n-1)u_{(i)}/n^2$
+by counting smaller and larger indices. Independent simulation
+from a specified law instead uses denominator $n(n-1)$, $n>1$,
+to exclude self-pairs. This estimates the population half-distance
+without bias. Ordered quantiles of a fitted forecast are dependent
+and do not justify the independent-draw correction.
+
+\subsection{Proof of the crossing and recovery theorem}
+
+Write $Q_s(v)=F_s^{-1}(v)$, $p_0=p(0)$, $d_s=p_0-p(s)\sim cs$,
+$\alpha_0=1/a(0)$ and $K=\{a(0)\mathrm B(a(0),b(0))/
+(1-p_0)\}^{\alpha_0}$. Let a dot denote the path derivative,
+and write $f_s$ for the density on $(0,1)$. We show that
+the nearest grid node contributes the only potentially anomalous term.
+Use the signed distance $\delta_J=v_*-p_0$ for a nearest node
+$v_*$. Put
+\[
+ \Psi(y)=(1+y)_+^{\alpha_0}-y_+^{\alpha_0},\qquad
+ T_J(s)=J^{-1}s^{\alpha_0}\Psi(\delta_J/d_s).
+\]
+Along every joint sequence $J\to\infty$, $s\downarrow0$, including
+sequences of exact hits, we prove
+\begin{equation}\label{edp:joint}
+ \Delta_J(s)=Ds+C_0 T_J(s)+o\{s+T_J(s)\},\qquad
+ D=2\int_0^1(F_0-F_*)\dot F_0\,\mathrm dz .
+\end{equation}
+
+\paragraph{Boundary regularity.}
+For $s$ in a sufficiently small compact interval the shapes are
+bounded away from zero and $p'(s)<0$. Differentiating the
+integral of the beta density shows, uniformly near zero,
+\[
+ |\dot F_s(z)-p'(s)|=O\{z^{a(s)}(1+|\log z|)\}.
+\]
+Indeed differentiation introduces bounded coefficients and
+logarithms of $z$ and $1-z$ in the density. Integrate the bound
+on $[0,z]$ using the uniform lower shape bound. Using the survival
+function gives the corresponding bound for $|\dot F_s(z)|$
+near one with $1-z$ and $b(s)$. Thus $\dot F_s$ is bounded,
+$(\dot F_s(z)-p'(s))/f_s(z)\to0$ uniformly at zero and
+$|\dot F_s(z)/f_s(z)|$ is uniformly bounded on each
+$[\varepsilon,1)$ with $\varepsilon>0$. Differentiating the integral score
+under expectation gives the displayed value of $D$.
+
+For $w\ge0$ small define $H_s(w)=Q_s(p(s)+w)$.
+These quantiles tend to zero uniformly in $s$ as $w\downarrow0$.
+For each fixed interior $z>0$, $F_s(z)-p(s)$ has a positive
+minimum on the interval. Also $H_s(0)=0$, and for $w>0$
+\[
+ \partial_s H_s(w)=
+ \frac{p'(s)-\dot F_s(H_s(w))}{f_s(H_s(w))}=o(1)
+ \quad(w\downarrow0)
+\]
+uniformly. Thus $H_s(w)-H_0(w)=o(s)$ whenever $w\to0$.
+Direct beta-tail integration gives
+$H_0(w)\sim K w^{\alpha_0}$ and
+$H_0'(w)=1/f_0(H_0(w))\sim K\alpha_0 w^{\alpha_0-1}$.
+
+\paragraph{The nearest node.}
+The expected change in the quantile loss $\rho_v$ as a quantile
+moves from $x$ to $y$ is
+$\int_x^y(F_*(z)-v)\,\mathrm dz$, by integration of its
+one-sided derivative. At an exact hit
+$Q_s(p_0)=H_s(d_s)\sim Kc^{\alpha_0}s^{\alpha_0}$.
+The same calculation gives order $s$ for the crossing quantile
+when $a(0)=1$. For $a(0)>1$, right continuity of $F_*$ gives the fixed-grid expansion since
+all remaining nodes change by at most $O(s)$ and $\alpha_0<1$.
+For joint refinement, replace $H_s$ by $H_0$ at argument
+$(\delta_J+d_s)_+$, with error $o(s)$. Integrating the preceding
+equivalent for $H_0'$ between $(\delta_J)_+$ and
+$(\delta_J+d_s)_+$ gives
+\[
+ Q_s(v_*)-Q_0(v_*)=(K+o(1))d_s^{\alpha_0}
+                         \Psi(\delta_J/d_s)+o(s).
+\]
+The ratio in the derivative equivalent converges uniformly on the
+shrinking positive interval, even when its length is much smaller
+than its distance from zero. When both arguments vanish the
+increment is zero. The integrand $F_*(z)-v_*$ between these
+quantiles tends uniformly to $F_*(0)-p_0$. Multiplying by $2/J$
+proves that this node contributes $C_0T_J(s)+o(s+T_J(s))$.
+
+\paragraph{All other nodes.}
+For $v\ne p_0$ put
+\[
+ g_s(v)=\frac2s\int_{Q_0(v)}^{Q_s(v)}(F_*(z)-v)\,\mathrm dz .
+\]
+There is a constant $K_1$ with
+$|g_s(v)|\le K_1|v-p_0|^{\alpha_0-1}$. Below $p_0$ only
+nodes within $d_s$ move, and by at most $O(s^{\alpha_0})$.
+Immediately above $p_0$, writing $w=v-p_0$, the quantile change
+is bounded by $O(s)$ plus a constant times
+$\int_w^{w+d_s}t^{\alpha_0-1}\,\mathrm dt
+\le d_s w^{\alpha_0-1}$. Farther above $p_0$ use the bounded
+quantile derivative $-\dot F_s/f_s$ at the quantile.
+
+Excluding the nearest node, the $k$th smallest distance from $p_0$
+among the remaining nodes is at least $k/\{2(J+1)\}$ by spacing.
+The sum of $|g_s(v)|/J$ within distance $r$ after exclusion
+is therefore $O(r^{\alpha_0})$ uniformly, by summing
+$k^{\alpha_0-1}$ up to $2r(J+1)$. Away from that interval,
+couple a uniform grid draw to a uniform $U\in(0,1)$ using
+$v=\lceil JU\rceil/(J+1)$. For almost every $U>p_0$ the
+quantile and its derivative are continuous at $(0,U)$ and
+$F_*$ is continuous at $Q_0(U)$, since there are only countably
+many jumps and $Q_0$ is strictly increasing there. Hence
+$g_s(v)$ converges to
+$2\{F_*(Q_0(U))-U\}\dot Q_0(U)$. The limit below $p_0$ is zero.
+Use bounded convergence away from the interval and then let
+$r\downarrow0$. The resulting integral equals $D$ by
+$v=F_0(z)$ and $\dot Q_0(v)=-\dot F_0(z)/f_0(z)$.
+This proves \eqref{edp:joint}.
+
+\paragraph{The criterion for grids missing $p_0$.}
+For $y>0$ concavity gives $\Psi(y)\le y^{\alpha_0-1}$.
+For $-1<y<0$ use $\Psi(y)\le1$ and for $y\le-1$ use zero.
+Consequently $T_J(s)/s=O\{1/(J|\delta_J|^{1-\alpha_0})\}$,
+which proves sufficiency. If the denominator fails to diverge,
+choose a subsequence where it is bounded and take
+$s_J=2|\delta_J|/c$ there. Distances tend to zero, so pass to
+strictly decreasing distances and interpolate monotonically between
+the selected indices. The arguments of $\Psi$ approach the set
+$\{-1/2,1/2\}$ where $\Psi$ is positive. Hence $T_J(s_J)/s_J$
+is bounded below by a positive constant on the subsequence.
+Dividing \eqref{edp:joint} after subtracting $Ds_J$ by
+$T_J(s_J)$ gives $C_0\ne0$, which precludes recovery.
+If $C_0=0$, the remainder in \eqref{edp:joint} may still be large
+relative to $s$ when $T_J(s)/s$ diverges.
+
+\section{Properties of the optional global penalty}\label{edp:anchor}
+
+For a fixed library and query write $L(v)=\sum_i\widetilde w_i
+\ell_i(v)$ and $Q_\lambda=L-\lambda\|v-v_g\|_G^2/2$,
+$m=\sum_i\widetilde w_i$. Denote an optimum by $\hat v_\lambda$
+and put $\hat v_\ell=\hat v_0$ when it exists. The metric $G$ is
+positive semidefinite. Claims requiring positive definiteness
+state that condition. All statements below treat the residual
+column as fixed unless the recursive likelihood is explicitly
+specified. They concern the exact smooth objective. Numerical
+ridge terms, parameter bounds, early stopping and support rules
+can affect the returned estimates.
+
+\subsection{Limits and coordinates}
+
+\begin{proposition}[Global and local restrictions]
+With $\theta=0$ and $H=\infty$, if $v_g$ uniquely maximises the
+same unweighted likelihood used in $Q_\lambda$, then $v_g$ is the
+unique maximiser for every $\lambda\ge0$. With $\lambda=0$ the
+criterion is local likelihood. For arbitrary weights, assume
+$G\succ0$, a closed feasible set containing $v_g$ and continuous
+$L$ with finite supremum. For every $\lambda>0$ a maximiser exists
+and any such maximiser satisfies
+\[
+ \|\hat v_\lambda-v_g\|_G^2
+ \le \frac{2}{\lambda}\{\sup L-L(v_g)\}.
+\]
 \end{proposition}
 \begin{proof}
-The levels other than $v_m$ contribute $Ds+o(s)$ by the proof of Theorem~3. Write $w_0=(\delta_m)_+$, $w_1=(\delta_m+d_s)_+$, where $d_s=\tau-p(s)\sim cs$. Replacing $H_s(w_1)$ by $H_0(w_1)$ in that proof costs $o(s)$ in the quantile and hence in the loss. Before division by $m$, the nearest level contributes
-\[
- 2\int_{w_0}^{w_1}\big(F_*(H_0(w))-\tau-\delta_m\big)H_0'(w)\,dw + o(s).
-\]
-Since $H_0(w)\sim k w^\alpha$ and $H_0'(w)\sim k\alpha w^{\alpha-1}$, the term in $\delta_m$ is $O(s^{1+\alpha})$ if $|\delta_m|\le2d_s$, zero if $\delta_m<-2d_s$, and $O(s\delta_m^\alpha)$ if $\delta_m>2d_s$. Each is $o(s)$. The remaining integral, including its factor two, is
-\[
- \left(\frac{2d k^{1+\gamma}}{1+\gamma}+o(1)\right)(w_1^r-w_0^r)
-\]
-by integrating the power equivalent uniformly near zero. This formula also covers an empty interval. For $r\ge1$ the power difference is $O(s)$, which becomes $o(s)$ after averaging. For $r<1$, factor out $d_s^r$ to obtain the stated expansion. The proof of Corollary~3 in the article applies with exponent $r$ because $C_r>0$.
+Uniform weights give $\widetilde w_i=1$.
+Then $Q_\lambda(v)\le L(v)\le L(v_g)=Q_\lambda(v_g)$ under
+the stated common-objective hypothesis. For general weights,
+the penalty forces the objective to tend to minus infinity
+as $\|v\|\to\infty$ within the feasible set. Comparing its maximum
+with the value at $v_g$ gives the bound. Positive beta targets
+strictly smaller than one and precision in a compact positive
+interval ensure a bounded supremum. For each fixed target the
+beta density tends to zero at either limiting mean, uniformly over
+that interval, and the Bernoulli log likelihood is nonpositive.
 \end{proof}
-The additional lower-tail assumption is essential to this argument. Equality of the initial and true zero masses alone supplies no such power equivalent.
-% R7 source file: general.tex
-\subsection{Why the other levels matter on a weighted grid}
-Let $p(s)=1/2-s$, $G(z)=[z/(2-z)]^2$ and take a uniform target. Here $a=2$, $\kappa=1/4$ and $C=-2\sqrt 2$. For even $n$ transform the levels $t_j=j/(n+1)$ by
+
+For the frozen column the centre may come from a different
+likelihood. Only the large-penalty bound then applies without
+further conditions. Logistic separation may preclude a finite
+unpenalised optimum. Singular $G$ cannot control directions in
+its kernel.
+
+\begin{proposition}[Affine invariance]
+For nonsingular $A$, transform $v=Au+b$, the feasible set by
+the same map, the centre to $u_g=A^{-1}(v_g-b)$ and the metric
+to $A^\top G A$. Hold the weights fixed. The maximiser sets
+correspond under $v=Au+b$, with identical predictions for
+corresponding points.
+\end{proposition}
+\begin{proof}
+Substitute $v-v_g=A(u-u_g)$ into the quadratic penalty and use
+$\ell_i'(u)=\ell_i(Au+b)$ for the transformed contributions.
+The objectives coincide and the map is bijective. Scores in
+the new coordinates are $A^\top$ times the original scores, so
+the same transformation holds for their second moments.
+\end{proof}
+
+This invariance covers recoding an intercept and the columns of
+a regression, including a fixed generated column. It requires that
+the residuals computed at the centre agree and that any block
+structure of the metric be carried through the transformation.
+Rescaling the coordinates used in the kernel can change the
+weights. Reapplying the same numerical ridge after recoding is
+also a different operation.
+
+\subsection{Directional shrinkage and its risk}
+
+\begin{proposition}[Information-weighted average]
+Let the unpenalised and penalised estimates be interior stationary
+points and let $L$ be twice continuously differentiable on a
+neighbourhood of their joining segment. Set
 \[
- h(t)=t+t(1-t)(2t-1)/2,\qquad v_j=h(t_j),\qquad
- b_j=h'(t_j)/\textstyle\sum_\ell h'(t_\ell).
+ J=-\frac1m\int_0^1\nabla^2L\{\hat v_\ell+s(\hat v_\lambda-\hat v_\ell)\}\,
+                       \mathrm ds .
 \]
-Since $1/2\le h'\le5/4$ and $h(1/2)=1/2$, the transformed grid has spacing and distances from $1/2$ bounded below by $1/[4(n+1)]$. Its weights are $O(1/n)$. Substitution in Riemann sums gives weak convergence to the uniform law. By Corollary~3 the base slope tends to $D$ along every sequence of vanishing increments.
-
-Set $s_n=n^{-4}$. Add levels $1/2+s_n$ and $1/2+2s_n$ with weights $n^{-4}$ and $n^{-2}$, multiplying all base weights by $1-n^{-4}-n^{-2}$. Weak convergence is preserved. The nearest weight divided by the square root of its distance is $n^{-2}\to0$. Yet at radius $2s_n$ the second weight alone exceeds any fixed multiple of the radius eventually. Applying the single-level calculation in the proof of Theorem~3 separately to each added node, their slope contributions are asymptotic to $n^{-2}C\psi(1)$ and $C\psi(2)$, respectively. The full slope thus tends to $D+C(\sqrt3-\sqrt2)\ne D$. This shows why weak convergence alone is insufficient.
-
-The script \texttt{theory/check\_tails.py} in Online Resource~2 evaluates these differences against independent integration in the response variable. It also checks a single added level on either side or at the initial mass, the linear case $G(z)=z/(2-z)$ and the normal location family censored to $[0,1]$.
-
-\section{Numerical checks}
-\paragraph{A correctly specified zero mass.}
-Take $p(s)=0.15-s$, $G(z)=z^a$ and $F_*(z)=0.15+0.85z$ on the unit interval. With $m=199{,}999$ and $s=m^{-b}$, the first grid contains $0.15$ and the second misses it. For a level $v$ whose quantile changes from $q$ to $q+\Delta q$, the exact expected change of twice the quantile loss is
+Then $(mJ+\lambda G)\hat v_\lambda=mJ\hat v_\ell+\lambda G v_g$.
+If $J,G\succ0$, let $(\nu_j,u_j)$ be orthonormal eigenpairs of
+$G^{-1/2}JG^{-1/2}$ and set $\xi_j(v)=u_j^\top G^{1/2}v$.
+Then
 \[
- \Delta q\left[2(0.15-v)+0.85(2q+\Delta q)\right].
+ \xi_j(\hat v_\lambda)=(1-\omega_j)\xi_j(\hat v_\ell)
+                 +\omega_j\xi_j(v_g),\qquad
+ \omega_j=\frac{\lambda}{\lambda+m\nu_j}.
 \]
-The values below are sums of such changes divided by the grid size and by $s$. At $a=4$ and $b=2$ the aligned grid retains an extra limiting term $\sqrt{0.85}$ even though the initial zero mass is correct.
+\end{proposition}
+\begin{proof}
+Subtract the stationary equations and integrate the Hessian to get
+$-mJ(\hat v_\lambda-\hat v_\ell)=\lambda G(\hat v_\lambda-v_g)$.
+Rearrange and left-multiply by $u_j^\top G^{-1/2}$.
+\end{proof}
 
-\begin{table}[htbp]\centering
-\caption{Slopes and their predicted limits for a correct initial zero mass. Both grids use the same increment.}
-\begin{tabular}{cccccc}\toprule
-$a$ & $b$ & $m$ levels & $m+1$ levels & Aligned limit & Adjacent limit\\\midrule
-2 & 3 & 0.19834 & 0.19833 & 0.19833 & 0.19833\\
-4 & 2 & 1.33601 & 0.41427 & 1.33751 & 0.41556\\
+The $G$-norm displacement from $\hat v_\ell$ is bounded by
+$\max_j\omega_j\,\|\hat v_\ell-v_g\|_G$. The distance from $v_g$
+is bounded by $\max_j(1-\omega_j)\,\|\hat v_\ell-v_g\|_G$.
+These follow by summing the squares of the transformed coordinates.
+This is the usual precision-weighted algebra of a quadratic
+approximation with the exact segment curvature substituted.
+In a nonquadratic model $J$ can depend on the solution itself.
+
+\begin{proposition}[Fixed-centre optimum for parameter risk]
+Let $L$ be quadratic with negative Hessian $mJ$, $J,G\succ0$,
+and take fixed $G,J,m,v_g$. Maximise over $\mathbb R^P$, or
+assume the unrestricted maximiser is admissible almost surely
+for every $\lambda\ge0$. Suppose $\hat v_\ell$ is unbiased
+for $v_*$ with covariance $(mJ)^{-1}$. Put $a_j=m\nu_j$,
+$D_j=\xi_j(v_*-v_g)^2$ and $D=\sum_j D_j$.
+The squared $G$-norm risk of $\hat v_\lambda$ is a sum of terms
+\[
+ R_j(\lambda)=\frac{a_j+\lambda^2D_j}{(a_j+\lambda)^2}.
+\]
+Each is minimised at $1/D_j$, with $1/0=\infty$. Any common
+minimiser of the total risk lies in
+$[1/\max_jD_j,1/\min_jD_j]$. If $D>0$ it improves strictly on both
+endpoints $0$ and $\infty$ of the penalty path. If $D_j=D/P$
+for all $P$ coordinates, the optimum is $P/D$.
+\end{proposition}
+\begin{proof}
+In direction $j$ the transformed local error has variance
+$1/a_j$. The squared bias after shrinkage is $\omega_j^2D_j$
+and the variance is $(1-\omega_j)^2/a_j$. Differentiation gives
+$R_j'=2a_j(\lambda D_j-1)/(a_j+\lambda)^3$ and the minimum value
+$D_j/(1+a_jD_j)$. Outside the displayed interval all derivatives
+have the same sign. The total derivative is negative at zero and,
+for $D>0$, asymptotic to $2\lambda^{-2}\sum_j a_jD_j>0$ at infinity.
+Equal discrepancies give a common optimum. For $D=0$ all
+directions favour the global endpoint.
+\end{proof}
+
+For independent, correctly specified scores with information
+$I_i$ at fixed design, the weighted linearisation has covariance
+$A^{-1}B A^{-1}$, with $A=\sum_i\widetilde w_iI_i$ invertible and
+$B=\sum_i\widetilde w_i^2I_i$. Equal row information gives $A=B$
+by Kish scaling. Information varying with the state, serial
+correlation or generated residuals can invalidate that simplification.
+Parameter risk and predictive CRPS need not have the same minimum.
+
+\paragraph{A centre estimated from the same library.}
+For a fixed curvature $a>0$, write $U$ for a local estimate of
+$t$, $V$ for the global estimate and $w=\lambda/(a+\lambda)$.
+Let $A=\mathbb E(U-t)^2$, $B=\mathbb E(V-t)^2$ and
+$C=\mathbb E[(U-t)(V-t)]$ be finite. The risk of $(1-w)U+wV$
+is $A(1-w)^2+2Cw(1-w)+Bw^2$. If $A+B-2C>0$, differentiating
+gives the projection of $(A-C)/(A+B-2C)$ onto $[0,1]$. An interior
+solution has $\lambda_*=a(A-C)/(B-C)$. Otherwise the corresponding
+endpoint minimises risk. If $A+B-2C=0$, $U=V$ almost surely.
+
+For example let independent observations $Y_i$ have fixed means
+$\mu_i$ and unit variance, $p_i$ be deterministic nonnegative
+weights summing to one, $U=\sum_i p_i Y_i$, $V=N^{-1}\sum_iY_i$,
+$t=\sum_i p_i\mu_i$, $a=1/\sum_i p_i^2<N$. Then
+$A=1/a$, $B=1/N+D$, $C=1/N$ with $D=(\mathbb EV-t)^2$.
+Hence $\lambda_*=(1-a/N)/D$ for $D>0$. For $D=0$ the best
+weight is one. This example shows how sharing the data changes
+the fixed-centre optimum.
+
+\subsection{The zero and positive components}
+
+\begin{proposition}[Separation of the ZIB criterion]
+Suppose the zero model and positive model have distinct parameters,
+the frozen residual column is given, the feasible set is a product
+and $G=\operatorname{diag}(G_\alpha,G_\beta)$. The ZIB objective
+is the sum of separate penalised Bernoulli and beta objectives.
+If $G_\alpha\succ0$ and $\lambda>0$, the logistic block has a
+unique optimum on the unrestricted coefficient space.
+\end{proposition}
+\begin{proof}
+The contributions and the quadratic penalty separate by direct
+substitution. The logistic Hessian is
+$-\sum_i\widetilde w_i\pi_i(1-\pi_i)z_i z_i^\top-\lambda G_\alpha$,
+which is negative definite. The Bernoulli likelihood is bounded
+above by zero and the negative quadratic penalty ensures bounded
+upper level sets. This proves existence and uniqueness.
+\end{proof}
+
+For $N_+>0$ positive rows let $G_\beta^+$ be the average
+working information over those rows. Setting
+$G_\beta=(N_+/N)G_\beta^+$ expresses the same sum per library
+row. In particular the positive rows keep their original
+$\widetilde w_i$ from the entire library. A separate calculation
+of their Kish size can diagnose support without renormalising
+the likelihood. In the absence of a positive row the unpenalised
+positive block is unidentified. With a nonzero active penalty and
+a positive definite external metric it returns its centre.
+
+\section{Continuation as a numerical check}\label{edp:continuation}
+
+Assume $G\succ0$ and use coordinates $x=G^{1/2}(v-v_g)$.
+Minimise $F_\lambda(x)=f(x)+\lambda\|x\|^2/2$, where
+$f(x)=-L(v_g+G^{-1/2}x)$ before division by any weight sum.
+Suppose the feasible set is closed and contains a neighbourhood
+of zero, $f$ is continuous and bounded below, and $f$ is $C^2$
+near zero. For large $\lambda$, comparison with zero puts every
+global minimiser in a fixed interior ball of bounded Hessian.
+There $F_\lambda$ is strictly convex for sufficiently large
+$\lambda$, so the minimiser is unique. The stationary equation
+$x_\lambda=-\nabla f(x_\lambda)/\lambda$ and bounded gradient
+first give $x_\lambda=O(\lambda^{-1})$ and then
+$x_\lambda=-\lambda^{-1}\nabla f(0)+O(\lambda^{-2})$.
+At an interior stationary point with $f$ locally $C^2$ and
+$H_\lambda=\nabla^2 f(x_\lambda)+\lambda I\succ0$, implicit
+differentiation gives a locally unique branch of strict local
+minima with $x_\lambda'=-H_\lambda^{-1}x_\lambda$. Changes of
+active constraints or competing minima may interrupt the branch.
+
+\paragraph{A sufficient test for an exact Newton warm start.}
+Let $x_o$ be an approximate fit at the old penalty $\lambda_o$.
+For the new penalty $\lambda_n$ define
+\[
+ g_n=\nabla F_{\lambda_o}(x_o)+(\lambda_n-\lambda_o)x_o,\qquad
+ \mu=\lambda_{\min}(\nabla^2 F_{\lambda_n}(x_o)).
+\]
+Assume the closed ball of radius $r$ about $x_o$ lies in the smooth
+interior, and the Hessian of $f$ is Lipschitz there with constant
+$L_H$. If
+\[
+ m_0=\mu-L_H r>0,\qquad \|g_n\|<m_0r/2,\qquad L_H r<4m_0,
+\]
+the new loss has exactly one stationary point $x_n$ in the ball.
+Its distance from $x_o$ is at most $\|g_n\|/m_0$.
+Indeed the Hessian on the ball dominates $m_0 I$ and the outward
+radial derivative on the boundary is at least
+$m_0r-\|g_n\|>0$. The minimum lies in the interior and strong
+convexity ensures uniqueness. Strong monotonicity of the gradient
+gives the distance bound. For an exact Newton iteration, the
+integral of the Hessian difference on $[x_n,x_k]$ yields
+\[
+ \|x_{k+1}-x_n\|\le \frac{L_H}{2m_0}\|x_k-x_n\|^2 .
+\]
+The initial error is less than $r/2$, so the smaller ball around
+$x_n$ of that radius is inside the original ball and each step
+decreases any nonzero error by the last inequality. This certifies
+only the exact Newton iteration under the stated bounds. It does
+not certify truncated Fisher scoring, projections or support
+substitutions.
+
+% Source section protocol
+\section{From lag sets to paired forecasts}
+
+\paragraph{Measured trajectories.}
+The six treatment tables are aligned to the quality file by
+treatment, replicate and day. Retain an abundance only when the sample
+is marked present and the value is finite. Each lag and the target
+must be available, but unused intervening days need not be observed.
+A zero is eligible. Neither interpolated values nor all-replicate
+choice of dimension is used. The series list and its A, B and C labels
+were retained from the retrospective design. The fraction of zeros is
+recomputed among measured observations. Predictions use the original
+targets for scoring, including zeros. Within the transfer design,
+knowing that a target was measured determines inclusion and does not
+supply the value to the predictor.
+
+\paragraph{Splits.}
+The eight possible test replicates are indexed cyclically. At library
+size seven, validate on the next replicate with the six remaining
+replicates. At size three, validate on the next replicate using the
+second through fourth successors, then predict the excluded replicate
+using the first three successors. Library issues use every available
+day. Validation and test use even issue days in the day-one convention.
+We use horizons of one and three days, and an exploratory seven-day
+horizon only with size seven. Of \allFolds{} potential cells across
+both designs, \eligibleFolds{} had a usable split. The seven-replicate
+experiment supplied \validSeven{} cells and \totalLarge{} test origins
+counted across series and horizons. The short-library design was used
+for the beta control. The largest feasible dimensions were
+\maxFeasible{} and \maxShort{}, respectively.
+
+\paragraph{Lag selection.}
+For each fold consider $E=1,\ldots,20$ and
+$\tau=1,2,3,5,7$ days, counting the one-dimensional state once.
+Each candidate requires at least $E+4$ training rows, a nonempty
+validation set and at least 80\% of baseline origins in each part.
+Order the candidates by the CRPS of a censored Gaussian linear fit
+with least-squares coefficients and mean squared residual variance.
+Ties are broken by dimension then lag. Retain the best and the first
+runner-up satisfying joint coverage, if one exists. For each part
+use the common measured rows of the finalists. Test availability
+never promotes another lag set. The simple screening scores on
+candidate-specific origins may reflect different missingness patterns.
+For the separate simplex diagnostic use the $E+1$ nearest Euclidean
+states, ordered stably by distance, replicate and day. Successors
+receive weights $\exp\{-d_i/\max(d_{\min},10^{-12})\}$. Compute
+validation correlation only when both series vary.
+
+\begin{table}[htbp]\centering\small
+\caption{Diagnostics of the ZIB joint selections. Agreement counts
+exact matches to the simplex dimension and lag. Short counts test
+origins with replacement of the positive block. Fallback counts
+whole-fold substitutions of a continuous beta model for ZIB.
+Converged counts successful global beta optimisations at refit.}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Model&Days&Folds&Agreement&$E=20$&Short&Fallback&Converged\\\midrule
+$J$ & 1 & 354 & 79 & 0 & 2483 & 0 & 354 \\
+$J$ & 3 & 354 & 85 & 0 & 1836 & 0 & 354 \\
+$J$ & 7 & 360 & 71 & 0 & 995 & 0 & 360 \\
+$J_r$ & 1 & 354 & 77 & 0 & 2803 & 0 & 354 \\
+$J_r$ & 3 & 354 & 89 & 0 & 2002 & 0 & 354 \\
+$J_r$ & 7 & 360 & 65 & 0 & 1103 & 0 & 360 \\ 
 \bottomrule\end{tabular}
 \end{table}
 
-\paragraph{Weighted and censored examples.}
-% R7 source file: examples.tex
+\paragraph{Fitting.}
+The logit clips at $10^{-5}$ and $1-10^{-5}$. Standardise each
+logit coordinate on the reference library with a lower scale bound
+of $10^{-4}$. In the direct experiments the offset is zero. Distance
+uses the standardised coordinates without the residual. In a ZIB
+fit the Bernoulli block uses all rows and the beta block uses
+positive rows. If fewer than $E+4$ are positive use the clipped beta
+model. The global beta block uses bounded L-BFGS-B with bounds
+$[-25,25]$ for delay coefficients and intercept, $[-0.95,0.95]$
+for the recursive coefficient and $[-2,16]$ for log precision.
+The logistic coefficients are bounded by 20 in absolute value.
+Small numerical quadratic terms in the global negative log likelihood
+have multipliers $5\cdot10^{-7}$ for beta and $5\cdot10^{-6}$
+for logistic. The logistic model for zero has no MA input. The direct
+residual travels by $h$ steps, including measured intermediate
+updates outside the set of scored issues. Reset if the required
+previous forecast is unavailable or a positive-block outcome is zero.
+No predecessor outside the same trajectory supplies an innovation.
+The daily model at $h>1$ is consequently a direct model on interleaved
+histories, not an iterated daily ARMA.
 
-For the two added levels of Section~S1 the slope at $n=4096$ was -1.12706, compared with the predicted limit -1.14196. The same script censors $N(s,1)$ to the unit interval and takes a uniform target. For $s=4096^{-2}$ the 8191- and 8192-level slopes were -0.14399 and -0.14392, respectively, against the integral derivative -0.14392. The first grid hits the atom at one half. Here the positive density is finite and nonzero at zero, so that an exact hit need not produce a persistent anomaly.
-\paragraph{Computational checks.}
-We evaluated the integral slope directly in the response variable and the weighted slope by summing expected quantile losses. We varied the distance, side and weight of an added level independently of the base grid. To check the elementary finite bound in Section~2 we also enumerated three-point laws with probabilities in twentieths. These examples check the implementation at finite resolutions. The limiting statements follow from the proofs.
+\paragraph{Numerical search.}
+Use $H=\infty$ or 10 days in the replicate experiments. The state
+grid runs from zero to two by 0.1, then uses $2.5,3,4,5,6,8,10$.
+Each retained lag set contributes the global fit and the best
+one-step proposal for each of time only, state only, joint, and
+the supplementary positive penalty. The latter uses $\lambda=25$
+and the global block Fisher matrix divided by total rows, computed
+on the frozen design. It does not influence the shortlist for any
+unpenalised menu. The best iterated unpenalised joint fit determines
+the lag set and half-life for bounded refinement between adjacent
+grid points, capped at ten evaluations with absolute tolerance 0.015.
+The final score minimum is taken over compatible evaluated candidates
+for each menu. A one-step minimum is not automatically a final choice.
 
-\section{Simulation protocol}
-\subsection{Laws and forecast origins}
-% R7 source file: laws.tex
+The local regression starts at the global coefficients. We solve
+the Fisher scoring system with $10^{-7}$ diagonal stabilisation and
+limit the largest absolute update to 1.25, with up to eight updates.
+The positive-block coefficient box is $[-25,25]$ including the
+coefficient on the frozen error, which has no recursive stability
+requirement. The positive-block Kish size must reach the number of
+design columns plus two. Otherwise keep that block at its global
+value, allowing the zero block to adapt. This safeguard is also
+active without a quadratic penalty. The warm-start criterion above
+is an analytical check, not a certificate of convergence for this
+truncated search.
 
-We simulate panels of $R=8$ replicates of $T=110$ days, the shape of the microbial experiment, from a zero-inflated beta autoregression of order two on the logit scale. Writing $u_t=\logit\tilde y_t$ for the clipped logit of the observation and $\mathcal F_{t-1}$ for the past,
-\begin{equation}
-\begin{gathered}
-P(y_t=0\mid\mathcal F_{t-1})=\pi_t,\quad \logit\pi_t=\alpha_0+\alpha_1(u_{t-1}-u_{\mathrm{ref}}),\\
-y_t\mid y_t>0,\mathcal F_{t-1}\sim\mathrm{Beta}(\mu_t\phi,(1-\mu_t)\phi),
-\end{gathered}
-\label{eq:dgp}
-\end{equation}
-\begin{equation}
-\logit\mu_t=c(t,u_{t-1})+\beta_1\{u_{t-1}-c(t,u_{t-1})\}+\beta_2\{u_{t-2}-c(t,u_{t-1})\},
-\label{eq:dgpmean}
-\end{equation}
-with $\beta_1=0.40$, $\beta_2=0.10$, $\phi=60$, $\alpha_0=-2.0$, $\alpha_1=-0.35$ and $u_{\mathrm{ref}}=-1.9$. The four processes differ only in the level $c$ towards which the positive component reverts.
-\begin{description}
-\item[G (constant coefficients).] $c=-1.9$. The global ZIB-AR specification has constant coefficients. Its conditional forecast still depends on the lagged observation.
-\item[T (change in time only).] $c(t)=-2.9+2.0\,\varsigma(t)$, where $\varsigma(t)=\{1+e^{-(t-45)/8}\}^{-1}$ is a smooth shift shared by all replicates. The level coefficient varies with time alone, alongside the common autoregressive dependence on the lag.
-\item[S (state dependence only).] $c(u_{t-1})=-2.9+2.0\,\{1+e^{-3(u_{t-1}+2.0)}\}^{-1}$, two levels selected by the previous value. The transition law is time-homogeneous with state-dependent coefficients.
-\item[TS (both).] $c=b(t)+2\{1+\exp[-3(u_{t-1}-b(t)-0.9)]\}^{-1}$ with $b(t)=-3.7+1.6\varsigma(t)$. Both levels and the transition threshold move.
-\end{description}
-We generated 40 independent panels per law after 30 initial iterations at day zero. Seeds were $20261111+1000j+k$ for law index $j=0,1,2,3$ in the order G, T, S, TS and panel $k=0,\ldots,39$. With zero-based days we used issue days $2,4,\ldots,108$ and the next day's response. State coordinates never crossed a replicate boundary. The two test library sizes share the test replicate. In the smaller design the validation library has three replicates, in the larger six.
+\section{Simulation protocol and controls}
 
-\subsection{Computing the fitted distributions}
-\paragraph{Weights and metric.}
-For the simulations and microbial study we clip state observations to $[10^{-3},1-10^{-3}]$, take logits and subtract the mean target logit in the library. State distances use these unstandardized coordinates. Each regression coordinate is centred at its library mean and divided by its library standard deviation plus $10^{-12}$. The state multiplier is one at $\theta=0$ and by convention for coincident states. For $\theta>0$ the implementation divides by the mean distance and therefore requires it to be positive. We drop weights at most $10^{-12}$ times the maximum before normalization.
+For the four laws with a zero mass, put
+$v_t=\sigma((t-45)/8)$ and $u=u_{t-1}$. The reference levels are
+\[
+\begin{array}{ll}
+{\rm G}: -1.9,&{\rm T}: -2.9+2v_t,\\
+{\rm S}: -2.9+2\sigma(3(u+2)),&
+{\rm TS}: d_t+2\sigma(3(u-d_t-0.9)),\quad d_t=-3.7+1.6v_t.
+\end{array}
+\]
+The fifth law M uses the constant level, no zero inflation, and
+the recursive coefficient 0.55. Each trajectory starts with equal
+lag values on the logit scale, at the initial level plus a Gaussian
+perturbation of standard deviation 0.4. Simulate 30 observations
+with time held at zero before the recorded 110 days. Set the
+initial residual to zero. The data generator and predictors use
+the same logit clipping convention. The true conditional beta mean
+and zero mass for every recorded target give the oracle score.
+The oracle knows the initial history. The fitted filter starts at
+the first usable measured state.
 
-For the continuous beta regression the metric is the mean outer product of the individual likelihood scores evaluated at the equal-weight fit, plus $10^{-10}I$. For ZIB use block diagonal form. The logistic block uses all observations and adds $10^{-8}I$. The beta block averages over positive observations, adds $10^{-10}I$ and scales the result by their fraction in the library.
+We hold out replicate one, validate on two and use $h=1,E=2,\tau=1$.
+The generating family is known in the main comparison. The classical
+S-map control uses the untransformed states and the weighted
+maximum-likelihood residual variance. The nonzero grid is compared
+with $\theta=0$ for the original state-dependence check.
+Draws use NumPy generators with base seed 18122026, adding 1000 times
+the zero-based law index in order G, T, S, TS, M and the zero-based
+panel index. All procedures share each simulated target. Monte Carlo
+standard errors in the article use panel means as the independent
+units. In M, increasing Gauss--Legendre order from 256 to 512
+changed the conditional excess risk by at most
+$\diffQuad\cdot10^{-8}$ across panel and method combinations.
 
-\paragraph{Eligibility and local support.}
-ZIB requires at least $E+4$ positive library targets. With no zeros set $\pi=0$. At zero penalty, weighted zero fractions below $10^{-10}$ or above $1-10^{-10}$ give $\pi=0$ or 1 respectively. Positive responses are clipped to $[10^{-6},1-10^{-6}]$ for beta estimation. We score the recorded outcome. The positive block retains the weights computed on all rows. If the Kish size calculated on positive weights alone falls below $E+3$ we use the global beta fit at $\lambda=0$. This threshold is a numerical safeguard. At positive penalty the quadratic term supplies curvature and selects the centre in the absence of any positive weight. Imposing substitution at every penalty would remove that portion of the fitted path. Table~\ref{tab:support} quantifies this alternative after repeating selection for both scores.
-
-\begin{table}[htbp]\centering
-\caption{Low-support sensitivity in the 320 cases. The two middle columns count changes from the primary rule at a fixed validation criterion. Switches compare criteria within a rule. Overlap counts switches shared with the primary analysis.}\label{tab:support}
-\begin{tabular}{lrrrr}\toprule
-Substitution & Grid changes & CRPS changes & Switches & Overlap\\\midrule
-Primary & 0 & 0 & 41 & 41\\
-All penalties & 62 & 62 & 41 & 29\\
+\begin{table}[htbp]\centering\small
+\caption{Simulation controls. Entries are percentage excess over
+the oracle for seven reference replicates. $J$ and $J^+$ denote
+the generating response family without and with the option of
+a positive penalty. The M row uses beta for both beta and $J$.}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Law&Linear&S-map&Beta $J$&$J$&$J^+$&$J_r$&$J_r^+$\\\midrule
+G & 67.84 & 32.25 & 44.30 & 7.07 & 7.39 & 6.91 & 7.23 \\
+T & 83.31 & 35.16 & 44.73 & 6.04 & 5.60 & 7.82 & 8.29 \\
+S & 127.07 & 92.49 & 83.82 & 76.11 & 62.20 & 41.94 & 43.05 \\
+TS & 107.75 & 36.15 & 23.56 & 5.23 & 4.14 & 4.10 & 2.70 \\
+M & 11.86 & 6.39 & 3.26 & 3.26 & 3.20 & 1.24 & 1.00 \\ 
 \bottomrule\end{tabular}
 \end{table}
-Under both rules the median paired change from offering the penalty remained zero in each law and library size under either score. The switches did not occur in exactly the same panels.
 
-\paragraph{Optimization and quantile inversion.}
-The implementation fits decreasing penalties $100,25,5,0$ in each non-global neighbourhood, starting at the global fit and using the preceding estimate thereafter. It uses damped Newton steps with backtracking and a bounded quasi-Newton fallback for the beta block. Precision is constrained to $[0.5,10^6]$. The logistic calculation clips its predictor to $[-30,30]$ and uses the ordinary logistic score. We make no concavity claim for that clipped calculation. At $v\le\pi$ the forecast quantile is zero. Otherwise the rescaled level is clipped to $[10^{-12},1-10^{-12}]$ before beta inversion. Such clipping could introduce a discontinuity. It did not bind on the six simulation validation grids. Theorems 2 and 3 concern exact quantiles.
+The pre-existing expectations are retained. In G, E1 anticipated
+no gain for time, state or joint localisation. The small advantage
+of state alone prevents a literal confirmation. In T the expected
+state-only gain and lack of further improvement over time were
+observed (E2). In S the joint search did not improve on time
+weighting (E3). In TS, time did not improve on global (E4).
+E5 concerns whether shrinkage helps most in the tightest
+neighbourhoods and shortest libraries. Selected penalties do not
+identify the performance of every fixed setting, so we leave that
+claim unresolved. ZIB had smaller joint scores than clipped beta
+in the four processes with zeros (E6). A classical S-map allowing
+positive state weights improved on its linear version in G (E7).
+The generator clips more deeply into the lower tail than the earlier
+pilot design. For that reason these results concern the specified
+rerun, including its zero persistence.
 
-\subsection{Search and paired comparisons}
-\paragraph{Fixed grids.}
-For each of 77 candidates we recorded the two fitted blocks at every validation origin, evaluated both scores, and broke ties by the configuration string. The 39-, 79- and 159-level grids are subsets of the 319-level grid. We evaluated 40 and 80 levels separately. The grid winner and integral winner were refitted with the corresponding test library, as were the winners constrained to zero penalty. We used the same validation forecasts in each comparison of resolutions. A switch changes the selected configuration. A strict reversal requires opposite nonzero validation gaps for the two candidates.
+\section{Eleven comparison procedures}
 
-\paragraph{Continuous penalty.}
-We excluded zero to avoid the support discontinuity. For each of the two objectives we evaluated nine geometrically spaced values from 0.25 to 100 and refined between neighbours of the best value, using a one-sided interval at an endpoint. We used bounded Brent minimization in log penalty, tolerance 0.001, at most 24 iterations, and retained the lowest value evaluated for that objective. Each penalty started independently at the global fit. The fitted objectives can be nonsmooth. The search need not find a global minimum. We fixed both choices before testing. Trial steps produced numerical warnings. A separate replay verified finite final gradients and scores.
+Persistence adds an empirical library change to the current logit
+and maps the sum back to proportions. Climatology uses target
+observations within two calendar days of the target date, expanding
+to the nearest available day when necessary. Beta AR, logit-normal
+AR and ZIB-AR use the common first screening pair. These independent
+global benchmarks use the original likelihood routines, unlike the
+global restrictions of the local estimator, which participate in
+second-stage selection. The linear S-map and the classical S-map
+use a Gaussian distribution censored at zero and one. In this
+application the classical comparator uses a residual variance
+correction for effective size and a relative weight cutoff of
+$10^{-12}$. Its grid includes zero and is refined in validation.
 
-\paragraph{Shifted grids.}
-For case index $k$ starting at zero in order of panel, law and library size, the generator \texttt{default\_rng} with seed $20261218+k$ supplied eight independent shifts. Within each case both candidates used the same shift at every origin. We assessed the first shift and the mean of all eight against the same integral selection event. A strict preference for the runner-up flags the case. The comparison of consecutive grids had already been explored when the shifted-grid protocol was specified. All performance summaries are descriptive.
+The GP-EDM fits share a process across replicates, with and without
+experimental day. MAP hyperparameters use a training subsample
+of at most 400 rows, and prediction conditions on the full library.
+Boosting includes the day and uses 300 iterations, learning rate
+0.05, at most 15 leaves, a minimum of 20 observations per leaf
+and unit $L^2$ penalty. Three training blocks provide residuals
+for scale estimation. GP-EDM and boosting select between original
+and logit scales in validation. For logit-normal predictions
+we integrate on the normal scale by quadrature. For the cLV
+comparator, retain the target set and up to ten abundant components
+with at most 70\% zeros in the library. Combine the balance into
+a final component. Smooth by 0.001 and select the denominator of
+smallest log-change variance in the reference replicates. Only
+consecutive measured days enter fitting. Shrink the estimated
+residual covariance by 10\% towards its diagonal. Select ridge
+strength from 0.1, 1, 10 and 100. The predictive distribution uses
+400 trajectories per issue. Estimate its CRPS by the mean absolute
+error of the draws less half the mean absolute difference across
+distinct ordered pairs. This removes the finite-ensemble bias for
+independent draws before selection, not the uncertainty of selection.
 
-\paragraph{Restricted menus.}
-GLOBAL fixes $\theta=0$ and $H=\infty$. TIME frees $H$ only. TIMESTATE frees both $H$ and $\theta$. All three set $\lambda=0$.
-% R7 source file: state.tex
-\paragraph{State and time localization.}
-With seven test references, we selected each unpenalized ZIB procedure by validation $S_{39}$. We report the median of $100(A/B-1)$ over 40 panels per law, where $A$ and $B$ are the two mean test scores within a panel. In S, the change for TIMESTATE relative to TIME was $-2.40\%$ (26 wins, 5 ties and 9 losses). The median for TIME relative to GLOBAL was zero. In TS, expectation E4 predicted gains for both comparisons. Both medians were zero, so E4 was unmet. Pooling losses before taking ratios gave $-2.80\%$ for TIMESTATE relative to TIME and $+0.20\%$ for TIME relative to GLOBAL in TS.
+% Source section validation
+\section{Original criteria and the removal of the penalty}
 
-\clearpage
-\section{Measured microbial transfer}
-% R7 source file: microbial.tex
-\paragraph{Measurements and transfer.}
-We retained 45 series of amplicon sequence variants chosen retrospectively across 6 treatments. Each treatment had 8 replicate cultures observed for up to 110 days. A measurement required a finite original abundance and a sample marked present after quality control. We required all lags and the next-day response to meet this rule. A measured zero need not imply absence. The separate forecasts need not sum to one.
+The following criteria retain the original directions and thresholds.
+They are evaluated on measured rows with integral scoring and the
+revised search. This is a re-evaluation under the improved protocol.
+The earlier results were known. In this section $J^+$ offers
+the penalised setting in addition to the unpenalised menu $J$.
+SELECT chooses the better validation candidate across beta and ZIB
+with that option. Neither family in SELECT uses residuals. The
+article's family comparison removes all positive penalties before
+choosing the better family. Its coverage and scores are calculated
+separately. The decision to present that comparison was retrospective.
 
-For each test replicate, the next cyclic replicate supplied validation and the remaining six supplied training. We used completed cultures, so reference days could follow the forecast date. We chose $E\in\{1,2,3,4,6\}$ by simplex projection within training. For each dimension with more than 20 windows we excluded neighbours from the same replicate within $E$ days, then weighted the nearest $E+1$ by $\exp[-d_i/\max(d_1,10^{-12})]$, with $d_1$ the shortest distance. Ties followed replicate and day. We maximized the correlation of predicted and observed next-day logit anomalies, preferring smaller $E$ in a tie.
+For each series compare paired mean test scores. The Wilcoxon
+signed-rank test uses two-sided nominal levels across series.
+The within-series Diebold--Mariano statistic uses the
+Harvey--Leybourne--Newbold correction at effective horizon
+$a=\lceil h/2\rceil$ with Newey--West lags through $a-1$.
+At lag $j$, only covariances from issues exactly $2j$ days apart in
+the same replicate are included. The correction multiplying the
+statistic is $\{(n+1-2a+a(a-1)/n)/n\}^{1/2}$. Use the two-sided
+Student reference with $n-1$ degrees of freedom. Equal loss sequences
+supply no significant win. These are descriptive checks of the
+historical criteria. The series share libraries and compositions.
+No independent-population or familywise inference is intended.
 
-We validated on even issue days and added the validation culture to the test library. Of 360 folds, 17 lacked usable validation or test days and one had too few positive training targets for ZIB. The 342 common folds supplied 12,358 validation origins (1--54 per fold) and 24,483 test origins on all eligible days. Test means weight origins equally.
+\paragraph{H1.}
+With seven replicates the median change from beta $J$ to beta $J^+$
+was zero at every horizon, satisfying the one-sided tolerance of
+$+0.5\%$ (H1a). With three replicates at one day it was
+\shortMedian{} ($p=\shortP$), missing the required median at most
+$-1\%$ with $p<0.05$ (H1b). The gain was larger with three in
+\betterShort{} of \numberASV{} series, below a majority (H1c).
+There were \shortFlags{} short-library cells with a warning from
+the global optimiser in the selected joint beta fit. Retaining
+finite iterates and repeating all short-library fits with the larger
+iteration allowance gave \shortAgain{} and \shortCount{} series,
+respectively, with \shortFailures{} warnings remaining.
+A zero median does not establish equivalence.
 
-\paragraph{Comparison within each family.}
-ZIB used the 77 settings of the simulation. The classical S-map used raw abundance lags and $\theta\in\{0,0.5,1,2,4,8\}$. We censored its Gaussian law $N(\mu,\sigma^2)$ at 0 and 1. With normalized weights and Kish size $n_e$, we multiplied the weighted mean squared residual by $n_e/\max(n_e-E-1,1)$ and floored the variance at $10^{-12}$. Write $z_u=(u-\mu)/\sigma$ and let $\Phi,\varphi$ be the standard normal distribution function and density. Since
+\paragraph{H2.}
+The required improvement of ZIB $J^+$ over beta $J^+$ at one day
+was at least 3\% in the median, with $p<0.05$, above 30\% observed
+zeros, and a change within two percentage points of zero below
+or at that threshold. The \seriesRare{} high-zero series gave
+\diffRare{} ($p=\pRare$). The remaining group gave \diffFew{}.
+The joint criterion failed.
+
+\paragraph{H3.}
+Across the \numberASV{} target series, SELECT had a negative median
+change and nominal $p<0.05$ against each comparator at one and three days.
+The criterion was met. This does not imply that every series
+benefited. Table~\ref{esm:eleven} uses the original family menu.
+
+\begin{table}[htbp]\centering\small
+\caption{SELECT with the penalty option. Median paired change (\%)
+and two-sided nominal signed-rank $p$ for each comparator.}\label{esm:eleven}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{2}{c}{One day}&\multicolumn{2}{c}{Three days}&\multicolumn{2}{c}{Seven days}\\
+Comparator&Change&$p$&Change&$p$&Change&$p$\\\midrule
+Persistence & -17.31 & $<0.001$ & -19.23 & $<0.001$ & -19.32 & $<0.001$ \\
+Climatology & -57.49 & $<0.001$ & -49.67 & $<0.001$ & -34.72 & $<0.001$ \\
+$\beta$AR & -26.53 & $<0.001$ & -17.50 & $<0.001$ & -11.04 & $<0.001$ \\
+LN-AR & -21.64 & $<0.001$ & -20.75 & $<0.001$ & -19.28 & $<0.001$ \\
+ZIB-AR & -12.52 & $<0.001$ & -11.71 & $<0.001$ & -7.25 & $<0.001$ \\
+Classical S-map & -6.08 & $<0.001$ & -7.60 & $<0.001$ & -9.44 & $<0.001$ \\
+Linear S-map & -18.96 & $<0.001$ & -18.01 & $<0.001$ & -20.27 & $<0.001$ \\
+GP-EDM & -18.52 & $<0.001$ & -17.53 & $<0.001$ & -16.89 & $<0.001$ \\
+GP-EDM with day & -21.33 & $<0.001$ & -18.87 & $<0.001$ & -19.98 & $<0.001$ \\
+cLV & -12.00 & $<0.001$ & -16.68 & $<0.001$ & -16.78 & $<0.001$ \\
+Boosting & -25.49 & $<0.001$ & -21.29 & $<0.001$ & -21.20 & $<0.001$ \\ 
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{H4.}
+With ZIB at one day, $J$ versus $T$ gave \StateOne{} with
+\DMOne{} significantly favourable series and median \newGroup{}
+in set C. This met all three criteria, a median at most $-2\%$,
+significant improvement in at least one third of the targets and
+a negative median in C.
+
+\paragraph{H5.}
+SELECT achieved median coverage \coveredOne{} and \coveredThree{}
+at one and three days for the nominal 90\% central interval.
+Both missed the 85--95\% range. At seven days coverage was
+\coveredSeven{}. At zero the randomised probability integral
+transform uses a uniform draw over the fitted mass. Coverage itself
+uses inclusive quantile endpoints.
+
+\begin{table}[htbp]\centering\small
+\caption{Offering a local penalty versus removing it. Use counts
+the validation choices of a positive penalty. Entries in the three
+change columns are percentages. Tail compares the means of the
+largest tenth of losses in each menu. W/T/L counts target series.}
+\label{esm:removal}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Menu&Days&Use&Median&Pooled&Tail&W/T/L\\\midrule
+Family search & 1 & 49/354 & 0.00 & -0.22 & -0.29 & 18/15/12 \\
+Family search & 3 & 53/354 & 0.00 & 0.14 & -0.02 & 16/13/16 \\
+Family search & 7 & 55/360 & 0.00 & 0.00 & -0.36 & 14/16/15 \\
+ZIB & 1 & 53/354 & 0.00 & -0.28 & -0.40 & 19/11/15 \\
+ZIB & 3 & 56/354 & 0.00 & 0.25 & 0.29 & 16/13/16 \\
+ZIB & 7 & 58/360 & 0.00 & -0.20 & -0.42 & 16/10/19 \\
+Beta & 1 & 31/354 & 0.00 & 0.69 & 0.86 & 9/25/11 \\
+Beta & 3 & 57/354 & 0.00 & -0.17 & -0.57 & 20/13/12 \\
+Beta & 7 & 48/360 & 0.00 & -0.82 & -1.31 & 19/17/9 \\
+ZIB with MA & 1 & 66/354 & 0.00 & -0.29 & -0.33 & 20/8/17 \\
+ZIB with MA & 3 & 71/354 & 0.07 & -0.21 & -0.32 & 12/6/27 \\
+ZIB with MA & 7 & 59/360 & 0.00 & -0.29 & -0.54 & 22/7/16 \\ 
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Can low support justify a penalty?}
+Table~\ref{esm:removal} separates the change in the typical series
+from the change after pooling all origins. In the bottom quartile
+of folds by the unpenalised family search's median
+$m/(E+2+q)$, changes to pooled CRPS were \anchorLowOne{},
+\anchorLowThree{} and \anchorLowSeven{}. This retrospective
+diagnostic uses support at the test queries. Only \nHighOne{},
+\nHighThree{} and \nHighSeven{} folds, respectively, selected
+$E\ge5$ in that search. There is little information on behaviour
+in a genuinely high-dimensional microbial state. Positive shrinkage
+occasionally helped individual fits, without providing a repeatable
+benefit at the two primary horizons. The unpenalised procedure still
+uses global initialisation and the support safeguard.
+
+\section{Stored-energy protocols}
+
+Weekly issues on the daily series occur on Mondays. Direct libraries
+contain Monday rows whose targets were observed by the cutoff.
+Validation issues begin in 2018 and must have outcomes by the start
+of 2019. Test issues begin in 2019 and end at the last feasible
+Monday for each horizon. Validation parameters are fitted at the
+start of 2018. Refit once at the start of 2019. Calendar distance
+is measured in days. Histories and lag coordinates use daily
+measurements, including days without a scored forecast. In the
+monthly design the first validation target is January 2016, the
+last is December 2018, and the test targets run from January 2019
+to September 2026. The observed mean of a month is available only
+after that month ends. Monthly delays are one, two and three months.
+The direct beta models use zero offset. Temporal half-lives are
+infinite or 365 days for daily data and infinite or 12 months for
+monthly data. All direct energy fits use the enlarged global
+optimisation budget after the first timing run exhibited convergence
+warnings. The limit is 3,000 iterations with 50 L-BFGS corrections.
+The global solver in the other experiments allows 130 iterations.
+The local Fisher budget is unchanged.
+
+\begin{table}[htbp]\centering\small
+\caption{Joint choices in the direct beta family. MA adds one
+lagged residual. The last column gives the simplex choice by
+validation correlation on the corresponding feasible lag sets.}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Horizon&Fit&$E$&$\tau$&$\theta$&$H$&Median $m$&Simplex $(E,\tau)$\\\midrule
+Month & AR & 20 & 1 & 0.147 & $\infty$ & 205.7 & 2, 1 \\
+Month & MA & 20 & 1 & 0.000 & $\infty$ & 208.0 & 2, 1 \\
+7 d & AR & 20 & 1 & 6.284 & $\infty$ & 89.9 & 2, 30 \\
+7 d & MA & 20 & 1 & 0.133 & 365 & 156.6 & 2, 30 \\
+30 d & AR & 13 & 30 & 0.054 & 365 & 150.9 & 6, 15 \\
+30 d & MA & 12 & 30 & 0.091 & 365 & 151.9 & 6, 15 \\
+60 d & AR & 12 & 30 & 0.000 & 365 & 150.5 & 15, 7 \\
+60 d & MA & 12 & 30 & 0.000 & 365 & 150.5 & 15, 7 \\ 
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Supplementary controls.}
+At the 60-day horizon allowing the penalty changed the beta joint
+score by \timeLongControl{}, but the result still exceeded the global
+AR score. In monthly data the corresponding change was
+\controlMonth{}. The monthly search with a residual selected the
+uniform corner. Re-optimising the full recursive likelihood at that
+corner gave \recChosenD{}, compared to \recChosenA{} for the selected
+recursive global fit. Regressing on its frozen column instead gave
+\recChosenF{}. With fixed $\theta=1$ and $H=\infty$, the matched
+optimisations gave \recFixedD{} for full recursion and \recFixedF{}
+for the frozen column. The frozen Fisher fit gave \recFixedA{}.
+The bound in the frozen-history lemma was checked at the recursive
+trial coefficients at each monthly origin. The calculation uses
+the maximum design norm over the preceding trajectory. The experiment
+did not use residuals as additional distance coordinates.
+
+\paragraph{Seasonal and historical designs.}
+In the seasonal comparison the predictor is
 \[
- H(x)=x\Phi(x)^2+2\Phi(x)\varphi(x)-\Phi(\sqrt{2}x)/\sqrt{\pi},
- \quad H'(x)=\Phi(x)^2,
+ \eta_t=\alpha+x_t^\top\beta+
+ \sum_{j=1}^2 b_j(u_{t-j}-x_{t-j}^\top\beta)+d r_{t-1}.
 \]
-integration on either side of $y$ gives $\sigma[H(z_y)-H(z_0)+H(-z_y)-H(-z_1)]$ for CRPS.
+The regressors are annual sine and cosine terms. The first two
+observations condition the fit. The coefficient $d$ is either zero
+or estimated. For Kumaraswamy and unit Burr XII, integrate the CDF
+and survival function squared on the two sides of the observation
+by adaptive quadrature. A separate integration checks all three
+families. Scores use the same monthly targets as the direct models.
 
-Each score selected the lowest validation mean, breaking ties by increasing $\theta$, then half-lives $\infty,20,10,5$, then increasing penalty. We averaged single-precision $S_{39}$ values in double precision and computed CRPS in double precision. Recomputing $S_{39}$ throughout in double precision preserved all ZIB choices and removed the classical tie. Both changes under the classical implementation increased test CRPS. Over all unordered validation pairs, $S_{39}$ and CRPS gave opposite rankings in 12,316 of 1,000,692 ZIB comparisons and 14 of 5,130 classical comparisons. The menus differ in size and composition.
+The historical reconstruction uses the monthly values released with
+the code of Ribeiro et al. (2024), from May 2000 through August 2019.
+A calendar indicator for years before 2002 or from 2013 onwards
+joins the harmonics. Fit the first 222 months. Follow the final
+order-two, zero-MA restriction in the central forecast script.
+Predict the last ten months recursively from one origin. These are
+a beta mean or a Kumaraswamy or unit Burr XII median. They answer
+a point-forecast question on a different series vintage. The
+calculation is a reconstruction from the public implementation,
+without a claim of identity with a printed table.
 
-\paragraph{Distance and contributions.}
-Among 12,358 validation origins the ZIB grid winner assigned mass within one cell ($<1/40$) of a level in 12,049, and within $1/400$ in 959. The integral winner gave 12,004 and 940, respectively. The first condition holds for every interior probability. Across strict reversals, 54 quantiles entered zero and 130 left it in moving to the integral winner. Keeping the denominator of all 10,803 cells, the mean grid-minus-integral difference in $S_{39}$ was $-9.479\times10^{-6}$, with $+203.229\times10^{-6}$ from changing zero status. This conditional decomposition does not identify the effect of a moving atom alone.
+\begin{table}[htbp]\centering\small
+\caption{Point-forecast errors accumulated over the single
+ten-month path. The labels identify the model families.
+All three moving-average orders in this historical check are zero.}
+\begin{tabular}{@{}lrr@{}}\toprule
+Family&Mean squared error&Mean absolute percentage error (\%)\\\midrule
+UBXII & 0.001724 & 10.96 \\
+KARMA & 0.058559 & 54.16 \\
+BARMA & 0.004819 & 16.58 \\ 
+\bottomrule\end{tabular}
+\end{table}
 
-\clearpage
-\section{Continuous energy forecasts}
-% R7 source file: energy.tex
-\paragraph{Data and forecast dates.}
-The daily observations of stored energy in the Southeast/Centre-West subsystem come from the Brazilian National System Operator (ONS). The archive runs from 1 January 2000 to 12 October 2026. We divided the reported percentages by 100 and used a beta law without endpoint masses. We assumed availability at the close of the observation day. A single data vintage cannot account for publication delays or revisions.
+\section{Earlier screening and the population of forecasts}
 
-For each issue year $Y=2019,\ldots,2026$ and horizon $h$ of 7, 30 and 60 days, validation issues fell on the first and fifteenth of each month in $Y-1$, with targets observed by the end of $Y-1$. Training responses for validation ended in $Y-2$. After selection we extended training through December of $Y-1$ and forecast every day of $Y$ for which the target was observed. We updated the state at each issue and held the reference data and seasonal coefficients fixed within a year.
+The original screening considered intertidal cover, reservoir
+volume, microbial abundance and the proportion of outpatient visits
+for influenza-like illness. Each application compared a global
+beta regression with time weighting and then state weighting.
+The microbial targets include a set examined in screening, a
+subsequent set and a further set C. The reservoir analysis
+motivated the use of a longer storage record. This history matters
+for interpretation of the selected applications. The screen did
+not randomly sample scientific domains. We retain its design as
+context and do not pool its losses with the measured transfer
+experiment or use them to claim independent confirmation.
 
-\paragraph{Seasonal adjustment and tuning.}
-We fitted a least-squares offset to logit storage using an intercept, $K$ annual sine and cosine pairs and an indicator for years before 2002 or from 2013 onwards. The annual phase was $2\pi$ times the day of year divided by 365.25. We specified this offset retrospectively and estimated its coefficients using only the relevant training period. For each $(Y,h)$, a linear regression of future logit anomalies on $E$ consecutive anomalies chose $K\in\{1,2,3\}$ and $E\in\{1,\ldots,12\}$ by minimum validation mean squared error on the original scale.
+\section*{Additional references}
+Bates JM, Granger CWJ (1969) The combination of forecasts.
+Operational Research Quarterly 20, 451--468.
+\href{https://doi.org/10.1057/jors.1969.103}{doi 10.1057/jors.1969.103}.
 
-With $K,E$ fixed, the beta fits used $\theta\in\{0,1,4,8\}$, half-lives of 1, 2, 4 or 8 years or no discount, and $\lambda\in\{0,30,300\}$. A year of discounting was 365.25 days. We fitted penalties in decreasing order, starting at the global estimate. All penalties gave the same global fit without state or time weighting, leaving 58 distinct configurations among 60 labels. Each score selected its own minimum validation mean. Ties favoured smaller penalties, then smaller $\theta$, then no discount followed by finite half-lives in ascending order.
-
-\paragraph{Paired comparison.}
-We computed $S_{39}$ by beta quantile inversion and CRPS in closed form. Of the 13,224 unordered comparisons per horizon across issue years, the two validation scores gave strictly opposite rankings in 12, 16 and 16 comparisons at 7, 30 and 60 days, respectively. No distinct configurations tied. We checked the selected daily forecasts against separate calculations on the 555 common semimonthly issues. We averaged test losses over all eligible daily issues within each horizon and multiplied by 100 to express them in percentage points. Windows overlap, and successive years share training data. The grid and integral validation rules produced identical test means under either evaluation score.
-
-\section{Data and computation}
-Online Resource~2 provides the Python environment, input hashes and analysis scripts. The microbial inputs are relative abundances and sample-quality indicators from the data set accompanying Fujita et al. (2023), cited in the article. The energy data are the ONS daily series for Southeast/Centre-West Brazil. Each application uses one data vintage. The simulation archive contains the generator, the estimation routines, candidate scores, selected test scores and checks on the new searches. The verification scripts use alternative calculations where possible. Recomputing summaries from stored forecasts and repeating a fit are separate operations. Verification of numerical results cannot establish global optimality of the fitted likelihoods.
+Kass RE, Wasserman L (1995) A reference Bayesian test for nested
+hypotheses and its relationship to the Schwarz criterion.
+Journal of the American Statistical Association 90, 928--934.
+\href{https://doi.org/10.1080/01621459.1995.10476592}{doi 10.1080/01621459.1995.10476592}.
 \end{document}
