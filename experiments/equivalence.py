@@ -72,8 +72,12 @@ def compare(code, reference, target, level):
         observed, expected = read(code, {}), read(reference, subset)
         if expected.empty or not observed.index.equals(expected.index):
             raise AssertionError(f"{path}: origin keys differ (got {len(observed)}, expected {len(expected)})")
-        if not np.array_equal(observed.y.to_numpy(), expected.y.to_numpy()):
-            raise AssertionError(f"{path}: different targets")
+        target_a, target_b = observed.y.to_numpy(float), expected.y.to_numpy(float)
+        if not np.isfinite(target_a).all() or not np.isfinite(target_b).all():
+            raise AssertionError(f"{path}: non-finite targets")
+        # A difference in y is still a hard failure. Collect score diagnostics
+        # as well, so a platform mismatch can be investigated from one run.
+        target_mismatches = int((target_a != target_b).sum())
         a = observed[columns].to_numpy(float)
         b = expected[columns].to_numpy(float)
         # The smaller libraries and law M have structural missing model columns.
@@ -92,5 +96,7 @@ def compare(code, reference, target, level):
                             max_relative=None if zero.any() else float(ratio.max()),
                             zero_mismatches=int(zero.sum()), mismatches=int(fail.sum()),
                             worst_key=str(observed.index[i]), worst_model=columns[j],
-                            passed=not bool(fail.any())))
+                            different_targets=target_mismatches,
+                            max_target_delta=float(np.max(np.abs(target_a-target_b))),
+                            passed=not bool(fail.any()) and not target_mismatches))
     return metrics

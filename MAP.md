@@ -1,0 +1,1038 @@
+# From a reported result to the calculation
+
+The primary reading order is the three figures in the main manuscript at
+[bd7a991](https://github.com/PieroRamalho/Smap-COAM-R6/tree/bd7a991cb2acc8dfee65d702251d2e23b917696d).
+The parallel redesign is listed separately. The setup and commands are in
+[REPRODUCE.md](REPRODUCE.md).
+
+All data inputs below are relative to the current run's `entrega/codigo/`
+unless the path begins with `replica/`, which is relative to the run root.
+Use `.runs/latest-1.json` to locate the run. Table and macro outputs below
+are relative to `paper/generated/`. Each reference file with the same name
+lives in `paper/reference/`. The supplement uses the same set of commands
+as the article. The bootstrap intervals condition on stored forecasts.
+See the [unit conventions and exceptions](verification/exceptions.md).
+A positive signed comparison indicates higher loss for the first model.
+
+## Abstract
+
+| Quantity | Command | Writer | Input | Output |
+|---|---|---|---|---|
+| Number of microbial series | `numberASV` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| State gain at one day, with a residual | `gainStateMAOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| State gain at three days, with a residual | `gainStateMAThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| One-day state gain with earlier bounds | `altStateGain` | `exports/limites.py` | `micro/test.csv, replica/ponte/{eps,ma}_pred.csv` | `artigo/bound.tex` |
+| Residual increment at one day | `MemOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Residual increment at three days | `MemThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Relative advantage over the best selected monthly S-map | `seasonGain` | `exports/diagnosticos.py` | `energy_v2/test.csv, ribeiro/forecasts.csv` | `artigo/numbers.tex` |
+
+## From forecasts to analysis tables
+
+| Results and intermediate files | Driver or writer | Sources |
+|---|---|---|
+| folds.csv, screen.csv, manifest.csv | src/smaplocal/design.py | Measured tables and target list |
+| micro/test.csv and choices per fold | src/smaplocal/study.py | Fold-specific training, validation and test masks |
+| short_check/test.csv | experiments/microbiome/short_check.py | Short-library fits with extended optimiser budget |
+| comparadores/results/scores.csv | experiments/microbiome/comparadores/bench.py | Shared microbial test rows, 11 benchmark forecasts |
+| simulation/test.csv | experiments/simulation/simulation.py | Seeded laws G, T, S, TS and M |
+| energy_v2/test.csv and monthly_1/recursive*.csv | experiments/energy/energy.py and src/smaplocal/recursive.py | Frozen daily observations, temporal splits |
+| ribeiro/forecasts.csv, means.csv and reference.csv | src/smaplocal/seasonal.py | Frozen daily observations for the first two. Separate downloaded historical series for the third. |
+| replica/energia/runs and contrasts.csv | experiments/energy/years.py and exports/energia/tables.py | Earlier validation windows, same test dates |
+| replica/ponte/comparisons.csv | experiments/microbiome/bridge/ponte.py | Matched old and current origins, earlier limits, time and lag controls |
+| tables/series.csv, contrasts.csv, simulation.csv, energy.csv | exports/evaluate.py | Archived origin scores and selected fits |
+| tables/removal.csv, unpenalised.csv, free_comparisons.csv | exports/removal.py | Choices and scores available to the selector without the optional penalty |
+| tables/coverage.csv and cover_free.csv | exports/calibrate.py | Origin-level distribution parameters and observed responses |
+| tables/crossing.csv | exports/crossing_check.py | Exact decimal quantiles under the constructed law |
+| replica/diagnosticos/intervals.csv and lawS.csv | exports/diagnosticos.py | Replicate resampling and leave-one-panel diagnostics |
+
+## Tables and generated paragraphs
+
+| Table or passage | Writer | Inputs | Output |
+|---|---|---|---|
+| 1 | paper/artigo/theory.tex | Definitions of EDM and AR | Conceptual dictionary |
+| 2 | paper/artigo/theory.tex | Restrictions in the likelihood | Model definitions |
+| 3 | paper/artigo/design.tex | Nested forecast comparisons | Definitions of contrasts |
+| 4 | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| 5 | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| 6 | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| 7 | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| 8 | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| 9 | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| S1 | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| S2 | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| S3 | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| S4 | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| S5 | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| S6 | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| S7 | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| S8 | `exports/publish.py` | `ribeiro/reference.csv` | `suplemento/ribeiro.tex` |
+| Sensitivity analysis | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `artigo/years.tex` |
+| Sensitivity analysis | `exports/limites.py` | `micro/test.csv, replica/ponte/{eps,ma}_pred.csv` | `artigo/limits.tex` |
+
+## Figures
+
+The first three use the original plotting functions. The alternate drawings
+use `figures/figure-redesign/redesign.py`. Its inputs are produced afresh by
+`figures/exportar.py`, `figures/coordinates.py` and `exports/energia/tables.py`.
+The plot archive supplies regression targets only. Outputs are relative to
+`paper/generated/figures/`.
+
+| Figure | Source data | Drawing | Output |
+|---|---|---|---|
+| 1 | Measured SA_X_0002, folds.csv, micro/SA_X_0002_0_1_7 | figures/figures.py, example | original/neighbourhood.pdf |
+| 2 | simulation/test.csv, law M | figures/figures.py, panels | original/omitted.pdf |
+| 3 | tables/series.csv, series-specific comparisons | figures/figures.py, contrast | original/micro_effects.pdf |
+| Redesign 1 | 0_vertices, 0_arestas | cube | redesign/models.pdf |
+| Redesign 2 | 1_serie_alvo, 1_previsoes, 1_cdf, 1_pesos_diarios_Jr, 1_biblioteca, 1_settings | neighbourhood | redesign/neighbourhood.pdf |
+| Redesign 3 | 2_coordenadas, 2_medias_ep | omitted | redesign/omitted.pdf |
+| Redesign 4 | 3_contrastes, 3_series | micro_effects | redesign/micro_effects.pdf |
+| Redesign 5 | 4_resumo, energia/contrasts | energy | redesign/energy.pdf |
+| Redesign S1 | 1_m_theta_H, 4_m_theta_H | support | redesign/support.pdf |
+
+## Exceptions and reading the field index
+
+Tables 1–3 define models. Equation constants, time indices, model names,
+algorithm settings, dates, bibliographic identifiers and fixed explanatory
+text are inventoried in [the exceptions register](verification/exceptions.md).
+They are not hand-entered substitutes for fitted table entries. Some
+numerical statements in the frozen prose require the separate checks listed
+there. The test for generated fields does not cover arbitrary new prose.
+
+The index gives a row for every command and every cell containing a digit.
+Coordinates count data rows and columns starting at one in the generated
+fragment. For exact TeX tokens, use `replica/result-fields.csv` after level 1.
+A range or a numerator and denominator can occupy one cell.
+
+| Location | Command or cell | Writer | Inputs | Output |
+|---|---|---|---|---|
+| Macro | `levelsA` | `exports/publish.py` | `tables/crossing.csv` | `artigo/numbers.tex` |
+| Macro | `levelsB` | `exports/publish.py` | `tables/crossing.csv` | `artigo/numbers.tex` |
+| Macro | `slopenominal` | `exports/publish.py` | `tables/crossing.csv` | `artigo/numbers.tex` |
+| Macro | `slopeshifted` | `exports/publish.py` | `tables/crossing.csv` | `artigo/numbers.tex` |
+| Macro | `slopeintegral` | `exports/publish.py` | `tables/crossing.csv` | `artigo/numbers.tex` |
+| Macro | `exDay` | `exports/publish.py` | `tables/example.csv` | `artigo/numbers.tex` |
+| Macro | `exE` | `exports/publish.py` | `tables/example.csv` | `artigo/numbers.tex` |
+| Macro | `exTau` | `exports/publish.py` | `tables/example.csv` | `artigo/numbers.tex` |
+| Macro | `exTheta` | `exports/publish.py` | `tables/example.csv` | `artigo/numbers.tex` |
+| Macro | `exM` | `exports/publish.py` | `tables/example.csv` | `artigo/numbers.tex` |
+| Macro | `panels` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `changeLocalAR` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `errorLocalAR` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `winsLocalAR` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `changeAgainstMA` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `errorAgainstMA` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `winsAgainstMA` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `changeLocalMA` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `errorLocalMA` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `winsLocalMA` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `changeGlobalMA` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `errorGlobalMA` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `winsGlobalMA` | `exports/publish.py` | `simulation/test.csv` | `artigo/numbers.tex` |
+| Macro | `distGar` | `exports/publish.py` | `tables/oracle_distance.csv` | `artigo/numbers.tex` |
+| Macro | `distLar` | `exports/publish.py` | `tables/oracle_distance.csv` | `artigo/numbers.tex` |
+| Macro | `distGma` | `exports/publish.py` | `tables/oracle_distance.csv` | `artigo/numbers.tex` |
+| Macro | `distLma` | `exports/publish.py` | `tables/oracle_distance.csv` | `artigo/numbers.tex` |
+| Macro | `diffQuad` | `exports/publish.py` | `tables/oracle_distance.csv` | `artigo/numbers.tex` |
+| Macro | `StateOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsStateOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainStateOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `StateMAOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsStateMAOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainStateMAOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `MemOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsMemOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainMemOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `GlobalMemOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsGlobalMemOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainGlobalMemOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `origOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `DMOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `StateThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsStateThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainStateThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `StateMAThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsStateMAThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainStateMAThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `MemThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsMemThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainMemThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `GlobalMemThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsGlobalMemThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainGlobalMemThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `origThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `DMThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `StateSeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsStateSeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainStateSeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `StateMASeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsStateMASeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainStateMASeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `MemSeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsMemSeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainMemSeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `GlobalMemSeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `winsGlobalMemSeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `gainGlobalMemSeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `origSeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `DMSeven` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `numberASV` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `newGroup` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `seriesRare` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `diffRare` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `pRare` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `diffFew` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `allFolds` | `exports/publish.py` | `folds.csv` | `artigo/numbers.tex` |
+| Macro | `eligibleFolds` | `exports/publish.py` | `folds.csv` | `artigo/numbers.tex` |
+| Macro | `validSeven` | `exports/publish.py` | `folds.csv` | `artigo/numbers.tex` |
+| Macro | `maxFeasible` | `exports/publish.py` | `folds.csv` | `artigo/numbers.tex` |
+| Macro | `maxShort` | `exports/publish.py` | `folds.csv` | `artigo/numbers.tex` |
+| Macro | `totalLarge` | `exports/publish.py` | `folds.csv` | `artigo/numbers.tex` |
+| Macro | `nFlip` | `exports/publish.py` | `tables/grid_diagnosis.csv` | `artigo/numbers.tex` |
+| Macro | `nTied` | `exports/publish.py` | `tables/grid_diagnosis.csv` | `artigo/numbers.tex` |
+| Macro | `betterShort` | `exports/publish.py` | `tables/hypotheses.json` | `artigo/numbers.tex` |
+| Macro | `coverLocalOne` | `exports/publish.py` | `tables/cover_free.csv` | `artigo/numbers.tex` |
+| Macro | `coverLocalThree` | `exports/publish.py` | `tables/cover_free.csv` | `artigo/numbers.tex` |
+| Macro | `coverLocalSeven` | `exports/publish.py` | `tables/cover_free.csv` | `artigo/numbers.tex` |
+| Macro | `coverResidualOne` | `exports/publish.py` | `tables/cover_free.csv` | `artigo/numbers.tex` |
+| Macro | `coverResidualThree` | `exports/publish.py` | `tables/cover_free.csv` | `artigo/numbers.tex` |
+| Macro | `coverResidualSeven` | `exports/publish.py` | `tables/cover_free.csv` | `artigo/numbers.tex` |
+| Macro | `coverFreeOne` | `exports/publish.py` | `tables/cover_free.csv` | `artigo/numbers.tex` |
+| Macro | `coverFreeThree` | `exports/publish.py` | `tables/cover_free.csv` | `artigo/numbers.tex` |
+| Macro | `coverFreeSeven` | `exports/publish.py` | `tables/cover_free.csv` | `artigo/numbers.tex` |
+| Macro | `coveredOne` | `exports/publish.py` | `tables/coverage.csv` | `artigo/numbers.tex` |
+| Macro | `coveredThree` | `exports/publish.py` | `tables/coverage.csv` | `artigo/numbers.tex` |
+| Macro | `coveredSeven` | `exports/publish.py` | `tables/coverage.csv` | `artigo/numbers.tex` |
+| Macro | `anchorAllOne` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `nAllOne` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `anchorAllThree` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `nAllThree` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `anchorAllSeven` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `nAllSeven` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `anchorLowOne` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `nLowOne` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `anchorLowThree` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `nLowThree` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `anchorLowSeven` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `nLowSeven` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `anchorHighOne` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `nHighOne` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `anchorHighThree` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `nHighThree` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `anchorHighSeven` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `nHighSeven` | `exports/publish.py` | `tables/removal.csv` | `artigo/numbers.tex` |
+| Macro | `shortMedian` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `shortP` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `shortFlags` | `exports/publish.py` | `micro/choices.csv` | `artigo/numbers.tex` |
+| Macro | `shortAgain` | `exports/publish.py` | `tables/short_check.csv` | `artigo/numbers.tex` |
+| Macro | `shortCount` | `exports/publish.py` | `tables/short_check.csv` | `artigo/numbers.tex` |
+| Macro | `shortFailures` | `exports/publish.py` | `tables/short_check.csv` | `artigo/numbers.tex` |
+| Macro | `nMonth` | `exports/publish.py` | `tables/energy.csv` | `artigo/numbers.tex` |
+| Macro | `recChosenA` | `exports/publish.py` | `energy_v2/monthly_1/recursive.csv` | `artigo/numbers.tex` |
+| Macro | `recChosenD` | `exports/publish.py` | `energy_v2/monthly_1/recursive.csv` | `artigo/numbers.tex` |
+| Macro | `recChosenF` | `exports/publish.py` | `energy_v2/monthly_1/recursive.csv` | `artigo/numbers.tex` |
+| Macro | `recFixedA` | `exports/publish.py` | `energy_v2/monthly_1/recursive_fixed.csv` | `artigo/numbers.tex` |
+| Macro | `recFixedD` | `exports/publish.py` | `energy_v2/monthly_1/recursive_fixed.csv` | `artigo/numbers.tex` |
+| Macro | `recFixedF` | `exports/publish.py` | `energy_v2/monthly_1/recursive_fixed.csv` | `artigo/numbers.tex` |
+| Macro | `timeLong` | `exports/publish.py` | `tables/energy.csv` | `artigo/numbers.tex` |
+| Macro | `timeLongControl` | `exports/publish.py` | `tables/energy.csv` | `artigo/numbers.tex` |
+| Macro | `controlMonth` | `exports/publish.py` | `tables/energy.csv` | `artigo/numbers.tex` |
+| Macro | `freeSmapOne` | `exports/publish.py` | `tables/free_comparisons.csv` | `artigo/numbers.tex` |
+| Macro | `oldSmapOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `freeSmapThree` | `exports/publish.py` | `tables/free_comparisons.csv` | `artigo/numbers.tex` |
+| Macro | `oldSmapThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Macro | `sTimeCount` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sTimeShare` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sTimeRisk` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sTimeLow` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sTimeHigh` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sTimeDiff` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sTimeRiskDiff` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sJointCount` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sJointShare` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sJointRisk` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sJointLow` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sJointHigh` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sJointDiff` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sJointRiskDiff` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sPanel` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sDay` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sJmean` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sLmean` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sObs` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sTheta` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sThetaL` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sLval` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sJval` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sTval` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sGval` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sTrue` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sMassL` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sMassJ` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `sMassTrue` | `exports/diagnosticos.py` | `simulation/S_*_7/{test.csv,choices.csv,forecast.npz}` | `artigo/numbers.tex` |
+| Macro | `betaPp` | `exports/diagnosticos.py` | `energy_v2/test.csv, ribeiro/forecasts.csv` | `artigo/numbers.tex` |
+| Macro | `smapPp` | `exports/diagnosticos.py` | `energy_v2/test.csv, ribeiro/forecasts.csv` | `artigo/numbers.tex` |
+| Macro | `seasonDiff` | `exports/diagnosticos.py` | `energy_v2/test.csv, ribeiro/forecasts.csv` | `artigo/numbers.tex` |
+| Macro | `seasonGain` | `exports/diagnosticos.py` | `energy_v2/test.csv, ribeiro/forecasts.csv` | `artigo/numbers.tex` |
+| Macro | `drawsUsed` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv` | `artigo/numbers.tex` |
+| Macro | `altStateGain` | `exports/limites.py` | `micro/test.csv, replica/ponte/{eps,ma}_pred.csv` | `artigo/bound.tex` |
+| Table 4 | `r1c2` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r1c3` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r1c4` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r1c5` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r1c6` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r1c7` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r1c8` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r1c9` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r1c10` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r2c2` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r2c3` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r2c4` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r2c5` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r2c6` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r2c7` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r2c8` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r2c9` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r2c10` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r3c2` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r3c3` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r3c4` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r3c5` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r3c6` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r3c7` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r3c8` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r3c9` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r3c10` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r4c2` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r4c3` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r4c4` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r4c5` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r4c6` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r4c7` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r4c8` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r4c9` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r4c10` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r5c2` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r5c3` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r5c4` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r5c5` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r5c6` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r5c7` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r5c8` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r5c9` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 4 | `r5c10` | `exports/publish.py` | `tables/simulation.csv` | `artigo/laws.tex` |
+| Table 5 | `r1c2` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r1c3` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r1c4` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r1c5` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r1c6` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r1c7` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r1c8` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r1c9` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r2c2` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r2c3` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r2c4` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r2c5` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r2c6` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r2c7` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r2c8` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r2c9` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r3c2` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r3c3` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r3c4` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r3c5` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r3c6` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r3c7` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r3c8` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r3c9` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r4c2` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r4c3` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r4c4` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r4c5` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r4c6` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r4c7` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r4c8` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r4c9` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r5c2` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r5c3` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r5c4` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r5c5` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r5c6` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r5c7` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r5c8` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r5c9` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r6c2` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r6c3` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r6c4` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r6c5` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r6c6` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r6c7` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r6c8` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 5 | `r6c9` | `exports/publish.py` | `tables/selection.csv` | `artigo/chosen.tex` |
+| Table 6 | `r1c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r1c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r1c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r1c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r1c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r1c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r1c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r1c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r1c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r2c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r2c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r2c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r2c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r2c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r2c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r2c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r2c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r2c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r3c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r3c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r3c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r3c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r3c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r3c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r3c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r3c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r3c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r4c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r4c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r4c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r4c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r4c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r4c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r4c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r4c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r4c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r5c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r5c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r5c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r5c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r5c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r5c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r5c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r5c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r5c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r6c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r6c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r6c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r6c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r6c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r6c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r6c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r6c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r6c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r7c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r7c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r7c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r7c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r7c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r7c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r7c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r7c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r7c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r8c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r8c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r8c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r8c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r8c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r8c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r8c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r8c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r8c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r9c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r9c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r9c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r9c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r9c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r9c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r9c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r9c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 6 | `r9c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/contrasts.csv` | `artigo/micro_contrasts.tex` |
+| Table 7 | `r1c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r1c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r1c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r1c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r1c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r1c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r1c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r1c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r1c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r2c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r2c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r2c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r2c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r2c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r2c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r2c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r2c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r2c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r3c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r3c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r3c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r3c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r3c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r3c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r3c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r3c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r3c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r4c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r4c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r4c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r4c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r4c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r4c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r4c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r4c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r4c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r5c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r5c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r5c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r5c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r5c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r5c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r5c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r5c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r5c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r6c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r6c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r6c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r6c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r6c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r6c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r6c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r6c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r6c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r7c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r7c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r7c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r7c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r7c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r7c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r7c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r7c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r7c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r8c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r8c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r8c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r8c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r8c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r8c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r8c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r8c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r8c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r9c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r9c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r9c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r9c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r9c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r9c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r9c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r9c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r9c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r10c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r10c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r10c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r10c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r10c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r10c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r10c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r10c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r10c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r11c2` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r11c3` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r11c4` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r11c5` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r11c6` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r11c7` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r11c8` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r11c9` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 7 | `r11c10` | `exports/diagnosticos.py` | `micro/test.csv, tables/unpenalised.csv, comparadores/results/scores.csv, tables/free_comparisons.csv` | `artigo/benchmarks.tex` |
+| Table 8 | `r1c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r1c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r1c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r1c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r1c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r1c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r1c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r1c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r1c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r2c1` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r2c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r2c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r2c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r2c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r2c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r2c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r2c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r2c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r2c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r3c1` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r3c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r3c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r3c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r3c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r3c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r3c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r3c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r3c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r3c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r4c1` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r4c2` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r4c3` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r4c4` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r4c5` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r4c6` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r4c7` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r4c8` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r4c9` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 8 | `r4c10` | `exports/publish.py` | `tables/energy.csv` | `artigo/energy_scores.tex` |
+| Table 9 | `r1c2` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 9 | `r1c3` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 9 | `r1c4` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 9 | `r2c2` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 9 | `r2c3` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 9 | `r2c4` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 9 | `r3c2` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 9 | `r3c3` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table 9 | `r3c4` | `exports/publish.py` | `ribeiro/means.csv` | `artigo/seasonal.tex` |
+| Table S1 | `r1c2` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r1c3` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r1c4` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r1c5` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r1c6` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r1c7` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r1c8` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r2c2` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r2c3` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r2c4` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r2c5` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r2c6` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r2c7` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r2c8` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r3c2` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r3c3` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r3c4` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r3c5` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r3c6` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r3c7` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r3c8` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r4c2` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r4c3` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r4c4` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r4c5` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r4c6` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r4c7` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r4c8` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r5c2` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r5c3` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r5c4` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r5c5` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r5c6` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r5c7` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r5c8` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r6c2` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r6c3` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r6c4` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r6c5` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r6c6` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r6c7` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S1 | `r6c8` | `exports/publish.py` | `tables/selection.csv` | `suplemento/support.tex` |
+| Table S2 | `r1c2` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r1c3` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r1c4` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r1c5` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r1c6` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r1c7` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r1c8` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r2c2` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r2c3` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r2c4` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r2c5` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r2c6` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r2c7` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r2c8` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r3c2` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r3c3` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r3c4` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r3c5` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r3c6` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r3c7` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r3c8` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r4c2` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r4c3` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r4c4` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r4c5` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r4c6` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r4c7` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r4c8` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r5c2` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r5c3` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r5c4` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r5c5` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r5c6` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r5c7` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S2 | `r5c8` | `exports/publish.py` | `tables/simulation.csv` | `suplemento/laws_control.tex` |
+| Table S3 | `r1c2` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r1c3` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r1c4` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r1c5` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r1c6` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r1c7` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r2c2` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r2c3` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r2c4` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r2c5` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r2c6` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r2c7` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r3c2` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r3c3` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r3c4` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r3c5` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r3c6` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r3c7` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r4c2` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r4c3` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r4c4` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r4c5` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r4c6` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r4c7` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r5c2` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r5c3` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r5c4` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r5c5` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r5c6` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r5c7` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r6c2` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r6c3` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r6c4` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r6c5` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r6c6` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r6c7` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r7c2` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r7c3` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r7c4` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r7c5` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r7c6` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r7c7` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r8c2` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r8c3` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r8c4` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r8c5` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r8c6` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r8c7` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r9c2` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r9c3` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r9c4` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r9c5` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r9c6` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r9c7` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r10c2` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r10c3` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r10c4` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r10c5` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r10c6` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r10c7` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r11c2` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r11c3` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r11c4` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r11c5` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r11c6` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S3 | `r11c7` | `exports/publish.py` | `tables/contrasts.csv` | `suplemento/benchmark_h.tex` |
+| Table S4 | `r1c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r1c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r1c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r1c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r1c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r1c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r2c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r2c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r2c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r2c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r2c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r2c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r3c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r3c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r3c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r3c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r3c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r3c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r4c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r4c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r4c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r4c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r4c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r4c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r5c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r5c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r5c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r5c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r5c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r5c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r6c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r6c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r6c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r6c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r6c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r6c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r7c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r7c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r7c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r7c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r7c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r7c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r8c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r8c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r8c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r8c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r8c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r8c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r9c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r9c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r9c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r9c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r9c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r9c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r10c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r10c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r10c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r10c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r10c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r10c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r11c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r11c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r11c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r11c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r11c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r11c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r12c2` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r12c3` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r12c4` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r12c5` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r12c6` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S4 | `r12c7` | `exports/publish.py` | `tables/removal.csv` | `suplemento/anchor.tex` |
+| Table S5 | `r1c1` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r1c2` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r1c3` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r1c4` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r1c5` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r1c6` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r2c1` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r2c2` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r2c3` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r2c4` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r2c5` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r2c6` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r3c1` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r3c2` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r3c3` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r3c4` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r3c5` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r3c6` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r4c2` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r4c3` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r4c4` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r4c5` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r4c6` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r5c2` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r5c3` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r5c4` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r5c5` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r5c6` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r6c2` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r6c3` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r6c4` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r6c5` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r6c6` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r7c2` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r7c3` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r7c4` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r7c5` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r7c6` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r8c2` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r8c3` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r8c4` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r8c5` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S5 | `r8c6` | `exports/ponte/escrever.py` | `replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, replica/ponte/retry_choices.csv, micro/test.csv` | `suplemento/bridge.tex` |
+| Table S6 | `r1c3` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r1c4` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r1c5` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r1c7` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r1c8` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r2c3` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r2c4` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r2c5` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r2c7` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r2c8` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r3c1` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r3c3` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r3c4` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r3c5` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r3c7` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r3c8` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r4c1` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r4c3` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r4c4` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r4c5` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r4c6` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r4c7` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r4c8` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r5c1` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r5c3` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r5c4` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r5c5` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r5c6` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r5c7` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r5c8` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r6c1` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r6c3` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r6c4` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r6c5` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r6c6` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r6c7` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r6c8` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r7c1` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r7c3` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r7c4` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r7c5` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r7c6` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r7c7` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r7c8` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r8c1` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r8c3` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r8c4` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r8c5` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r8c6` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r8c7` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S6 | `r8c8` | `exports/publish.py` | `energy_v2/choices.csv, energy_v2/*/screen.csv` | `suplemento/energy_settings.tex` |
+| Table S7 | `r1c1` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r1c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r1c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r1c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r1c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r1c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r1c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r1c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r1c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r2c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r2c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r2c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r2c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r2c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r2c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r2c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r2c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r3c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r3c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r3c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r3c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r3c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r3c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r3c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r3c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r4c1` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r4c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r4c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r4c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r4c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r4c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r4c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r4c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r4c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r5c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r5c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r5c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r5c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r5c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r5c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r5c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r5c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r6c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r6c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r6c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r6c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r6c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r6c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r6c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r6c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r7c1` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r7c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r7c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r7c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r7c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r7c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r7c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r7c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r7c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r8c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r8c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r8c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r8c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r8c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r8c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r8c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r8c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r9c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r9c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r9c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r9c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r9c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r9c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r9c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r9c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r10c1` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r10c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r10c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r10c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r10c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r10c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r10c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r10c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r10c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r11c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r11c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r11c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r11c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r11c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r11c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r11c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r11c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r12c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r12c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r12c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r12c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r12c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r12c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r12c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r12c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r13c1` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r13c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r13c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r13c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r13c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r13c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r13c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r13c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r13c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r14c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r14c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r14c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r14c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r14c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r14c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r14c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r14c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r15c2` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r15c3` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r15c4` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r15c5` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r15c6` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r15c7` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r15c8` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S7 | `r15c9` | `exports/energia/tables.py` | `replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv` | `suplemento/years_full.tex` |
+| Table S8 | `r1c2` | `exports/publish.py` | `ribeiro/reference.csv` | `suplemento/ribeiro.tex` |
+| Table S8 | `r1c3` | `exports/publish.py` | `ribeiro/reference.csv` | `suplemento/ribeiro.tex` |
+| Table S8 | `r2c2` | `exports/publish.py` | `ribeiro/reference.csv` | `suplemento/ribeiro.tex` |
+| Table S8 | `r2c3` | `exports/publish.py` | `ribeiro/reference.csv` | `suplemento/ribeiro.tex` |
+| Table S8 | `r3c2` | `exports/publish.py` | `ribeiro/reference.csv` | `suplemento/ribeiro.tex` |
+| Table S8 | `r3c3` | `exports/publish.py` | `ribeiro/reference.csv` | `suplemento/ribeiro.tex` |

@@ -187,6 +187,7 @@ def execution(args):
     if args.level > 1:
         ref = reference()
         choices = drivers.TARGETS if args.only=="all" else [args.only]
+        divergent = []
         for target in choices:
             def fit():
                 drivers.run(code, target, args.level, args.nproc, ref)
@@ -203,7 +204,17 @@ def execution(args):
                             yield p
                 if target=="microbiome":
                     yield from code.glob("*.csv")
-            stage(target, fit, collected)
+            try:
+                stage(target, fit, collected)
+            except AssertionError as exc:
+                if not str(exc).startswith("Archived CRPS diverged"):
+                    raise
+                divergent.append(target)
+                print(str(exc), file=sys.stderr)
+        if divergent:
+            raise SystemExit("Failed equivalence for " + ", ".join(divergent) +
+                             ". Inspect verification-*.json in " + str(code) +
+                             ". The paper was not updated.")
     if args.level==1 or (args.level==3 and args.only=="all"):
         def tables():
             cmd("exports/generate.py",work,"--audit")
