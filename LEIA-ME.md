@@ -9,6 +9,10 @@ O que o estado acrescenta à previsão quando já usamos o calendário e os erro
 
 [Artigo](paper/reference/artigo/main.pdf) · [Suplemento](paper/reference/suplemento/ESM_1.pdf) · [Modelos e experimentos](experiments/README.md)
 
+## Revisão sobre a distância ao nível de quantil mais próximo
+
+A expansão conjunta está no [Teorema 4 e no Corolário 1](paper/reference/artigo/main.pdf#page=9). A [seção 7.4](paper/reference/artigo/main.pdf#page=17) separa a comparação de previsões fixas da variação controlada da probabilidade de zero. O [ESM](paper/reference/suplemento/ESM_1.pdf) traz as provas e a sensibilidade ao tamanho do passo. O [protocolo](protocol/DELTA-2026-12-18.md) e a [verificação da revisão](VERIFICATION.md#signed-gap-revision) distinguem os novos diagnósticos dos ajustes originais.
+
 ## Como executar
 
 Use Python 3.14.2 em um ambiente virtual ativado, com Tectonic ou XeLaTeX no PATH. Abra a raiz do repositório e execute cada etapa.
@@ -22,7 +26,7 @@ python -m pytest -q verification
 
 O nível 1 reconstitui o texto quantitativo e as figuras a partir das previsões arquivadas e gera `paper/main.pdf` e `paper/ESM_1.pdf`. Funcionou no Windows e no Linux. No nível 2 o Windows reproduziu exatamente os 3.999 escores do recorte. No Linux o reajuste ultrapassou a tolerância. O executor sinaliza a falha e guarda o diagnóstico. Leia [o registro das diferenças](KNOWN_DIFFERENCES.md).
 
-O nível 3 usa `python run_all.py --level 3 --nproc 10`. A recuperação das fontes requer internet. A verificação integral no Windows levou 34 min 12 s com dez processos e consumiu 4,02 horas de CPU. Os 1.895.190 valores de CRPS integral e as 27.112 perdas na grade de 39 níveis foram idênticos aos arquivados. A série de outubro do ONS está preservada. Veja os [tempos por etapa](VERIFICATION.md) e o [guia](REPRODUCE.md). Não substitua a versão histórica da série pela versão atual.
+O nível 3 usa `python run_all.py --level 3 --nproc 10`. A recuperação das fontes requer internet. A verificação integral do estudo original no Windows levou 34 min 12 s com dez processos e consumiu 4,02 horas de CPU. Os 1.895.190 valores de CRPS integral e as 27.112 perdas na grade de 39 níveis foram idênticos aos arquivados. A série de outubro do ONS está preservada. Veja os [tempos por etapa](VERIFICATION.md) e o [guia](REPRODUCE.md). Não substitua a versão histórica da série pela versão atual.
 
 ## Onde encontrar cada parte
 

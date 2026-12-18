@@ -7,7 +7,7 @@ The reference is [bd7a991](https://github.com/PieroRamalho/Smap-COAM-R6/tree/bd7
 Clone the branch while it is under review. Access to this private project is required until the authors release it.
 
 ```console
-git clone --branch reproducao https://github.com/PieroRamalho/Smap-COAM-R6.git
+git clone --branch delta-smap https://github.com/PieroRamalho/Smap-COAM-R6.git
 cd Smap-COAM-R6
 ```
 
@@ -39,7 +39,7 @@ Run each line from the repository root. Levels 1 and 2 are independent and use o
 
 | Command | Expected outcome |
 |---|---|
-| `python run_all.py --level 1` | Regenerate and compare 19 LaTeX fragments. Recompute plot inputs. Render three original and six alternative figures. Compile `paper/main.pdf` and `paper/ESM_1.pdf`. |
+| `python run_all.py --level 1` | Regenerate and compare 23 LaTeX fragments, including the four new signed-gap files. Recompute plot inputs. Render three original and six alternative figures. Compile `paper/main.pdf` and `paper/ESM_1.pdf`. |
 | `python run_all.py --level 1 --only tables` | Regenerate numeric fields and run the paired audits. Stop before drawing. |
 | `python run_all.py --level 1 --only figures` | Run through the drawing stage, including its table dependencies. |
 | `python run_all.py --level 1 --only paper` | Run all dependencies and typeset both documents. Completed steps with valid hashes are reused. |
@@ -49,6 +49,12 @@ Run each line from the repository root. Levels 1 and 2 are independent and use o
 | `python -m pytest -q verification` | Test formulae, inputs, regression, provenance, rendering and per-origin equivalence. With no prior run, tests may start the required stages. |
 
 For a single experiment append `--only energy`, `--only simulation` or `--only microbiome` to level 2 or 3. Level 3 with a single target stops after the fit checks. The isolated simulation needs no download. The empirical levels use the [processed snapshots](data/README.md). A current download cannot reconstruct the exact October ONS values. Full reproduction deliberately retains this series and the earlier result subset used as a historical control. Level 3 requires the research repository as well as the public sources. It does not attempt to refit superseded manuscripts.
+
+## Signed-gap diagnostics and Overleaf sources
+
+Level 1 now computes the post-selection analysis from the measured one-day forecasts. The [protocol](protocol/DELTA-2026-12-18.md) distinguishes the planned checks from numerical follow-up. In the run directory see `entrega/codigo/tables/delta.json`, `delta_local.csv` and `delta_fixed.csv`. The first contains all summary statistics. The two CSVs preserve the signed comparisons at the original forecast origins and the exact steps used. The [revision checks](VERIFICATION.md#signed-gap-revision) explain the relationship between the 23-page paper, the 17-page supplement and the original full Windows verification.
+
+After a successful level 1 or full level 3, run `python verification/pack_overleaf.py` to create the six-file `.runs/ARMA-EDM-delta-LaTeX.zip`. The two independent entry files include all the generated text and tables. The original PDFs of the figures are included under distinct filenames. This command performs no upload.
 
 ## What each fit covers
 
@@ -72,7 +78,7 @@ Measurements used a Windows 11 PC with an Intel Core i5-12400F, 12 logical proce
 | Linux level 1, XeLaTeX | 86 s in the final container check |
 | Linux level 2 | 30 s to run and report all three failed comparisons |
 | Full energy and simulation drivers alone | 115.2 s and 141.9 s, respectively, with five workers and prepared inputs |
-| Full level 3 on Windows, ten workers | 2,051.853 s (34 min 12 s), including 31.335 s for data retrieval. Total CPU time was 4.0194 hours. |
+| Original study, full level 3 on Windows, ten workers | 2,051.853 s (34 min 12 s), including 31.335 s for data retrieval. Total CPU time was 4.0194 hours. |
 
 The [full verification](VERIFICATION.md#full-windows-run) reports all seven stages. This measurement used an empty download directory and a populated TeX cache. A separate document build and numerical checks overlapped part of the run. The worker count is an upper limit on each fitting pool. Timing will depend on the machine, network and load. The CPU total includes the process tree's user and kernel time.
 

@@ -1,6 +1,6 @@
 # Verification record, 18 December 2026
 
-Reference manuscript [bd7a991](https://github.com/PieroRamalho/Smap-COAM-R6/tree/bd7a991cb2acc8dfee65d702251d2e23b917696d). The executable revision tested after the checkpoint changes was [6ac6923](https://github.com/PieroRamalho/Smap-COAM-R6/tree/6ac6923d87abd72a4956ad1c72a9221d6fe22144). Subsequent documentation and evidence do not change the numerical code. The earlier clean Windows run was performed by a different AI agent from the one integrating the runner. This is an internal check. No external replication or author approval is implied.
+The [signed-gap revision](#signed-gap-revision) has separate verification below. The following results refer to the original reference manuscript [bd7a991](https://github.com/PieroRamalho/Smap-COAM-R6/tree/bd7a991cb2acc8dfee65d702251d2e23b917696d). The executable revision tested after the checkpoint changes was [6ac6923](https://github.com/PieroRamalho/Smap-COAM-R6/tree/6ac6923d87abd72a4956ad1c72a9221d6fe22144). Subsequent documentation and evidence do not change the numerical code. The earlier clean Windows run was performed by a different AI agent from the one integrating the runner. This is an internal check. No external replication or author approval is implied.
 
 ## Results
 
@@ -115,3 +115,30 @@ The checkout was made while the branch pointed to fa7a59f. To repeat that exact 
 [Machine-readable evidence](verification/evidence/windows-level3.json) includes all 31 comparisons, per-stage digests or counts and process timing. There were 1,895,190 integral CRPS entries and 27,112 S39 grid losses. Every paired target matched and the largest absolute score difference was zero. These entries include repeated models at shared origins. The full run used 1,781 eligible microbial fits, 1,068 comparator folds covering 40,048 paired origins and 713 short-library checks.
 
 A separate [file audit](verification/check_level3.py) matched 5,558 of 5,562 files byte for byte. Three CSVs contain measured durations. Their remaining fields matched exactly. The fourth CSV contains the historical monthly response locally. Its 30 responses matched the verified source and every retained field matched the distributed CSV. All 1,375 NPZ files matched. This verifies the Windows calculation. The Linux results above remain unresolved.
+
+
+## Signed-gap revision
+
+A separate Windows checkout of [6b98ff8](https://github.com/PieroRamalho/Smap-COAM-R6/tree/6b98ff827cc66081378b7923dd15be3fb375d1f5) used the same virtual environment and the populated TectonicProject cache. The fitting code and archived forecasts are unchanged. The [numerical evidence](verification/evidence/windows-delta.json) identifies the commands' inputs, stage times, score diagnostics, display precision and hashes. The preliminary [plan](protocol/DELTA-2026-12-18.md) was committed at 9cd9547 before the new microbial calculations.
+
+```powershell
+git -C build/delta bundle create ../delta-science.bundle delta-smap
+git clone --branch delta-smap build/delta-science.bundle build/delta-check
+$env:TECTONIC_CACHE_DIR = "$env:LOCALAPPDATA\TectonicProject\Tectonic\cache"
+$env:FONTCONFIG_FILE = (Resolve-Path build/r7tex/fonts.conf).Path
+$env:SMAP_TECTONIC_CACHED = "1"
+$env:PYTHONUTF8 = "1"
+$env:PYTHONUNBUFFERED = "1"
+$env:PYTHONDONTWRITEBYTECODE = "1"
+Push-Location build/delta-check
+../repro-venv/Scripts/python.exe run_all.py --level 1 --nproc 10
+../repro-venv/Scripts/python.exe run_all.py --level 2 --nproc 10
+../repro-venv/Scripts/python.exe -m pytest -q verification
+Pop-Location
+```
+
+Level 1 regenerated all 23 fragments, including 194 commands and 809 digit-bearing cells in 16 empirical tables. All 19 earlier fragments retained their original hashes after newline normalisation. The 23 article and 17 supplement pages matched the revised references in text, page geometry and pixels at 144 dpi. Level 2 matched all 3,999 scores exactly. All 33 tests passed in 47.66 seconds. The checkout remained clean.
+
+The single timed full run above predates this addition. The new calculations were also run directly on its freshly fitted one-day predictions in a separate output directory. All three diagnostic files (delta.json, delta_fixed.csv, delta_local.csv) were byte-identical to the clean level 1 outputs. A separate implementation checked the node differences, sign counts and the tiny-step derivative by the midpoint rule. The four additional fragments generated from these calculations matched the revised reference. This links the extension to the full refit without timing a second full run. No new Linux equivalence claim is made.
+
+The six-file Overleaf package was compiled independently. Both documents had the same pagination as the modular build and the online compiler reported zero errors and zero warnings. A source export matched the package byte for byte, with all unrelated project files preserved.

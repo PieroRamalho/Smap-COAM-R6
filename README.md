@@ -9,6 +9,10 @@ How much does state weighting add once a forecast can already use the calendar a
 
 [Manuscript](paper/reference/artigo/main.pdf) · [Online Resource 1](paper/reference/suplemento/ESM_1.pdf) · [Model and experiment guide](experiments/README.md)
 
+## Signed-gap revision
+
+[Theorem 4 and Corollary 1](paper/reference/artigo/main.pdf#page=9) relate the gap to a moving probability of zero to the accuracy of a local score comparison. [Section 7.4](paper/reference/artigo/main.pdf#page=17) distinguishes the ranking of fitted models from a small perturbation of the fitted zero mass. The [supplement](paper/reference/suplemento/ESM_1.pdf) contains the proofs and sensitivity analysis. The [protocol](protocol/DELTA-2026-12-18.md) records the exploratory design. [Revision checks](VERIFICATION.md#signed-gap-revision) cover all four additional LaTeX fragments.
+
 ## Reproduce the paper
 
 From a fresh checkout with CPython 3.14.2 in an activated virtual environment and Tectonic or XeLaTeX on PATH, run the following commands from the repository root.
@@ -20,7 +24,7 @@ python run_all.py --level 2 --nproc 10
 python -m pytest -q verification
 ```
 
-Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windows and Linux. Level 2 refits small samples and compares each origin with the archive. The Windows sample matched exactly. Native Linux refits failed the strict equivalence gate. [See the measured differences](KNOWN_DIFFERENCES.md) before interpreting a run. A full Windows run took 34 min 12 s and 4.02 CPU-hours. All 1,922,302 score entries matched exactly, including 27,112 finite-grid losses. See the [level 3 evidence](verification/evidence/windows-level3.json). For the full experiment, read the [download, time and storage notes](REPRODUCE.md) before running `python run_all.py --level 3 --nproc 10`.
+Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windows and Linux. Level 2 refits small samples and compares each origin with the archive. The Windows sample matched exactly. Native Linux refits failed the strict equivalence gate. [See the measured differences](KNOWN_DIFFERENCES.md) before interpreting a run. The full Windows run of the original study took 34 min 12 s and 4.02 CPU-hours. All 1,922,302 score entries matched exactly, including 27,112 finite-grid losses. See the [level 3 evidence](verification/evidence/windows-level3.json). For the full experiment, read the [download, time and storage notes](REPRODUCE.md) before running `python run_all.py --level 3 --nproc 10`.
 
 ## Repository map
 
