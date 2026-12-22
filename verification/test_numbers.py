@@ -34,9 +34,9 @@ def staged():
 def test_result_regression(staged):
     for candidate in (staged / "replica", PAPER / "generated"):
         result = check(candidate, BASELINE)
-        assert result["macros"] == 170
-        assert result["tables"] == 14
-        assert result["numeric_cells"] == 761
+        assert result["macros"] == 194
+        assert result["tables"] == 16
+        assert result["numeric_cells"] == 809
 
 
 def test_export_routes_and_field_ledger(staged):
@@ -52,7 +52,8 @@ def test_export_routes_and_field_ledger(staged):
         assert inputs and ".tex" not in inputs
     assert not any(p.suffix == ".tex" for p in (ROOT / "exports").rglob("*"))
     # Avoid false completeness if a new command or row is added outside a registry.
-    assert set(definitions(BASELINE)) | set(definitions(BASELINE, "artigo/bound.tex")) == set(MACROS)
+    assert (set(definitions(BASELINE)) | set(definitions(BASELINE, "artigo/bound.tex"))
+            | set(definitions(BASELINE, "artigo/gap_values.tex"))) == set(MACROS)
     assert {p.relative_to(BASELINE).as_posix() for p in BASELINE.rglob("*.tex")} == set(OUTPUTS)
     for f in TABLES:
         assert list(cells(BASELINE, f)) == list(cells(staged / "replica", f))

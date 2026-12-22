@@ -1,53 +1,81 @@
 \section{Discussion}
 
-\subsection{Which part of the past travelled best?}
+\subsection{State dependence and residual information across applications}
 
-In replicate transfer the dominant contribution came from matching
-delay states. At one and three days, allowing state weights improved
-forecasts even after the model had access to calendar time and a
-recent forecast error. How much it helped depended on the finite
-coordinate assigned to a zero. Changing this coordinate alters
-the separation between zeros and small positive responses before
-standardisation. It affects the regression in both procedures and
-the geometry of the neighbourhood in the S-map. In the reverse
-comparison the residual produced
-small changes of opposite signs. At seven days, the residual helped the
-global autoregression and lost ground in the joint search. The value
-of an error history depends on what the model can already do with
-the measured past.
+The contribution of state weighting depended on how the reference
+observations were related to the forecast target. In microbial
+transfer, replicate trajectories provided several observations at
+comparable experimental stages. At one and three days, allowing
+weights to depend on state as well as experimental day reduced
+mean CRPS in the median paired comparison, both with and without
+a residual. At one day the size of the reduction was sensitive
+to the treatment of boundary values. The alternative analysis
+changed the clipping limits for both the logit coordinates and
+the positive beta likelihood and repeated model selection. The
+comparison therefore measures their combined effect.
 
-Monthly storage gave the clearest evidence for residual memory.
-With seasonal terms and autoregressive order held fixed, adding one
-MA coefficient lowered the mean CRPS in all three families. The
-seasonal beta ARMA also outperformed the selected S-maps on the same
-months. In the daily series even the choice of which observations
-to weight depended on the validation period. A short calendar
-memory can perform well in one year and miss informative states
-observed several seasons earlier.
+For the joint search, adding a residual produced small median
+percentage changes in mean CRPS of opposite signs at one and
+three days. At seven days, the median change from adding a
+residual was negative for the global fit and positive for the
+joint search.
 
-\subsection{What a nested comparison diagnoses}
+In daily storage, the estimator had access to a single historical
+trajectory. An older observation can have a similar delay vector
+and receive little weight under temporal discounting. The daily
+results show that extending the search to include temporal weighting
+can increase test loss even when the search retains the state-only
+candidate. The change in ranking across training and validation periods
+at a common delay vector shows why reporting only the selected embedding dimension
+and locality parameter would give an incomplete account of this
+uncertainty.
 
-The comparisons in Table~\ref{ed:comparisons} measure the value of
-giving a forecast procedure one more option. For example,
-$J_r$ against $T_r$ asks what state weights add when both
-procedures have access to the same kind of error history. In M,
-a local AR appeared competitive with a global AR even though the
-coefficients were constant. In S, a validation choice placed most
-weight on the calendar despite genuine state dependence. The
-first example concerns an omitted input and the second concerns
-selection under limited replication. Retaining both global
-benchmarks and the time-only restriction makes these distinctions
-visible.
+Monthly storage provides a complementary comparison. With annual
+harmonics and AR order fixed, adding one MA term reduced the score
+in each of the three response families. The lowest mean score was
+obtained by the global seasonal beta ARMA model. The resulting
+advantage over the selected S-map cannot be attributed to the
+residual alone, since the seasonal specification and lag structure
+also differed. In this application, the within-family contrasts
+provide the more direct assessment of residual memory.
 
-A fitted slope describes the plane at the query. Perturbing the
-query changes its neighbours and may change the residual as well.
-Attributing the response of a whole fitted surface to an individual
-interaction \citep{deyle2016tracking} therefore requires additional
-assumptions, especially for relative abundances. The sensitivity
-formula in Theorem~\ref{ed:sensitivity} makes one source of this
-variation explicit. Nearby dates and similar states can favour
-different observations, so $\theta$ alone does not determine the
-effective support.
+\subsection{Interpretation of the paired comparisons}
+
+The comparison of $J_r$ with $T_r$ measures the effect of allowing
+state weighting during validation when both procedures include an
+error history. By contrast, $L$ and $G_r$ exploit different features
+of the past. The local AR can approximate a nonlinear dependence
+on the observed delays, whereas the global ARMA can use errors
+derived from a longer history. Under law M, the local AR approached
+the performance of the global AR despite the constant coefficients.
+Under law S, selection sometimes favoured temporal proximity even
+though the reference level depended on the previous state. These examples
+illustrate why the performance of a selected model alone cannot
+identify the mechanism that generated the data.
+
+Interpreting a local slope as an interaction between species
+\citep{deyle2016tracking} requires further assumptions. Moving the
+query can change the fitted coefficients as well as the predictor
+values, as the gradient calculation in Section~\ref{ed:background}
+shows. Theorem~\ref{ed:sensitivity} instead holds the query fixed
+and varies the localisation parameter. When proximity in state and
+in time favour different observations, stronger state weighting
+can increase the effective number of observations.
+
+\subsection{Scoring the gain from a residual}
+
+In Section~\ref{ed:empiricalgap}, both grids preserved the sign of
+the one-day difference in mean CRPS between $J_r$ and $J$ in every
+series. This comparison holds the selected forecasts fixed.
+Varying only the zero mass within $J_r$ then isolates the effect
+of a quantile leaving zero. During selection, two
+neighbouring values of $\theta$ may move the fitted mass past a
+single level. Equation~\eqref{ed:joint} shows how that level can
+dominate a small improvement. Other origins can have identical
+grid quantiles throughout the step. Averaging can conceal both
+effects. This is why we use the integral CRPS for the search
+as well as for the final comparison. The diagnostic cannot tell
+us which settings a new search based on quantiles would select.
 
 \subsection{Scope and practical implications}
 
@@ -59,12 +87,13 @@ reference libraries as well. The storage comparisons share one
 test period and one data vintage. The validation windows are
 sensitivity analyses on this record.
 
-For a new series, the empirical question is whether matching
-states remains useful with a credible calendar model and an
-explicit error history. Fit the global AR and ARMA first, then
-compare the local and time-weighted alternatives on the same
-origins. Report the scores of both procedures in a contrast,
-alongside the gain. A weak reference forecast can make a
-relative gain look large. This is especially important when
-changing the validation period or the eligible delay vectors.
-
+For a new series, a comparison of the global AR and ARMA models
+establishes how much predictive accuracy changes when past errors
+become available. Assessing state weighting against each of these
+models on common forecast origins then distinguishes a gain that
+persists after accounting for residual information from one that
+depends on the choice of reference model. Reporting absolute scores
+alongside paired changes is particularly informative when the
+validation period or the admissible set of delays varies. In the
+storage example, the ranking of two weighting schemes changed even
+when both the delay vector and the test period were held fixed.

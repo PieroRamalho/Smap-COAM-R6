@@ -1,17 +1,21 @@
 \section{Simulation with known information sets}\label{ed:sim}
 
-\subsection{Five ways to generate a proportion}
+\subsection{Data-generating processes}
 
-The important comparison in this experiment holds the two delays
-fixed. An S-map can change how it estimates a function of those
-delays, but it cannot ask for a third observation. A model with a
-residual can use earlier history through the recursive filter.
-This makes the distinction in Theorem~\ref{ed:projection} operational.
+We fix the two delays to study the information sets in
+Theorem~\ref{ed:projection}. A local regression can represent a
+relationship that varies with these delays. A recursive residual can
+convey information from earlier observations even if its coefficient
+is constant. The risk decomposition \eqref{ed:loss} gives the reduction
+in expected loss attainable with the true conditional distributions.
+Fitted models also incur estimation error. Gaussian initialisation followed by a finite
+burn-in does not guarantee the uniform bound on the recursive
+predictor required for \eqref{ed:info}.
 
 We simulate \panels{} panels for each of five laws, with eight
-replicates observed for 110 days per panel. The first four specify
-a zero probability $\sigma\{-2-0.35(u_{t-1}+1.9)\}$ and a conditional
-beta precision of 60. The positive mean satisfies
+replicates observed for 110 days per panel. All five laws use a
+conditional beta precision of 60. The first four assign probability
+$\sigma\{-2-0.35(u_{t-1}+1.9)\}$ to zero. The positive mean satisfies
 \begin{equation}\label{ed:law}
  g(\mu_t)=c_t+0.40(u_{t-1}-c_t)+0.10(u_{t-2}-c_t).
 \end{equation}
@@ -23,7 +27,7 @@ is beta with no atom, $c_t=-1.9$ and the right-hand side of
 on the reconstructed state. Online Resource~1 specifies the
 transitions, initialisation and validation protocol.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]
 \caption{Test CRPS relative to the oracle. The oracle column gives
 the mean score in proportion units. Other columns give the percentage
 excess of the procedure mean over that mean. Models use ZIB for
@@ -37,8 +41,8 @@ Law & Oracle & $G$ & $T$ & $L$ & $J$ & $G_r$ & $T_r$ & $L_r$ & $J_r$\\\midrule
 
 \subsection{A local gain with constant coefficients}
 
-In M we expected $L$ to beat $G$ on average and lose that advantage
-against $G_r$. Both inequalities hold in Table~\ref{ed:simtab}, with
+Under law M we expected lower mean CRPS for $L$ than for $G$,
+but higher mean CRPS for $L$ than for $G_r$. Both inequalities hold in Table~\ref{ed:simtab}, with
 different margins. In units of $10^{-4}$ CRPS the paired change
 $L-G$ is $\changeLocalAR$ with Monte Carlo standard error
 $\errorLocalAR$, while $L-G_r$ is $\changeAgainstMA$ with standard
@@ -48,10 +52,10 @@ Adding the residual to the global AR gave $\changeGlobalMA$ with
 standard error $\errorGlobalMA$. Panel variation remains substantial
 (Fig.~\ref{ed:panels}).
 
-There is a check that removes noise from the realised target.
-For each test history we integrate the squared distance from the
-fitted CDF to the generating conditional CDF. By the CRPS identity
-this is conditional excess risk. In the same $10^{-4}$ units its
+To remove variation due to the realised outcome, we also compute
+the conditional excess risk for each test history. By the CRPS
+identity, this is the integrated squared difference between the
+fitted and generating conditional distribution functions. In the same $10^{-4}$ units its
 averages for $G,L,G_r,L_r$ are $\distGar$, $\distLar$,
 $\distGma$ and $\distLma$. This ordering agrees with the realised
 score comparison. The fitted residual is only a proxy for the
@@ -59,27 +63,27 @@ generating residual. These distances include parameter estimation
 error and cannot be read as direct estimates of $\mathcal V_R$.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=.94\linewidth]{omitted.pdf}
-\caption{The same simulated panels seen against two benchmarks. Each
-point compares a local fit with the global AR on the horizontal axis
-and with the recursive global model on the vertical axis. Orange marks a lower score than global AR and a higher
-score than global ARMA. Teal marks all other outcomes. Each panel
-has its own axis limits. Panel A uses $L$ and panel B uses $L_r$. Exact ties can
-coincide on an axis.}\label{ed:panels}
+\includegraphics[width=\linewidth]{Fig2.pdf}
+\caption{The same simulated panels under law M, with state weighting
+alone in (a) and an additional residual in (b). Each point compares
+the local fit with global AR horizontally and global ARMA vertically.
+Filled triangles mark panels where the local fit has lower CRPS than AR but higher CRPS
+than ARMA. Open circles mark all other outcomes. Ties fall on the axes
+and some points overlap}\label{ed:panels}
 \end{figure}
 
 
-\subsection{Why calendar weighting can obscure state dependence}
+\subsection{Selection of temporal weights under state dependence}
 
 In T, $L$ improved on $G$ even though the coefficients change only
 with time. A state can identify the stage of a common transition.
-In TS, $J$ improved on $T$, but $T$ lost to $G$. The expected
-two successive gains in TS therefore failed. These contrasts
+In TS, $J$ improved on $T$, but $T$ had higher loss than $G$.
+The anticipated improvement at both stages was absent. These contrasts
 diagnose which forecast restriction costs accuracy in a given
 library. Several mechanisms can produce the same ordering.
 
-Law S makes the distinction concrete. The state-only fit beat
-the global fit, yet both searches that allowed calendar weighting
+Under law S, the state-only fit improved on
+the global fit, yet both searches that allowed temporal weighting
 had high mean losses relative to the oracle. We traced the excess
 in a post hoc analysis of all \panels{} panels. The time-only search
 selected a finite half-life in \sTimeCount{} panels and the joint
@@ -96,7 +100,7 @@ difference, day \sDay, their fitted positive means were
 mean was \sTrue{} and the next observation was \sObs{}. Even
 after averaging over possible outcomes conditional on each history,
 this panel contributed \sJointRisk\% of the net excess risk of
-$J$ over $L$. The failure reflects the transfer of a validation
-choice to a distinct trajectory. Table~\ref{ed:simtab} retains
-the panel. Online Resource~1 reports its influence on the average.
+$J$ over $L$. The configuration selected on the validation trajectory
+therefore incurred a large loss on a different replicate. This panel
+is included in Table~\ref{ed:simtab}. Online Resource~1 reports its influence on the average.
 

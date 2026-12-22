@@ -9,14 +9,14 @@ from exports.lineage import trace, TABLES, MACROS, PARAGRAPHS
 
 ABSTRACT={
     'numberASV':'Number of microbial series',
+    'MemOne':'Median signed one-day change from adding a residual to the joint search',
+    'MemThree':'Median three-day increase from adding a residual to the joint search',
     'gainStateMAOne':'State gain at one day, with a residual',
     'gainStateMAThree':'State gain at three days, with a residual',
     'altStateGain':'One-day state gain with earlier bounds',
-    'MemOne':'Residual increment at one day',
-    'MemThree':'Residual increment at three days',
     'seasonGain':'Relative advantage over the best selected monthly S-map'
 }
-LOCATIONS=dict(zip(TABLES,["4","5","6","7","8","9",*[f"S{n}" for n in range(1,9)]],strict=True))
+LOCATIONS=dict(zip(TABLES,["4","5","6","7","8","9","10",*[f"S{n}" for n in range(1,10)]],strict=True))
 
 
 def render():
@@ -26,8 +26,9 @@ def render():
     assert set(re.findall(r'\\([a-zA-Z]+)',abstract)) & set(MACROS)==set(ABSTRACT)
     rows=["""# From a reported result to the calculation
 
-The primary reading order is the three figures in the main manuscript at
+This revision retains the plot data and 19 result fragments from
 [bd7a991](https://github.com/PieroRamalho/Smap-COAM-R6/tree/bd7a991cb2acc8dfee65d702251d2e23b917696d).
+See the [signed-gap protocol](protocol/DELTA-2026-12-18.md).
 The parallel redesign is listed separately. The setup and commands are in
 [REPRODUCE.md](REPRODUCE.md).
 
@@ -64,6 +65,7 @@ A positive signed comparison indicates higher loss for the first model.
 | tables/series.csv, contrasts.csv, simulation.csv, energy.csv | exports/evaluate.py | Archived origin scores and selected fits |
 | tables/removal.csv, unpenalised.csv, free_comparisons.csv | exports/removal.py | Choices and scores available to the selector without the optional penalty |
 | tables/coverage.csv and cover_free.csv | exports/calibrate.py | Origin-level distribution parameters and observed responses |
+| tables/delta.json, delta_fixed.csv, delta_local.csv | exports/delta.py | Uniform example and measured one-day ZIB forecasts with and without residuals |
 | tables/crossing.csv | exports/crossing_check.py | Exact decimal quantiles under the constructed law |
 | replica/diagnosticos/intervals.csv and lawS.csv | exports/diagnosticos.py | Replicate resampling and leave-one-panel diagnostics |
 
@@ -79,7 +81,10 @@ A positive signed comparison indicates higher loss for the first model.
     rows.append("""
 ## Figures
 
-The first three use the original plotting functions. The alternate drawings
+The paper uses the classic layout. The standalone Springer sources use
+`Fig1.pdf`, `Fig2.pdf` and `Fig3.pdf` for the first three rows, in order. The three earlier drawings in
+`original/` are retained for regression checks against the signed-gap draft.
+The alternate drawings
 use `figures/figure-redesign/redesign.py`. Its inputs are produced afresh by
 `figures/exportar.py`, `figures/coordinates.py` and `exports/energia/tables.py`.
 The plot archive supplies regression targets only. Outputs are relative to
@@ -87,9 +92,12 @@ The plot archive supplies regression targets only. Outputs are relative to
 
 | Figure | Source data | Drawing | Output |
 |---|---|---|---|
-| 1 | Measured SA_X_0002, folds.csv, micro/SA_X_0002_0_1_7 | figures/figures.py, example | original/neighbourhood.pdf |
-| 2 | simulation/test.csv, law M | figures/figures.py, panels | original/omitted.pdf |
-| 3 | tables/series.csv, series-specific comparisons | figures/figures.py, contrast | original/micro_effects.pdf |
+| 1 | 1_serie_alvo, 1_settings, 1_biblioteca, 1_pesos_diarios_Jr, 1_cdf, 1_previsoes | figures/classic.py, neighbourhood | classic/neighbourhood.pdf |
+| 2 | 2_coordenadas, law M | figures/classic.py, omitted | classic/omitted.pdf |
+| 3 | 3_series, 3_contrastes, seven paired comparisons | figures/classic.py, micro_effects | classic/micro_effects.pdf |
+| Original 1 | Measured SA_X_0002, folds.csv, micro/SA_X_0002_0_1_7 | figures/figures.py, example | original/neighbourhood.pdf |
+| Original 2 | simulation/test.csv, law M | figures/figures.py, panels | original/omitted.pdf |
+| Original 3 | tables/series.csv, series-specific comparisons | figures/figures.py, contrast | original/micro_effects.pdf |
 | Redesign 1 | 0_vertices, 0_arestas | cube | redesign/models.pdf |
 | Redesign 2 | 1_serie_alvo, 1_previsoes, 1_cdf, 1_pesos_diarios_Jr, 1_biblioteca, 1_settings | neighbourhood | redesign/neighbourhood.pdf |
 | Redesign 3 | 2_coordenadas, 2_medias_ep | omitted | redesign/omitted.pdf |

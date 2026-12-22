@@ -1,53 +1,61 @@
-\documentclass[10pt,a4paper]{article}
-\usepackage{iftex}\ifPDFTeX\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\documentclass[pdflatex,sn-basic]{sn-jnl}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
-\usepackage[margin=26mm,headheight=15pt]{geometry}
-\usepackage{xcolor,fancyhdr,hyperref}
-\definecolor{ink}{HTML}{153348}
-\definecolor{accent}{HTML}{046E69}
-\hypersetup{pdftitle={Local-likelihood S-maps for proportions. Online Resource 1},pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues},colorlinks=true,urlcolor=accent,linkcolor=accent}
+\hypersetup{bookmarksdepth=2,pdftitle={Local-likelihood S-maps for proportions. Online Resource 1},pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues}}
+\theoremstyle{thmstyleone}
 \newtheorem{proposition}{Proposition}
 \renewcommand{\theproposition}{S\arabic{proposition}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \setlength{\emergencystretch}{4em}
-\setlength{\parskip}{1pt}
-
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Local-likelihood S-maps for proportions}
-\fancyhead[R]{\small\color{accent}Online Resource 1}\fancyfoot[C]{\thepage}
+\setlength{\tabcolsep}{4pt}
 \makeatletter\let\tablefile\@@input\makeatother
 \input{numbers}
+\input{gap_values}
 \raggedbottom
 \begin{document}
-{\small\color{accent}\bfseries COMPUTATIONAL AND APPLIED MATHEMATICS \quad / \quad ONLINE RESOURCE 1\par}
-\vspace{6pt}
-{\LARGE\color{ink}\bfseries Local-likelihood S-maps for proportions\par}
-\vspace{4pt}
-{\large Unit-interval autoregression, moving-average terms and empirical dynamic modelling\par}
-\vspace{10pt}
-Piero Ruzzi Ramalho and Diego Samuel Rodrigues\\
-University of Campinas, Brazil \quad \href{mailto:p223547@dac.unicamp.br}{p223547@dac.unicamp.br}
-\par\medskip
+\articletype{COMPUTATIONAL AND APPLIED MATHEMATICS \quad / \quad ONLINE RESOURCE 1}
+\title{Local-likelihood S-maps for proportions}
+\subtitle{Unit-interval autoregression, moving-average terms and empirical dynamic modelling}
+\author*[1]{\fnm{Piero Ruzzi} \sur{Ramalho}\,\href{https://orcid.org/0009-0001-5410-3561}{\textsuperscript{\scriptsize iD}}\,}\email{p223547@dac.unicamp.br}
+\author[2]{\fnm{Diego Samuel} \sur{Rodrigues}\,\href{https://orcid.org/0000-0002-0016-1715}{\textsuperscript{\scriptsize iD}}\,}\email{diego.rodrigues@ft.unicamp.br}
+\affil*[1]{\orgdiv{Institute of Mathematics, Statistics and Scientific Computing},
+\orgname{University of Campinas}, \orgaddress{\city{Campinas}, \state{SP}, \country{Brazil}}}
+\affil[2]{\orgdiv{School of Technology}, \orgname{University of Campinas},
+\orgaddress{\city{Limeira}, \state{SP}, \country{Brazil}}}
+\renewcommand{\abstractname}{Contents of Online Resource 1}
+\abstract{%
 The proofs cover the estimator in the article and a supplementary
 regularisation control. Sections on experimental design identify the
 model restrictions, the original decision criteria and the additional
 analyses. Symbols for horizons, lag spacing and locality follow the
 article. All references by author and year refer to its bibliography
-except the two additional references at the end of this document.
+except the two additional references at the end of this document.}
+\maketitle
 \input{control}
 \input{proofs}
 \input{protocol}
 \input{validation}
 \input{diagnostics}
-\section*{Additional references}
-Bates JM, Granger CWJ (1969) The combination of forecasts.
-Operational Research Quarterly 20, 451--468.
-\href{https://doi.org/10.1057/jors.1969.103}{doi 10.1057/jors.1969.103}.
+\backmatter
+\renewcommand{\refname}{Additional references}
+\begin{thebibliography}{2}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
 
-Kass RE, Wasserman L (1995) A reference Bayesian test for nested
-hypotheses and its relationship to the Schwarz criterion.
-Journal of the American Statistical Association 90, 928--934.
-\href{https://doi.org/10.1080/01621459.1995.10476592}{doi 10.1080/01621459.1995.10476592}.
+\bibitem[{Bates and Granger(1969)}]{bates1969}
+Bates JM, Granger CWJ (1969) The combination of forecasts. Operational Research
+  Quarterly 20(4):451--468. \doi{10.1057/jors.1969.103}
+
+\bibitem[{Kass and Wasserman(1995)}]{kass1995reference}
+Kass RE, Wasserman L (1995) A reference {B}ayesian test for nested hypotheses
+  and its relationship to the {S}chwarz criterion. Journal of the American
+  Statistical Association 90(431):928--934.
+  \doi{10.1080/01621459.1995.10476592}
+
+\end{thebibliography}
 \end{document}
-

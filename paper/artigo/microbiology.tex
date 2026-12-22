@@ -4,7 +4,7 @@
 
 \citet{fujita2023alternative} followed communities from two inocula
 under three media. Each treatment has eight replicate trajectories
-on a common experimental calendar. The response is the relative
+at common experimental times. The response is the relative
 abundance of an amplicon sequence variant (ASV). A zero can reflect
 a detection limit as well as absence. A rise in relative abundance
 can also reflect a decline in other components
@@ -32,7 +32,7 @@ allowed at most \maxFeasible{} coordinates in the seven-replicate
 experiment. This limit comes from gaps and the loss of early
 origins. It is not an estimate of attractor dimension.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]
 \caption{Delay and kernel selection in the microbial application.
 Counts are by eligible fold, with the median of selected dimensions
 and the median of within-fold median Kish sizes. Edge means the largest
@@ -53,7 +53,7 @@ Theorem~\ref{ed:kish}. We therefore report actual weight concentration
 and count substitutions for scarce positive observations in the
 supplement.
 
-\subsection{Does matching the state still help after fitting a residual?}
+\subsection{Incremental effects of state weighting and residual information}
 
 Table~\ref{ed:microtab} uses the same \origOne, \origThree{} and
 \origSeven{} test origins within the respective horizons for every
@@ -64,7 +64,9 @@ residual already in the predictor, the changes were \StateMAOne{}
 and \StateMAThree{}. At one day the latter comparison favoured
 state matching in \winsStateMAOne{} of \numberASV{} series.
 At three days it favoured state matching in
-\winsStateMAThree{} series.
+\winsStateMAThree{} series. The sixth row of Fig.~\ref{ed:microplot}
+shows the spread of these changes across series. Even at one day,
+some series had higher CRPS with state matching.
 
 To assess sensitivity to the composition of the test set, we
 resampled whole test trajectories within each treatment. We
@@ -78,13 +80,13 @@ $J_r$ against $J$ included zero at each horizon. Overlapping
 training libraries and tuning uncertainty remain outside this
 calculation.
 
-\begin{table}[htbp]\centering\small
-\caption{Which step helps in measured replicate transfer?
+\begin{table}[htbp]
+\caption{Paired comparisons for transfer between measured replicates.
 $\Delta$ is the median within-series percentage change in mean CRPS.
 Brackets give the conditional resampling range. W counts series
 with a strictly lower score for the first procedure.
 Seven days is exploratory.}\label{ed:microtab}
-\setlength{\tabcolsep}{2.5pt}\footnotesize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
 &\multicolumn{3}{c}{One day}&\multicolumn{3}{c}{Three days}&\multicolumn{3}{c}{Seven days}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
@@ -93,23 +95,23 @@ Comparison&$\Delta$&Range&W&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
 \bottomrule\end{tabular*}
 \end{table}
 
-Reversing the question changes the conclusion. The change from
+The incremental effect of including a residual was smaller. The change from
 $J$ to $J_r$ was \MemOne{} at one day and \MemThree{} at three
-days. At seven days the residual helped the global fit
-(\GlobalMemSeven{}) but hurt the joint search (\MemSeven{}).
+days. At seven days the residual reduced CRPS for the global fit
+(\GlobalMemSeven{}) but increased it for the joint search (\MemSeven{}).
 The extra regressor can have predictive value in a large library
 while making a local slope harder to estimate. The comparisons do
 not distinguish this variance cost from changes in the selected
 lag set or poor estimation of the first-stage residual.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{micro_effects.pdf}
-\caption{Distribution of paired changes across microbial targets.
-Points are medians and bars show the middle half of the series.
-Teal denotes a negative median, orange a nonnegative median.
-The vertical line marks zero. Negative values favour the first procedure. The last row
-compares $J_r$ with a classical S-map. These are descriptive spreads
-across series sharing communities.}\label{ed:microplot}
+\includegraphics[width=\linewidth]{Fig3.pdf}
+\caption{Paired changes in mean CRPS, one point per microbial series.
+Boxes span the middle half of the series. Black bars mark medians.
+Circles mark rows with negative medians and triangles the other rows. Negative
+changes favour the first procedure. The last row compares $J_r$ with
+the classical S-map. The scale is linear within $\pm10\%$ and
+logarithmic beyond. The series share communities}\label{ed:microplot}
 \end{figure}
 
 \input{limits}
@@ -123,7 +125,7 @@ Gaussian-process EDM \citep{munch2017gp}, compositional
 Lotka--Volterra regression \citep{joseph2020compositional} and gradient
 boosting \citep{friedman2001greedy,pedregosa2011scikit}. The
 compositional model has access to other taxa. The other comparators
-use at most the target history and calendar. Each delay-based
+use at most the target history and experimental day. Each delay-based
 comparator receives the first screening choice. Local likelihoods
 can also use the second. The comparison consequently includes the
 effect of different tuning budgets.
@@ -134,14 +136,14 @@ family search by $J_{\rm sel}$. Its median change in mean CRPS was
 negative against all eleven comparators at each horizon. Against the
 classical S-map the changes were \freeSmapOne{} and
 \freeSmapThree{} at one and three days. This descriptive comparison
-includes differences in likelihood, predictor scale, calendar
+includes differences in likelihood, predictor scale, temporal
 weighting and embedding. Table~\ref{ed:microtab} addresses the
 more specific question of state weighting within ZIB. Online Resource~1 reports
 the prespecified criteria, including signed-rank comparisons
 \citep{wilcoxon1945individual} and paired forecast tests
 \citep{diebold1995dm,harvey1997hln,newey1987simple}.
 
-Calibration tells a different part of the story. With a nominal
+Lower mean CRPS did not ensure nominal interval coverage. With a nominal
 central interval of 90\%, the median coverages of $J_r$ were
 \coverResidualOne{} and \coverResidualThree{} at one and three
 days. Those of the family search were \coverFreeOne{} and
@@ -150,12 +152,12 @@ for a tiny positive forecast when the observation is zero, but
 its lower central quantile still exceeds zero. Choosing a family
 by average CRPS can therefore sacrifice interval coverage.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]
 \caption{Family search $J_{\rm sel}$ against eleven forecasters
 on measured data. The columns have the definitions of
 Table~\ref{ed:microtab}. Each comparator is refitted on the shared
 origin design.}\label{ed:bench}
-\setlength{\tabcolsep}{2.5pt}\footnotesize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
 &\multicolumn{3}{c}{One day}&\multicolumn{3}{c}{Three days}&\multicolumn{3}{c}{Seven days}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
@@ -164,11 +166,62 @@ Comparator&$\Delta$&Range&W&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
 \bottomrule\end{tabular*}
 \end{table}
 
+\subsection{Sensitivity to the nearest quantile in fitted forecasts}\label{ed:empiricalgap}
 
-We rescored the fixed one-day $J$ and $J_r$ forecasts at the
-39 levels $j/40$. All \numberASV{} series retained the direction
-of the mean CRPS difference, with no ties. Here a finite grid
-preserved an aggregate comparison. Theorem~\ref{ed:crossing}
-addresses the more demanding task of recovering small changes
-as a fitted probability of zero moves past a grid point.
+We first held the one-day forecasts from the joint ZIB searches
+$J$ and $J_r$ fixed and changed only the score. Grids with 39 and
+40 interior levels both preserved the sign of the mean loss
+difference in all \numberASV{} series, without ties. At individual
+origins the picture differed. Of \gapOrigins{} paired forecasts,
+the order reversed at \gapClearA{} origins with 39 levels and
+\gapClearB{} with 40, requiring both absolute loss differences to
+exceed $10^{-12}$ as a check on rounding. At \gapFlatA{} origins
+both forecasts assigned at least $39/40$ to zero. All 39 reported
+quantiles then coincided at zero despite a difference in integral
+score. These are comparisons of two fitted distributions. Several
+parameters can differ at once.
 
+We therefore made a second, exploratory comparison after selection.
+For the fitted $J_r$ distribution at each origin we held both beta
+shapes fixed and decreased its mass $p_0$ by
+$s=\min(10^{-5},p_0/2)$. We used the \gapEligible{} origins in
+\gapSeries{} series satisfying $0<p_0<1$ and $a>1$. Taking the
+observed response as a point distribution makes this a path in
+Theorem~\ref{ed:crossing} with $c=1$. In this case
+$F_*(0)=\mathbf 1_{\{y=0\}}$. Since $0<p_0<1$, the crossing
+coefficient $C_0$ is nonzero at every eligible origin. We compared the grid slope
+with the integral score change divided by the \emph{same} step.
+The calculation isolates one way in which the zero model affects
+a local comparison. It leaves the selected $\theta$ and the
+residual history unchanged.
+
+\begin{table}[htbp]
+\caption{Effect of decreasing the fitted probability of zero at
+\gapEligible{} one-day origins. The two error columns summarise
+absolute slope error. Opposite signs and zero grid slopes are
+counts. The integral slope was nonzero throughout. The last row
+uses the larger normalised gap at the initial forecast.}
+\label{ed:gapresults}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Levels & Median & 95th percentile & Opposite signs & Zero slopes\\\midrule
+\tablefile gaps.tex
+\bottomrule\end{tabular*}
+\end{table}
+
+At 39 levels the 95th percentile of absolute error was
+\gapNearError{} for the \gapNear{} origins in the lowest decile
+of $40|\delta_{39}|$ and \gapOtherError{} for the remaining
+\gapOther{}. The upper tail of the error distribution therefore varied with
+the gap. On the 39-level grid, all \gapOpposite{} sign reversals occurred among the
+\gapPositive{} positive observations. For a zero observation,
+moving quantiles upwards cannot reduce the quantile loss.
+The \gapTies{} zero slopes arose when every node remained within
+the atom after the step.
+
+Choosing the larger normalised gap selected 40 levels at
+\gapChoice{} origins. It gave the smallest 95th percentile
+in Table~\ref{ed:gapresults}, whereas the fixed 40-level grid
+gave fewer sign reversals. The asymptotic guarantee concerns
+a fixed path as both grids grow. It gives no uniform ordering
+of these finite grids across fitted distributions. Online
+Resource~1 gives the numerical checks and two other step sizes.

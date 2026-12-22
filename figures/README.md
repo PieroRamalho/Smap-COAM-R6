@@ -1,6 +1,10 @@
 # Figure reproduction
 
-Run `python run_all.py --level 1 --only figures` from the repository root. This prepares the numeric tables before drawing. The three graphics used by the reference paper are in `paper/generated/figures/original`. To also build the PDFs, omit `--only figures`.
+Run `python run_all.py --level 1 --only figures` from the repository root. This prepares the numeric tables before drawing. Omit `--only figures` to compile the documents too. The article and the Overleaf package use `paper/generated/figures/classic`. The Springer build copies the three vector PDFs to Fig1.pdf, Fig2.pdf and Fig3.pdf in article order. Lowercase panel labels, symbols and line styles distinguish the plotted series in grayscale. The earlier three graphics remain in `paper/generated/figures/original` for regression against `paper/reference`.
+
+The [current renderer](classic.py) uses the visual conventions of the 48-page draft with the current measured observations, simulated panels and fitted forecasts. Its nine inputs are among the 16 checked plot tables. The worked example shows the observed outcome only in the CDF panel. The simulation uses common limits and distinct symbols for the two outcomes. For microbial effects, only the vertical offsets of the points vary by series. The boxes and medians use the untransformed percentage changes. The symmetric log axis is linear from −10% to 10%. The horizontal positions have no added jitter.
+
+To adjust the style after level 1, read the run location in `.runs/latest-1.json` and run `python figures/classic.py RUN/replica OUTPUT` with those paths substituted. It writes three vector PDFs and three PNG previews. Run the full level 1 to install a revision. The review PDFs in `paper/current` are snapshots and are never read as inputs to the plotting code.
 
 The alternate design is taken from [7c8e6fe](https://github.com/PieroRamalho/Smap-COAM-R6/tree/7c8e6fe2d860db10a536060b2c501cd74f9bf008/figure-redesign). Its three revisions and three additional panels are in `paper/generated/figures/redesign`. Its numbering belongs to the alternative layout and does not change the main paper. [The column dictionary](DICIONARIO.md) describes intermediate CSVs.
 

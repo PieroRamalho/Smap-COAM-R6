@@ -1,7 +1,7 @@
 \section{Influence and conditional resampling}
 
-\paragraph{Law S.}
-For each panel compute the mean of the 54 paired score differences.
+To assess the influence of individual panels under law S, we compute
+the mean of the 54 paired score differences in each panel.
 The share of panel $i$ is its mean divided by the sum of the
 \panels{} panel means. These are signed shares of a net difference.
 Panel \sPanel{} (zero-based) had the largest contribution to both
@@ -26,9 +26,8 @@ conditional risk increases were \sTimeRiskDiff{} and
 \sTimeRisk\% and \sJointRisk\%. These checks were prompted by
 the high relative losses and leave all selected forecasts intact.
 
-\paragraph{Microbial series.}
-For each of the six treatments we sampled eight replicate labels
-with replacement. The vector of multiplicities was shared across
+For each of the six microbial treatments, we sampled eight replicate
+labels with replacement. The vector of multiplicities was shared across
 all methods, horizons and targets in the treatment. For every
 series we recomputed each score mean over observed origins with
 those multiplicities, divided the paired means and then took the
@@ -38,3 +37,58 @@ conditional variability of paired differences under this
 reweighting of test trajectories. Repeating model selection and
 estimation on new communities would address a different question.
 
+\subsection{Scoring small changes in the zero mass}\label{edp:gapmetric}
+
+The diagnostic was specified after the primary analysis. It uses
+the one-day joint ZIB forecasts with seven library replicates.
+For each grid we first computed the paired loss difference between
+$J_r$ and $J$ at each node before averaging. This avoids subtracting
+two nearly identical sums. At 39 and 40 levels the strict counts
+of signs opposite to the integral contrast were \gapFlipA{} and
+\gapFlipB{}. Some differences were close to machine precision.
+The article reports the additional check requiring both absolute
+differences to exceed $10^{-12}$. It retained \gapClearA{} and
+\gapClearB{} reversals. In \gapFlatA{} and \gapFlatB{} pairs,
+respectively, both sets of quantiles were identically zero.
+The integral contrasts had no ties. These counts give each
+forecast origin equal weight. They are descriptive, since test
+origins share series, dates and fitted libraries.
+
+To obtain an integral reference for a finite step, let $G$ be the
+fitted beta law with mean $\mu$ and shapes $a,b$.
+For independent $U,U'\sim G$, set $V_B=\mathbb E|U-U'|/2$.
+For $F_p=p\,\delta_0+(1-p)G$ with unit mass $\delta_0$ at zero,
+expansion in $p$ gives
+\[
+ \frac{S(F_{p-s},y)-S(F_p,y)}{s}
+ =[2(1-p)+s](\mu-V_B)
+ -2\{\mu I_y(a+1,b)+y[1-I_y(a,b)]\}.
+\]
+Direct evaluation of the complementary beta probability avoids
+cancellation. The identity separates quadrature and finite-difference
+errors. The bound $p/2$ limited the primary step at \gapLimited{}
+origins. For interior levels, the closest decile included all
+$40|\delta_{39}|$ at or below the empirical tenth percentile
+(\gapCut{} to five decimals). The two-grid diagnostic used the same
+grid at both endpoints, choosing 39 levels on ties.
+
+At each node $v$ we split the quantile loss change at $y$.
+In the \gapSmall{} cases with $p<2\times10^{-8}$, all levels lie
+above the atom and endpoint subtraction can erase the displacement.
+At displacement $t$, the derivative of $Q_t(v)$ is
+$(1-v)/\{(1-p+t)^2 g(Q_t(v))\}$ for beta density $g$. We integrated
+the loss derivative with eight Gauss--Legendre nodes and checked
+the result against the midpoint rule. We interchanged the beta shapes
+for the upper quantile complement. These safeguards followed discrepancies between two
+floating-point implementations. Table~\ref{edp:gapsteps} compares step sizes.
+
+\begin{table}[htbp]\centering\small
+\caption{Sensitivity to the step $s=\min(\varepsilon,p/2)$.
+The median and 95th percentile summarise absolute differences between
+grid and integral slopes at the same \gapEligible{} origins.
+Each zero grid slope has all nodes in the atom at both endpoints.}\label{edp:gapsteps}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+$\varepsilon$ & Levels & Median & 95th percentile & Opposite signs & Zero slopes\\\midrule
+\tablefile gap_steps.tex
+\bottomrule\end{tabular*}
+\end{table}
