@@ -17,18 +17,18 @@ ROOTS = {"main.tex": "artigo", "ESM_1.tex": "suplemento"}
 INPUT = re.compile(r"\\(?:input[ \t]*\{([^}]+)\}|tablefile[ \t]+([-\w]+\.tex))")
 GRAPHIC = re.compile(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}")
 ALIAS = re.compile(r"(?m)^\\makeatletter\\let\\tablefile\\@@input\\makeatother[ \t]*\n")
-CLASS = r"\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}"
+CLASS = r"\documentclass[pdflatex,sn-basic]{sn-jnl}"
 README = """# Local-likelihood S-maps for proportions
 
 Piero Ruzzi Ramalho and Diego Samuel Rodrigues
 
 Working draft for author review. The two editable LaTeX files include the text, generated values, tables and formatted references. Each file compiles independently.
 
-In Overleaf, select pdfLaTeX and set main.tex as the main document for the article. Select ESM_1.tex to compile Online Resource 1 separately. Keep the Springer Nature class sn-jnl.cls, its author–year style sn-mathphys-ay.bst and the three PDF figures in the same directory as the source files.
+In Overleaf, select pdfLaTeX and set main.tex as the main document for the article. Select ESM_1.tex to compile Online Resource 1 separately. Keep the Springer Nature class sn-jnl.cls, its author–year style sn-basic.bst and the three PDF figures in the same directory as the source files.
 
 Fig1.pdf shows a measured microbial forecast. Fig2.pdf compares two local forecasts with global AR and ARMA benchmarks. Fig3.pdf shows the distribution of changes in forecast scores across microbial series.
 
-The figures were drawn with Python and Matplotlib. The Smap-COAM-R6 research repository contains the plotting scripts and numerical workflow. To compile this package locally, run latexmk -pdf main.tex and latexmk -pdf ESM_1.tex. The references are embedded in the two documents. Neither document needs BibTeX.
+The figures were drawn with Python and Matplotlib. The Smap-COAM-R6 research repository contains the plotting scripts and numerical workflow. To compile this package locally, run latexmk -pdf main.tex and latexmk -pdf ESM_1.tex. The references are embedded in the two documents. The file references.bib contains the cited records for future edits. Neither document needs BibTeX.
 """
 
 
@@ -88,7 +88,23 @@ def write_package(paper, out, target):
         assets[name] = paths[name].read_bytes()
     for entry, section in ROOTS.items():
         assets[entry] = consolidate(paper, entry, section, assets)
-    expected = {*ROOTS, "README.md", *SPRINGER, *FIGURES}
+    refs = {}
+    for bib in sorted((paper/"artigo").glob("*.bib")):
+        entries = re.split(r"(?m)(?=^@\w+\s*\{)", bib.read_text(encoding="utf8"))
+        for entry in entries:
+            if not entry.strip() or entry.lstrip().startswith("%"):
+                continue
+            header = re.match(r"@\w+\s*\{\s*([^,]+),", entry)
+            require(header is not None, f"Unexpected record in {bib.name}")
+            key = header.group(1).strip()
+            require(key not in refs, f"Duplicate reference {key}")
+            refs[key] = entry.strip()
+    text = "\n".join(assets[name].decode("utf8") for name in ROOTS)
+    used = set(re.findall(r"\\bibitem\[[^\]]*\]\s*\{([^}]+)\}", text))
+    require(used and len(used) == text.count(r"\bibitem"), "Check embedded references")
+    require(used <= refs.keys(), f"Missing BibTeX entries {used - refs.keys()}")
+    assets["references.bib"] = ("\n\n".join(refs[k] for k in sorted(used)) + "\n").encode("utf8")
+    expected = {*ROOTS, "README.md", "references.bib", *SPRINGER, *FIGURES}
     require(set(assets) == expected, f"Missing package members {expected-set(assets)}")
     out.mkdir(parents=True, exist_ok=True)
     target.parent.mkdir(parents=True, exist_ok=True)

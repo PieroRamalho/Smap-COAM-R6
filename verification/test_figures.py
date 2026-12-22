@@ -42,11 +42,11 @@ def test_overleaf_uses_current_figures(tmp_path):
     archive = tmp_path/"springer.zip"
     output = tmp_path/"source"
     write_package(paper, output, archive)
-    templates = {"sn-jnl.cls", "sn-mathphys-ay.bst"}
+    templates = {"sn-jnl.cls", "sn-basic.bst"}
     names = [f"Fig{i}.pdf" for i in range(1, 4)]
     assets = publication_assets(paper)
     with ZipFile(archive) as z:
-        assert set(z.namelist()) == {"main.tex", "ESM_1.tex", "README.md", *templates, *names}
+        assert set(z.namelist()) == {"main.tex", "ESM_1.tex", "README.md", "references.bib", *templates, *names}
         for name in z.namelist():
             assert (output/name).read_bytes() == z.read(name)
         for name in templates:
@@ -57,9 +57,19 @@ def test_overleaf_uses_current_figures(tmp_path):
         main = z.read("main.tex").decode("utf8")
         assert re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", main) == names
         assert r"\begin{thebibliography}" in main
-        for text in (main, z.read("ESM_1.tex").decode("utf8")):
-            assert text.startswith(r"\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}")
+        records = z.read("references.bib").decode("utf8")
+        keys = re.findall(r"(?m)^@\w+\s*\{\s*([^,]+),", records)
+        assert len(keys) == len(set(keys)) == 43
+        documents = (main, z.read("ESM_1.tex").decode("utf8"))
+        used = set()
+        for text in documents:
+            bibitems = set(re.findall(r"\\bibitem\[[^\]]*\]\s*\{([^}]+)\}", text))
+            citations = re.findall(r"\\cite\w*(?:\[[^\]]*\])*\{([^}]+)\}", text)
+            assert {k.strip() for group in citations for k in group.split(",")} == bibitems
+            used.update(bibitems)
+            assert text.startswith(r"\documentclass[pdflatex,sn-basic]{sn-jnl}")
             assert not re.search(r"\\(?:input|tablefile|include|bibliography|addbibresource)\b", text)
+        assert used == set(keys)
 
 
 def test_typesetting_gate():

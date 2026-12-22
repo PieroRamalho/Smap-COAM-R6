@@ -1,4 +1,4 @@
-\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}
+\documentclass[pdflatex,sn-basic]{sn-jnl}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
 \hypersetup{bookmarksdepth=2,pdftitle={Local-likelihood S-maps for proportions. Online Resource 1},pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues}}
 \theoremstyle{thmstyleone}
@@ -17,8 +17,8 @@
 \articletype{COMPUTATIONAL AND APPLIED MATHEMATICS \quad / \quad ONLINE RESOURCE 1}
 \title{Local-likelihood S-maps for proportions}
 \subtitle{Unit-interval autoregression, moving-average terms and empirical dynamic modelling}
-\author*[1]{\fnm{Piero Ruzzi} \sur{Ramalho}}\email{p223547@dac.unicamp.br}
-\author[2]{\fnm{Diego Samuel} \sur{Rodrigues}}
+\author*[1]{\fnm{Piero Ruzzi} \sur{Ramalho}\,\href{https://orcid.org/0009-0001-5410-3561}{\textsuperscript{\scriptsize iD}}\,}\email{p223547@dac.unicamp.br}
+\author[2]{\fnm{Diego Samuel} \sur{Rodrigues}\,\href{https://orcid.org/0000-0002-0016-1715}{\textsuperscript{\scriptsize iD}}\,}\email{diego.rodrigues@ft.unicamp.br}
 \affil*[1]{\orgdiv{Institute of Mathematics, Statistics and Scientific Computing},
 \orgname{University of Campinas}, \orgaddress{\city{Campinas}, \state{SP}, \country{Brazil}}}
 \affil[2]{\orgdiv{School of Technology}, \orgname{University of Campinas},
@@ -40,16 +40,22 @@ except the two additional references at the end of this document.}
 \backmatter
 \renewcommand{\refname}{Additional references}
 \begin{thebibliography}{2}
-\bibitem[\protect\citeauthoryear{Bates and Granger}{1969}]{BatesGranger1969}
-Bates, J.M., Granger, C.W.J.: The combination of forecasts.
-Operational Research Quarterly \textbf{20}, 451--468 (1969)
-\url{https://doi.org/10.1057/jors.1969.103}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
 
-\bibitem[\protect\citeauthoryear{Kass and Wasserman}{1995}]{KassWasserman1995}
-Kass, R.E., Wasserman, L.: A reference Bayesian test for nested
-hypotheses and its relationship to the Schwarz criterion.
-Journal of the American Statistical Association \textbf{90}, 928--934 (1995)
-\url{https://doi.org/10.1080/01621459.1995.10476592}
+\bibitem[{Bates and Granger(1969)}]{bates1969}
+Bates JM, Granger CWJ (1969) The combination of forecasts. Operational Research
+  Quarterly 20(4):451--468. \doi{10.1057/jors.1969.103}
+
+\bibitem[{Kass and Wasserman(1995)}]{kass1995reference}
+Kass RE, Wasserman L (1995) A reference {B}ayesian test for nested hypotheses
+  and its relationship to the {S}chwarz criterion. Journal of the American
+  Statistical Association 90(431):928--934.
+  \doi{10.1080/01621459.1995.10476592}
+
 \end{thebibliography}
 \end{document}
-

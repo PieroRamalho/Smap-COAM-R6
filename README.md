@@ -13,7 +13,7 @@ Both Overleaf PDFs use the [Springer Nature template](paper/springer/README.md).
 
 ## Signed-gap revision
 
-[Theorem 4 and Corollary 1](paper/current/main.pdf#page=11) relate the gap to a moving probability of zero to the accuracy of a local score comparison. [Section 7.4](paper/current/main.pdf#page=20) distinguishes the ranking of fitted models from a small perturbation of the fitted zero mass. The [supplement](paper/current/ESM_1.pdf) contains the proofs and sensitivity analysis. The [protocol](protocol/DELTA-2026-12-18.md) records the exploratory design. [Revision checks](VERIFICATION.md#signed-gap-revision) cover all four additional LaTeX fragments.
+[Theorem 4 and Corollary 1](paper/current/main.pdf#page=12) relate the gap to a moving probability of zero to the accuracy of a local score comparison. [Section 7.4](paper/current/main.pdf#page=21) distinguishes the ranking of fitted models from a small perturbation of the fitted zero mass. The [supplement](paper/current/ESM_1.pdf) contains the proofs and sensitivity analysis. The [protocol](protocol/DELTA-2026-12-18.md) records the exploratory design. [Revision checks](VERIFICATION.md#signed-gap-revision) cover all four additional LaTeX fragments.
 
 ## Reproduce the paper
 

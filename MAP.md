@@ -20,6 +20,8 @@ A positive signed comparison indicates higher loss for the first model.
 | Quantity | Command | Writer | Input | Output |
 |---|---|---|---|---|
 | Number of microbial series | `numberASV` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Median signed one-day change from adding a residual to the joint search | `MemOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
+| Median three-day increase from adding a residual to the joint search | `MemThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
 | State gain at one day, with a residual | `gainStateMAOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
 | State gain at three days, with a residual | `gainStateMAThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
 | One-day state gain with earlier bounds | `altStateGain` | `exports/limites.py` | `micro/test.csv, replica/ponte/{eps,ma}_pred.csv` | `artigo/bound.tex` |

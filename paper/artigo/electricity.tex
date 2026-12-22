@@ -10,6 +10,10 @@ observations, even if their delay vectors are close to the current
 state. Annual harmonics allow recurrent seasonal changes in the
 conditional level. These specifications can favour different
 historical observations at the same forecast origin.
+Previous work on the Brazilian South subsystem examined order
+selection for beta ARMA forecasts of stored energy
+\citep{cribari2023}. Here we examine the stability of weighting
+choices and the incremental effect of a residual at fixed AR order.
 
 We use daily observations for Southeast/Centre-West Brazil from the
 Brazilian grid operator \citep{ONS}. The data run from January 2000
@@ -45,7 +49,7 @@ relative to $G$. The joint search without residuals selected this
 same temporal restriction.
 
 The daily search allowed spacings of one day, one week, 15 days and
-30 days. At the longer horizons the selected joint fits used monthly
+30 days. At the longer horizons the selected joint fits used 30-day
 spacing, extending the history represented by a fixed number of
 coordinates. At one week the joint fits used consecutive lags and
 reached the dimension limit. We repeated validation over different
@@ -54,12 +58,12 @@ to weighting at a common lag set.
 
 \input{years}
 
-The fixed-delay comparison at 60 days isolates a change in the
-ranking of weighting schemes across validation periods. Both
-procedures had access to the same historical states. Discounting
-older observations altered the influence of those states on the fit.
-The alternative windows use the same test observations, so their
-results quantify sensitivity to the choice of validation period.
+At 60 days, moving the validation window also changed the initial
+training period. The searches using 2018 alone and 2015--2018
+selected the same delay vector and
+used the same observations for refitting and testing. Their ranking
+therefore quantifies sensitivity to the combined training and
+validation design.
 Selecting the most favourable window after inspecting the test scores
 would require a further evaluation period.
 

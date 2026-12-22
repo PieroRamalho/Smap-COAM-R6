@@ -9,6 +9,8 @@ from exports.lineage import trace, TABLES, MACROS, PARAGRAPHS
 
 ABSTRACT={
     'numberASV':'Number of microbial series',
+    'MemOne':'Median signed one-day change from adding a residual to the joint search',
+    'MemThree':'Median three-day increase from adding a residual to the joint search',
     'gainStateMAOne':'State gain at one day, with a residual',
     'gainStateMAThree':'State gain at three days, with a residual',
     'altStateGain':'One-day state gain with earlier bounds',

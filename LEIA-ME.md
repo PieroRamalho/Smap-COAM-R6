@@ -13,7 +13,7 @@ Os dois PDFs do Overleaf usam o [modelo Springer Nature](paper/springer/README.m
 
 ## Revisão sobre a distância ao nível de quantil mais próximo
 
-A expansão conjunta está no [Teorema 4 e no Corolário 1](paper/current/main.pdf#page=11). A [seção 7.4](paper/current/main.pdf#page=20) separa a comparação de previsões fixas da variação controlada da probabilidade de zero. O [ESM](paper/current/ESM_1.pdf) traz as provas e a sensibilidade ao tamanho do passo. O [protocolo](protocol/DELTA-2026-12-18.md) e a [verificação da revisão](VERIFICATION.md#signed-gap-revision) distinguem os novos diagnósticos dos ajustes originais.
+A expansão conjunta está no [Teorema 4 e no Corolário 1](paper/current/main.pdf#page=12). A [seção 7.4](paper/current/main.pdf#page=21) separa a comparação de previsões fixas da variação controlada da probabilidade de zero. O [ESM](paper/current/ESM_1.pdf) traz as provas e a sensibilidade ao tamanho do passo. O [protocolo](protocol/DELTA-2026-12-18.md) e a [verificação da revisão](VERIFICATION.md#signed-gap-revision) distinguem os novos diagnósticos dos ajustes originais.
 
 ## Como executar
 

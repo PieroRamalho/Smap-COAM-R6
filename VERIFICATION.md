@@ -167,7 +167,7 @@ The independent source package contains eight files. Both standalone entries com
 
 ## Methodological revision and Overleaf exports, 22 December 2026
 
-The revised [manuscript](paper/current/main.pdf) and [Online Resource 1](paper/current/ESM_1.pdf) describe the information available to each forecaster, clarify the role of residuals and report sensitivity to the treatment of boundary values and the choice of validation period. The reference fragments, estimation code and figures are unchanged.
+The revised [manuscript](https://github.com/PieroRamalho/Smap-COAM-R6/blob/1da20e64b8c25755b8f69dafc4a961f07e5026fd/paper/current/main.pdf) and [Online Resource 1](https://github.com/PieroRamalho/Smap-COAM-R6/blob/1da20e64b8c25755b8f69dafc4a961f07e5026fd/paper/current/ESM_1.pdf) describe the information available to each forecaster, clarify the role of residuals and report sensitivity to the treatment of boundary values and the choice of validation period. The reference fragments, estimation code and figures are unchanged.
 
 Before replacing the archived exports, a Windows level 1 run with Tectonic took 186.229 s for the tables, 43.754 s for the figures and 8.237 s for typesetting. The 31 tests in the seven modules below passed. They included regression checks on 194 macros and 809 numeric cells in 16 tables. The audit tests check the comparison code. No new level 2 or level 3 refit was required for this text revision.
 
@@ -180,6 +180,35 @@ python verification/pack_overleaf.py
 
 The independent and modular Tectonic builds rendered identically at 110 dpi on all 55 pages. The Overleaf source export contained 43 files. Only `main.tex`, `ESM_1.tex` and `README.md` changed. Seven of the eight files in the standalone package matched the exported files byte for byte. The Springer class differed only in line endings.
 
-The current PDFs are the unmodified Overleaf exports. Both engines produced 30 pages for the article and 25 for the supplement. The multisets of signed decimal strings with at least two decimal places matched across engines, with 268 occurrences in the article and 332 in the supplement. The replacement of the archived PDFs changes the source fingerprint used by the runner.
+The PDFs for that revision are the unmodified Overleaf exports. Both engines produced 30 pages for the article and 25 for the supplement. The multisets of signed decimal strings with at least two decimal places matched across engines, with 268 occurrences in the article and 332 in the supplement. The replacement of the archived PDFs changes the source fingerprint used by the runner.
 
 The SHA256 digest of `paper/current/main.pdf` is `1451372d6cebbbbea032a5172a65a9b014ca631a2b221fd2286f73509e261c44`. The digest of `paper/current/ESM_1.pdf` is `74f20c4ed56639b0acbfa66e46ad1e40cb893c43f66cc49c7815776fe512e304`.
+
+## Second editorial revision, 22 December 2026
+
+The [article](paper/current/main.pdf) and [supplement](paper/current/ESM_1.pdf) use the Springer Basic author–year style. The presentation of the forecast contrasts, theorem assumptions, scoring diagnostics and numerical conventions changed. The study design, fitted results, reference fragments and figure data were held fixed.
+
+On Windows, level 1 took 280.642 s for the tables, 70.007 s for the figures and 13.708 s for typesetting with Tectonic. The regression check matched all 23 files, 194 macros and 809 numeric cells. The figure check covered 16 input files. The first test run flagged the old package specification, which still expected the previous bibliography style and omitted the bibliography database. The updated test checks the exact package members, matches every citation to its embedded bibliography and compares their union with the 43 keys in the BibTeX file. All 31 tests passed in 34.45 s after this change.
+
+```powershell
+$env:SMAP_TECTONIC_CACHED = "1"
+python run_all.py --level 1 --nproc 10
+python -m pytest -q verification/test_figures.py verification/test_numbers.py verification/test_delta.py verification/test_formulae.py verification/test_data.py verification/test_level3_audit.py verification/test_runner.py
+python verification/pack_overleaf.py
+```
+
+The standalone archive contains nine files. Each entry compiled in a separate run of pdfTeX 1.40.26 on Linux. We ran the following commands three times each from the extracted archive. The final logs contained no unresolved references, missing characters or overfull boxes. The disabled shell escape warning from epstopdf was expected. One bibliography paragraph was underfull.
+
+```sh
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error ESM_1.tex
+```
+
+In the Overleaf export, 40 of 43 existing files were unchanged. Only the two LaTeX entries and README were replaced. The two new files are sn-basic.bst and references.bib. Eight package members matched exactly, and sn-jnl.cls differed only by line endings. The two Overleaf exports (pdfTeX 1.40.29), the local pdfLaTeX build and the modular Tectonic build have 31 and 25 pages. Signed decimal strings with at least two decimal places matched as multisets before the reference lists, with 225 occurrences in the article and 328 in the supplement. Including the references gives 277 and 332 after joining a line break within the DOI 10.1007/s40314-023-02513-5 in the Tectonic output. Both ORCID links were checked in each Overleaf export.
+
+The tests above preceded replacement of the two archived PDFs. This changes the runner fingerprint. No estimation was repeated for the text revision. The earlier [platform differences](KNOWN_DIFFERENCES.md) remain relevant.
+
+| Overleaf export | SHA256 |
+| --- | --- |
+| paper/current/main.pdf | 05e0856add036bd711dbc04cf666ac61fec2120967d109ab74a077025e351fa4 |
+| paper/current/ESM_1.pdf | 9d2a94856fd7d7656adb2314fc33f87151fc340f5fea29a1a5273fefba9d7bc8 |

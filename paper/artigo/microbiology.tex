@@ -143,7 +143,7 @@ the prespecified criteria, including signed-rank comparisons
 \citep{wilcoxon1945individual} and paired forecast tests
 \citep{diebold1995dm,harvey1997hln,newey1987simple}.
 
-Calibration tells a different part of the story. With a nominal
+Lower mean CRPS did not ensure nominal interval coverage. With a nominal
 central interval of 90\%, the median coverages of $J_r$ were
 \coverResidualOne{} and \coverResidualThree{} at one and three
 days. Those of the family search were \coverFreeOne{} and
@@ -187,7 +187,9 @@ shapes fixed and decreased its mass $p_0$ by
 $s=\min(10^{-5},p_0/2)$. We used the \gapEligible{} origins in
 \gapSeries{} series satisfying $0<p_0<1$ and $a>1$. Taking the
 observed response as a point distribution makes this a path in
-Theorem~\ref{ed:crossing} with $c=1$. We compared the grid slope
+Theorem~\ref{ed:crossing} with $c=1$. In this case
+$F_*(0)=\mathbf 1_{\{y=0\}}$. Since $0<p_0<1$, the crossing
+coefficient $C_0$ is nonzero at every eligible origin. We compared the grid slope
 with the integral score change divided by the \emph{same} step.
 The calculation isolates one way in which the zero model affects
 a local comparison. It leaves the selected $\theta$ and the
@@ -209,9 +211,8 @@ Levels & Median & 95th percentile & Opposite signs & Zero slopes\\\midrule
 At 39 levels the 95th percentile of absolute error was
 \gapNearError{} for the \gapNear{} origins in the lowest decile
 of $40|\delta_{39}|$ and \gapOtherError{} for the remaining
-\gapOther{}. The distance thus distinguished the upper tail of
-the errors in this sample. It did not determine each error.
-All \gapOpposite{} sign reversals occurred among the
+\gapOther{}. The upper tail of the error distribution therefore varied with
+the gap. On the 39-level grid, all \gapOpposite{} sign reversals occurred among the
 \gapPositive{} positive observations. For a zero observation,
 moving quantiles upwards cannot reduce the quantile loss.
 The \gapTies{} zero slopes arose when every node remained within

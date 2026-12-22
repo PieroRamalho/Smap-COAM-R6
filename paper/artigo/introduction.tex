@@ -44,34 +44,36 @@ when both temporal weighting and a recursive error history are available.
 
 \input{related}
 
-We construct a local likelihood for beta and zero-inflated beta
-autoregressions. The principal specification generates an error history
-from a global recursion and estimates its coefficient locally together
-with the AR coefficients. Lemma~\ref{ed:freeze} bounds the effect of
-holding the history fixed at common trial coefficients. We also
-examine local recomputation of the history in a monthly application.
+Our formulation separates the role of a past observation in the
+predictor from its role in determining the weights. A global
+autoregressive moving-average (ARMA) model supplies an error
+history to each local fit. Holding this history fixed allows the
+coefficient of the error to vary with the state while keeping the
+same measure of similarity. We quantify the effect of freezing
+the history at common trial coefficients and examine the effect of
+recomputing it in the monthly storage application.
 
-We evaluate predictive distributions by the continuous ranked
-probability score (CRPS), which integrates the squared difference
-between a forecast distribution function and the empirical distribution
-function of the observed outcome. Theorem~\ref{ed:projection} separates
-the approximation error at fixed delays from the information available
-in a past residual. Theorems~\ref{ed:sensitivity} and~\ref{ed:kish}
-describe the effect of localisation on the fitted parameters and on
-the concentration of the weights.
+We assess forecasts using the continuous ranked probability score
+(CRPS), which integrates squared errors in the predicted probabilities
+of all threshold events. At fixed delays, a local fit can reduce
+approximation error. Access to a past residual can also change the
+conditional distribution itself. We use the distinction between
+these two sources of predictive accuracy to design comparisons
+between global and local forecasts. We then examine how localisation
+affects the fitted parameters and the effective number of observations
+supporting a prediction.
 
-The numerical evaluation of the score matters when comparing nearby
-fits. If the fitted probability of zero changes, a single quantile may
-move from the atom into the continuous component. Theorem~\ref{ed:crossing}
-isolates its contribution to the local change in score.
-Corollary~\ref{ed:gapcriterion} characterises recovery of the integral
-slope for grids missing the initial zero mass when the crossing
-coefficient is nonzero. We use the integral score for selection and
-measure the effect of quantile approximation separately.
+A comparison of nearby forecasts requires particular care when
+there is a probability mass at zero. A small reduction in that
+probability can move a quantile from zero into the continuous
+component. We derive the contribution of the nearest quantile to
+the change in a discretised score and give conditions for recovering
+the slope of the integral score. This analysis motivates our use
+of the integral CRPS throughout selection and testing.
 
-Sections~\ref{ed:background} and~\ref{ed:model} give the model formulation.
-Sections~\ref{ed:properties} and~\ref{ed:compute} develop the theoretical
-results and estimation procedure. Section~\ref{ed:sim} considers
-processes with known information sets. Sections~\ref{ed:micro}
-and~\ref{ed:energy} examine transfer between microbial communities
-and prediction of stored hydroelectric energy, respectively.
+Sections~\ref{ed:background} and~\ref{ed:model} develop the model.
+Sections~\ref{ed:properties} and~\ref{ed:compute} give the theoretical
+results and estimation procedure. After examining processes with
+known dynamics in Section~\ref{ed:sim}, we study prediction across
+microbial communities in Section~\ref{ed:micro} and stored
+hydroelectric energy in Section~\ref{ed:energy}.

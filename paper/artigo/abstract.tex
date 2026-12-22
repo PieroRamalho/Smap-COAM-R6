@@ -1,28 +1,27 @@
 \abstract{%
-We study how past observations and forecast errors contribute to
-probabilistic forecasts of proportions.
-We combine beta and zero-inflated beta autoregressions with the S-map,
-a local regression method that weights observations by similarity
-between vectors of lagged values. A global moving-average recursion
-supplies past prediction errors whose coefficient is estimated locally.
-State and time weights can vary independently. For the continuous
-ranked probability score (CRPS), we decompose excess risk into an
-approximation term and the value of residual information. For a smooth
-decrease in the probability of zero with first beta shape greater
-than one, we derive a joint expansion in the perturbation size and
-the quantile spacing. The expansion isolates the contribution of
-the nearest quantile to the slope of the discretised score. We use the integral CRPS for model selection and
-evaluation. Across \numberASV{} microbial series, adding state weights
-to a temporally weighted model with residuals reduced mean CRPS by
-a median of \gainStateMAOne\% at one day and \gainStateMAThree\% at
-three days. An alternative boundary convention reduced the one-day
-gain to \altStateGain\%. Median changes from adding residuals to the joint fit
-were small and of opposite signs.
-For monthly hydroelectric storage, a seasonal beta autoregressive
-moving-average model achieved \seasonGain\% lower mean CRPS than the best
-S-map selected by validation. For daily storage, the ranking of the
-joint and global models at the longest horizon depended on the
-validation period.}
+We study whether state similarity improves probabilistic forecasts
+of proportions when past forecast errors and temporal weights are
+already available. We combine beta and zero-inflated beta
+autoregressions with the S-map, a local regression that gives
+greater weight to similar vectors of lagged observations. A global
+recursion supplies forecast errors whose coefficient is estimated
+locally. For the continuous ranked probability score (CRPS), we
+bound the value of residual information at fixed delays. When the
+probability of zero decreases smoothly and the first beta shape
+parameter exceeds one, a joint expansion explains how one quantile
+can reverse the ranking of nearby forecasts. We use the integral
+CRPS for selection and testing. Across \numberASV{} retrospectively
+selected microbial series, allowing state weighting alongside
+temporal weighting and a residual reduced mean test CRPS by a
+median of \gainStateMAOne\% at one day and \gainStateMAThree\% at
+three days. Alternative clipping bounds reduced the one-day gain
+to \altStateGain\%. Adding a residual to the joint search gave median
+changes of {\unboldmath\MemOne{}} and {\unboldmath\MemThree{}},
+respectively. For monthly hydroelectric storage, a seasonal beta
+autoregressive moving-average model achieved \seasonGain\% lower
+mean CRPS than the best S-map selected by validation. At 60 days,
+the ranking of joint and global forecasts reversed when the
+training and validation periods changed.}
 
 \keywords{empirical dynamic modelling, S-map, beta autoregression,
 moving-average terms, local likelihood, probabilistic forecasting}

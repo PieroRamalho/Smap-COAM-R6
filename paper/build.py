@@ -13,7 +13,7 @@ sys.path.insert(0, str(PAPER.parent))
 from exports.lineage import check
 
 # Use the same asset names in the local TeX build and the standalone package.
-SPRINGER = ("sn-jnl.cls", "sn-mathphys-ay.bst")
+SPRINGER = ("sn-jnl.cls", "sn-basic.bst")
 FIGURES = {
     "Fig1.pdf": "neighbourhood.pdf",
     "Fig2.pdf": "omitted.pdf",

@@ -25,8 +25,8 @@ trajectory. An older observation can have a similar delay vector
 and receive little weight under temporal discounting. The daily
 results show that extending the search to include temporal weighting
 can increase test loss even when the search retains the state-only
-candidate. The contrast between validation periods at a common delay
-vector shows why reporting only the selected embedding dimension
+candidate. The change in ranking across training and validation periods
+at a common delay vector shows why reporting only the selected embedding dimension
 and locality parameter would give an incomplete account of this
 uncertainty.
 
@@ -39,38 +39,36 @@ residual alone, since the seasonal specification and lag structure
 also differed. In this application, the within-family contrasts
 provide the more direct assessment of residual memory.
 
-\subsection{Interpretation of nested comparisons}
+\subsection{Interpretation of the paired comparisons}
 
-The comparisons in Table~\ref{ed:comparisons} measure the value of
-enlarging the set of candidate forecasts. For example,
-$J_r$ against $T_r$ asks what state weights add when both
-procedures have access to the same kind of error history. In M,
-a local AR appeared competitive with a global AR even though the
-coefficients were constant. In S, a validation choice placed most
-weight on experimental stage despite genuine state dependence. The
-first example concerns an omitted input and the second concerns
-selection under limited replication. Retaining both global
-benchmarks and the time-only restriction makes these distinctions
-visible.
+The comparison of $J_r$ with $T_r$ measures the effect of allowing
+state weighting during validation when both procedures include an
+error history. By contrast, $L$ and $G_r$ exploit different features
+of the past. The local AR can approximate a nonlinear dependence
+on the observed delays, whereas the global ARMA can use errors
+derived from a longer history. Under law M, the local AR approached
+the performance of the global AR despite the constant coefficients.
+Under law S, selection sometimes favoured temporal proximity even
+though the reference level depended on the previous state. These examples
+illustrate why the performance of a selected model alone cannot
+identify the mechanism that generated the data.
 
-A fitted slope describes the plane at the query. Perturbing the
-query changes its neighbours and may change the residual as well.
-Attributing the response of a whole fitted surface to an individual
-interaction \citep{deyle2016tracking} therefore requires additional
-assumptions, especially for relative abundances. The sensitivity
-formula in Theorem~\ref{ed:sensitivity} makes one source of this
-variation explicit. Nearby dates and similar states can favour
-different observations, so $\theta$ alone does not determine the
-effective support.
+Interpreting a local slope as an interaction between species
+\citep{deyle2016tracking} requires further assumptions. Moving the
+query can change the fitted coefficients as well as the predictor
+values, as the gradient calculation in Section~\ref{ed:background}
+shows. Theorem~\ref{ed:sensitivity} instead holds the query fixed
+and varies the localisation parameter. When proximity in state and
+in time favour different observations, stronger state weighting
+can increase the effective number of observations.
 
 \subsection{Scoring the gain from a residual}
 
-The first comparison in Section~\ref{ed:empiricalgap} measures
-the fitted MA contrast. The second isolates sensitivity to the
-scoring grid within the selected MA model. The series means compare
-two procedures after each has selected its delays and weights.
-Their agreement across scores is useful evidence about the
-reported one-day contrast. During the search, however, two
+In Section~\ref{ed:empiricalgap}, both grids preserved the sign of
+the one-day difference in mean CRPS between $J_r$ and $J$ in every
+series. This comparison holds the selected forecasts fixed.
+Varying only the zero mass within $J_r$ then isolates the effect
+of a quantile leaving zero. During selection, two
 neighbouring values of $\theta$ may move the fitted mass past a
 single level. Equation~\eqref{ed:joint} shows how that level can
 dominate a small improvement. Other origins can have identical

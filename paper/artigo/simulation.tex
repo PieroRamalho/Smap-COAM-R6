@@ -2,16 +2,20 @@
 
 \subsection{Data-generating processes}
 
-We hold the two delays fixed to distinguish the two terms in
-Theorem~\ref{ed:projection}. A state-weighted regression can vary
-the estimated relationship between the response and these delays.
-A recursive residual can transmit information from earlier observations
-even when its coefficient is constant.
+We fix the two delays to study the information sets in
+Theorem~\ref{ed:projection}. A local regression can represent a
+relationship that varies with these delays. A recursive residual can
+convey information from earlier observations even if its coefficient
+is constant. The risk decomposition \eqref{ed:loss} gives the reduction
+in expected loss attainable with the true conditional distributions.
+Fitted models also incur estimation error. Gaussian initialisation followed by a finite
+burn-in does not guarantee the uniform bound on the recursive
+predictor required for \eqref{ed:info}.
 
 We simulate \panels{} panels for each of five laws, with eight
-replicates observed for 110 days per panel. The first four specify
-a zero probability $\sigma\{-2-0.35(u_{t-1}+1.9)\}$ and a conditional
-beta precision of 60. The positive mean satisfies
+replicates observed for 110 days per panel. All five laws use a
+conditional beta precision of 60. The first four assign probability
+$\sigma\{-2-0.35(u_{t-1}+1.9)\}$ to zero. The positive mean satisfies
 \begin{equation}\label{ed:law}
  g(\mu_t)=c_t+0.40(u_{t-1}-c_t)+0.10(u_{t-2}-c_t).
 \end{equation}
@@ -48,10 +52,10 @@ Adding the residual to the global AR gave $\changeGlobalMA$ with
 standard error $\errorGlobalMA$. Panel variation remains substantial
 (Fig.~\ref{ed:panels}).
 
-There is a check that removes noise from the realised target.
-For each test history we integrate the squared distance from the
-fitted CDF to the generating conditional CDF. By the CRPS identity
-this is conditional excess risk. In the same $10^{-4}$ units its
+To remove variation due to the realised outcome, we also compute
+the conditional excess risk for each test history. By the CRPS
+identity, this is the integrated squared difference between the
+fitted and generating conditional distribution functions. In the same $10^{-4}$ units its
 averages for $G,L,G_r,L_r$ are $\distGar$, $\distLar$,
 $\distGma$ and $\distLma$. This ordering agrees with the realised
 score comparison. The fitted residual is only a proxy for the
@@ -96,7 +100,7 @@ difference, day \sDay, their fitted positive means were
 mean was \sTrue{} and the next observation was \sObs{}. Even
 after averaging over possible outcomes conditional on each history,
 this panel contributed \sJointRisk\% of the net excess risk of
-$J$ over $L$. The failure reflects the transfer of a validation
-choice to a distinct trajectory. Table~\ref{ed:simtab} retains
-the panel. Online Resource~1 reports its influence on the average.
+$J$ over $L$. The configuration selected on the validation trajectory
+therefore incurred a large loss on a different replicate. This panel
+is included in Table~\ref{ed:simtab}. Online Resource~1 reports its influence on the average.
 

@@ -3,8 +3,10 @@
 Let $C(P)$ be the mean test CRPS of procedure $P$ on a common set of
 origins. For a fixed response family use $G$ for the global
 autoregression, $T$ for a search over time weighting only, $L$ for a
-search over state weighting only, and $J$ for a joint search. A
-subscript $r$ admits a residual. Each search includes the corresponding global
+search over state weighting only, and $J$ for a joint search.
+In model labels $J$ denotes this search, whereas a numeric subscript
+on $S$ specifies the number of quantile levels. The subscript $r$
+on a model denotes the inclusion of a residual. Each search includes the corresponding global
 fit. Local MA models use the frozen residual whenever weights
 are nonuniform. Write
 \[
@@ -14,7 +16,7 @@ Negative values favour $P$. For the microbial application we calculate
 this quantity separately for each target series before taking medians.
 
 \begin{table}[htbp]
-\caption{Nested comparisons of forecasting procedures. Changes are relative to the second procedure.}\label{ed:comparisons}
+\caption{Paired comparisons of forecasting procedures. Changes are relative to the second procedure.}\label{ed:comparisons}
 \begin{tabular}{@{}p{.29\linewidth}p{.645\linewidth}@{}}
 \toprule
 Contrast & Interpretation and qualification\\
@@ -22,17 +24,17 @@ Contrast & Interpretation and qualification\\
 Classical S-map vs linear & State weighting in least squares on the original scale. Both procedures use a censored Gaussian law.\\[3pt]
 $G$ vs linear & The distribution, link and possibly selected delays change. This comparison cannot identify the effect of the likelihood alone.\\[3pt]
 $T$ vs $G$, $J$ vs $T$ & Temporal weighting alone, followed by the incremental contribution of state weighting.\\[3pt]
-$G_r$ vs $G$, $L$ vs $G_r$ & Residual information in a global model and the performance of a local AR relative to a global recursive fit.\\[3pt]
-$L_r$ vs $L$, $J_r$ vs $J$ & Residual information conditional on state weighting alone or on joint state and time weighting.\\[3pt]
-$J_r$ vs $T_r$ & State weighting conditional on temporal weighting and residual information.\\
+$G_r$ vs $G$, $L$ vs $G_r$ & Effect of adding a residual to the global fit, then a comparison of a local AR with a global ARMA.\\[3pt]
+$L_r$ vs $L$, $J_r$ vs $J$ & Change in test CRPS when a residual is available in a state-only or joint search.\\[3pt]
+$J_r$ vs $T_r$ & Effect of allowing state weighting when temporal weights and a residual are available.\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The model classes in Table~\ref{ed:comparisons} give nested restrictions on
-the predictor or the weights. Two selected predictions need not be
-nested fits. The local slope, precision and even delay set may change
-after validation. At fixed delays, on a common loss scale, the difference
+Some contrasts in Table~\ref{ed:comparisons} enlarge the choice of
+weights or predictors. Others, such as $L$ versus $G_r$, compare
+procedures that differ in both respects. Even for nested candidate
+sets, validation can select different delays, slopes and precisions. At fixed delays, on a common loss scale, the difference
 \[
  \{C(J_r)-C(T_r)\}-\{C(J)-C(T)\}
 \]
@@ -72,10 +74,13 @@ for the logit transformation and the continuous beta likelihood.
 The zero indicator and the score use the original targets. We
 standardise the logit coordinates using training means and standard
 deviations bounded below by $10^{-4}$. We maximise the likelihood
-under parameter bounds. For an MA term, the coefficient lies in
-$[-0.95,0.95]$ and recursion~\eqref{ed:ma} runs separately within
-each trajectory. The resulting error column remains fixed in local
-estimation. The zero model uses only the delays. When fewer than
+under parameter bounds. We constrain the global recursive MA
+coefficient to $[-0.95,0.95]$ and run \eqref{ed:ma} separately
+within each trajectory. In local estimation the error column is
+fixed and its coefficient, like the other regression coefficients
+in the positive block, can vary in $[-25,25]$. The comparison with a recursive fit in
+Lemma~\ref{ed:freeze} applies only at common trial parameters with
+$|d|\le\kappa<1$. The zero model uses only the delays. When fewer than
 $E+4$ responses are positive, we use the clipped beta fit.
 
 For each query, the standardised delay coordinates determine the
@@ -105,9 +110,10 @@ refit the selected model and update the query state and residual
 through the forecast origin. The integral CRPS assesses the predictive
 distribution on the original response scale.
 
-This search spends most likelihood evaluations on two plausible
-embeddings. Its main cost is that a lag set rejected by the linear
-screen cannot return at the local stage. Online Resource~1 gives
+The initial screening limits local optimisation to at most two
+delay sets. A configuration that performs poorly under the linear
+model may consequently be excluded even if it would perform well
+under a local likelihood. Online Resource~1 gives
 the remaining numerical tolerances and boundary conventions.
 
 \begin{figure}[!htbp]
@@ -121,10 +127,18 @@ Dotted lines mark the issue day in (c) and the observed outcome in (d)}\label{ed
 \end{figure}
 
 In Fig.~\ref{ed:example} the joint fit with a residual uses
-$E=\exE$, $\tau=\exTau$ and $\theta=\exTheta$. The highest temporal weights and
-the highest state weights occur on different rows. Their product gives
-$m=\exM$ for this query. Panel (d) shows why scoring the
-distribution matters. The fitted curves nearly coincide over much
+$E=\exE$, $\tau=\exTau$ and $\theta=\exTheta$. The maxima of the temporal and state weights occur on different
+rows. Multiplying the two sets of weights gives $m=\exM$ for this
+query. Panel (d) compares the resulting predictive distributions. The fitted curves nearly coincide over much
 of their support even though the observations carrying most of the
 weight differ.
 
+\subsection{Use of generative AI in the research workflow}\label{ed:ai}
+
+Claude (Anthropic) assisted with preliminary calculations, code
+and drafting. OpenAI Codex assisted with literature searches,
+the development of mathematical arguments and proofs, the
+implementation and execution of the experiments, plotting scripts
+and revisions to the article and supplement. Separate AI agents
+checked derivations and compared reported results with computational
+outputs. These checks formed part of the internal analysis.

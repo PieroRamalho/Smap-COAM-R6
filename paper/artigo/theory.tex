@@ -3,8 +3,10 @@
 \subsection{Conditional means and delay coordinates}
 
 A beta distribution with mean $\mu\in(0,1)$ and precision $\phi>0$
-has shape parameters $\mu\phi$ and $(1-\mu)\phi$. The precision
-controls dispersion at a given mean. The logit link maps the mean
+has shape parameters $\mu\phi$ and $(1-\mu)\phi$
+\citep{ferrari2004beta}. We write $f_{\rm B}(y;\mu,\phi)$ for its
+density on $(0,1)$. Its variance $\mu(1-\mu)/(1+\phi)$ decreases
+with precision at a fixed mean. The logit link maps the mean
 to the real line, and its inverse $\sigma(v)=(1+\exp(-v))^{-1}$
 maps a real predictor back to $(0,1)$.
 
@@ -36,9 +38,8 @@ Empirical dynamic modelling (EDM) uses the same vector to find
 states near the query. Simplex projection predicts from the successors
 of a small set of neighbours \citep{sugihara1990nonlinear}.
 An S-map fits an affine predictor to a weighted library
-\citep{Sugihara1994}. The regression has two uses for a lag.
-It can enter a linear predictor and it can decide which observations
-estimate that predictor. The latter role allows local coefficients
+\citep{Sugihara1994}. The lagged values enter the linear predictor and determine the
+influence of each reference observation on the estimated coefficients. The latter role allows local coefficients
 to vary across states, as in functional-coefficient time series
 \citep{chen1993fcar,cai2000fcr}. We use delays as forecast inputs
 without assuming that the observations reconstruct a deterministic
@@ -72,15 +73,32 @@ model, the probability of a positive observation.
 
 \subsection{Conditional distributions and the probability of zero}
 
-For a positive response $y\in(0,1)$, a beta regression
-\citep{ferrari2004beta} has shapes $a=\mu\phi$, $b=(1-\mu)\phi$,
-where $\phi=\exp(\rho)$ is precision. Its variance is
-$\mu(1-\mu)/(1+\phi)$. The beta autoregressive moving average
-model \citep{rocha2009barma,rocha2017errata} introduces past prediction errors in
-addition to lags. Other choices of conditional law change the meaning
-of location. For the Kumaraswamy and unit Burr XII models
+A beta autoregressive moving-average model includes past prediction
+errors alongside lagged observations \citep{rocha2009barma,rocha2017errata}.
+We parameterise precision by $\rho=\log\phi$. The continuous beta
+law assigns probability zero to either endpoint, which matters for
+the microbial series in Section~\ref{ed:micro}.
+
+A zero-inflated beta (ZIB) forecast places mass $\pi_i$ at zero and assigns the remaining
+probability to a beta distribution \citep{ospina2012general}.
+For an observation $y_i$ let $I_i^{(0)}=\mathbf 1_{\{y_i=0\}}$ and
+$g(\pi_i)=z_i^\top\alpha$. Its log-likelihood contribution is
+\begin{equation}\label{ed:zib}
+ \ell_i=I_i^{(0)}\log\pi_i+(1-I_i^{(0)})\log(1-\pi_i)
+ +\mathbf 1_{\{y_i>0\}}\log f_{\rm B}(y_i;\mu_i,\phi),
+\end{equation}
+where the last term is evaluated only on positive observations.
+The predictive mean is $(1-\pi_i)\mu_i$. This model assigns no
+atom to one. An application with exact ones requires an explicit
+endpoint convention. Fitting a continuous beta law to clipped zeros
+instead describes a working model for transformed responses. The
+score can still be evaluated at the original observations.
+
+The monthly storage comparison in Section~\ref{ed:energy} also
+considers conditional distributions indexed by the median.
+For the Kumaraswamy and unit Burr XII models
 \citep{bayer2017karma,ribeiro2024forecasting}, a logit predictor can
-specify the median $M$ instead. With $k>0$ examples of the two
+specify the median $M$ instead. For a shape parameter $k>0$, the two
 distribution functions are
 \begin{align*}
  F_{\rm K}(y)&=1-(1-y^k)^{b_K},&
@@ -91,25 +109,9 @@ distribution functions are
 Both give $F(M)=1/2$. A common linear predictor across these
 families does not impose a common conditional mean.
 
-With structural or recorded zeros, a zero-inflated beta (ZIB)
-forecast places mass $\pi_i$ at zero and assigns the remaining
-probability to a beta distribution \citep{ospina2012general}.
-For target $y_i$ let $\delta_i=\mathbf 1_{\{y_i=0\}}$ and
-$g(\pi_i)=z_i^\top\alpha$. Its log-likelihood contribution is
-\begin{equation}\label{ed:zib}
- \ell_i=\delta_i\log\pi_i+(1-\delta_i)\log(1-\pi_i)
- +\mathbf 1_{\{y_i>0\}}\log f_{\rm B}(y_i;\mu_i,\phi),
-\end{equation}
-where the last term is evaluated only on positive observations.
-The predictive mean is $(1-\pi_i)\mu_i$. This model assigns no
-atom to one. An application with exact ones requires an explicit
-endpoint convention. Fitting a continuous beta law to clipped zeros
-instead describes a working model for transformed responses. The
-score can still be evaluated at the original observations.
-
 \section{A local likelihood with autoregressive and residual inputs}\label{ed:model}
 
-\subsection{Two kernels and one criterion}
+\subsection{State and temporal weights in the local likelihood}
 
 Let $i=1,\ldots,N$ index library rows, $T_i$ their issue times and
 $x_i$ their state coordinates on the scale chosen for the distance.
@@ -287,8 +289,13 @@ The classical CRPS divergence identity
 \citep[Section~4.2]{gneiting2007scoring} gives
 $\mathcal R(F)-\mathcal R(F_{\mathcal A})=
 \mathbb E\|F-F_{\mathcal A}\|_2^2$ for any $\mathcal A$-measurable
-forecast. We use this identity to separate a change in available
-history from a change in local flexibility.
+forecast. For nested information sets, proper scoring rules order
+the corresponding optimal risks \citep{holzmann2014}. Under the
+CRPS, the value of observing an additional variable can be expressed
+as an integrated squared distance between distribution functions
+\citep{borgonovo2021}. We apply this identity conditionally on the
+delay state and bound the resulting information gain for a residual
+entering the mean of a beta component.
 
 \begin{theorem}[Residual information at a fixed delay state]\label{ed:projection}
 Let $\mathcal A$ contain the reference library, query delays,
@@ -470,6 +477,11 @@ quantile that was zero at the first fit can become positive at
 the second. Even a fine grid may assign this single change enough
 weight to reverse the ordering of the fits. For related analyses
 of grid approximation see \citet{zamo2018,adachi2025}.
+For Gaussian quadrature with a fixed interior singularity,
+\citet[Corollary~4.4(iii)]{lubinsky1984} isolate the contribution
+of the nearest node. Here the probability boundary moves with
+the forecast. For a decrease in mass from $p_0$ to $p(s)$, a quantile
+leaves zero precisely when its level belongs to $(p(s),p_0]$.
 
 Consider a path of ZIB forecasts
 $F_s(z)=p(s)+(1-p(s))I_z(a(s),b(s))$ on $[0,1]$ with $C^1$
@@ -477,12 +489,15 @@ parameters, positive shapes, $p(0)=p_0\in(0,1)$, $p'(0)=-c<0$
 and $a=a(0)>1$. Such a path can arise along a smooth branch
 of the local fit, orienting the step towards decreasing zero mass.
 Put $\alpha_0=1/a$ and $K=\{a\mathrm B(a,b(0))/(1-p_0)\}^{\alpha_0}$.
-Here $J$ counts interior quantile levels. Write
-\[
- S_J(F,y)=\frac2J\sum_{j=1}^J\rho_{v_j}\{y-F^{-1}(v_j)\},
- \qquad v_j=\frac{j}{J+1},\qquad
- \rho_v(e)=e(v-\mathbf 1_{\{e<0\}}).
-\]
+Define $Q_F(v)=\inf\{z\in[0,1]\mid F(z)\ge v\}$ and
+$\rho_v(e)=e(v-\mathbf 1_{\{e<0\}})$. In particular
+$Q_{F_s}(p(s))=0$. For a grid of $J$ interior levels, the integral
+score and its approximation are
+\begin{align*}
+ S(F,y)&=2\int_0^1\rho_v\{y-Q_F(v)\}\,\mathrm dv,\\
+ S_J(F,y)&=\frac2J\sum_{j=1}^J\rho_{v_j}\{y-Q_F(v_j)\},
+ \qquad v_j=\frac{j}{J+1}.
+\end{align*}
 For a fixed truth $F_*$ on $[0,1]$, let
 $\Delta_J(s)=\mathbb E_*[S_J(F_s,Y)-S_J(F_0,Y)]$.
 The integral counterpart has derivative
@@ -517,14 +532,14 @@ If $C_0\ne0$, then
 \]
 \end{corollary}
 
-The proof in Online Resource~1 isolates one node. All remaining
-nodes together contribute $Ds+o(s)$. If $\delta_J\le-d_s$,
+The proof in Online Resource~1 isolates one node. In the joint
+limit all remaining nodes together contribute $Ds+o(s)$. If $\delta_J\le-d_s$,
 the nearest quantile stays at zero. If $-d_s<\delta_J\le0$,
 it leaves zero. Its leading contribution to the quantile change
 is $K(\delta_J+d_s)^{1/a}$ up to a relative $o(1)$ and an additive $o(s)$. For $\delta_J>0$ it was already positive,
 but can still change rapidly. In particular, increasing $J$ can
-shrink the gap faster than the weight $1/J$ compensates. When the
-criterion fails, taking $s_J=2|\delta_J|/c$ along a suitable
+shrink the gap faster than the weight $1/J$ compensates. When
+$C_0\ne0$ and the criterion fails, taking $s_J=2|\delta_J|/c$ along a suitable
 subsequence keeps the extra contribution to the slope away from zero.
 
 The coefficient matters. At exact alignment, $C_0D<0$ gives
@@ -558,6 +573,6 @@ $\gapSecond\times10^{-6}$. The nearest quantile now stays at
 zero and the slope is $\slopeshifted$, close to the integral
 derivative $\slopeintegral$. These values use exact quantiles.
 At level $v$ the change in twice the expected quantile loss is
-$(q_s-q_0)(q_s+q_0-2v)$, where $q_s=F_s^{-1}(v)$.
+$(q_s-q_0)(q_s+q_0-2v)$, where $q_s=Q_{F_s}(v)$.
 Section~\ref{ed:empiricalgap} examines how often the distinction
 matters in measured forecasts.
