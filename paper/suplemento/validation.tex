@@ -24,7 +24,6 @@ supply no significant win. These are descriptive checks of the
 historical criteria. The series share libraries and compositions.
 No independent-population or familywise inference is intended.
 
-\paragraph{H1.}
 With seven replicates the median change from beta $J$ to beta $J^+$
 was zero at every horizon, satisfying the one-sided tolerance of
 $+0.5\%$ (H1a). With three replicates at one day it was
@@ -38,19 +37,17 @@ iteration allowance gave \shortAgain{} and \shortCount{} series,
 respectively, with \shortFailures{} warnings remaining.
 A zero median does not establish equivalence.
 
-\paragraph{H2.}
-The required improvement of ZIB $J^+$ over beta $J^+$ at one day
-was at least 3\% in the median, with $p<0.05$, above 30\% observed
-zeros, and a change within two percentage points of zero below
-or at that threshold. The \seriesRare{} high-zero series gave
+For series with more than 30\% observed zeros, H2 required a median
+improvement of at least 3\% for ZIB $J^+$ over beta $J^+$ at one day,
+with $p<0.05$. For the remaining series the median change had to be
+within two percentage points of zero. The \seriesRare{} high-zero series gave
 \diffRare{} ($p=\pRare$). The remaining group gave \diffFew{}.
 The joint criterion failed.
 
-\paragraph{H3.}
 Across the \numberASV{} target series, SELECT had a negative median
 change and nominal $p<0.05$ against each comparator at one and three days.
-The criterion was met. This does not imply that every series
-benefited. Table~\ref{esm:eleven} uses the original family menu.
+This satisfied H3 at the level of the median. Individual series
+could still incur losses. Table~\ref{esm:eleven} uses the original family menu.
 
 \begin{table}[htbp]\centering\small
 \caption{SELECT with the penalty option. Median paired change (\%)
@@ -62,17 +59,15 @@ Comparator&Change&$p$&Change&$p$&Change&$p$\\\midrule
 \bottomrule\end{tabular}
 \end{table}
 
-\paragraph{H4.}
 With ZIB at one day, $J$ versus $T$ gave \StateOne{} with
 \DMOne{} significantly favourable series and median \newGroup{}
-in set C. This met all three criteria, a median at most $-2\%$,
+in set C. This met the three requirements of H4, a median at most $-2\%$,
 significant improvement in at least one third of the targets and
 a negative median in C.
 
-\paragraph{H5.}
 SELECT achieved median coverage \coveredOne{} and \coveredThree{}
 at one and three days for the nominal 90\% central interval.
-Both missed the 85--95\% range. At seven days coverage was
+Both fell outside the 85--95\% range specified by H5. At seven days coverage was
 \coveredSeven{}. At zero the randomised probability integral
 transform uses a uniform draw over the fitted mass. Coverage itself
 uses inclusive quantile endpoints.
@@ -89,7 +84,6 @@ Menu&Days&Use&Median&Pooled&Tail&W/T/L\\\midrule
 \bottomrule\end{tabular}
 \end{table}
 
-\paragraph{Can low support justify a penalty?}
 Table~\ref{esm:removal} separates the change in the typical series
 from the change after pooling all origins. In the bottom quartile
 of folds by the unpenalised family search's median
@@ -112,7 +106,7 @@ contain Monday rows whose targets were observed by the cutoff.
 Validation issues begin in 2018 and must have outcomes by the start
 of 2019. Test issues begin in 2019 and end at the last feasible
 Monday for each horizon. Validation parameters are fitted at the
-start of 2018. Refit once at the start of 2019. Calendar distance
+start of 2018. Refit once at the start of 2019. Temporal distance
 is measured in days. Histories and lag coordinates use daily
 measurements, including days without a scored forecast. In the
 monthly design the first validation target is January 2016, the
@@ -139,7 +133,6 @@ Horizon&Fit&$E$&$\tau$&$\theta$&$H$&Median $m$&Simplex $(E,\tau)$\\\midrule
 \bottomrule\end{tabular}
 \end{table}
 
-\paragraph{Supplementary controls.}
 At the 60-day horizon allowing the penalty changed the beta joint
 score by \timeLongControl{}, but the result still exceeded the global
 AR score. In monthly data the corresponding change was
@@ -159,8 +152,7 @@ Table~\ref{esm:years} shows how the daily comparisons change
 when the validation window moves.
 \input{years_full}
 
-\paragraph{Seasonal and historical designs.}
-In the seasonal comparison the predictor is
+For monthly storage, the seasonal comparison uses the predictor
 \[
  \eta_t=\alpha+x_t^\top\beta+
  \sum_{j=1}^2 b_j(u_{t-j}-x_{t-j}^\top\beta)+d r_{t-1}.
@@ -174,7 +166,7 @@ families. Scores use the same monthly targets as the direct models.
 
 The historical reconstruction uses the monthly values released with
 the code of Ribeiro et al. (2024), from May 2000 through August 2019.
-A calendar indicator for years before 2002 or from 2013 onwards
+An indicator for years before 2002 or from 2013 onwards
 joins the harmonics. Fit the first 222 months. Follow the final
 order-two, zero-MA restriction in the central forecast script.
 Predict the last ten months recursively from one origin. These are

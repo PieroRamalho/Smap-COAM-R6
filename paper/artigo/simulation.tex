@@ -1,12 +1,12 @@
 \section{Simulation with known information sets}\label{ed:sim}
 
-\subsection{Five ways to generate a proportion}
+\subsection{Data-generating processes}
 
-The important comparison in this experiment holds the two delays
-fixed. An S-map can change how it estimates a function of those
-delays, but it cannot ask for a third observation. A model with a
-residual can use earlier history through the recursive filter.
-This makes the distinction in Theorem~\ref{ed:projection} operational.
+We hold the two delays fixed to distinguish the two terms in
+Theorem~\ref{ed:projection}. A state-weighted regression can vary
+the estimated relationship between the response and these delays.
+A recursive residual can transmit information from earlier observations
+even when its coefficient is constant.
 
 We simulate \panels{} panels for each of five laws, with eight
 replicates observed for 110 days per panel. The first four specify
@@ -37,8 +37,8 @@ Law & Oracle & $G$ & $T$ & $L$ & $J$ & $G_r$ & $T_r$ & $L_r$ & $J_r$\\\midrule
 
 \subsection{A local gain with constant coefficients}
 
-In M we expected $L$ to beat $G$ on average and lose that advantage
-against $G_r$. Both inequalities hold in Table~\ref{ed:simtab}, with
+Under law M we expected lower mean CRPS for $L$ than for $G$,
+but higher mean CRPS for $L$ than for $G_r$. Both inequalities hold in Table~\ref{ed:simtab}, with
 different margins. In units of $10^{-4}$ CRPS the paired change
 $L-G$ is $\changeLocalAR$ with Monte Carlo standard error
 $\errorLocalAR$, while $L-G_r$ is $\changeAgainstMA$ with standard
@@ -63,23 +63,23 @@ error and cannot be read as direct estimates of $\mathcal V_R$.
 \caption{The same simulated panels under law M, with state weighting
 alone in (a) and an additional residual in (b). Each point compares
 the local fit with global AR horizontally and global ARMA vertically.
-Filled triangles mark panels where the local fit beats AR but loses
-to ARMA. Open circles mark all other outcomes. Ties fall on the axes
+Filled triangles mark panels where the local fit has lower CRPS than AR but higher CRPS
+than ARMA. Open circles mark all other outcomes. Ties fall on the axes
 and some points overlap}\label{ed:panels}
 \end{figure}
 
 
-\subsection{Why calendar weighting can obscure state dependence}
+\subsection{Selection of temporal weights under state dependence}
 
 In T, $L$ improved on $G$ even though the coefficients change only
 with time. A state can identify the stage of a common transition.
-In TS, $J$ improved on $T$, but $T$ lost to $G$. The expected
-two successive gains in TS therefore failed. These contrasts
+In TS, $J$ improved on $T$, but $T$ had higher loss than $G$.
+The anticipated improvement at both stages was absent. These contrasts
 diagnose which forecast restriction costs accuracy in a given
 library. Several mechanisms can produce the same ordering.
 
-Law S makes the distinction concrete. The state-only fit beat
-the global fit, yet both searches that allowed calendar weighting
+Under law S, the state-only fit improved on
+the global fit, yet both searches that allowed temporal weighting
 had high mean losses relative to the oracle. We traced the excess
 in a post hoc analysis of all \panels{} panels. The time-only search
 selected a finite half-life in \sTimeCount{} panels and the joint

@@ -1,19 +1,20 @@
 \section{Stored hydroelectric energy}\label{ed:energy}
 
-\subsection{When a similar level was last observed years ago}
+\subsection{Dependence on the validation period in daily forecasts}
 
-The stored energy of a hydroelectric subsystem is a fraction of
-the energy that could be stored at capacity. Two dates with similar
-fractions can have different prospects for the next month. The
-preceding levels describe the direction of travel, calendar time can
-indicate a change of regime, and annual harmonics describe the season.
-We separate a search over delay vectors from a comparison that fixes
-the autoregressive order and the seasonal regressors.
+Stored hydroelectric energy is expressed as a fraction of the energy
+available at full capacity. The series allows a comparison of three
+ways to account for temporal structure. Lagged fractions describe
+recent changes in storage. A finite half-life discounts older
+observations, even if their delay vectors are close to the current
+state. Annual harmonics allow recurrent seasonal changes in the
+conditional level. These specifications can favour different
+historical observations at the same forecast origin.
 
 We use daily observations for Southeast/Centre-West Brazil from the
 Brazilian grid operator \citep{ONS}. The data run from January 2000
-to October 2026. One vintage is available. The monthly series averages
-complete calendar months and excludes the final partial month.
+to October 2026. We use a single data vintage. The monthly series averages
+complete months and excludes the final partial month.
 Validation precedes testing and the library parameters are fixed
 before testing. We update the observed delay state and the history
 of forecast errors as data become available. Direct daily forecasts
@@ -33,24 +34,34 @@ Horizon & Origins & $G$ & $T$ & $L$ & $J$ & $G_r$ & $L_r$ & $J_r$ & Classical\\\
 \bottomrule\end{tabular}
 \end{table}
 
-At seven days, matching states alone increased the score relative
-to the corresponding global fit, with and without a residual
-(Table~\ref{ed:ear}).
-At 30 and 60 days it decreased both scores. Yet the joint menu,
-which could have selected those state-only forecasts, performed
-poorly at both longer horizons. In particular, at 60 days the
-time-only procedure increased CRPS by \timeLong{} relative to $G$.
-Validation in 2018 favoured a short calendar memory that transferred
-poorly to the subsequent years.
+Table~\ref{ed:ear} shows a limitation of selecting both kinds of
+weights by validation. At seven days, state weighting alone increased
+mean test CRPS relative to its global counterpart, with and without
+a residual. At 30 and 60 days, state weighting alone reduced both
+scores. At these two horizons, however, joint selection produced
+higher test CRPS than the corresponding global and state-only fits.
+At 60 days the time-only procedure increased CRPS by \timeLong{}
+relative to $G$. The joint search without residuals selected this
+same temporal restriction.
 
-The daily search allowed delays of one day, one week, 15 days and
-30 days. At the longer horizons the selected joint fits used
-monthly spacing. Monthly spacing lengthens the history without adding nearly
-equal consecutive coordinates.
-At a week the joint fits reached the dimension ceiling with consecutive
-lags. These choices describe the validation menu.
+The daily search allowed spacings of one day, one week, 15 days and
+30 days. At the longer horizons the selected joint fits used monthly
+spacing, extending the history represented by a fixed number of
+coordinates. At one week the joint fits used consecutive lags and
+reached the dimension limit. We repeated validation over different
+periods to distinguish sensitivity to lag selection from sensitivity
+to weighting at a common lag set.
 
 \input{years}
+
+The fixed-delay comparison at 60 days isolates a change in the
+ranking of weighting schemes across validation periods. Both
+procedures had access to the same historical states. Discounting
+older observations altered the influence of those states on the fit.
+The alternative windows use the same test observations, so their
+results quantify sensitivity to the choice of validation period.
+Selecting the most favourable window after inspecting the test scores
+would require a further evaluation period.
 
 \subsection{A fixed-order comparison with unit Burr XII}
 
@@ -81,8 +92,11 @@ points against \smapPp{} for the best validation-selected S-map
 points, or \seasonGain\% relative to the S-map. The comparison
 changes the order, harmonics and initial training rows together.
 The within-family comparisons in Table~\ref{ed:seasonal} isolate
-the residual term. All three improve, with the largest relative
-reduction for unit Burr XII.
+the residual term. All three families yielded lower CRPS with the MA term.
+Unit Burr XII had the largest relative reduction within a family,
+whereas seasonal beta ARMA had the lowest absolute score. These
+comparisons answer different questions about the contribution of
+the residual and the choice of a forecasting procedure.
 
 \subsection{Recomputing the error history locally}
 

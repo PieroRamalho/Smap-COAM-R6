@@ -1,7 +1,7 @@
 \section{Influence and conditional resampling}
 
-\paragraph{Law S.}
-For each panel compute the mean of the 54 paired score differences.
+To assess the influence of individual panels under law S, we compute
+the mean of the 54 paired score differences in each panel.
 The share of panel $i$ is its mean divided by the sum of the
 \panels{} panel means. These are signed shares of a net difference.
 Panel \sPanel{} (zero-based) had the largest contribution to both
@@ -26,9 +26,8 @@ conditional risk increases were \sTimeRiskDiff{} and
 \sTimeRisk\% and \sJointRisk\%. These checks were prompted by
 the high relative losses and leave all selected forecasts intact.
 
-\paragraph{Microbial series.}
-For each of the six treatments we sampled eight replicate labels
-with replacement. The vector of multiplicities was shared across
+For each of the six microbial treatments, we sampled eight replicate
+labels with replacement. The vector of multiplicities was shared across
 all methods, horizons and targets in the treatment. For every
 series we recomputed each score mean over observed origins with
 those multiplicities, divided the paired means and then took the
@@ -55,8 +54,8 @@ The integral contrasts had no ties. These counts give each
 forecast origin equal weight. They are descriptive, since test
 origins share series, dates and fitted libraries.
 
-\paragraph{Finite-step reference.}
-Let $G$ be the fitted beta law with mean $\mu$ and shapes $a,b$.
+To obtain an integral reference for a finite step, let $G$ be the
+fitted beta law with mean $\mu$ and shapes $a,b$.
 For independent $U,U'\sim G$, set $V_B=\mathbb E|U-U'|/2$.
 For $F_p=p\,\delta_0+(1-p)G$ with unit mass $\delta_0$ at zero,
 expansion in $p$ gives
@@ -73,7 +72,6 @@ $40|\delta_{39}|$ at or below the empirical tenth percentile
 (\gapCut{} to five decimals). The two-grid diagnostic used the same
 grid at both endpoints, choosing 39 levels on ties.
 
-\paragraph{Numerical precision.}
 At each node $v$ we split the quantile loss change at $y$.
 In the \gapSmall{} cases with $p<2\times10^{-8}$, all levels lie
 above the atom and endpoint subtraction can erase the displacement.

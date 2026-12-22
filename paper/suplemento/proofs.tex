@@ -38,13 +38,20 @@ regression keeps only the first vector on the right.
 For example, when $d_g\ne0$ a nonzero sum of
 $I_t b_t(v_g)\ell_{\eta,t+h}(v_g)$ over unweighted rows prevents
 the frozen regression score from vanishing even if the recursive
-score is zero. For the generated-regressor derivative in the
-article, differentiate
+score is zero. In the main analysis the first-stage parameter $\zeta$ enters
+through the generated column. Differentiating the unpenalised score
+gives $A\,\mathrm d\hat v=\partial_\zeta\nabla_v L[\mathrm d\zeta]$.
+For the supplementary penalty, differentiate
 $\nabla_vL(\hat v_\lambda,\zeta)-\lambda G(\zeta)
 (\hat v_\lambda-v_g(\zeta))=0$ along the first-stage perturbation.
-Collecting the terms involving $\mathrm d\hat v_\lambda$ gives
-the displayed perturbation equation above by invertibility of
-$-\nabla_v^2 L+\lambda G$. This derivative concerns a regular
+With $A_\lambda=-\nabla_v^2 L+\lambda G$ invertible, the corresponding
+perturbation equation becomes
+\[
+ A_\lambda\,\mathrm d\hat v_\lambda
+ =\partial_\zeta\nabla_v L[\mathrm d\zeta]
+ -\lambda\,(\mathrm dG)(\hat v_\lambda-v_g)
+ +\lambda G\,\mathrm d v_g .
+\] This derivative concerns a regular
 branch with unchanged indicators and does not differentiate
 model selection.
 
@@ -119,16 +126,26 @@ time factors, the two-row construction in the article has
 $D=(0,4)$ and weights $(1/2,\exp(-4\theta))$.
 Before the weights coincide the covariance is positive.
 
-Differentiate the stationarity equation of the penalised fit.
+For the unpenalised estimator, differentiating
+$\sum_i\widetilde w_i\nabla\ell_i(\hat v)=0$ gives
+\[
+ A\hat v'=\sum_i\widetilde w_i'\nabla\ell_i(\hat v)
+ =-\sum_i\widetilde w_i D_i\nabla\ell_i(\hat v).
+\]
+The common terms $b_\theta+\overline D_1$ multiply the zero score.
+The positive definiteness of $A$ permits inversion, and the implicit
+function theorem gives a differentiable local branch. The derivative
+of the squared norm of the CDF error is twice its inner product with
+the derivative of the CDF along this branch.
+
+For the supplementary control, differentiate the stationarity
+equation of the penalised fit.
 The derivative through the parameter is $-A_\lambda\hat v_\lambda'$,
 and the explicit derivative is
 $\sum_i\widetilde w_i'\nabla\ell_i(\hat v_\lambda)$.
-Invertibility gives the claimed expression. The implicit function
-theorem justifies local differentiability under the stated
-conditions. Differentiating the squared $L^2$ residual gives
-the validation derivative. At $\lambda=0$, stationarity cancels
-both terms in the weight derivative that are common to all rows.
-This cancellation need not hold in a penalised fit.
+The same inversion applies with $A_\lambda$ in place of $A$.
+The common terms need not cancel because the likelihood score
+alone need not vanish when $\lambda>0$.
 
 \section{Effective support and weak directions}\label{edp:asymptotics}
 

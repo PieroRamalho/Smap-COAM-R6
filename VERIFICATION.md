@@ -145,7 +145,7 @@ The six-file Overleaf package was compiled independently. Both documents had the
 
 ## Springer Nature layout, 18 December 2026
 
-The layout revision follows the signed-gap and figure revisions. The forecasts, the 23 reference fragments and the estimation code are unchanged. The two [current PDFs](paper/current/) are the unmodified pdfLaTeX exports from Overleaf. The earlier PDFs in `paper/reference/` remain available for comparison.
+The layout revision follows the signed-gap and figure revisions. The forecasts, the 23 reference fragments and the estimation code are unchanged. The two [PDFs archived on 18 December](https://github.com/PieroRamalho/Smap-COAM-R6/tree/e41d6ec9b6e6f34ae55eb0c82b24ac22ab136581/paper/current) are the unmodified pdfLaTeX exports from Overleaf. The earlier PDFs in `paper/reference/` remain available for comparison.
 
 On Windows, the study environment with a populated TeX cache ran the following commands.
 
@@ -164,3 +164,22 @@ The independent source package contains eight files. Both standalone entries com
 | --- | --- |
 | main.pdf | 48861c1885b204290e446bd996cfe868a32f716073220ba73eeb84f2db83f8cc |
 | ESM_1.pdf | d82718f236f24183f5d64d7b3e7673521e65dd83075b0849ed86465fc11cdf8e |
+
+## Methodological revision and Overleaf exports, 22 December 2026
+
+The revised [manuscript](paper/current/main.pdf) and [Online Resource 1](paper/current/ESM_1.pdf) describe the information available to each forecaster, clarify the role of residuals and report sensitivity to the treatment of boundary values and the choice of validation period. The reference fragments, estimation code and figures are unchanged.
+
+Before replacing the archived exports, a Windows level 1 run with Tectonic took 186.229 s for the tables, 43.754 s for the figures and 8.237 s for typesetting. The 31 tests in the seven modules below passed. They included regression checks on 194 macros and 809 numeric cells in 16 tables. The audit tests check the comparison code. No new level 2 or level 3 refit was required for this text revision.
+
+```powershell
+$env:SMAP_TECTONIC_CACHED = "1"
+python run_all.py --level 1
+python -m pytest -q verification/test_figures.py verification/test_numbers.py verification/test_delta.py verification/test_formulae.py verification/test_data.py verification/test_level3_audit.py verification/test_runner.py
+python verification/pack_overleaf.py
+```
+
+The independent and modular Tectonic builds rendered identically at 110 dpi on all 55 pages. The Overleaf source export contained 43 files. Only `main.tex`, `ESM_1.tex` and `README.md` changed. Seven of the eight files in the standalone package matched the exported files byte for byte. The Springer class differed only in line endings.
+
+The current PDFs are the unmodified Overleaf exports. Both engines produced 30 pages for the article and 25 for the supplement. The multisets of signed decimal strings with at least two decimal places matched across engines, with 268 occurrences in the article and 332 in the supplement. The replacement of the archived PDFs changes the source fingerprint used by the runner.
+
+The SHA256 digest of `paper/current/main.pdf` is `1451372d6cebbbbea032a5172a65a9b014ca631a2b221fd2286f73509e261c44`. The digest of `paper/current/ESM_1.pdf` is `74f20c4ed56639b0acbfa66e46ad1e40cb893c43f66cc49c7815776fe512e304`.

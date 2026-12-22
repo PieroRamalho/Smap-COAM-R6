@@ -4,9 +4,9 @@ Let $C(P)$ be the mean test CRPS of procedure $P$ on a common set of
 origins. For a fixed response family use $G$ for the global
 autoregression, $T$ for a search over time weighting only, $L$ for a
 search over state weighting only, and $J$ for a joint search. A
-subscript $r$ admits a residual. All four menus contain their global
-corner. The local MA menus use the frozen residual away
-from that corner. Write
+subscript $r$ admits a residual. Each search includes the corresponding global
+fit. Local MA models use the frozen residual whenever weights
+are nonuniform. Write
 \[
  \Delta(P,Q)=100\{C(P)/C(Q)-1\}.
 \]
@@ -14,22 +14,22 @@ Negative values favour $P$. For the microbial application we calculate
 this quantity separately for each target series before taking medians.
 
 \begin{table}[htbp]
-\caption{What changes in each comparison. All contrasts are first procedure versus second procedure.}\label{ed:comparisons}
+\caption{Nested comparisons of forecasting procedures. Changes are relative to the second procedure.}\label{ed:comparisons}
 \begin{tabular}{@{}p{.29\linewidth}p{.645\linewidth}@{}}
 \toprule
 Contrast & Interpretation and qualification\\
 \midrule
-Classical S-map vs linear & Does selecting state weights help an original-scale least-squares fit? Both forecasts use a censored Gaussian law.\\[3pt]
+Classical S-map vs linear & State weighting in least squares on the original scale. Both procedures use a censored Gaussian law.\\[3pt]
 $G$ vs linear & The distribution, link and possibly selected delays change. This comparison cannot identify the effect of the likelihood alone.\\[3pt]
-$T$ vs $G$, $J$ vs $T$ & Does the calendar help, and is there a further gain from matching states?\\[3pt]
-$G_r$ vs $G$, $L$ vs $G_r$ & Does a past residual help even without localisation? Can a local AR match a recursive global fit?\\[3pt]
-$L_r$ vs $L$, $J_r$ vs $J$ & Does a past residual help when the state, or both state and calendar, can already affect estimation?\\[3pt]
-$J_r$ vs $T_r$ & Does matching states add predictive value after allowing temporal change and residual memory?\\
+$T$ vs $G$, $J$ vs $T$ & Temporal weighting alone, followed by the incremental contribution of state weighting.\\[3pt]
+$G_r$ vs $G$, $L$ vs $G_r$ & Residual information in a global model and the performance of a local AR relative to a global recursive fit.\\[3pt]
+$L_r$ vs $L$, $J_r$ vs $J$ & Residual information conditional on state weighting alone or on joint state and time weighting.\\[3pt]
+$J_r$ vs $T_r$ & State weighting conditional on temporal weighting and residual information.\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The menus in Table~\ref{ed:comparisons} give nested restrictions on
+The model classes in Table~\ref{ed:comparisons} give nested restrictions on
 the predictor or the weights. Two selected predictions need not be
 nested fits. The local slope, precision and even delay set may change
 after validation. At fixed delays, on a common loss scale, the difference
@@ -45,69 +45,65 @@ would answer a different question.
 \subsection{From a measured delay vector to a forecast}
 
 
-\paragraph{Forecast algorithm.}
-For each horizon and validation split, carry out the following
-steps separately for each response family. The lag screen is
-shared. In the simulation we supply the true lag set and skip
-the lag screen. A library row pairs an issue state with the
-measured response $h$ steps ahead.
-\begin{enumerate}
-\item \textbf{Construct the library.}
-Form the $E$ coordinates at lags $0,\tau,\ldots,(E-1)\tau$
-for $E=1,\ldots,20$ and the application-specific delays. Exclude a
-row if any coordinate or its target is missing. Require at least
-$E+4$ training rows and retain at least 80\% of the one-coordinate
-origins in training and validation separately.
-\item \textbf{Screen delay sets.}
-Fit a linear S-map with uniform weights on the original scale.
-Use its mean squared residual as the Gaussian variance and censor
-the predictive distribution at zero and one. Rank the states by
-mean validation CRPS, breaking ties by $E$, then $\tau$.
-Retain the first and, if available, the highest-ranked alternative
-whose intersection with it meets the same coverage rule. Use
-common origins from this point on. We record the simplex choice
-by correlation separately.
-\item \textbf{Fit the global predictors.}
-Clip proportions to $[10^{-5},1-10^{-5}]$ for logits and the
-continuous beta likelihood. Retain original targets for scoring
-and for constructing the zero indicator.
-Standardise the logit coordinates with training means and standard
-deviations bounded below by $10^{-4}$. Estimate each global model
-by bounded likelihood optimisation. With MA, constrain the recursive
-coefficient to $[-0.95,0.95]$ and apply \eqref{ed:ma} separately to
-each trajectory. Freeze the resulting column of errors for local
-fitting. The zero model uses the delays alone. If fewer than $E+4$
-responses are positive, use the clipped beta fit.
-\item \textbf{Screen local weights.}
-For each query compute \eqref{ed:weights} from the standardised
-delay coordinates, excluding the residual from the distance.
-Try $\theta=0,0.1,\ldots,2$ followed by $2.5,3,4,5,6,8,10$.
-Compare $H=\infty$ with a half-life of ten days in replicate
-experiments, 365 days for daily storage or twelve months for
-monthly storage. Start at the global coefficients. Use one Fisher
-scoring update to rank the settings by validation CRPS within
-each restriction in Table~\ref{ed:comparisons}.
-\item \textbf{Refit and refine.}
-For each delay set keep the global fit and the leading time-only,
-state-only and joint proposals. Refit the local proposals with up
-to eight Fisher updates, limiting the largest coefficient step to
-1.25. Keep global positive-block coefficients when the positive
-Kish size is smaller than the number of design columns plus two.
-For the best iterated joint proposal, fix $E,\tau,H$ and search
-between the neighbouring grid points in $\theta$ with at most ten
-evaluations. Keep the grid solution among the candidates.
-The grid here indexes candidate values of $\theta$. Each candidate
-is scored by integration over the response distribution.
-Equation~\eqref{ed:joint} explains why using a second grid of
-quantiles could distort comparisons during this refinement.
-\item \textbf{Select and forecast.}
-Within each menu choose the lowest validation CRPS among all
-compatible evaluated settings. At uniform weights use the recursive
-global fit when MA is present. Rebuild the reference library, refit
-the selected model and update the query state and its error up to
-issue time. Evaluate the predictive CDF at the original response
-scale using the integral CRPS.
-\end{enumerate}
+A reference pair consists of a delay vector at the forecast origin and
+the measured response $h$ steps later. We construct these pairs separately
+for each horizon and validation split. The response families share the
+initial screening of delay vectors. In the simulations the true lag set
+is known, so estimation starts with the global models.
+
+For each admissible spacing $\tau$ we construct the $E$ coordinates at
+lags $0,\tau,\ldots,(E-1)\tau$ for $E=1,\ldots,20$. We exclude pairs
+with a missing coordinate or target and require at least $E+4$ training
+rows. To limit changes in the population of forecast origins, each
+delay set must retain at least 80\% of the one-coordinate origins
+in training and validation separately.
+
+We screen these sets using a linear S-map with uniform weights on the
+original scale. The mean squared residual estimates the variance of a
+Gaussian forecast censored at zero and one. We rank delay sets by mean
+validation CRPS, breaking ties by $E$ and then by $\tau$. We retain
+the leading set and, when available, the highest-ranked alternative
+whose intersection with it satisfies the same coverage rule. Subsequent
+comparisons use common origins. We record the simplex choice based
+on correlation separately.
+
+To fit the global models, we clip proportions to $[10^{-5},1-10^{-5}]$
+for the logit transformation and the continuous beta likelihood.
+The zero indicator and the score use the original targets. We
+standardise the logit coordinates using training means and standard
+deviations bounded below by $10^{-4}$. We maximise the likelihood
+under parameter bounds. For an MA term, the coefficient lies in
+$[-0.95,0.95]$ and recursion~\eqref{ed:ma} runs separately within
+each trajectory. The resulting error column remains fixed in local
+estimation. The zero model uses only the delays. When fewer than
+$E+4$ responses are positive, we use the clipped beta fit.
+
+For each query, the standardised delay coordinates determine the
+weights in \eqref{ed:weights}. The residual does not enter the
+distance. The search covers $\theta=0,0.1,\ldots,2$ followed by
+$2.5,3,4,5,6,8,10$. We compare $H=\infty$ with a half-life of ten
+days in replicate experiments, 365 days for daily storage or twelve
+months for monthly storage. A single Fisher scoring update from
+the global coefficients provides the initial ranking by validation
+CRPS within each restriction in Table~\ref{ed:comparisons}.
+
+For each delay set we retain the global fit and the leading proposals
+for time, state and joint weighting. Local refitting uses at most
+eight Fisher updates with a maximum coefficient step of 1.25.
+The positive component retains its global coefficients if its Kish
+size falls below the number of design columns plus two. For the best
+iterated joint proposal we fix $E,\tau,H$ and refine $\theta$ between
+neighbouring grid points, allowing at most ten evaluations and
+retaining the grid solution. This grid discretises the parameter
+space. We integrate over the response distribution when evaluating
+each candidate to avoid the score distortion in \eqref{ed:joint}.
+
+Within each model class we select the evaluated configuration with
+the lowest validation CRPS. Uniform weights with an MA term correspond
+to the recursive global fit. We then rebuild the reference library,
+refit the selected model and update the query state and residual
+through the forecast origin. The integral CRPS assesses the predictive
+distribution on the original response scale.
 
 This search spends most likelihood evaluations on two plausible
 embeddings. Its main cost is that a lag set rejected by the linear
@@ -125,8 +121,8 @@ Dotted lines mark the issue day in (c) and the observed outcome in (d)}\label{ed
 \end{figure}
 
 In Fig.~\ref{ed:example} the joint fit with a residual uses
-$E=\exE$, $\tau=\exTau$ and $\theta=\exTheta$. The calendar peak and
-the rows nearest in state do not coincide. Their product gives
+$E=\exE$, $\tau=\exTau$ and $\theta=\exTheta$. The highest temporal weights and
+the highest state weights occur on different rows. Their product gives
 $m=\exM$ for this query. Panel (d) shows why scoring the
 distribution matters. The fitted curves nearly coincide over much
 of their support even though the observations carrying most of the

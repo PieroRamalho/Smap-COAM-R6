@@ -23,8 +23,6 @@ A positive signed comparison indicates higher loss for the first model.
 | State gain at one day, with a residual | `gainStateMAOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
 | State gain at three days, with a residual | `gainStateMAThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
 | One-day state gain with earlier bounds | `altStateGain` | `exports/limites.py` | `micro/test.csv, replica/ponte/{eps,ma}_pred.csv` | `artigo/bound.tex` |
-| Residual increment at one day | `MemOne` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
-| Residual increment at three days | `MemThree` | `exports/publish.py` | `tables/contrasts.csv` | `artigo/numbers.tex` |
 | Relative advantage over the best selected monthly S-map | `seasonGain` | `exports/diagnosticos.py` | `energy_v2/test.csv, ribeiro/forecasts.csv` | `artigo/numbers.tex` |
 
 ## From forecasts to analysis tables

@@ -1,32 +1,28 @@
 \abstract{%
-Can the S-map, a locally weighted predictor, improve forecasts of
-proportions given calendar time and past errors? We fit beta
-and zero-inflated beta autoregressions with weights determined by
-the delay state and the calendar. A global moving-average recursion
-supplies the error history for each local fit. We decompose the excess expected continuous
-ranked probability score (CRPS) relative to an oracle into the
-information in past errors and distributional approximation error. For smooth zero-inflated beta paths with decreasing
-zero mass and first shape above one, we characterise when grids
-missing the initial mass recover the integral slope for every
-vanishing step, assuming a nonzero crossing coefficient.
-In a constant-coefficient simulation, a local autoregression
-slightly outperformed a global autoregression. Adding a moving-average
-term to the global model removed this advantage. Across
-\numberASV{} microbial series, adding state weights to a time-weighted
-model with residuals reduced mean CRPS by a median of
-\gainStateMAOne\% at one day and \gainStateMAThree\% at three days.
-An alternative boundary convention reduced the one-day gain
-to \altStateGain\%.
-Adding residuals after state and time weighting changed mean CRPS
-by a median of \MemOne{} at one day and \MemThree{} at three days.
-For monthly hydroelectric
-storage, a moving-average term improved all three seasonal
-autoregressions. The seasonal beta autoregressive moving-average
-(ARMA) model achieved \seasonGain\% lower CRPS than the best
-validation-selected S-map. In daily storage,
-the choice between matching states and discounting the past
-depended strongly on the validation years.}
+We study how past observations and forecast errors contribute to
+probabilistic forecasts of proportions.
+We combine beta and zero-inflated beta autoregressions with the S-map,
+a local regression method that weights observations by similarity
+between vectors of lagged values. A global moving-average recursion
+supplies past prediction errors whose coefficient is estimated locally.
+State and time weights can vary independently. For the continuous
+ranked probability score (CRPS), we decompose excess risk into an
+approximation term and the value of residual information. For a smooth
+decrease in the probability of zero with first beta shape greater
+than one, we derive a joint expansion in the perturbation size and
+the quantile spacing. The expansion isolates the contribution of
+the nearest quantile to the slope of the discretised score. We use the integral CRPS for model selection and
+evaluation. Across \numberASV{} microbial series, adding state weights
+to a temporally weighted model with residuals reduced mean CRPS by
+a median of \gainStateMAOne\% at one day and \gainStateMAThree\% at
+three days. An alternative boundary convention reduced the one-day
+gain to \altStateGain\%. Median changes from adding residuals to the joint fit
+were small and of opposite signs.
+For monthly hydroelectric storage, a seasonal beta autoregressive
+moving-average model achieved \seasonGain\% lower mean CRPS than the best
+S-map selected by validation. For daily storage, the ranking of the
+joint and global models at the longest horizon depended on the
+validation period.}
 
-\keywords{empirical dynamic modelling, S-map,
-beta autoregression, moving-average terms, local likelihood,
-probabilistic forecasting}
+\keywords{empirical dynamic modelling, S-map, beta autoregression,
+moving-average terms, local likelihood, probabilistic forecasting}

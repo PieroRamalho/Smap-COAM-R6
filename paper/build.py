@@ -27,6 +27,15 @@ LOG_ERROR = re.compile(
 )
 
 
+def publication_text(source):
+    """Preserve verified numeric fragments while updating two terms in archival prose."""
+    text = source.read_text(encoding="utf-8-sig")
+    if source.name == "bridge.tex":
+        text = text.replace("validation calendar", "validation schedule")
+        text = text.replace("calendar-only fits", "time-only fits")
+    return text
+
+
 def publication_assets(paper):
     files = {name: paper/"springer"/name for name in SPRINGER}
     files.update({name: paper/"generated"/"figures"/"classic"/source
@@ -47,7 +56,7 @@ def compile_documents(work):
             out.mkdir()
             for folder_path in (PAPER/folder, PAPER/"generated"/folder):
                 for f in folder_path.glob("*.tex"):
-                    shutil.copyfile(f,out/f.name)
+                    (out/f.name).write_text(publication_text(f), encoding="utf8", newline="\n")
             for filename, source in publication_assets(PAPER).items():
                 shutil.copyfile(source, out/filename)
             shutil.copyfile(PAPER/(doc+".tex"),out/(doc+".tex"))

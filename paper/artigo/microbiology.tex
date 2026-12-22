@@ -4,7 +4,7 @@
 
 \citet{fujita2023alternative} followed communities from two inocula
 under three media. Each treatment has eight replicate trajectories
-on a common experimental calendar. The response is the relative
+at common experimental times. The response is the relative
 abundance of an amplicon sequence variant (ASV). A zero can reflect
 a detection limit as well as absence. A rise in relative abundance
 can also reflect a decline in other components
@@ -53,7 +53,7 @@ Theorem~\ref{ed:kish}. We therefore report actual weight concentration
 and count substitutions for scarce positive observations in the
 supplement.
 
-\subsection{Does matching the state still help after fitting a residual?}
+\subsection{Incremental effects of state weighting and residual information}
 
 Table~\ref{ed:microtab} uses the same \origOne, \origThree{} and
 \origSeven{} test origins within the respective horizons for every
@@ -81,7 +81,7 @@ training libraries and tuning uncertainty remain outside this
 calculation.
 
 \begin{table}[htbp]
-\caption{Which step helps in measured replicate transfer?
+\caption{Paired comparisons for transfer between measured replicates.
 $\Delta$ is the median within-series percentage change in mean CRPS.
 Brackets give the conditional resampling range. W counts series
 with a strictly lower score for the first procedure.
@@ -95,10 +95,10 @@ Comparison&$\Delta$&Range&W&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
 \bottomrule\end{tabular*}
 \end{table}
 
-Reversing the question changes the conclusion. The change from
+The incremental effect of including a residual was smaller. The change from
 $J$ to $J_r$ was \MemOne{} at one day and \MemThree{} at three
-days. At seven days the residual helped the global fit
-(\GlobalMemSeven{}) but hurt the joint search (\MemSeven{}).
+days. At seven days the residual reduced CRPS for the global fit
+(\GlobalMemSeven{}) but increased it for the joint search (\MemSeven{}).
 The extra regressor can have predictive value in a large library
 while making a local slope harder to estimate. The comparisons do
 not distinguish this variance cost from changes in the selected
@@ -125,7 +125,7 @@ Gaussian-process EDM \citep{munch2017gp}, compositional
 Lotka--Volterra regression \citep{joseph2020compositional} and gradient
 boosting \citep{friedman2001greedy,pedregosa2011scikit}. The
 compositional model has access to other taxa. The other comparators
-use at most the target history and calendar. Each delay-based
+use at most the target history and experimental day. Each delay-based
 comparator receives the first screening choice. Local likelihoods
 can also use the second. The comparison consequently includes the
 effect of different tuning budgets.
@@ -136,7 +136,7 @@ family search by $J_{\rm sel}$. Its median change in mean CRPS was
 negative against all eleven comparators at each horizon. Against the
 classical S-map the changes were \freeSmapOne{} and
 \freeSmapThree{} at one and three days. This descriptive comparison
-includes differences in likelihood, predictor scale, calendar
+includes differences in likelihood, predictor scale, temporal
 weighting and embedding. Table~\ref{ed:microtab} addresses the
 more specific question of state weighting within ZIB. Online Resource~1 reports
 the prespecified criteria, including signed-rank comparisons
@@ -166,9 +166,8 @@ Comparator&$\Delta$&Range&W&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
 \bottomrule\end{tabular*}
 \end{table}
 
-\subsection{Does the nearest quantile matter in these forecasts?}\label{ed:empiricalgap}
+\subsection{Sensitivity to the nearest quantile in fitted forecasts}\label{ed:empiricalgap}
 
-\paragraph{Comparing the fitted models.}
 We first held the one-day forecasts from the joint ZIB searches
 $J$ and $J_r$ fixed and changed only the score. Grids with 39 and
 40 interior levels both preserved the sign of the mean loss
@@ -182,7 +181,6 @@ quantiles then coincided at zero despite a difference in integral
 score. These are comparisons of two fitted distributions. Several
 parameters can differ at once.
 
-\paragraph{Isolating the moving boundary.}
 We therefore made a second, exploratory comparison after selection.
 For the fitted $J_r$ distribution at each origin we held both beta
 shapes fixed and decreased its mass $p_0$ by

@@ -12,8 +12,6 @@ ABSTRACT={
     'gainStateMAOne':'State gain at one day, with a residual',
     'gainStateMAThree':'State gain at three days, with a residual',
     'altStateGain':'One-day state gain with earlier bounds',
-    'MemOne':'Residual increment at one day',
-    'MemThree':'Residual increment at three days',
     'seasonGain':'Relative advantage over the best selected monthly S-map'
 }
 LOCATIONS=dict(zip(TABLES,["4","5","6","7","8","9","10",*[f"S{n}" for n in range(1,10)]],strict=True))

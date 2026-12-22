@@ -1,24 +1,22 @@
 \section{From lag sets to paired forecasts}
 
-\paragraph{Measured trajectories.}
 The six treatment tables are aligned to the quality file by
-treatment, replicate and day. Retain an abundance only when the sample
+treatment, replicate and day. We retain an abundance only when the sample
 is marked present and the value is finite. Each lag and the target
 must be available, but unused intervening days need not be observed.
-A zero is eligible. Neither interpolated values nor all-replicate
-choice of dimension is used. The series list and its A, B and C labels
+Observed zeros are eligible. We use measured values throughout
+and select the dimension separately within each fold. The series list and its A, B and C labels
 were retained from the retrospective design. The fraction of zeros is
 recomputed among measured observations. Predictions use the original
 targets for scoring, including zeros. Within the transfer design,
 knowing that a target was measured determines inclusion and does not
 supply the value to the predictor.
 
-\paragraph{Splits.}
 The eight possible test replicates are indexed cyclically. At library
-size seven, validate on the next replicate with the six remaining
-replicates. At size three, validate on the next replicate using the
-second through fourth successors, then predict the excluded replicate
-using the first three successors. Library issues use every available
+size seven, we validate on the next replicate using the six remaining
+replicates for fitting. At size three, we validate on the next replicate
+using the second through fourth successors and then predict the
+excluded replicate using the first three successors. Library issues use every available
 day. Validation and test use even issue days in the day-one convention.
 We use horizons of one and three days, and an exploratory seven-day
 horizon only with size seven. Of \allFolds{} potential cells across
@@ -28,21 +26,20 @@ counted across series and horizons. The short-library design was used
 for the beta control. The largest feasible dimensions were
 \maxFeasible{} and \maxShort{}, respectively.
 
-\paragraph{Lag selection.}
-For each fold consider $E=1,\ldots,20$ and
+Within each fold we consider $E=1,\ldots,20$ and
 $\tau=1,2,3,5,7$ days, counting the one-dimensional state once.
 Each candidate requires at least $E+4$ training rows, a nonempty
 validation set and at least 80\% of baseline origins in each part.
-Order the candidates by the CRPS of a censored Gaussian linear fit
+We rank the candidates by the CRPS of a censored Gaussian linear fit
 with least-squares coefficients and mean squared residual variance.
-Ties are broken by dimension then lag. Retain the best and the first
-runner-up satisfying joint coverage, if one exists. For each part
-use the common measured rows of the finalists. Test availability
+Ties are broken by dimension then lag. We retain the best and the first
+runner-up satisfying joint coverage, if one exists. The finalists use
+the same measured rows in each part of the split. Test availability
 never promotes another lag set. The simple screening scores on
 candidate-specific origins may reflect different missingness patterns.
-For the separate simplex diagnostic use the $E+1$ nearest Euclidean
+The separate simplex diagnostic uses the $E+1$ nearest Euclidean
 states, ordered stably by distance, replicate and day. Successors
-receive weights $\exp\{-d_i/\max(d_{\min},10^{-12})\}$. Compute
+receive weights $\exp\{-d_i/\max(d_{\min},10^{-12})\}$. We compute
 validation correlation only when both series vary. Table~\ref{esm:support}
 compares the selected delays with those from the simplex diagnostic
 and records how often the fitting safeguards were used.
@@ -59,14 +56,14 @@ Model&Days&Folds&Agreement&$E=20$&Short&Fallback&Converged\\\midrule
 \bottomrule\end{tabular}
 \end{table}
 
-\paragraph{Fitting.}
-The logit clips at $10^{-5}$ and $1-10^{-5}$. Standardise each
+Before applying the logit we clip values at $10^{-5}$ and $1-10^{-5}$.
+We standardise each
 logit coordinate on the reference library with a lower scale bound
 of $10^{-4}$. In the direct experiments the offset is zero. Distance
 uses the standardised coordinates without the residual. In a ZIB
 fit the Bernoulli block uses all rows and the beta block uses
-positive rows. If fewer than $E+4$ are positive use the clipped beta
-model. The global beta block uses bounded L-BFGS-B with bounds
+positive rows. When fewer than $E+4$ are positive, we use the clipped
+beta model. The global beta block uses bounded L-BFGS-B with bounds
 $[-25,25]$ for delay coefficients and intercept, $[-0.95,0.95]$
 for the recursive coefficient and $[-2,16]$ for log precision.
 The logistic coefficients are bounded by 20 in absolute value.
@@ -74,14 +71,14 @@ Small numerical quadratic terms in the global negative log likelihood
 have multipliers $5\cdot10^{-7}$ for beta and $5\cdot10^{-6}$
 for logistic. The logistic model for zero has no MA input. The direct
 residual travels by $h$ steps, including measured intermediate
-updates outside the set of scored issues. Reset if the required
+updates outside the set of scored issues. The recursion restarts if the required
 previous forecast is unavailable or a positive-block outcome is zero.
 No predecessor outside the same trajectory supplies an innovation.
 The daily model at $h>1$ is consequently a direct model on interleaved
-histories, not an iterated daily ARMA.
+histories. Each prediction is computed directly at the target horizon
+without iterating a daily ARMA forecast.
 
-\paragraph{Numerical search.}
-Use $H=\infty$ or 10 days in the replicate experiments. The state
+The replicate experiments use $H=\infty$ or 10 days. The state
 grid runs from zero to two by 0.1, then uses $2.5,3,4,5,6,8,10$.
 Each retained lag set contributes the global fit and the best
 one-step proposal for each of time only, state only, joint, and
@@ -174,7 +171,7 @@ rerun, including its zero persistence.
 
 Persistence adds an empirical library change to the current logit
 and maps the sum back to proportions. Climatology uses target
-observations within two calendar days of the target date, expanding
+observations within two days of the target date, expanding
 to the nearest available day when necessary. Beta AR, logit-normal
 AR and ZIB-AR use the common first screening pair. These independent
 global benchmarks use the original likelihood routines, unlike the

@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 WORKSPACE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WORKSPACE))
-from paper.build import FIGURES, SPRINGER, publication_assets
+from paper.build import FIGURES, SPRINGER, publication_assets, publication_text
 
 BUILD = WORKSPACE / ".runs"
 ROOTS = {"main.tex": "artigo", "ESM_1.tex": "suplemento"}
@@ -26,9 +26,7 @@ Working draft for author review. The two editable LaTeX files include the text, 
 
 In Overleaf, select pdfLaTeX and set main.tex as the main document for the article. Select ESM_1.tex to compile Online Resource 1 separately. Keep the Springer Nature class sn-jnl.cls, its author–year style sn-mathphys-ay.bst and the three PDF figures in the same directory as the source files.
 
-- Fig1.pdf shows a measured microbial forecast.
-- Fig2.pdf compares two local forecasts with global AR and ARMA benchmarks.
-- Fig3.pdf shows the distribution of changes in forecast scores across microbial series.
+Fig1.pdf shows a measured microbial forecast. Fig2.pdf compares two local forecasts with global AR and ARMA benchmarks. Fig3.pdf shows the distribution of changes in forecast scores across microbial series.
 
 The figures were drawn with Python and Matplotlib. The Smap-COAM-R6 research repository contains the plotting scripts and numerical workflow. To compile this package locally, run latexmk -pdf main.tex and latexmk -pdf ESM_1.tex. The references are embedded in the two documents. Neither document needs BibTeX.
 """
@@ -61,7 +59,7 @@ def consolidate(paper, entry, section, assets):
         require(name not in stack, f"Recursive input in {entry}, {stack} -> {name}")
         stack.append(name)
         used.add(name)
-        text = sources[name].read_text(encoding="utf-8-sig")
+        text = publication_text(sources[name])
         text = INPUT.sub(insert, text)
         stack.pop()
         return text

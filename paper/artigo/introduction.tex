@@ -1,60 +1,77 @@
 \section{Introduction}
 
-Two microbial communities can have similar abundances today and
-different prospects tomorrow. One may have just reached a level
-that the other has maintained for days. Even when their last few
-observations agree, an unexpected rise in one community can leave
-a forecast error that distinguishes the two histories. Which past
-observations should inform a prediction, and how much of the past
-should the predictor retain?
+A probabilistic forecast of a proportion assigns probabilities to
+subsets of the unit interval. Its construction requires a conditional
+distribution with the appropriate support and a specification of the
+past information on which that distribution depends. For example,
+the relative abundance of a microbial taxon can be zero on successive
+days. A model for this series must distinguish the probability of a
+zero from the distribution of positive abundances. Even at a fixed
+current abundance, the direction of recent changes may be informative
+about both quantities.
 
-Empirical dynamic modelling (EDM) addresses the first question
-through the S-map \citep{Sugihara1994}. At each forecast origin,
-it gives greater weight to observations close to the current state
-in delay coordinates. Unit-interval autoregressions address the
-second through lagged responses and moving-average (MA) terms.
-Their conditional laws also describe how uncertainty changes
-near the boundaries of a proportion. Combining the two approaches
-allows us to ask whether state weighting still improves a forecast
-after accounting for recent errors and the passage of time.
+Beta regression describes a continuous proportion through a conditional
+mean and a precision parameter \citep{ferrari2004beta}. A link function
+maps the mean to the real line, where it can depend linearly on
+predictors. In a beta autoregression (AR), these predictors include
+transformed past observations. A moving-average (MA) term adds a
+previous prediction error on the predictor scale. Because that error
+depends on an earlier prediction, a single MA term can convey
+information from observations preceding the chosen AR lags. If zeros
+occur with positive probability, a separate probability model for
+zero extends this construction to a two-part distribution
+\citep{ospina2012general}.
+
+Empirical dynamic modelling (EDM) uses observed trajectories to
+estimate how a system evolves from its current state. In a univariate
+series, a vector of observations at specified delays represents the
+state. An earlier vector and its observed successor form a reference
+pair. The S-map \citep{Sugihara1994} fits a local regression to these
+pairs by giving greater weight to vectors close to the current one.
+The same past observations can therefore serve two purposes. Their
+values enter the predictor, and their similarity to the current
+history determines the influence of each reference pair on estimation.
+
+These approaches lead to a problem of interpretation. If a local AR
+predictor improves on a global AR predictor, the gain may reflect a
+better approximation to the conditional distribution given a short
+history. A global model with an MA term can also improve prediction by
+using information outside that history. Temporal weighting introduces
+a further distinction. In a single series it favours recent observations,
+whereas in synchronised experiments it favours observations at comparable
+stages across replicates. We study the contribution of state weighting
+when both temporal weighting and a recursive error history are available.
 
 \input{related}
 
-\paragraph{Contributions.}
-We develop and assess the combination in four steps.
-\begin{enumerate}
-\item \textbf{A residual input for a distributional S-map.}
-A global unit-interval recursion generates a history of forecast
-errors. Each local likelihood re-estimates the coefficient of this
-history alongside the autoregressive slopes. Lemma~\ref{ed:freeze}
-bounds the effect of holding the history fixed at trial coefficients.
-We also recompute the history locally in a monthly application.
-\item \textbf{A decomposition of predictive gains.}
-We vary calendar weighting, state weighting and residual memory
-separately. At fixed delays, Theorem~\ref{ed:projection} separates
-the cost of omitting residual information from the error of
-approximating a conditional distribution. Theorems~\ref{ed:sensitivity}
-and~\ref{ed:kish} describe how the weights and effective support
-change with localisation.
-\item \textbf{Scoring a change in locality.}
-Theorem~\ref{ed:crossing} separates the integral response to a
-small change in a ZIB forecast from the contribution of the
-quantile nearest its zero mass. Corollary~\ref{ed:gapcriterion}
-gives a sharp spacing condition for grids missing the initial
-zero mass when the crossing coefficient is nonzero.
-We measure the discrepancy both for fitted forecasts and for
-controlled changes in their zero probabilities.
-\item \textbf{Matched forecasts across three designs.}
-A constant-coefficient process isolates the possibility that
-localisation compensates for an omitted MA term. We then compare
-forecasts on identical measured targets across microbial replicates
-and on successive dates in a storage series. The former favours
-state weighting even with a residual input. In monthly storage the
-lowest score comes from a seasonal beta ARMA.
-\end{enumerate}
+We construct a local likelihood for beta and zero-inflated beta
+autoregressions. The principal specification generates an error history
+from a global recursion and estimates its coefficient locally together
+with the AR coefficients. Lemma~\ref{ed:freeze} bounds the effect of
+holding the history fixed at common trial coefficients. We also
+examine local recomputation of the history in a monthly application.
 
-Sections~\ref{ed:background} and~\ref{ed:model} develop the model.
-Sections~\ref{ed:properties} and~\ref{ed:compute} give its properties
-and fitting algorithm. Sections~\ref{ed:sim}--\ref{ed:energy} follow
-the same contrasts from simulation to the two applications.
+We evaluate predictive distributions by the continuous ranked
+probability score (CRPS), which integrates the squared difference
+between a forecast distribution function and the empirical distribution
+function of the observed outcome. Theorem~\ref{ed:projection} separates
+the approximation error at fixed delays from the information available
+in a past residual. Theorems~\ref{ed:sensitivity} and~\ref{ed:kish}
+describe the effect of localisation on the fitted parameters and on
+the concentration of the weights.
 
+The numerical evaluation of the score matters when comparing nearby
+fits. If the fitted probability of zero changes, a single quantile may
+move from the atom into the continuous component. Theorem~\ref{ed:crossing}
+isolates its contribution to the local change in score.
+Corollary~\ref{ed:gapcriterion} characterises recovery of the integral
+slope for grids missing the initial zero mass when the crossing
+coefficient is nonzero. We use the integral score for selection and
+measure the effect of quantile approximation separately.
+
+Sections~\ref{ed:background} and~\ref{ed:model} give the model formulation.
+Sections~\ref{ed:properties} and~\ref{ed:compute} develop the theoretical
+results and estimation procedure. Section~\ref{ed:sim} considers
+processes with known information sets. Sections~\ref{ed:micro}
+and~\ref{ed:energy} examine transfer between microbial communities
+and prediction of stored hydroelectric energy, respectively.
