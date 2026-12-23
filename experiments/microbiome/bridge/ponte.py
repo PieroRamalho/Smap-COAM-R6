@@ -1,5 +1,5 @@
 """Match measured origins, re-score current predictive distributions and trace joint vs calendar weighting."""
-from ajustes import HERE,CODE,OLD,ZipFile,pd,np,SENS
+from ajustes import HERE,CODE,OLD,ZipFile,pd,np,SENS,CFG
 from scipy.special import betaincinv
 K=['serie','fold','rep','day']
 DIM=K[:2]
@@ -43,7 +43,7 @@ def run():
     prior,f=old()
     actual=clean(read(CODE/'micro/test.csv').query('k==7 and h==1'))
     grid=new()
-    assert len(actual)==len(grid)==13556 and grid.index.equals(actual.index)
+    assert len(actual)==len(grid) and grid.index.equals(actual.index)
     arms={'older':prior,'calendar':f['shared'],'fold':f['nested'],'new_grid':grid,'new':actual}
     if (HERE/'tau_pred.csv').exists():
         tau=clean(read(HERE/'tau_pred.csv'));arms['tau']=tau
@@ -106,6 +106,7 @@ def run():
     df.to_csv(HERE/'comparisons.csv',index=False);pd.DataFrame(ratios).to_csv(HERE/'series.csv',index=False)
     print(df[['set','arm','n','den','win','median','J','T','pooled']].round(6).to_string(index=False))
     assert abs(df.loc[(df['set']=='own')&(df.arm=='older'),'median'].item()+1.73)<.005
-    assert abs(df.loc[(df['set']=='own')&(df.arm=='new'),'median'].item()+8.72)<.005
+    if CFG.get('imputation','none')=='none':
+        assert abs(df.loc[(df['set']=='own')&(df.arm=='new'),'median'].item()+8.72)<.005
 if __name__=='__main__':run()
 

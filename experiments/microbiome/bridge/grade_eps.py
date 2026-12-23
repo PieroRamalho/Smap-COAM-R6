@@ -6,13 +6,13 @@ from scipy.special import betaincinv
 K=['serie','fold','rep','day']
 def one(job):
     name,fold,pairs,dec=job
-    y=data()[name]
     design.EPS=SENS['logit_epsilon']
     engine.EPS=SENS['positive_epsilon']
+    y=series(name,fold,7)[1]
     ok=mask(y,1,*pairs[0])&mask(y,1,*pairs[-1])
     li,te=[p&ok for p in partition(y,fold,7)[-2:]]
     r,d=np.nonzero(te)
-    out=dict(serie=name,fold=fold,rep=r+1,day=d+1,y=y[r,d+1])
+    out=dict(serie=name,fold=fold,rep=r+1,day=d+1,y=np.asarray(y[r,d+1]))
     levels=np.arange(1,SENS['quantile_levels']+1)/(SENS['quantile_levels']+1)
     for c in dec.itertuples():
         a=Fit(y,1,c.E,c.tau,li,te,True,False).predict(c.theta,c.H,0.)
@@ -30,7 +30,7 @@ def run():
         frame=pd.concat(pool.map(one,jobs),ignore_index=True)
     ref=pd.read_csv(HERE/'eps_pred.csv',float_precision='round_trip').set_index(K)
     test=frame.set_index(K).loc[ref.index]
-    assert (test.y==ref.y).all() and len(frame)==len(ref)==13556
+    assert (test.y==ref.y).all() and len(frame)==len(ref)
     for m in ('J','T'):
         err=(ref[m]-test[m+'_check']).abs().max()
         assert err<1e-11

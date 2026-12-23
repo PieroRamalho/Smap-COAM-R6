@@ -64,7 +64,7 @@ def prepare(code_dir, configs=None, nproc=1):
         dst.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(src, dst)
 
-    for name in ("settings", "design", "engine", "study", "recursive"):
+    for name in ("settings", "design", "engine", "impute", "study", "recursive"):
         copy(METHOD / (name + ".py"), code / (name + ".py"))
     copy(METHOD / "seasonal.py", code / "ribeiro/ribeiro.py")
     copy(HERE / "energy/seasonal-protocol.md", code / "ribeiro/protocolo.md")

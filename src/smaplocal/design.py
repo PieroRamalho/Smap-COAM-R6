@@ -41,15 +41,25 @@ def data():
                 assert np.nanmin(y)>=0 and np.nanmax(y)<=1
                 out[name]=y
     return out
+class Completed(np.ndarray):
+    """Observations with a second array that supplies missing delay coordinates."""
+    fill=None
+def completed(y,fill):
+    assert np.array_equal(y[np.isfinite(y)],fill[np.isfinite(y)])
+    out=np.array(y).view(Completed);out.fill=np.asarray(fill)
+    return out
+def delays(y):
+    fill=getattr(y,'fill',None)
+    return y if fill is None or callable(fill) else fill
 def mask(y,h,e,tau):
-    ok=np.isfinite(y)
+    ok=np.isfinite(np.asarray(y));past=np.isfinite(delays(y))
     ans=np.zeros_like(ok)
     ans[:,:-h]=ok[:,h:]&ok[:,:-h]
     for j in range(1,e):
         s=j*tau
         ans[:,:s]=False
         if s>=y.shape[1]:break
-        ans[:,s:] &= ok[:,:-s]
+        ans[:,s:] &= past[:,:-s]
     return ans
 def partition(y,fold,k):
     rel=(np.arange(len(y))[:,None]-fold)%len(y)
@@ -57,8 +67,8 @@ def partition(y,fold,k):
     return ((rel>1)&(rel<=k+1),(rel==1)&even,(rel>0)&(rel<=k),(rel==0)&even)
 def get(y,h,e,tau,m):
     r,t=np.nonzero(m)
-    X=y[r[:,None],t[:,None]-np.arange(e)*tau]
-    return X,y[r,t+h],r,t
+    X=delays(y)[r[:,None],t[:,None]-np.arange(e)*tau]
+    return X,np.asarray(y[r,t+h]),r,t
 def censored(y,mu,s):
     s=np.maximum(s,1e-9)
     def A(z):
@@ -117,7 +127,7 @@ def candidates(y,h,parts,taus,limit=None,retention=None):
                 s=(e-1)*tau
                 if s>=y.shape[1]:break
                 ok[:,:s]=False
-                ok[:,s:] &= np.isfinite(y[:,:-s])
+                ok[:,s:] &= np.isfinite(delays(y)[:,:-s])
             elif tau!=1:continue
             if (ok&tr).sum()<max(e+4,n*retention) or (ok&va).sum()<max(1,nv*retention):break
             res.append((fast(y,h,e,tau,ok&tr,ok&va),e,tau,ok.copy()))
@@ -131,7 +141,8 @@ def candidates(y,h,parts,taus,limit=None,retention=None):
             if len(top)==2:break
     return top,common,res,n,nv
 def screen(job):
-    name,fold,h,k=job;y=data()[name];parts=partition(y,fold,k)
+    from impute import series
+    name,fold,h,k=job;y=series(name,fold,k)[0];parts=partition(y,fold,k)
     top,common,res,n,nv=candidates(y,h,parts,CFG['tau'])
     masks=[common&p for p in parts]
     row=dict(serie=name,fold=fold,h=h,k=k,nbase=n,vbase=nv,tbase=int((mask(y,h,1,1)&parts[3]).sum()),

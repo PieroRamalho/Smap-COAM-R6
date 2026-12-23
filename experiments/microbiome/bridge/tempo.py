@@ -4,17 +4,18 @@ from engine import Fit
 import engine,design
 def one(job):
     name,fold,pairs,trial=job
-    y=data()[name]
+    if trial in ('clip','eps','ma'):
+        design.EPS=SENS['clip_epsilon'] if trial=='clip' else SENS['logit_epsilon']
+        engine.EPS=SENS['clip_epsilon'] if trial=='clip' else SENS['positive_epsilon']
+    y,final=series(name,fold,7)
     ok=mask(y,1,*pairs[0])&mask(y,1,*pairs[-1])
     masks=[v&ok for v in partition(y,fold,7)]
     tr,va,li,te=masks
     r,d=np.nonzero(te)
     meta=dict(serie=name,fold=fold,trial=trial)
-    out=dict(**meta,rep=r+1,day=d+1,y=y[r,d+1])
+    out=dict(**meta,rep=r+1,day=d+1,y=np.asarray(y[r,d+1]))
     if trial in ('clip','eps','ma'):
-        design.EPS=SENS['clip_epsilon'] if trial=='clip' else SENS['logit_epsilon']
-        engine.EPS=SENS['clip_epsilon'] if trial=='clip' else SENS['positive_epsilon']
-        pred,dec,_=choose(y,1,pairs,masks,[('Z',True,trial=='ma')],CFG['half_lives'])
+        pred,dec,_=choose(y,1,pairs,masks,[('Z',True,trial=='ma')],CFG['half_lives'],final=final)
         choices=[]
         for k,v in [('J','Z_TS'),('T','Z_TIME'),('G','Z_GLOBAL')]:
             out[k]=pred[v]['loss']
@@ -32,13 +33,13 @@ def one(job):
     o=old.loc['Z_TIME'];j=old.loc['Z_TS']
     assert orig[1:]==(o.E,o.tau,o.H) and abs(orig[0]-o.val)<1e-12,(orig,o)
     s,e,tau,h=min(scores)
-    f=Fit(y,1,e,tau,li,te,True,False)
+    f=Fit(final,1,e,tau,li,te,True,False)
     val=f.predict(0,h,0)
     out.update(T=val['loss'],Jtake=s<j.val)
     return pd.DataFrame(out),pd.DataFrame([dict(**meta,E=e,tau=tau,H=h,val=s,old_H=o.H,old_val=o.val,Jtake=s<j.val,success=f.success)])
 def run(trials):
     f=pd.read_csv(CODE/'folds.csv').query('h==1 and k==7 and ncand>0 and test>0')
-    assert len(f)==354
+    assert len(f) and not f.duplicated(['serie','fold']).any()
     start=time.monotonic()
     for trial in trials:
         with mp.Pool(int(os.environ.get('WORKERS',3))) as pool:

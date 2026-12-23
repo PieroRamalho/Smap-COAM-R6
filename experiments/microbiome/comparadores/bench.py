@@ -36,6 +36,8 @@ KEY = ["serie","fold","h","k","E","tau"]
 M = ["PERS","CLIM","BAR","LNAR","ZIBAR","SMAP","SMAPLIN","GP","GPT","CLV","GBM"]
 sys.path.insert(0, str(DATA))
 from settings import CFG
+from impute import series as completed_series
+from design import delays
 OPT = CFG["comparison"]
 GRID = CFG["theta"]
 RIDGE = OPT['ridge']
@@ -260,15 +262,17 @@ def fit_phase(tag,idx1,idx2,ref,choose=None):
     val = choose is None
     pick = {} if val else choose.copy()
     raw = RAW[series[:2]][series[3:]].to_numpy()
+    past = delays(completed_series(series,fold,k)[0 if val else 1]).reshape(-1)
     lag = np.arange(e)*tau
     idx = np.r_[idx1,idx2]
     assert np.all(DAY[idx]>lag[-1]) and np.all(DAY[idx]+h<=110)
-    assert np.isfinite(raw[idx[:,None]-lag]).all() and np.isfinite(raw[idx+h]).all()
+    assert np.isfinite(raw[idx]).all() and np.isfinite(past[idx[:,None]-lag]).all() and np.isfinite(raw[idx+h]).all()
     assert not np.isin(REP[idx2],ref).any()
-    X,Q = raw[idx1[:,None]-lag],raw[idx2[:,None]-lag]
+    X,Q = past[idx1[:,None]-lag],past[idx2[:,None]-lag]
     yl,y = raw[idx1+h],raw[idx2+h]
     z = logit(np.clip(raw,EPS,1-EPS))
-    ZX,ZQ = z[idx1[:,None]-lag],z[idx2[:,None]-lag]
+    zp = logit(np.clip(past,EPS,1-EPS))
+    ZX,ZQ = zp[idx1[:,None]-lag],zp[idx2[:,None]-lag]
     zl = z[idx1+h]
     seed = [SEED,TARGETS.index(series),fold,h,k,int(val)]
     params, diag = {}, {}

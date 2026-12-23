@@ -27,8 +27,8 @@ class Filter:
         rr,tt=np.nonzero(at)
         ix=np.full(y.shape,-1,int);ix[r,t]=np.arange(len(t))
         self.lookup=np.where(tt>=h,ix[rr,np.maximum(0,tt-h)],-1)
-        self.obs=link(y[r,t+h])
-        self.mat=np.column_stack([np.ones(len(r)),(link(y[r[:,None],t[:,None]-np.arange(e)*tau])-m)/s])
+        self.obs=link(np.asarray(y[r,t+h]))
+        self.mat=np.column_stack([np.ones(len(r)),(link(delays(y)[r[:,None],t[:,None]-np.arange(e)*tau])-m)/s])
         # Each row in idx is a chain ordered by emission day. Rectangular padding
         # cannot propagate to a later chain. Split by residue class modulo h.
         starts=np.nonzero((t<h)|(ix[r,np.maximum(0,t-h)]<0))[0]

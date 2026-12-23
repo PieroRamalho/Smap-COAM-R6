@@ -1,7 +1,9 @@
 if __package__:
     from .engine import *
+    from .impute import series
 else:
     from engine import *
+    from impute import series
 from scipy.optimize import minimize_scalar
 from scipy.special import betaincinv
 import time, multiprocessing as mp, sys, json
@@ -53,7 +55,9 @@ def restrict(t,H,l):
     if H==0:yield 'LOCAL'
     if t==0:yield 'TIME'
     if t==0 and H==0:yield 'GLOBAL'
-def choose(y,h,top,masks,families,half,detail=False,optimizer=None):
+def choose(y,h,top,masks,families,half,detail=False,optimizer=None,final=None):
+    # The test stage may use delay coordinates completed with all reference replicates.
+    final=y if final is None else final
     tr,va,lib,test=masks
     predictions={};choices={};logs=[]
     for label,zib,ma in families:
@@ -86,7 +90,7 @@ def choose(y,h,top,masks,families,half,detail=False,optimizer=None):
         for mode in ['GLOBAL','TIME','LOCAL','TS','ANCHOR']:
             k=best(mode);e,tau,t,H,l=k
             if (e,tau) not in testfit:
-                testfit[e,tau]=Fit(y,h,e,tau,lib,test,zib,ma,optimizer)
+                testfit[e,tau]=Fit(final,h,e,tau,lib,test,zib,ma,optimizer)
             f=testfit[e,tau]
             if k not in pred:pred[k]=f.predict(t,H,l)
             out=pred[k];id=label+'_'+mode
@@ -100,14 +104,14 @@ def choose(y,h,top,masks,families,half,detail=False,optimizer=None):
         choices['SELECT']={**choices[winner],'family':winner[0]}
     return predictions,choices,logs
 
-def persist(folder,meta,y,h,top,masks,families,half=None,extra=None,optimizer=None):
+def persist(folder,meta,y,h,top,masks,families,half=None,extra=None,optimizer=None,final=None):
     folder.mkdir(exist_ok=True,parents=True)
     if (folder/'ok').exists():return
     tic=time.monotonic()
     if half is None: half=CFG['half_lives']
-    predictions,choices,logs=choose(y,h,top,masks,families,half,True,optimizer)
+    predictions,choices,logs=choose(y,h,top,masks,families,half,True,optimizer,final)
     rep,day=np.nonzero(masks[-1])
-    target=y[rep,day+h]
+    target=np.asarray(y[rep,day+h])
     cols=dict(**meta,rep=rep+1,day=day+1,y=target)
     dist=dict()
     for key,v in predictions.items():
@@ -132,14 +136,14 @@ def persist(folder,meta,y,h,top,masks,families,half=None,extra=None,optimizer=No
     (folder/'ok').write_text(str(time.monotonic()-tic))
 def micro(row):
     n,f,h,k=row.serie,int(row.fold),int(row.h),int(row.k)
-    y=data()[n]
+    y,final=series(n,f,k)
     top=[(int(row.E),int(row.tau)),(int(row.E2),int(row.tau2))]
     common=mask(y,h,*top[0])&mask(y,h,*top[1])
     masks=[common&p for p in partition(y,f,k)]
     assert [int(t.sum()) for t in masks]==[row.train,row.val,row.refit,row.test]
     families=[('B',False,False)]
     if k==7:families.extend([('Z',True,False),('ZM',True,True)])
-    return persist(D/'micro'/f'{n}_{f}_{h}_{k}',dict(serie=n,fold=f,h=h,k=k),y,h,top,masks,families)
+    return persist(D/'micro'/f'{n}_{f}_{h}_{k}',dict(serie=n,fold=f,h=h,k=k),y,h,top,masks,families,final=final)
 def aggregate(path):
     for n in ['choices','test']:
         files=sorted(path.glob('*/'+n+'.csv'))

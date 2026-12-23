@@ -9,6 +9,8 @@ penalty: 25.0
 fisher_steps: 8
 max_E: 20
 retention: 0.8
+# Missing delay coordinates: barma fills them by a ZIB beta ARMA(2,1), last carries the last value, none drops the vector.
+imputation: barma
 tau: [1, 2, 3, 5, 7]
 half_lives: [0.0, 10.0]
 horizons: [1, 3, 7]

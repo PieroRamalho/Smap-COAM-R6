@@ -6,7 +6,7 @@ HERE=Path(__file__).resolve().parent
 CODE=HERE.parents[1]/'entrega'/'codigo'
 OLD=HERE/'history.zip'
 sys.path.insert(0,str(CODE))
-from study import choose
+from study import choose,series
 from design import mask,candidates,partition,data,CFG
 SENS=CFG['sensitivity']
 import numpy as np,pandas as pd
@@ -14,7 +14,7 @@ from zipfile import ZipFile
 import time,multiprocessing as mp
 def one(job):
     name,fold,trial,old=job
-    y=data()[name]
+    y,final=series(name,fold,7)
     parts=partition(y,fold,7)
     if trial=='tau':
         top,shared,*_=candidates(y,1,parts,SENS['tau'])
@@ -24,10 +24,10 @@ def one(job):
         top=[(int(old),1)];shared=mask(y,1,int(old),1)
     masks=[p&shared for p in parts]
     if not all(m.any() for m in masks):return None
-    pred,choice,_=choose(y,1,top,masks,[('Z',True,False)],CFG['half_lives'])
+    pred,choice,_=choose(y,1,top,masks,[('Z',True,False)],CFG['half_lives'],final=final)
     r,d=np.nonzero(masks[-1])
     meta=dict(serie=name,fold=fold,trial=trial)
-    scores=dict(**meta,rep=r+1,day=d+1,y=y[r,d+1])
+    scores=dict(**meta,rep=r+1,day=d+1,y=np.asarray(y[r,d+1]))
     rows=[]
     for model,key in [('J','Z_TS'),('T','Z_TIME'),('G','Z_GLOBAL')]:
         scores[model]=pred[key]['loss']
