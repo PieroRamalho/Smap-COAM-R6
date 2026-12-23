@@ -66,8 +66,18 @@ def test_declarations_follow_the_template():
     text = (PAPER / "artigo/declarations.tex").read_text(encoding="utf8")
     headings = re.findall(r"\\paragraph\{([^}]*)\.\}", text)
     for item in ("Funding", "Competing interests", "Ethics approval", "Materials availability",
-                 "Data and code availability", "Author contributions"):
+                 "Data availability", "Code availability", "Author contributions"):
         assert item in headings
+
+
+def test_short_author_lists_are_complete():
+    """The list names every author up to five. Longer lists keep three names and et al."""
+    text = (PAPER / "artigo/references.tex").read_text(encoding="utf8")
+    entries = re.findall(r"\\bibitem\[\{(.*?)\((\d{4})\)(.*?)\}\]\{(\w+)\}\s*(.*?)(?=\\bibitem|\\end\{the)", text, re.S)
+    assert len(entries) == text.count("\\bibitem[")
+    for _, _, authors, key, entry in entries:
+        shortened = "et~al (" in entry
+        assert shortened == (len(re.split(r",\s+and\s+|\s+and\s+|,\s+", authors.strip())) > 5 and bool(authors)), key
 
 
 @pytest.mark.parametrize("path", ("artigo/references.tex", "ESM_1.tex"))
