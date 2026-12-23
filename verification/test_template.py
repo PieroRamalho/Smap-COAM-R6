@@ -7,6 +7,9 @@ import pytest
 
 PAPER = Path(__file__).resolve().parents[1] / "paper"
 ENTRIES = {"main.tex": "artigo", "ESM_1.tex": "suplemento"}
+# The template asks for the option referee (double spacing) during peer review.
+CLASS = {"main.tex": r"\documentclass[pdflatex,referee,sn-basic]{sn-jnl}",
+         "ESM_1.tex": r"\documentclass[pdflatex,sn-basic]{sn-jnl}"}
 
 
 def source(entry):
@@ -26,7 +29,7 @@ def test_template_files_match_the_recorded_hashes():
 @pytest.mark.parametrize("entry", ENTRIES)
 def test_class_and_front_matter(entry):
     text = source(entry)
-    assert r"\documentclass[pdflatex,sn-basic]{sn-jnl}" in text
+    assert text.startswith(CLASS[entry])
     for command in ("title{", "author*[1]{", "email{", "affil*[1]{", "abstract{", "maketitle", "backmatter"):
         assert "\\" + command in text
     assert not re.search(r"\\(geometry|fontsize|resizebox|scalebox|vspace\*?|bottomrule|rm|bf|it)\b", text)
@@ -45,7 +48,7 @@ def test_captions_have_no_final_stop(entry):
 
 
 def test_journal_requirements():
-    """Limits read on the submission page of the journal on 22 December 2026."""
+    """Requirements read on the submission page of the journal on 23 December 2026."""
     text = source("main.tex")
     keywords = re.search(r"\\keywords\{([^}]*)\}", text)[1]
     assert 4 <= len(keywords.split(",")) <= 6
@@ -55,3 +58,20 @@ def test_journal_requirements():
     # The text block of the class is 31 pc wide, and figures may have at most 119 mm.
     widths = [float(w) for w in re.findall(r"width=([.\d]+)\\linewidth\]\{Fig", text)]
     assert len(widths) == 3 and max(widths) * 31 * 12 * 25.4 / 72.27 <= 119
+    for orcid in ("0009-0001-5410-3561", "0000-0002-0016-1715"):
+        assert text.count(orcid) == 2  # the link and the printed number
+
+
+def test_declarations_follow_the_template():
+    text = (PAPER / "artigo/declarations.tex").read_text(encoding="utf8")
+    headings = re.findall(r"\\paragraph\{([^}]*)\.\}", text)
+    for item in ("Funding", "Competing interests", "Ethics approval", "Materials availability",
+                 "Data and code availability", "Author contributions"):
+        assert item in headings
+
+
+@pytest.mark.parametrize("path", ("artigo/references.tex", "ESM_1.tex"))
+def test_journal_titles_are_abbreviated(path):
+    text = (PAPER / path).read_text(encoding="utf8")
+    references = " ".join(text[text.index(r"\begin{thebibliography}"):].split())
+    assert not re.search(r"\b(?:Journal of|Annals of|Quarterly|Mathematics of|International Journal)\b", references)

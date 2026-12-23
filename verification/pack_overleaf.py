@@ -17,7 +17,9 @@ ROOTS = {"main.tex": "artigo", "ESM_1.tex": "suplemento"}
 INPUT = re.compile(r"\\(?:input[ \t]*\{([^}]+)\}|tablefile[ \t]+([-\w]+\.tex))")
 GRAPHIC = re.compile(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}")
 ALIAS = re.compile(r"(?m)^\\makeatletter\\let\\tablefile\\@@input\\makeatother[ \t]*\n")
-CLASS = r"\documentclass[pdflatex,sn-basic]{sn-jnl}"
+# The article uses the double spacing that the template asks for during peer review.
+CLASS = {"main.tex": r"\documentclass[pdflatex,referee,sn-basic]{sn-jnl}",
+         "ESM_1.tex": r"\documentclass[pdflatex,sn-basic]{sn-jnl}"}
 README = """# Local-likelihood S-maps for proportions
 
 Piero Ruzzi Ramalho and Diego Samuel Rodrigues
@@ -28,7 +30,7 @@ In Overleaf, select pdfLaTeX and set main.tex as the main document for the artic
 
 Fig1.pdf shows a measured microbial forecast. Fig2.pdf compares two local forecasts with global AR and ARMA benchmarks. Fig3.pdf shows the distribution of changes in forecast scores across microbial series.
 
-The figures were drawn with Python and Matplotlib. The Smap-COAM-R6 research repository contains the plotting scripts and numerical workflow. To compile this package locally, run latexmk -pdf main.tex and latexmk -pdf ESM_1.tex. The references are embedded in the two documents. The file references.bib contains the cited records for future edits. Neither document needs BibTeX.
+The figures were drawn with Python and Matplotlib. The Smap-COAM-R6 research repository contains the plotting scripts and numerical workflow. To compile this package locally, run latexmk -pdf main.tex and latexmk -pdf ESM_1.tex. The class option referee sets the double spacing used during peer review. Remove it from the first line of main.tex to obtain the version with single spacing. The references are embedded in the two documents. The file references.bib contains the cited records for future edits. Neither document needs BibTeX.
 """
 
 
@@ -72,7 +74,7 @@ def consolidate(paper, entry, section, assets):
         require(data.startswith(b"%PDF-"), f"Invalid figure {filename}")
         assets[filename] = data
 
-    require(body.startswith(CLASS) and body.rstrip().endswith(r"\end{document}"),
+    require(body.startswith(CLASS[entry]) and body.rstrip().endswith(r"\end{document}"),
             f"Expected a complete Springer Nature document in {entry}")
     require(not re.search(r"\\(?:tablefile|input|include|bibliography|addbibresource)\b", body),
             f"Unresolved dependency in {entry}")

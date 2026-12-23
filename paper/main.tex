@@ -1,4 +1,4 @@
-\documentclass[pdflatex,sn-basic]{sn-jnl}
+\documentclass[pdflatex,referee,sn-basic]{sn-jnl}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
 \hypersetup{bookmarksdepth=2,pdftitle={Local-likelihood S-maps for proportions},
   pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues}}
@@ -30,6 +30,8 @@
 \orgname{University of Campinas}, \orgaddress{\city{Campinas}, \state{SP}, \country{Brazil}}}
 \affil[2]{\orgdiv{School of Technology}, \orgname{University of Campinas},
 \orgaddress{\city{Limeira}, \state{SP}, \country{Brazil}}}
+% The journal asks for the 16-digit ORCID on the title page.
+\makeatletter\g@addto@macro\authemail{\par ORCID: 0009-0001-5410-3561 (P.R.R.), 0000-0002-0016-1715 (D.S.R.)}\makeatother
 \input{abstract}
 \pacs[MSC Classification (2020)]{62M10, 62M20, 65D32, 65D30}
 \maketitle

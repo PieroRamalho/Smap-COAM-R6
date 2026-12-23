@@ -69,7 +69,7 @@ def test_overleaf_uses_current_figures(tmp_path):
             citations = re.findall(r"\\cite\w*(?:\[[^\]]*\])*\{([^}]+)\}", text)
             assert {k.strip() for group in citations for k in group.split(",")} == bibitems
             used.update(bibitems)
-            assert text.startswith(r"\documentclass[pdflatex,sn-basic]{sn-jnl}")
+            assert re.match(r"\\documentclass\[pdflatex,(?:referee,)?sn-basic\]\{sn-jnl\}", text)
             assert not re.search(r"\\(?:input|tablefile|include|bibliography|addbibresource)\b", text)
         assert used == set(keys)
 
