@@ -71,4 +71,8 @@ def test_experiments_without_missing_days_are_unchanged():
     for name in kept:
         pin = hashes[name]
         source = (root/"paper/reference"/name).read_text(encoding="utf8")
+        # The pin predates three changes of layout made on 23 December to follow the template.
+        source = source.replace(r"\botrule", r"\bottomrule").replace(
+            r"[htbp]\centering" + "\n", r"[htbp]\centering\small" + "\n").replace(
+            r"counts validation origins}", r"counts validation origins.}")
         assert hashlib.sha256(source.encode()).hexdigest()==pin

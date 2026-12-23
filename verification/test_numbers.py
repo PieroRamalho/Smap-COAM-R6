@@ -75,7 +75,7 @@ def test_manuscript_uses_only_generated_empirical_tables():
                 [fragment] = re.findall(r"\\tablefile\s+([a-z_]+\.tex)", table)
                 routed.add(part + "/" + fragment)
                 # No alternative inline empirical rows below the column header.
-                body = table.split(r"\midrule", 1)[1].split(r"\bottomrule", 1)[0]
+                body = table.split(r"\midrule", 1)[1].split(r"\botrule", 1)[0]
                 assert body.strip() == r"\tablefile " + fragment
             for nested in re.findall(r"\\input\{(bridge|years_full)\}", s):
                 routed.add(f"{part}/{nested}.tex")

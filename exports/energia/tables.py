@@ -113,12 +113,12 @@ span and the validation sample. We repeated the lag screen, parameter
 selection and refit at the start of 2019. Each horizon uses identical
 test origins across windows. The comparisons share these observations.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]\centering
 \caption{Test CRPS changes (\%) after selecting the direct beta models
 in each window. $T,L,J$ are relative to $G$, and $T_r,L_r,J_r$
 to $G_r$ selected in the same window. Negative entries indicate
 lower mean CRPS. The reference models can change across rows.
-$n_v$ counts validation origins.}\label{esm:years}
+$n_v$ counts validation origins}\label{esm:years}
 \begin{tabular}{@{}lrrrrrrrr@{}}\toprule
 Window&Days&$n_v$&$T$&$L$&$J$&$T_r$&$L_r$&$J_r$\\\midrule"""
     rows=[header]
@@ -128,7 +128,7 @@ Window&Days&$n_v$&$T$&$L$&$J$&$T_r$&$L_r$&$J_r$\\\midrule"""
             label=(w.replace('-','--') if i==4 else w[:4]) if h==7 else ''
             n=df[(df.window==w)&(df.h==h)].nval.unique().item()
             rows.append(' & '.join([label,str(h),str(n)]+['$'+number(x)+'$' for x in tab.loc[w,h]])+r' \\')
-    rows.append(r"""\bottomrule\end{tabular}
+    rows.append(r"""\botrule\end{tabular}
 \end{table}
 
 For 30 and 60 days, both time-only searches selected uniform

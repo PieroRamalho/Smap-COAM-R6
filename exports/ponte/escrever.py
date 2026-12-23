@@ -47,12 +47,12 @@ Table~\ref{esm:bridgeco} uses that intersection.
 The earlier fit is a retrospective benchmark. Its shared dimension
 could depend on held-out replicates.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]\centering
 \caption{One-day sensitivity to the treatment of boundary values.
 The paired columns give mean loss per origin. Change is the median
 of the within-series percentage changes from the second model
 to the first. Wins are out of series with a defined ratio.
-The lower blocks use the full current test set.}
+The lower blocks use the full current test set}
 \label{esm:bridgeco}
 \begin{tabular}{@{}lrrrrr@{}}\toprule
 Fit and evaluation & Origins & $J$ & $T$ & Change & Wins\\\midrule
@@ -62,7 +62,7 @@ Fit and evaluation & Origins & $J$ & $T$ & Change & Wins\\\midrule
 \midrule
 Fit and evaluation & Origins & $J_r$ & $T_r$ & Change & Wins\\\midrule
 @mem
-\bottomrule\end{tabular}
+\botrule\end{tabular}
 \end{table}
 
 For the current fits, the two limits are the lower cutoffs

@@ -45,16 +45,16 @@ validation correlation only when both series vary. Table~\ref{esm:support}
 compares the selected delays with those from the simplex diagnostic
 and records how often the fitting safeguards were used.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]\centering
 \caption{Diagnostics of the ZIB joint selections. Agreement counts
 exact matches to the simplex dimension and lag. Short counts test
 origins with replacement of the positive block. Fallback counts
 whole-fold substitutions of a continuous beta model for ZIB.
-Converged counts successful global beta optimisations at refit.}\label{esm:support}
+Converged counts successful global beta optimisations at refit}\label{esm:support}
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
 Model&Days&Folds&Agreement&$E=20$&Short&Fallback&Converged\\\midrule
 \tablefile support.tex 
-\bottomrule\end{tabular}
+\botrule\end{tabular}
 \end{table}
 
 Before applying the logit we clip values at $10^{-5}$ and $1-10^{-5}$.
@@ -138,7 +138,7 @@ of the local and global models, the screening of the delays and the
 comparison procedures based on delays. Persistence, climatology and the cLV
 model use observed values only.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]\centering
 \caption{Imputation of observed days that were hidden at random, one tenth of
 each series. Entries are means over the \numberASV{} series of the mean
 absolute error on the original scale and of the proportion of days on which the
@@ -146,7 +146,7 @@ rule and the observation agree on being zero or positive}\label{esm:hidden}
 \begin{tabular}{@{}lrr@{}}\toprule
 Rule&Absolute error&Agreement on zeros\\\midrule
 \tablefile hidden.tex 
-\bottomrule\end{tabular}
+\botrule\end{tabular}
 \end{table}
 
 Table~\ref{esm:hidden} compares three rules. The median was more accurate than
@@ -167,9 +167,9 @@ For the four laws with a zero mass, put
 $v_t=\sigma((t-45)/8)$ and $u=u_{t-1}$. The reference levels are
 \[
 \begin{array}{ll}
-{\rm G}: -1.9,&{\rm T}: -2.9+2v_t,\\
-{\rm S}: -2.9+2\sigma(3(u+2)),&
-{\rm TS}: d_t+2\sigma(3(u-d_t-0.9)),\quad d_t=-3.7+1.6v_t.
+{\mathrm{G}}: -1.9,&{\mathrm{T}}: -2.9+2v_t,\\
+{\mathrm{S}}: -2.9+2\sigma(3(u+2)),&
+{\mathrm{TS}}: d_t+2\sigma(3(u-d_t-0.9)),\quad d_t=-3.7+1.6v_t.
 \end{array}
 \]
 The fifth law M uses the constant level, no zero inflation, and
@@ -205,15 +205,15 @@ $\diffQuad\cdot10^{-8}$ across panel and method combinations.
 Table~\ref{esm:controls} compares the simulation controls with
 the oracle on the same panels.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]\centering
 \caption{Simulation controls. Entries are percentage excess over
 the oracle for seven reference replicates. $J$ and $J^+$ denote
 the generating response family without and with the option of
-a positive penalty. The M row uses beta for both beta and $J$.}\label{esm:controls}
+a positive penalty. The M row uses beta for both beta and $J$}\label{esm:controls}
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
 Law&Linear&S-map&Beta $J$&$J$&$J^+$&$J_r$&$J_r^+$\\\midrule
 \tablefile laws_control.tex 
-\bottomrule\end{tabular}
+\botrule\end{tabular}
 \end{table}
 
 Seven expectations had been stated in an earlier version of the study and
@@ -250,7 +250,7 @@ joint search had the lowest excess, although its difference from $G$ was smaller
 than its standard error. The past errors, which are absent
 from these laws, did not reduce the excess of the best procedure under any of them.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[htbp]\centering
 \caption{Simulation with a bounded state. The second column gives the percentage
 of zeros and the third one the mean CRPS of the oracle. The other columns
 give the percentage excess over the oracle for ZIB models with seven reference
@@ -259,7 +259,7 @@ replicates}\label{esm:bounded}
 \begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
 Law&Zeros&Oracle&$G$&$T$&$L$&$J$&$G_r$&$T_r$&$L_r$&$J_r$\\\midrule
 \tablefile bounded.tex 
-\bottomrule\end{tabular}
+\botrule\end{tabular}
 \end{table}
 
 \section{Eleven comparison procedures}

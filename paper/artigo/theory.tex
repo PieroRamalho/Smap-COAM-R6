@@ -64,7 +64,7 @@ $\mathrm Dz(x)^\top c(x)+\mathrm Dc(x)^\top z(x)$, and the fitted slopes omit th
 A beta distribution with mean $\mu\in(0,1)$ and precision $\phi>0$ has
 shape parameters $\mu\phi$ and $(1-\mu)\phi$
 \citep{ferrari2004beta}. Its density on $(0,1)$ is denoted by
-$f_{\rm B}(y;\mu,\phi)$, and its variance $\mu(1-\mu)/(1+\phi)$ tends to
+$f_{\mathrm{B}}(y;\mu,\phi)$, and its variance $\mu(1-\mu)/(1+\phi)$ tends to
 zero as the mean approaches either endpoint. In beta regression, the mean
 is related to a vector of covariates through a link function. The beta
 autoregression is obtained when the covariates are the delay coordinates,
@@ -109,7 +109,7 @@ $g(\pi_i)=z_i^\top\alpha$, the contribution of observation $y_i$ to the
 log-likelihood is
 \begin{equation}\label{ed:zib}
  \ell_i=I_i^{(0)}\log\pi_i+(1-I_i^{(0)})\log(1-\pi_i)
- +\mathbf 1_{\{y_i>0\}}\log f_{\rm B}(y_i;\mu_i,\phi),
+ +\mathbf 1_{\{y_i>0\}}\log f_{\mathrm{B}}(y_i;\mu_i,\phi),
 \end{equation}
 where the last term is evaluated only for positive observations. The mean
 of the forecast is $(1-\pi_i)\mu_i$. The model has no mass at one, and an
@@ -125,9 +125,9 @@ indexed by the median. In the Kumaraswamy and unit Burr XII models
 specifies the median $M$. For a shape parameter $k>0$, the distribution
 functions are
 \begin{align*}
- F_{\rm K}(y)&=1-(1-y^k)^{b_K},&
+ F_{\mathrm{K}}(y)&=1-(1-y^k)^{b_K},&
  b_K&=\frac{\log(1/2)}{\log(1-M^k)},\\
- F_{\rm U}(y)&=\{1+(-\log y)^k\}^{-b_U},&
+ F_{\mathrm{U}}(y)&=\{1+(-\log y)^k\}^{-b_U},&
  b_U&=\frac{\log 2}{\log\{1+(-\log M)^k\}},
 \end{align*}
 and both satisfy $F(M)=1/2$. Table~\ref{ed:dictionary} summarises the
@@ -147,7 +147,7 @@ Simplex projection & Nearest-neighbour regression, usually with $E+1$ neighbours
 S-map localisation $\theta$ & Inverse relative bandwidth in the state space\\[3pt]
 Local S-map slopes & Functional coefficients on the scale of the predictor\\[3pt]
 Past forecast error & MA covariate, or an additional state coordinate if included in the distance\\
-\bottomrule
+\botrule
 \end{tabular}
 \end{table}
 
@@ -189,7 +189,7 @@ uniform weights. Let $v_g$ be the resulting estimate and let
 $r_t^g=r_t(v_g)$ be the errors that it generates within each trajectory.
 The local predictor treats these errors as a fixed covariate,
 \begin{equation}\label{ed:frozen}
- \eta^{\rm fr}_{t+h}(v)=z_t^\top c+d\,r_t^g .
+ \eta^{\mathrm{fr}}_{t+h}(v)=z_t^\top c+d\,r_t^g .
 \end{equation}
 
 \begin{definition}[Local-likelihood S-map]\label{ed:def}
@@ -222,7 +222,7 @@ For fixed histories and indicators, let
 $B=\max_t\|(z_t^\top,r_t^g)\|_2$ over the library and the required
 predecessors. For every $v$ with $|d|\le\kappa<1$,
 \[
- \max_t|\eta_{t+h}(v)-\eta^{\rm fr}_{t+h}(v)|
+ \max_t|\eta_{t+h}(v)-\eta^{\mathrm{fr}}_{t+h}(v)|
  \le \frac{\kappa}{1-\kappa}\,B\,\|v-v_g\|_2 .
 \]
 \end{lemma}
@@ -267,7 +267,7 @@ Global, $\theta=0$, $H=\infty$ & $G$, global AR & $G_r$, global ARMA \eqref{ed:m
 Temporal weights, $\theta=0$, $H<\infty$ & $T$ & $T_r$\\[3pt]
 State weights, $\theta>0$, $H=\infty$ & $L$ & $L_r$\\[3pt]
 Joint weights, $\theta>0$, $H<\infty$ & $J$ & $J_r$\\
-\bottomrule
+\botrule
 \end{tabular}
 \end{table}
 
