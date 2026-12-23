@@ -46,3 +46,11 @@ than the last observed value (median over series, lower in 14 of 45) and 8.0%
 smaller than the predictive mean (lower in 43 of 45). The rule stays as fixed
 above. The main experiment is repeated with the last observed value
 (`imputation: last`) as a sensitivity check.
+
+## Optimisation budget
+
+With delay vectors up to E = 20, 2 to 4% of the first global fits stopped at
+the limit of 130 iterations. The microbial fits were repeated with the budget
+already used for the energy study, 3,000 iterations with 50 corrections. This
+was decided from the convergence flags. The first scores had been seen, and
+both sets are kept.

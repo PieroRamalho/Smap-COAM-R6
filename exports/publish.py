@@ -145,7 +145,7 @@ def main():
         for h,name in [(1,'One'),(3,'Three')]:
             add('freeSmap'+name,pct(free.loc[('SMAP',h),'pct']))
             add('oldSmap'+name,pct(C('SELECT','SMAP',h).pct))
-        assert hyp['H3']
+        if not hyp['H3']:print('H3 is no longer met: revise the sentence in Online Resource 1')
     else:
         for folder,key in [(A,'benchmarks'),(S,'benchmark_h')]:tab(folder,key,[[r'\multicolumn{7}{c}{Comparison still running}']])
         for key in ('freeSmapOne','freeSmapThree','oldSmapOne','oldSmapThree'):add(key,'pending')

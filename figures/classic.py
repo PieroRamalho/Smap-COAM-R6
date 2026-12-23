@@ -75,8 +75,11 @@ def neighbourhood(root):
     ax = axes[0, 0]
     ax.plot(history.day, 100*history.abundance, "o-", color=BLUE, lw=.6,
             ms=1.65, markeredgewidth=0)
-    ax.scatter(coords.day, 100*coords.abundance, marker="D", s=15, c=RED, ec="white",
+    seen = coords.measured == 1
+    ax.scatter(coords.day[seen], 100*coords.abundance[seen], marker="D", s=15, c=RED, ec="white",
                lw=.55, zorder=4)
+    ax.scatter(coords.day[~seen], 100*coords.delay_value[~seen], marker="D", s=13, c="white", ec=RED,
+               lw=.8, zorder=4)
     ax.set(title="(a) Delay coordinates", xlabel="Day of experiment",
            ylabel="Relative abundance (%)", xlim=(0, 61), ylim=(-4, 84),
            xticks=np.arange(0, 61, 10), yticks=np.arange(0, 81, 20))

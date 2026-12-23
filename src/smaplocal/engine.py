@@ -71,7 +71,8 @@ def logitfit(x,z):
     def fn(b):
         a=x@b
         return np.sum(np.logaddexp(0,a)-z*a)+.5e-5*(b@b),x.T@(expit(a)-z)+1e-5*b
-    return minimize(fn,b,jac=True,method='L-BFGS-B',bounds=[(-20,20)]*len(b),options={'maxiter':90}).x
+    return minimize(fn,b,jac=True,method='L-BFGS-B',bounds=[(-20,20)]*len(b),
+                    options={'maxiter':90,**(CFG.get('optimizer') or {})}).x
 
 def beta_obj(eta,u,l):
     phi=np.exp(l);mu=expit(eta.clip(-20,20));a=mu*phi;b=phi-a
@@ -100,7 +101,7 @@ def global_fit(x,v,fil,optimizer=None):
         return val+5e-7*(coef@coef),np.r_[gb,gp]+1e-6*coef
     start=np.r_[b,0.,l] if fil else np.r_[b,l]
     fit=minimize(fn,start,jac=True,bounds=[(-25,25)]*len(b)+([(-.95,.95)] if fil else [])+[(-2.,16.)],
-                 method='L-BFGS-B',options=optimizer or {'maxiter':130,'ftol':1e-10,'maxls':35})
+                 method='L-BFGS-B',options=optimizer or CFG.get('optimizer') or {'maxiter':130,'ftol':1e-10,'maxls':35})
     if not np.isfinite(fit.fun):raise ValueError('Nonfinite likelihood')
     return fit.x,fit.success
 

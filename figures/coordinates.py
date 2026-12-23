@@ -9,6 +9,7 @@ here = Path(__file__).resolve().parent
 src = here.parents[1] / "entrega"
 sys.path.insert(0, str(src / "codigo"))
 from design import D, meta, mask, data, partition, get, link, pd, np, betainc
+from impute import series
 
 package = here.parents[1] / "replica"
 plot = package / "figures"
@@ -31,7 +32,7 @@ def example():
     a=pd.read_csv(folder/'choices.csv',float_precision='round_trip').set_index('model')
     c=a.loc['ZM_TS'];e=int(c.E);tau=int(c.tau);h=1
     sel=pd.read_csv(D/'folds.csv').iloc[0]
-    y=data()[name]
+    y=series(name,0,7)[1]
     mask_all=mask(y,1,int(sel.E),int(sel.tau))&mask(y,1,int(sel.E2),int(sel.tau2))
     lib,test=[m&mask_all for m in partition(y,0,7)[-2:]]
     x,v,r,t=get(y,h,e,tau,lib);q,_,_,u=get(y,h,e,tau,test)
@@ -41,7 +42,7 @@ def example():
     num=np.load(folder/'forecast.npz')
     assert abs((w@a0)**2/np.sum((w*a0)**2)-num['ZM_TS_m'][idx])<1e-7
     tt=day-tau*np.arange(e)
-    output("1A_history",dict(day=np.arange(1,day+2),abundance=y[0,:day+1],highlight=np.isin(np.arange(day+1),tt).astype(int)))
+    output("1A_history",dict(day=np.arange(1,day+2),abundance=np.asarray(y)[0,:day+1],highlight=np.isin(np.arange(day+1),tt).astype(int)))
     output("1B_kernel",dict(library_day=t+1,relative_distance=d/d.mean(),state=w,time=a0,both=w*a0))
     blocks=dict(library_day=np.arange(1,111))
     params=dict(series=name,day=day+1,E=e,tau=tau,theta=c.theta,H=c.H)

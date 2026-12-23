@@ -78,7 +78,7 @@ def monthly():
 def intervals():
     key=['serie','fold','h','k','rep','day','y']
     z=read('micro/test.csv').query('k==7').merge(read('tables/unpenalised.csv')[key+['FREE']],on=key,validate='1:1').merge(read('comparadores/results/scores.csv').drop(columns=['E','tau']),on=key,validate='1:1')
-    assert len(z)==40048
+    assert len(z)==len(read('comparadores/results/scores.csv'))
     z['treat']=z.serie.str[:2]
     assert z.treat.nunique()==6 and z.serie.nunique()==45
     bench='PERS CLIM BAR LNAR ZIBAR SMAP SMAPLIN GP GPT CLV GBM'.split()

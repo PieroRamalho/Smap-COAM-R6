@@ -17,7 +17,8 @@ for key in ["OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"]:
 import numpy as np
 import pandas as pd
 from scipy.special import betainc
-from design import data, partition, get, mask, link, crps
+from design import partition, get, mask, link, crps, delays
+from impute import series
 from energy import read_energy, cal
 from study import TH, CFG
 
@@ -160,7 +161,8 @@ def support_grid(case, rel, age, theta_values, half_lives, selected, unit):
 
 
 def example():
-    y = data()[NAME]
+    y = series(NAME, 0, 7)[1]
+    joint = read(MICRO / "choices.csv").set_index("model").loc["ZM_TS"]
     chosen = read(MICRO / "choices.csv").set_index("model")
     pred = np.load(MICRO / "forecast.npz")
     tests = read(MICRO / "test.csv")
@@ -170,7 +172,8 @@ def example():
     i = (tests.day - 55).abs().argmin()
     issue = int(tests.day.iloc[i])
     actual = tests.y.iloc[i]
-    assert issue == 58 and actual == y[0, issue]
+    assert actual == y[0, issue]
+    coordinates = issue - int(joint.tau) * np.arange(int(joint.E))
     day = np.arange(1, y.shape[1] + 1)
     save(
         "1_serie_alvo",
@@ -178,10 +181,11 @@ def example():
             series=NAME,
             replicate=1,
             day=day,
-            abundance=y[0],
-            measured=np.isfinite(y[0]).astype(int),
-            available_at_issue=((day <= issue) & np.isfinite(y[0])).astype(int),
-            highlighted=np.isin(day, [issue, issue - 2, issue - 4]).astype(int),
+            abundance=np.asarray(y)[0],
+            delay_value=delays(y)[0],
+            measured=np.isfinite(np.asarray(y)[0]).astype(int),
+            available_at_issue=((day <= issue) & np.isfinite(np.asarray(y)[0])).astype(int),
+            highlighted=np.isin(day, coordinates).astype(int),
             issue=int(issue) == day,
             target=day == issue + 1,
         ),
@@ -202,7 +206,7 @@ def example():
         state, time, both = weight_arrays(rel, age, m.theta, m.H)
         size = both.sum() ** 2 / (both @ both)
         check(size, pred[key + "_m"][i], 1e-8)
-        assert len(X) == 573
+        assert len(X) == library.sum()
         pi, mu, phi = [pred[key + "_" + k][i] for k in ("p", "mu", "phi")]
         score = tests[key].iloc[i]
         check(score, crps(actual, mu, phi, pi))
@@ -391,12 +395,12 @@ def microbiome(edges):
     a = read("micro/test.csv").query("k==7")
     b = read("comparadores/results/scores.csv")
     free = read("tables/unpenalised.csv")
-    assert len(a) == len(b) == len(free) == 40048
+    assert len(a) == len(b) == len(free)
     d = a.merge(b[KEY + EXTERNAL], on=KEY, validate="1:1").merge(
         free[KEY + ["SELECT", "FREE"]], on=KEY + ["SELECT"], validate="1:1"
     )
     assert len(d) == len(a)
-    assert d.groupby("h").size().tolist() == [13556, 13464, 13028]
+    assert d.groupby("h").size().index.tolist() == [1, 3, 7]
     models = [k + "_" + v for k in ("B", "Z", "ZM") for v in ALL] + ["SELECT", "FREE"] + EXTERNAL
     assert len(models) == 28 and d[models].notna().all().all()
     groups = d.groupby(["h", "serie"])

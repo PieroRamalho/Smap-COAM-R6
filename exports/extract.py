@@ -1,5 +1,6 @@
 """Tabulate the example from figures.py and the refit summary from short_check.py."""
 from evaluate import *
+from impute import series
 
 def example():
     name=meta.serie.iloc[0]
@@ -8,7 +9,7 @@ def example():
     a=pd.read_csv(folder/'choices.csv',float_precision='round_trip').set_index('model')
     c=a.loc['ZM_TS'];e=int(c.E);tau=int(c.tau);h=1
     sel=pd.read_csv(D/'folds.csv').iloc[0]
-    y=data()[name]
+    y=series(name,0,7)[1]
     mask_all=mask(y,1,int(sel.E),int(sel.tau))&mask(y,1,int(sel.E2),int(sel.tau2))
     lib,test=[m&mask_all for m in partition(y,0,7)[-2:]]
     x,v,r,t=get(y,h,e,tau,lib);q,_,_,u=get(y,h,e,tau,test)

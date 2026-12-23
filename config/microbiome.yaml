@@ -9,6 +9,8 @@ penalty: 25.0
 fisher_steps: 8
 max_E: 20
 retention: 0.8
+# Budget of the global fits, as in the energy study. Longer delay vectors need it.
+optimizer: {maxiter: 3000, maxcor: 50, ftol: 1.0e-10, maxls: 35}
 # Missing delay coordinates: barma fills them by a ZIB beta ARMA(2,1), last carries the last value, none drops the vector.
 imputation: barma
 tau: [1, 2, 3, 5, 7]
