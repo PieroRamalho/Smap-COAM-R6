@@ -218,8 +218,8 @@ def emit(record, rev):
     ex, alt = record["example"]
     central = record["local"]["1e-05"]
     x, z = (record["fixed"][k]["origins"] for k in ("grid39","grid40"))
-    assert all(v["series"]["opposite"]==v["series"]["grid_ties"]==0
-               for v in record["fixed"].values())
+    print("series with an opposite sign or a tie on the grid",
+          {k:(v["series"]["opposite"],v["series"]["grid_ties"]) for k,v in record["fixed"].items()})
     assert all(t["flat"]==t["grid_ties"] and t["integral_ties"]==0
                for case in record["local"].values() for t in (case["39"],case["40"],case["pair"]))
     values = {

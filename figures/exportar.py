@@ -263,8 +263,7 @@ def example():
         libraries.append(lib)
         if letter in ("J", "Jr"):
             selected[letter] = (m.theta, m.H, size)
-            assert e == 3 and tau == 2
-            rel_ref, age_ref = rel, age
+            rel_ref, age_ref, shape = rel, age, (e, tau)
     lib = pd.concat(libraries, ignore_index=True)
     save("1_biblioteca", lib)
     groups = lib[lib.model == "Jr"]
@@ -280,7 +279,7 @@ def example():
     save("1_previsoes", forecasts)
     save("1_cdf", cdf)
     grid = support_grid(
-        dict(series=NAME, replicate=1, issue_day=issue, E=3, tau=2),
+        dict(series=NAME, replicate=1, issue_day=issue, E=shape[0], tau=shape[1]),
         rel_ref,
         age_ref,
         np.arange(201) / 20,

@@ -12,10 +12,11 @@ def update():
         print(arm,len(z)//3,len(z[(z.validopt!=1)|(z.testopt!=1)]),z.fallback.sum())
     warnings=read(HERE/'ma_choices.csv').query('validopt==0')
     print('validation warnings',len(warnings.drop_duplicates(['serie','fold'])),'test warnings',int((read(HERE/'ma_choices.csv').testopt==0).sum()))
-    retry=read(HERE/'retry_summary.csv').set_index(['run','ref'])
-    assert retry.loc['initial'].equals(retry.loc['retry'])
-    assert read(HERE/'retry_fits.csv').success.all()
-    theta=read(HERE/'retry_choices.csv').query('model=="J"').set_index('run').theta
+    if len(warnings):
+        retry=read(HERE/'retry_summary.csv').set_index(['run','ref'])
+        assert retry.loc['initial'].equals(retry.loc['retry'])
+        assert read(HERE/'retry_fits.csv').success.all()
+        theta=read(HERE/'retry_choices.csv').query('model=="J"').set_index('run').theta
     memo=[]
     for lab,baseline,mem in [('main',a.Z_TS,a[['ZM_TIME','ZM_TS']].rename(columns={'ZM_TIME':'T','ZM_TS':'J'})),('old',g['J'],r)]:
         for pair,m in [('Tr',mem['T']),('J',baseline)]:
@@ -39,6 +40,7 @@ per series, a different validation calendar and $S_{39}$ for
 selection and scoring. Its median change from $T$ to $J$ was
 $@old\%$ over @orig origins and @den defined series ratios.
 Both procedures used ZIB without a local penalty or residual.
+Delay vectors with a missing coordinate were discarded in that fit.
 We matched the forecasts by series, fold, test replicate and
 issue day, checking each observed target. The first block of
 Table~\ref{esm:bridgeco} uses that intersection.
@@ -72,12 +74,7 @@ the library. In the residual comparison the logit cutoff also
 applies to the error history. We repeated selection and refitting
 with the same screened lag pairs and integral validation score.
 All outcomes retain their measured values for evaluation.
-With the earlier limits, one validation fold for the residual
-model gave an optimiser warning. The table retains its finite
-iterate. Increasing the iteration allowance in that validation
-fold restored convergence and changed the selected $\theta$ for
-$J_r$ from @thA to @thB. The median change and win count were
-unchanged. The global stage converged for all selected test refits.
+@warnThe global stage converged for all selected test refits.
 
 On the matched grid comparison the larger relative advantage of
 $J$ accompanies a larger increase in the average loss of $T$.
@@ -95,8 +92,13 @@ validation gave $@both\%$. These retrospective checks vary one
 part of the design at a time. They do not allocate the difference
 between studies additively.
 '''
-    subs={
-        'thA':format(theta['initial'],'g'),'thB':format(theta['retry'],'.4f'),
+    warn='' if not len(warnings) else '''With the earlier limits, one validation fold for the residual
+model gave an optimiser warning. The table retains its finite
+iterate. Increasing the iteration allowance in that validation
+fold restored convergence and changed the selected $\theta$ for
+$J_r$ from %s to %s. The median change and win count were
+unchanged. ''' % (format(theta['initial'],'g'),format(theta['retry'],'.4f'))
+    subs={'warn':warn,
         'old':key(own.loc['older']),'orig':n(own.loc['older'].n),'den':n(own.loc['older'].den),
         'pair':'\n'.join(line(label,matched.loc[x]) for label,x in [
             ('Earlier fit, $S_{39}$','older'),('Earlier limits, $S_{39}$','eps_grid'),('Main limits, $S_{39}$','new_grid'),('Main limits, CRPS','new')]),

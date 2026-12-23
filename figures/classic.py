@@ -83,7 +83,7 @@ def neighbourhood(root):
     ax.set(title="(a) Delay coordinates", xlabel="Day of experiment",
            ylabel="Relative abundance (%)", xlim=(0, 61), ylim=(-4, 84),
            xticks=np.arange(0, 61, 10), yticks=np.arange(0, 81, 20))
-    ax.text(.045, .90, rf"$E = {int(cfg.E)},\ \tau = {int(cfg.tau)}$ days",
+    ax.text(.045, .90, rf"$E = {int(cfg.E)},\ \tau = {int(cfg.tau)}$ day" + ("s" if cfg.tau > 1 else ""),
             transform=ax.transAxes, va="top")
 
     ax = axes[0, 1]
@@ -96,7 +96,7 @@ def neighbourhood(root):
 
     ax = axes[1, 0]
     # End the issue-day line above the peak and below the legend.
-    ax.axvline(cfg.day, ymax=.69, color=".25", ls=":", lw=.75)
+    ax.axvline(cfg.day, ymax=.64, color=".25", ls=":", lw=.75)
     for key, desc, colour, style in (("state", "State", SKY, (0, (4, 1.5, 1, 1.5))),
                                       ("time", "Time", GREEN, "--"),
                                       ("both", "Joint", RED, "-")):
@@ -107,8 +107,8 @@ def neighbourhood(root):
         ax.plot(weights.day, y, color=colour, ls=style, lw=.87,
                 label=rf"{desc}, $m = {m:.1f}$")
     ax.set(title="(c) Daily weights", xlabel="Library day",
-           ylabel="Weight (%)", xlim=(0, 110), ylim=(-.1, 6.35),
-           xticks=np.arange(0, 101, 20), yticks=np.arange(0, 7, 2))
+           ylabel="Weight (%)", xlim=(0, 110), ylim=(-.15, 9.4),
+           xticks=np.arange(0, 101, 20), yticks=np.arange(0, 9, 2))
     ax.legend(loc="upper left", borderpad=.12, labelspacing=.15)
 
     ax = axes[1, 1]
@@ -172,8 +172,8 @@ def micro_effects(root):
     for ax, panel, days in zip(axes, "abc", (1, 3, 7)):
         ax.set_title(f"({panel}) {days} " + ("day" if days == 1 else "days"))
         ax.set_xscale("symlog", linthresh=10, linscale=.62)
-        ax.set(xlim=(-65, 40), ylim=(len(labels)+.55, .45))
-        ax.set_xticks([-50, -10, 0, 10, 30])
+        ax.set(xlim=(-80, 150), ylim=(len(labels)+.55, .45))
+        ax.set_xticks([-40, 0, 40])
         ax.xaxis.set_major_formatter(ScalarFormatter())
         ax.xaxis.set_minor_locator(NullLocator())
         ax.set_yticks(labels.index, labels.values, fontsize=8.3)
