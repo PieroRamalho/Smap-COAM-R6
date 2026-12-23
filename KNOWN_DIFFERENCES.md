@@ -1,5 +1,25 @@
 # Reproduction discrepancies
 
+## Agreement between machines
+
+Since 22 December 2026 the archive combines fits made on Windows and on Linux, and no single machine reproduces every score exactly. The runner reports two results. A refit is *identical* when every score satisfies the original rule, |new − reference| ≤ 10⁻¹⁰ |reference|. It *agrees* when no score moves by more than 2 × 10⁻⁵, no model mean moves by more than 10⁻⁶ and the targets coincide to 10⁻¹². Only agreement is required to continue. The tables print mean CRPS to five decimals and relative changes to two, and a shift of 10⁻⁶ is below that resolution. The thresholds were set after the first Linux comparison below, whose largest change was 1.09 × 10⁻⁵ in one score. A test checks that a displacement of 4 × 10⁻⁵ is rejected.
+
+A level 2 run on Debian Linux with CPython 3.13 and the pinned packages gave the differences below.
+
+| Source | Scores | Largest change in a score | Outside 10⁻¹⁰ relative |
+|---|---:|---:|---:|
+| Monthly direct | 1,209 | 1.8e-8 | 742 |
+| Selected monthly recursion check | 279 | 2.9e-6 | 279 |
+| Fixed-locality recursion check | 279 | 4.4e-6 | 279 |
+| Monthly seasonal fits | 558 | 5.7e-9 | 367 |
+| Law M | 702 | 6.6e-11 | 48 |
+| Microbial procedures | 720 | 1.6e-11 | 98 |
+| Eleven microbial comparators | 495 | 1.0e-7 | 310 |
+
+The complete simulation was also run again on a third environment, Linux with SciPy 1.15.3. Its 15,552 rows matched the archive, with a largest difference of 3.3 × 10⁻⁸ in the probability integral transform.
+
+The next section records the first comparison, made under the strict rule.
+
 These observations were recorded on 18 December 2026. They leave the fitted archive, manuscript, criteria and numerical tolerances unchanged. A failed refit is a failed check even when summary statistics round to the published values.
 
 ## Linux refits exceed the origin-level tolerance

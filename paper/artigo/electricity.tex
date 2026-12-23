@@ -1,36 +1,44 @@
-\section{Stored hydroelectric energy}\label{ed:energy}
+\section{Application to stored hydroelectric energy}\label{ed:energy}
 
-\subsection{Dependence on the validation period in daily forecasts}
+\subsection{Data and forecasting design}
 
-Stored hydroelectric energy is expressed as a fraction of the energy
-available at full capacity. The series allows a comparison of three
-ways to account for temporal structure. Lagged fractions describe
-recent changes in storage. A finite half-life discounts older
-observations, even if their delay vectors are close to the current
-state. Annual harmonics allow recurrent seasonal changes in the
-conditional level. These specifications can favour different
-historical observations at the same forecast origin.
-Previous work on the Brazilian South subsystem examined order
-selection for beta ARMA forecasts of stored energy
-\citep{cribari2023}. Here we examine the stability of weighting
-choices and the incremental effect of a residual at fixed AR order.
+Stored hydroelectric energy, expressed as a fraction of the maximum storage
+of the system, has been analysed with beta ARMA models and their extensions
+\citep{cribari2023,scher2024} and with the unit Burr XII ARMA model
+\citep{ribeiro2024forecasting}. The series varies slowly, has a marked annual
+cycle and remains in the interior of the unit interval, so that no component
+for zeros is required. It thus contrasts with the microbial data, which have
+replicate trajectories and frequent zeros.
 
-We use daily observations for Southeast/Centre-West Brazil from the
-Brazilian grid operator \citep{ONS}. The data run from January 2000
-to October 2026. We use a single data vintage. The monthly series averages
-complete months and excludes the final partial month.
-Validation precedes testing and the library parameters are fixed
-before testing. We update the observed delay state and the history
-of forecast errors as data become available. Direct daily forecasts
-use Monday origins and daily lags. Direct monthly forecasts use
-month-end origins and monthly lags. There is no zero block.
+We consider the Southeast/Centre-West subsystem of Brazil, with daily records
+from January 2000 to October 2026 \citep{ONS}. All results refer to a single
+version of the data, since the operator revises past values. Monthly forecasts
+are issued at the end of each month for the mean of the following month. Daily
+forecasts are issued on Mondays for horizons of 7, 30 and 60 days. The spacing
+of the delays is 1, 2 or 3 months in the first case and 1, 7, 15 or 30 days in
+the second. The test period starts in January
+2019. Unless otherwise stated, the daily models are selected with the year 2018
+and the monthly models with the years 2016 to 2018. The library ends when the
+test period begins, and only the delay vectors and the past
+errors are updated thereafter.
+
+This design has a consequence for the temporal weights. For a library that ends
+before the forecast origin, $2^{-|T_i-T_*|/H}$ is proportional to $2^{T_i/H}$,
+and the normalised weights are the same at every origin. A finite half-life then
+gives permanent priority to the last years of the library. With $H=365$ days,
+the median Kish size of the joint 60-day model was 150.5 weekly pairs,
+equivalent to about three years of data.
+
+\subsection{Global and local forecasts}
+
+Table~\ref{ed:ear} presents the test CRPS of the direct models. The best
+procedure depended on the horizon, and the local models did not dominate the
+global ones.
 
 \begin{table}[htbp]
-\caption{Chronological test CRPS in percentage points of storage
-capacity. The daily horizons are in days and the monthly horizon
-is one month. The final column is the classical S-map with a
-censored Gaussian forecast. The order search is common to the
-direct beta procedures.}\label{ed:ear}
+\caption{Test CRPS for stored energy, in percentage points of storage capacity.
+The last column is the classical S-map with a censored Gaussian
+distribution}\label{ed:ear}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
 Horizon & Origins & $G$ & $T$ & $L$ & $J$ & $G_r$ & $L_r$ & $J_r$ & Classical\\\midrule
@@ -38,80 +46,110 @@ Horizon & Origins & $G$ & $T$ & $L$ & $J$ & $G_r$ & $L_r$ & $J_r$ & Classical\\\
 \bottomrule\end{tabular}
 \end{table}
 
-Table~\ref{ed:ear} shows a limitation of selecting both kinds of
-weights by validation. At seven days, state weighting alone increased
-mean test CRPS relative to its global counterpart, with and without
-a residual. At 30 and 60 days, state weighting alone reduced both
-scores. At these two horizons, however, joint selection produced
-higher test CRPS than the corresponding global and state-only fits.
-At 60 days the time-only procedure increased CRPS by \timeLong{}
-relative to $G$. The joint search without residuals selected this
-same temporal restriction.
+At seven days, the global models had the lowest scores, 0.298 for $G$ and 0.296
+for $G_r$, and state weights increased the CRPS by 10.17\%. At 30 and 60 days,
+state weights alone reduced the CRPS of the global autoregression by 5.43\% and
+2.45\%, respectively. The joint search did not retain this gain. It selected a
+half-life of 365 days at both horizons and increased the CRPS by 32.20\% and
+\timeLong{}. At 60 days the selected value of $\theta$ was zero, so that $J$
+coincided with $T$. The monthly models showed small differences, with a reduction
+of 1.1\% for $L$ and $J$, and the models with past errors selected uniform weights.
 
-The daily search allowed spacings of one day, one week, 15 days and
-30 days. At the longer horizons the selected joint fits used 30-day
-spacing, extending the history represented by a fixed number of
-coordinates. At one week the joint fits used consecutive lags and
-reached the dimension limit. We repeated validation over different
-periods to distinguish sensitivity to lag selection from sensitivity
-to weighting at a common lag set.
+\subsection{Influence of the validation period}
 
-\input{years}
-
-At 60 days, moving the validation window also changed the initial
-training period. The searches using 2018 alone and 2015--2018
-selected the same delay vector and
-used the same observations for refitting and testing. Their ranking
-therefore quantifies sensitivity to the combined training and
-validation design.
-Selecting the most favourable window after inspecting the test scores
-would require a further evaluation period.
-
-\subsection{A fixed-order comparison with unit Burr XII}
-
-\citet{ribeiro2024forecasting} studied stored energy using a unit
-Burr XII model. To distinguish the choice of conditional family
-from the choice of delay coordinates, we fit seasonal models of
-orders $(2,0)$ and $(2,1)$ on the same monthly means. All use
-annual sine and cosine terms. Table~\ref{ed:seasonal} compares the
-models on exactly the \nMonth{} monthly targets of
-Table~\ref{ed:ear}. These are successive one-month predictions.
-Online Resource~1 separately reconstructs the historical design
-of a sequence of forecasts from one origin.
+The failure of the joint search at the longer horizons could result from the
+model or from its selection. To examine this question, we repeated the daily
+analysis with each year from 2015 to 2018 as the validation period and with the
+four years together. The final estimation and the test period were not changed.
+Table~\ref{ed:windows} presents the results for the models without past errors.
+Those with past errors are given in Online Resource~1.
 
 \begin{table}[htbp]
-\caption{Seasonal forecasts of monthly mean storage. Scores are
-in proportion units. Changes compare the model with a moving-average
-term to the same family without that term.}\label{ed:seasonal}
+\caption{Relative change in test CRPS (\%) with respect to the global
+autoregression $G$ selected with the same validation period. Positive values
+indicate that the global model had the lower score}\label{ed:windows}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{7 days}&\multicolumn{3}{c}{30 days}&\multicolumn{3}{c}{60 days}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Validation&$T$&$L$&$J$&$T$&$L$&$J$&$T$&$L$&$J$\\\midrule
+\tablefile years.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+The validation period determined the sign of the comparison. At 60 days, the
+change from $G$ to $J$ ranged from $-6.21\%$ with validation in 2016 to
+$+55.28\%$ with validation in 2017. The cases of 2018 and of the four-year period
+are particularly informative, because they selected the same delay vector,
+$(E,\tau)=(12,30)$, for both $G$ and $J$ and used the same data for the final
+estimation. For this vector with $\theta=0$, the half-life of one year reduced the
+validation CRPS by 16.29\% in 2018 and increased it by 49.64\% over the four
+years. The first design selected temporal weights only, and the second selected
+state weights only. The corresponding changes in test CRPS were $+39.05\%$ and
+$-6.16\%$. Since the validation period also determines the initial training data,
+this contrast refers to the selection design as a whole. A single year thus provided a misleading assessment of temporal
+weights. One year contains approximately 50 weekly origins and about six
+non-overlapping periods of 60 days, whereas the test period covers more than
+seven years.
+
+Two results did not depend on the validation period. Temporal weights did not
+reduce the test CRPS of $G$ in any of the fifteen combinations of period and
+horizon, and no local model improved on $G$ at seven days. State weights alone
+reduced the CRPS at 30 and 60 days in four of the five designs, by 1.24\% to
+6.21\%, but increased it by 14.20\% and 35.82\% when 2017 was used for
+validation.
+
+\subsection{Seasonal autoregressive moving-average models}
+
+The direct models represent the annual cycle only through the delays. To assess
+an explicit seasonal component, we fitted beta, Kumaraswamy and unit Burr XII
+models with annual sine and cosine terms to the monthly means, with orders
+$(2,0)$ and $(2,1)$. Table~\ref{ed:seasonal} presents the results for the
+\nMonth{} monthly forecasts of Table~\ref{ed:ear}. Online Resource~1 reconstructs the
+ten-month forecasts of \citet{ribeiro2024forecasting}.
+
+\begin{table}[htbp]
+\caption{Test CRPS of the seasonal models for monthly stored energy, in
+proportion units, and relative change due to the moving-average term}\label{ed:seasonal}
 \begin{tabular}{@{}lrrr@{}}\toprule
-Family & AR(2) & ARMA(2,1) & Change\\\midrule
+Distribution & AR(2) & ARMA(2,1) & Change\\\midrule
 \tablefile seasonal.tex 
 \bottomrule\end{tabular}
 \end{table}
 
-Seasonal beta ARMA$(2,1)$ had the lowest mean CRPS. On the same
-\nMonth{} monthly observations it scored \betaPp{} percentage
-points against \smapPp{} for the best validation-selected S-map
-($L$ and $J$ tied). This is a reduction of \seasonDiff{} percentage
-points, or \seasonGain\% relative to the S-map. The comparison
-changes the order, harmonics and initial training rows together.
-The within-family comparisons in Table~\ref{ed:seasonal} isolate
-the residual term. All three families yielded lower CRPS with the MA term.
-Unit Burr XII had the largest relative reduction within a family,
-whereas seasonal beta ARMA had the lowest absolute score. These
-comparisons answer different questions about the contribution of
-the residual and the choice of a forecasting procedure.
+The MA term reduced the CRPS in the three families. The lowest score was obtained
+by the seasonal beta ARMA$(2,1)$ model, with \betaPp{} percentage points, compared
+with \smapPp{} for the best S-map selected by validation. The global seasonal
+model thus had a CRPS \seasonGain\% lower. This difference cannot be attributed to
+the MA term alone, because the two models also differ in the order, in the
+seasonal terms and in the initial observations used for estimation. The effect of
+the MA term is given by the comparison within each family.
 
-\subsection{Recomputing the error history locally}
+Since uniform weights were selected for the direct monthly models with past
+errors, the approximation \eqref{ed:frozen} was not used in their forecasts. In
+an additional calculation with $\theta=1$, made after this result was known, the
+mean CRPS was \recFixedF{} with the errors
+held fixed, as in \eqref{ed:frozen}, and \recFixedD{} when the recursion was
+computed again at each trial value of the parameters. Fixing the error history thus had little effect in this case.
 
-The monthly residual model selected uniform weights, giving the
-recursive global comparator. We therefore also examined a fixed
-positive localisation, $\theta=1$, as an exploratory check.
-At that setting a local optimisation with frozen errors gave
-mean CRPS \recFixedF{} and a full local recursion gave \recFixedD{}.
-Both use the same numerical optimiser. The small difference describes
-this setting only. It was examined after learning that the selected
-forecast did not use state weights. Lemma~\ref{ed:freeze} controls
-the effect of changing the recursion at common coefficients. It
-does not order the predictive scores of these refitted models.
+\subsection{Conditions for the use of localisation}\label{ed:conditions}
 
+The two applications indicate when state weights can be expected to improve on a
+global model. In the microbial data, each query could be compared with several
+trajectories at similar states, and the improvement was observed in most series
+as long as the predictor did not distinguish zeros explicitly.
+The stored-energy series consists of a single trajectory with a slowly varying
+state. At the shortest horizon, a global linear predictor on the logit scale was
+sufficient, and the reduction in the effective sample size was not compensated by a
+smaller approximation error. At 30 and 60 days there was some advantage for state
+weights, but it was small in comparison with the losses caused by an unfavourable
+selection. When a dominant component can be specified explicitly, such as the
+annual cycle, a global model with that component and an MA term provided the best
+monthly forecasts.
+
+Including the global model among the candidates does not protect the forecasts if
+the validation period is not representative of the test period. The validation data
+should cover several realisations of the relevant variation, in this case several
+annual cycles, and the sensitivity of the selected weights to the validation period
+should be reported. This recommendation was formulated after the results of the
+four-year period were known and requires confirmation on later data.

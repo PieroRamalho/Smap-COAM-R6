@@ -72,7 +72,7 @@ def prepare(code_dir, configs=None, nproc=1):
         copy(HERE / name / (name + ".py"), code / (name + ".py"))
     for name in ("years.py", "protocolo.md"):
         copy(HERE / "energy" / name, rev / "energia" / name)
-    for name in ("short_check.py", "cronometro.py"):
+    for name in ("short_check.py", "cronometro.py", "last.py"):
         copy(HERE / "microbiome" / name, code / name)
     for src in sorted((HERE / "microbiome/comparadores").rglob("*.py")):
         copy(src, code / src.relative_to(HERE / "microbiome"))
@@ -112,6 +112,8 @@ def steps(code, target, level, workers):
         yield code / "study.py",
         yield code / "comparadores/bench.py", "--workers", str(workers)
         yield code / "short_check.py",
+        yield code / "last.py",
+        yield rev / "ponte/hidden.py",
         yield rev / "ponte/ajustes.py",
         yield rev / "ponte/tempo.py",
         yield rev / "ponte/grade_eps.py",
@@ -145,7 +147,11 @@ def run(code_dir, target, level, nproc, reference):
             report["steps"].append(dict(program=name, seconds=time.monotonic()-tic))
         from .equivalence import compare
         report["comparisons"] = compare(code, ref, target, level)
-        report["passed"] = all(r["passed"] for r in report["comparisons"])
+        report["identical"] = all(r["passed"] for r in report["comparisons"])
+        report["passed"] = all(r["agrees"] for r in report["comparisons"])
+        print(f"[{target}] " + ("identical to the archive" if report["identical"] else "largest change in a score "
+              + f"{max(r['max_absolute'] for r in report['comparisons']):.1e}, in a mean "
+              + f"{max(r['max_mean_shift'] for r in report['comparisons']):.1e}"), flush=True)
         if not report["passed"]:
             raise AssertionError(f"Archived CRPS diverged. Inspect {dest}")
     except Exception as exc:

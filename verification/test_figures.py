@@ -59,7 +59,7 @@ def test_overleaf_uses_current_figures(tmp_path):
         assert r"\begin{thebibliography}" in main
         records = z.read("references.bib").decode("utf8")
         keys = re.findall(r"(?m)^@\w+\s*\{\s*([^,]+),", records)
-        assert len(keys) == len(set(keys)) == 43
+        assert len(keys) == len(set(keys)) == 47
         documents = (main, z.read("ESM_1.tex").decode("utf8"))
         used = set()
         for text in documents:

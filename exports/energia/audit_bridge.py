@@ -113,6 +113,6 @@ for folder in (C/'micro').glob('*_1_7'):
         score=np.mean((np.sign(y[:,None]-q)+2*level-1)*(y[:,None]-q),axis=1)
         recorded=np.array([A['new_grid'][key(r)][i] for r in test])
         delta=max(delta,np.max(np.abs(score-recorded)));total+=len(test)
-assert total==27112 and delta<1e-12
+assert total==2*len(A['new_grid'])==2*len(A['new']) and delta<1e-12,(total,delta)
 print('S39 checks',total,delta)
 

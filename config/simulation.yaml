@@ -16,6 +16,8 @@ tau: 1
 half_lives: [0.0, 10.0]
 precision: 60
 moving_average: 0.55
+# Control: the state is bounded at logit(0.01), so that a zero does not drive the trajectory to zero.
+bounded: {logit_epsilon: 0.01, laws: [G, T, S, TS]}
 level2:
   law: M
   panel: 0

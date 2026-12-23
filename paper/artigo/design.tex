@@ -1,137 +1,96 @@
-\subsection{Contrasts that separate the roles of the past}\label{ed:design}
+\subsection{Comparison of forecasting procedures}\label{ed:design}
 
-Let $C(P)$ be the mean test CRPS of procedure $P$ on a common set of
-origins. For a fixed response family use $G$ for the global
-autoregression, $T$ for a search over time weighting only, $L$ for a
-search over state weighting only, and $J$ for a joint search.
-In model labels $J$ denotes this search, whereas a numeric subscript
-on $S$ specifies the number of quantile levels. The subscript $r$
-on a model denotes the inclusion of a residual. Each search includes the corresponding global
-fit. Local MA models use the frozen residual whenever weights
-are nonuniform. Write
+In the numerical studies, the symbols of Table~\ref{ed:hierarchy} denote
+forecasting procedures in which the parameters are selected by validation.
+Procedure $G$ is the global autoregression. Procedures $T$, $L$ and $J$
+search over temporal weights, state weights and both, respectively, and each
+search includes the global fit as a candidate. The subscript $r$ indicates
+that the past error is available. When uniform weights are selected in a
+model with errors, the recursive global ARMA fit is used.
+
+Let $C(P)$ be the mean test CRPS of procedure $P$ over a common set of
+forecast origins. Procedures are compared through the relative change
 \[
- \Delta(P,Q)=100\{C(P)/C(Q)-1\}.
+ \Delta(P,Q)=100\{C(P)/C(Q)-1\},
 \]
-Negative values favour $P$. For the microbial application we calculate
-this quantity separately for each target series before taking medians.
+so that negative values favour $P$. The comparison of $T$ with $G$ measures
+the effect of temporal weights, and that of $J$ with $T$ measures the
+additional effect of state weights. The comparison of $J_r$ with $T_r$ has
+the same interpretation when past errors are available and is the main
+comparison of the paper. The effect of the past error itself is measured by
+comparing $G_r$ with $G$, $L_r$ with $L$ and $J_r$ with $J$. Finally, the
+comparison of $L$ with $G_r$ opposes a local autoregression to a global ARMA
+model and corresponds to the distinction made in
+Theorem~\ref{ed:projection}. Validation may select different delays for the
+two members of a pair, and the changes therefore refer to complete
+procedures and not to the isolated effect of one parameter.
 
-\begin{table}[htbp]
-\caption{Paired comparisons of forecasting procedures. Changes are relative to the second procedure.}\label{ed:comparisons}
-\begin{tabular}{@{}p{.29\linewidth}p{.645\linewidth}@{}}
-\toprule
-Contrast & Interpretation and qualification\\
-\midrule
-Classical S-map vs linear & State weighting in least squares on the original scale. Both procedures use a censored Gaussian law.\\[3pt]
-$G$ vs linear & The distribution, link and possibly selected delays change. This comparison cannot identify the effect of the likelihood alone.\\[3pt]
-$T$ vs $G$, $J$ vs $T$ & Temporal weighting alone, followed by the incremental contribution of state weighting.\\[3pt]
-$G_r$ vs $G$, $L$ vs $G_r$ & Effect of adding a residual to the global fit, then a comparison of a local AR with a global ARMA.\\[3pt]
-$L_r$ vs $L$, $J_r$ vs $J$ & Change in test CRPS when a residual is available in a state-only or joint search.\\[3pt]
-$J_r$ vs $T_r$ & Effect of allowing state weighting when temporal weights and a residual are available.\\
-\bottomrule
-\end{tabular}
-\end{table}
+\subsection{Selection procedure}\label{ed:procedure}
 
-Some contrasts in Table~\ref{ed:comparisons} enlarge the choice of
-weights or predictors. Others, such as $L$ versus $G_r$, compare
-procedures that differ in both respects. Even for nested candidate
-sets, validation can select different delays, slopes and precisions. At fixed delays, on a common loss scale, the difference
-\[
- \{C(J_r)-C(T_r)\}-\{C(J)-C(T)\}
-\]
-measures how the observed value of allowing state weights changes when
-a residual is available. A positive value corresponds to a smaller
-improvement, or a larger loss, from state weighting. This is a
-difference of paired losses. Subtracting two marginal median percentages
-would answer a different question.
+The delays are selected first. For each horizon and each division of the
+data, the candidate delay vectors have $E=1,\ldots,20$ and a spacing $\tau$
+taken from a set specified in each application. A candidate must provide at
+least $E+4$ training pairs and retain at least 80\% of the forecast origins
+available to the one-dimensional vector, in training and in validation, so
+that the candidates are compared on similar sets of origins. The candidates
+are ordered by the validation CRPS of a linear S-map on the original scale,
+that is, a least-squares autoregression completed by a censored Gaussian
+distribution. Ties are resolved in favour of smaller $E$ and then of smaller
+$\tau$. The best candidate and, when available, the next one that satisfies
+the same coverage condition jointly with it are retained. In the simulation
+study the delays are known and this step is omitted.
 
-\subsection{From a measured delay vector to a forecast}
+The global models are then fitted by maximum likelihood. Proportions are
+restricted to $[10^{-5},1-10^{-5}]$ in the logit transformation
+\eqref{ed:clip} and in the beta likelihood, whereas the indicator of zero
+and the score use the observed values. The coordinates are standardised with
+the means and standard deviations of the library. The recursive MA
+coefficient is restricted to $[-0.95,0.95]$. In the local fits the errors
+form a fixed covariate, no recursion is involved, and all regression
+coefficients of the positive component may vary in $[-25,25]$. The
+model for the probability of zero uses the delays only. When fewer than
+$E+4$ responses in the library are positive, the ZIB model is replaced by a
+beta model for the restricted responses.
 
+The weights are selected for each retained delay vector. The grid for the
+localisation parameter is $\theta=0,0.1,\ldots,2$ followed by
+$2.5,3,4,5,6,8,10$. The half-life is either infinite or equal to ten days
+in the replicate experiments, 365 days for daily storage and twelve months
+for monthly storage. A single Fisher scoring step from the global estimate
+is used to order the candidates of each procedure by validation CRPS. The
+leading candidates are then estimated with at most eight Fisher scoring
+steps, and $\theta$ is refined between the neighbouring grid points of the
+best joint candidate, which is itself retained. If the Kish size of the
+positive component is smaller than its number of covariates plus two, that
+component keeps its global estimate.
 
-A reference pair consists of a delay vector at the forecast origin and
-the measured response $h$ steps later. We construct these pairs separately
-for each horizon and validation split. The response families share the
-initial screening of delay vectors. In the simulations the true lag set
-is known, so estimation starts with the global models.
-
-For each admissible spacing $\tau$ we construct the $E$ coordinates at
-lags $0,\tau,\ldots,(E-1)\tau$ for $E=1,\ldots,20$. We exclude pairs
-with a missing coordinate or target and require at least $E+4$ training
-rows. To limit changes in the population of forecast origins, each
-delay set must retain at least 80\% of the one-coordinate origins
-in training and validation separately.
-
-We screen these sets using a linear S-map with uniform weights on the
-original scale. The mean squared residual estimates the variance of a
-Gaussian forecast censored at zero and one. We rank delay sets by mean
-validation CRPS, breaking ties by $E$ and then by $\tau$. We retain
-the leading set and, when available, the highest-ranked alternative
-whose intersection with it satisfies the same coverage rule. Subsequent
-comparisons use common origins. We record the simplex choice based
-on correlation separately.
-
-To fit the global models, we clip proportions to $[10^{-5},1-10^{-5}]$
-for the logit transformation and the continuous beta likelihood.
-The zero indicator and the score use the original targets. We
-standardise the logit coordinates using training means and standard
-deviations bounded below by $10^{-4}$. We maximise the likelihood
-under parameter bounds. We constrain the global recursive MA
-coefficient to $[-0.95,0.95]$ and run \eqref{ed:ma} separately
-within each trajectory. In local estimation the error column is
-fixed and its coefficient, like the other regression coefficients
-in the positive block, can vary in $[-25,25]$. The comparison with a recursive fit in
-Lemma~\ref{ed:freeze} applies only at common trial parameters with
-$|d|\le\kappa<1$. The zero model uses only the delays. When fewer than
-$E+4$ responses are positive, we use the clipped beta fit.
-
-For each query, the standardised delay coordinates determine the
-weights in \eqref{ed:weights}. The residual does not enter the
-distance. The search covers $\theta=0,0.1,\ldots,2$ followed by
-$2.5,3,4,5,6,8,10$. We compare $H=\infty$ with a half-life of ten
-days in replicate experiments, 365 days for daily storage or twelve
-months for monthly storage. A single Fisher scoring update from
-the global coefficients provides the initial ranking by validation
-CRPS within each restriction in Table~\ref{ed:comparisons}.
-
-For each delay set we retain the global fit and the leading proposals
-for time, state and joint weighting. Local refitting uses at most
-eight Fisher updates with a maximum coefficient step of 1.25.
-The positive component retains its global coefficients if its Kish
-size falls below the number of design columns plus two. For the best
-iterated joint proposal we fix $E,\tau,H$ and refine $\theta$ between
-neighbouring grid points, allowing at most ten evaluations and
-retaining the grid solution. This grid discretises the parameter
-space. We integrate over the response distribution when evaluating
-each candidate to avoid the score distortion in \eqref{ed:joint}.
-
-Within each model class we select the evaluated configuration with
-the lowest validation CRPS. Uniform weights with an MA term correspond
-to the recursive global fit. We then rebuild the reference library,
-refit the selected model and update the query state and residual
-through the forecast origin. The integral CRPS assesses the predictive
-distribution on the original response scale.
-
-The initial screening limits local optimisation to at most two
-delay sets. A configuration that performs poorly under the linear
-model may consequently be excluded even if it would perform well
-under a local likelihood. Online Resource~1 gives
-the remaining numerical tolerances and boundary conventions.
+For each procedure, the configuration with the smallest validation CRPS is
+selected. The library is then extended with the validation data, the model
+is estimated again, and the forecasts are evaluated on the test data. During
+the test period, the delay vector and the past error are updated with the
+observations available at each origin. Since only two delay vectors reach
+the local estimation, a vector that is adequate for a local model but not
+for a linear one may be excluded. The remaining numerical settings are given
+in Online Resource~1.
 
 \begin{figure}[!htbp]
-\centering\includegraphics[width=\linewidth]{Fig1.pdf}
-\caption{One microbial forecast from the first target and fold, issued
-on the eligible day nearest mid-experiment. In (a) diamonds mark
-the query on day \exDay{} and gaps indicate missing measurements.
-State weights decay with distance in (b). In (c) each curve sums to
-100\% over library days, with $m$ computed before aggregation.
-Dotted lines mark the issue day in (c) and the observed outcome in (d)}\label{ed:example}
+\centering\includegraphics[width=.96\linewidth]{Fig1.pdf}
+\caption{One-day forecast for a microbial series. (a) Relative abundance,
+with diamonds at the coordinates of the query on day \exDay{} and gaps at
+missing measurements. The open diamond is a value imputed
+by the beta ARMA model (Section~\ref{ed:missing}). (b) State weights as a function of distance.
+(c) Weights aggregated by experimental day, each curve adding to 100\%,
+with $m$ computed before aggregation. (d) Forecast distribution functions.
+Dotted lines mark the issue day in (c) and the observed value in (d)}\label{ed:example}
 \end{figure}
 
-In Fig.~\ref{ed:example} the joint fit with a residual uses
-$E=\exE$, $\tau=\exTau$ and $\theta=\exTheta$. The maxima of the temporal and state weights occur on different
-rows. Multiplying the two sets of weights gives $m=\exM$ for this
-query. Panel (d) compares the resulting predictive distributions. The fitted curves nearly coincide over much
-of their support even though the observations carrying most of the
-weight differ.
+Figure~\ref{ed:example} illustrates the method for one microbial series. The
+selected joint model with past errors has $E=\exE$, $\tau=\exTau$ and
+$\theta=\exTheta$. The temporal weights are largest near the experimental
+day of the query, whereas the state weights are largest for days with
+similar recent abundances. The product of the two kernels gives an effective
+size of $m=\exM$. The three forecast distributions in panel (d) are close to
+each other, although they rely on different observations.
 
 \subsection{Use of generative AI in the research workflow}\label{ed:ai}
 
@@ -140,5 +99,5 @@ and drafting. OpenAI Codex assisted with literature searches,
 the development of mathematical arguments and proofs, the
 implementation and execution of the experiments, plotting scripts
 and revisions to the article and supplement. Separate AI agents
-checked derivations and compared reported results with computational
-outputs. These checks formed part of the internal analysis.
+checked derivations and compared the reported results with the
+computational outputs.

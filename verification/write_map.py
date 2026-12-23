@@ -5,18 +5,13 @@ import re
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from exports.lineage import trace, TABLES, MACROS, PARAGRAPHS
+from exports.lineage import trace, TABLES, MACROS
 
 ABSTRACT={
     'numberASV':'Number of microbial series',
-    'MemOne':'Median signed one-day change from adding a residual to the joint search',
-    'MemThree':'Median three-day increase from adding a residual to the joint search',
-    'gainStateMAOne':'State gain at one day, with a residual',
-    'gainStateMAThree':'State gain at three days, with a residual',
-    'altStateGain':'One-day state gain with earlier bounds',
-    'seasonGain':'Relative advantage over the best selected monthly S-map'
+    'gainStateMAOne':'State gain at one day, with a past error',
 }
-LOCATIONS=dict(zip(TABLES,["4","5","6","7","8","9","10",*[f"S{n}" for n in range(1,10)]],strict=True))
+LOCATIONS=dict(zip(TABLES,[*map(str,range(3,11)),*[f"S{n}" for n in range(1,13)]],strict=True))
 
 
 def render():
@@ -62,6 +57,11 @@ A positive signed comparison indicates higher loss for the first model.
 | ribeiro/forecasts.csv, means.csv and reference.csv | src/smaplocal/seasonal.py | Frozen daily observations for the first two. Separate downloaded historical series for the third. |
 | replica/energia/runs and contrasts.csv | experiments/energy/years.py and exports/energia/tables.py | Earlier validation windows, same test dates |
 | replica/ponte/comparisons.csv | experiments/microbiome/bridge/ponte.py | Matched old and current origins, earlier limits, time and lag controls |
+| replica/ponte/presence*_pred.csv | experiments/microbiome/bridge/tempo.py | One-day fits with indicators of zeros in the delays |
+| replica/ponte/hidden.csv | experiments/microbiome/bridge/hidden.py | Observed days hidden at random and imputed by three rules |
+| last_scores.csv | experiments/microbiome/last.py | Main microbial fits with the last observed value as imputation |
+| simulation_bounded/test.csv | experiments/simulation/simulation.py | Laws G, T, S and TS with the state bounded at logit(0.01) |
+| replica/diagnosticos/limites.csv and bounded.csv | exports/limites.py | Contrasts under five representations of zeros, and the bounded laws |
 | tables/series.csv, contrasts.csv, simulation.csv, energy.csv | exports/evaluate.py | Archived origin scores and selected fits |
 | tables/removal.csv, unpenalised.csv, free_comparisons.csv | exports/removal.py | Choices and scores available to the selector without the optional penalty |
 | tables/coverage.csv and cover_free.csv | exports/calibrate.py | Origin-level distribution parameters and observed responses |
@@ -75,8 +75,8 @@ A positive signed comparison indicates higher loss for the first model.
 |---|---|---|---|
 | 1 | paper/artigo/theory.tex | Definitions of EDM and AR | Conceptual dictionary |
 | 2 | paper/artigo/theory.tex | Restrictions in the likelihood | Model definitions |
-| 3 | paper/artigo/design.tex | Nested forecast comparisons | Definitions of contrasts |""")
-    for f,(w,s) in {**TABLES,**PARAGRAPHS}.items():
+""".rstrip())
+    for f,(w,s) in TABLES.items():
         rows.append(f"| {LOCATIONS.get(f,'Sensitivity analysis')} | `{w}` | `{s}` | `{f}` |")
     rows.append("""
 ## Figures
@@ -107,7 +107,7 @@ The plot archive supplies regression targets only. Outputs are relative to
 
 ## Exceptions and reading the field index
 
-Tables 1–3 define models. Equation constants, time indices, model names,
+Tables 1 and 2 define models. Equation constants, time indices, model names,
 algorithm settings, dates, bibliographic identifiers and fixed explanatory
 text are inventoried in [the exceptions register](verification/exceptions.md).
 They are not hand-entered substitutes for fitted table entries. Some

@@ -25,24 +25,22 @@ historical criteria. The series share libraries and compositions.
 No independent-population or familywise inference is intended.
 
 With seven replicates the median change from beta $J$ to beta $J^+$
-was zero at every horizon, satisfying the one-sided tolerance of
+was zero at one and seven days and $-0.11\%$ at three days, satisfying the one-sided tolerance of
 $+0.5\%$ (H1a). With three replicates at one day it was
 \shortMedian{} ($p=\shortP$), missing the required median at most
 $-1\%$ with $p<0.05$ (H1b). The gain was larger with three in
 \betterShort{} of \numberASV{} series, below a majority (H1c).
 There were \shortFlags{} short-library cells with a warning from
-the global optimiser in the selected joint beta fit. Retaining
-finite iterates and repeating all short-library fits with the larger
-iteration allowance gave \shortAgain{} and \shortCount{} series,
-respectively, with \shortFailures{} warnings remaining.
+the global optimiser in the selected joint beta fit, and their finite
+iterates were retained.
 A zero median does not establish equivalence.
 
 For series with more than 30\% observed zeros, H2 required a median
 improvement of at least 3\% for ZIB $J^+$ over beta $J^+$ at one day,
 with $p<0.05$. For the remaining series the median change had to be
 within two percentage points of zero. The \seriesRare{} high-zero series gave
-\diffRare{} ($p=\pRare$). The remaining group gave \diffFew{}.
-The joint criterion failed.
+\diffRare{} ($p<0.001$). The remaining group gave \diffFew{}.
+The joint criterion was met.
 
 Across the \numberASV{} target series, SELECT had a negative median
 change and nominal $p<0.05$ against each comparator at one and three days.
@@ -90,15 +88,50 @@ from the change after pooling all origins. In the bottom quartile
 of folds by the unpenalised family search's median
 $m/(E+2)$, changes to pooled CRPS were \anchorLowOne{},
 \anchorLowThree{} and \anchorLowSeven{}. This retrospective
-diagnostic uses support at the test queries. Only \nHighOne{},
-\nHighThree{} and \nHighSeven{} folds, respectively, selected
-$E\ge5$ in that search. There is little information on behaviour
-in a genuinely high-dimensional microbial state. Positive shrinkage
-occasionally helped individual fits, without providing a repeatable
-benefit at the two primary horizons. The unpenalised procedure still
+diagnostic uses support at the test queries. In that search \nHighOne{},
+\nHighThree{} and \nHighSeven{} folds, respectively, selected $E\ge5$,
+and the corresponding changes were \anchorHighOne{}, \anchorHighThree{} and
+\anchorHighSeven{}. Positive shrinkage helped individual fits, but the median
+change of the family search was zero at every horizon. The unpenalised procedure still
 uses global initialisation and the support safeguard.
 
 \input{bridge}
+
+\subsection{Indicators of zeros in the delay vector}\label{esm:presence}
+
+In a second analysis of the representation of zeros, each delay contributes its
+logit coordinate and the indicator $a_{tj}=\mathbf 1\{y_{t-(j-1)\tau}>0\}$. The
+indicators are centred and scaled with the library, and an indicator that is
+constant in the library is omitted. They enter the predictor of the positive
+component, the model for the probability of zero and the recursion of the past
+error. The contribution of a zero to these predictors is then a free
+coefficient, and it does not depend on $\epsilon$. The distances between states
+use the logit coordinates only, as in the main analysis. The folds, the retained
+delays, the grids and the selection rules are unchanged. Delay vectors with
+fewer than $2E+4$ positive responses in the library keep the original
+coordinates, which occurred in 4 of the 720 pairs of fold and vector.
+
+\begin{table}[htbp]\centering\small
+\caption{Effect of state weights at one day under five representations of zeros.
+The first two numerical columns give the mean CRPS over the \origOne{} origins.
+$\Delta$, Range and W are defined as in the article. In the last row of each
+block, validation chooses for each procedure and fold whether the indicators are
+included}\label{esm:presencetab}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Representation of zeros&$J$&$T$&$\Delta$&Range&W\\\midrule
+\tablefile presence.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{esm:presencetab} gives the results. This analysis was specified after
+the main results were known and is reported in full. The indicators reduced the
+mean CRPS of $T$ and $T_r$ and left that of $J$ almost unchanged, whereas that of
+$J_r$ increased. They double the number of coefficients of the local fits, which
+are estimated from small effective samples, and this cost is larger for the
+state-weighted procedures. The comparison between $J$ and $T$ thus combines the
+effect of the weights with the cost of a longer predictor. When validation chose
+the coding, the median change from $T_r$ to $J_r$ was \zeroValJrTr{}, with a range
+of \zeroValJrTrRange{} and $J_r$ better in \zeroValJrTrWins{} series.
 
 \section{Stored-energy protocols}
 
@@ -114,14 +147,14 @@ monthly design the first validation target is January 2016, the
 last is December 2018, and the test targets run from January 2019
 to September 2026. The observed mean of a month is available only
 after that month ends. Monthly delays are one, two and three months.
-The direct beta models use zero offset. Temporal half-lives are
+Temporal half-lives are
 infinite or 365 days for daily data and infinite or 12 months for
 monthly data. All direct energy fits use the enlarged global
 optimisation budget after the first timing run exhibited convergence
 warnings. The limit is 3,000 iterations with 50 L-BFGS corrections.
-The usual global beta fit in the replicate experiments allows
-130 iterations. The short-library sensitivity analysis also allows
-3,000 iterations for this block. The logistic fit allows 90.
+The microbial fits use the same budget for the beta and the logistic
+components, because the longer delay vectors require more iterations. In the
+simulation the limits are 130 and 90 iterations, respectively.
 The local Fisher budget is unchanged. Table~\ref{esm:settings}
 reports the joint embedding and localisation choices alongside
 the simplex embeddings.
@@ -146,7 +179,7 @@ recursive global fit. Regressing on its frozen column instead gave
 \recChosenF{}. With fixed $\theta=1$ and $H=\infty$, the matched
 optimisations gave \recFixedD{} for full recursion and \recFixedF{}
 for the frozen column. The frozen Fisher fit gave \recFixedA{}.
-The bound in the frozen-history lemma was checked at the recursive
+The bound in Lemma 1 of the article was checked at the recursive
 trial coefficients at each monthly origin. The calculation uses
 the maximum design norm over the preceding trajectory. The experiment
 did not use residuals as additional distance coordinates.
@@ -180,6 +213,15 @@ a point-forecast question on a different series vintage. The
 calculation is a reconstruction from the public implementation,
 without a claim of identity with a printed table.
 Table~\ref{esm:historical} gives the errors on this historical path.
+The larger error of the Kumaraswamy model is a property of its fitted
+recursion and not a numerical failure. Its autoregressive polynomial has
+complex roots of modulus 0.82, and the amplitude of its annual component is
+0.95 on the logit scale, against 0.66 for the beta and 0.42 for the unit Burr
+XII model. Started from the low storage of October 2018, the recursion
+exceeds the seasonal peak that was observed. A separate implementation of the
+beta and Kumaraswamy likelihoods, applied to the monthly means of the ONS
+series over the same months, gave the same coefficients as the main program
+and the same ordering of the three errors.
 
 \begin{table}[htbp]\centering\small
 \caption{Point-forecast errors accumulated over the single

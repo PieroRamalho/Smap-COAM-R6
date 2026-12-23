@@ -39,11 +39,11 @@ Run each line from the repository root. Levels 1 and 2 are independent and use o
 
 | Command | Expected outcome |
 |---|---|
-| `python run_all.py --level 1` | Regenerate and compare 23 LaTeX fragments, including the four new signed-gap files. Recompute plot inputs. Render the three current figures, their three earlier versions and six alternatives. Compile `paper/main.pdf` and `paper/ESM_1.pdf`. |
+| `python run_all.py --level 1` | Regenerate and compare 26 LaTeX fragments. Recompute plot inputs. Render the three current figures, their three earlier versions and six alternatives. Compile `paper/main.pdf` and `paper/ESM_1.pdf`. |
 | `python run_all.py --level 1 --only tables` | Regenerate numeric fields and run the paired audits. Stop before drawing. |
 | `python run_all.py --level 1 --only figures` | Run through the drawing stage, including its table dependencies. |
 | `python run_all.py --level 1 --only paper` | Run all dependencies and typeset both documents. Completed steps with valid hashes are reused. |
-| `python run_all.py --level 2 --nproc 10` | Fit the three slices and check 3,999 scores. See the platform limits above. |
+| `python run_all.py --level 2 --nproc 10` | Fit the three slices and check 4,242 scores against the [agreement rule](KNOWN_DIFFERENCES.md#agreement-between-machines). |
 | `python data/download.py --strict-ons` | Optional independent retrieval and validation of 35 source files. Checks the current ONS files against the recorded download vintage. |
 | `python run_all.py --level 3 --nproc 10` | Retrieve or verify sources, rebuild inputs, run the experiments, compare with the reference, then regenerate the paper if all gates pass. |
 | `python -m pytest -q verification` | Test formulae, inputs, regression, provenance, rendering and per-origin equivalence. With no prior run, tests may start the required stages. |
@@ -54,9 +54,9 @@ For a single experiment append `--only energy`, `--only simulation` or `--only m
 
 Level 1 now computes the post-selection analysis from the measured one-day forecasts. The [protocol](protocol/DELTA-2026-12-18.md) distinguishes the planned checks from numerical follow-up. In the run directory see `entrega/codigo/tables/delta.json`, `delta_local.csv` and `delta_fixed.csv`. The first contains all summary statistics. The two CSVs preserve the signed comparisons at the original forecast origins and the exact steps used. The [revision checks](VERIFICATION.md#signed-gap-revision) explain the relationship between the 23-page paper, the 17-page supplement and the original full Windows verification.
 
-After a successful level 1 or full level 3, run `python verification/pack_overleaf.py` to create `.runs/ARMA-EDM-Springer-LaTeX.zip`. The [Springer Nature template files](paper/springer/README.md) are included. The two standalone entries contain their own generated values, tables and formatted references. The script copies the three current figures from `paper/generated/figures/classic` as `Fig1.pdf`, `Fig2.pdf` and `Fig3.pdf`. The nine-file archive includes the README, the Springer Basic author–year style and a references.bib file containing the 43 records cited in the two documents. This command performs no upload.
+After a successful level 1 or full level 3, run `python verification/pack_overleaf.py` to create `.runs/ARMA-EDM-Springer-LaTeX.zip`. The [Springer Nature template files](paper/springer/README.md) are included. The two standalone entries contain their own generated values, tables and formatted references. The script copies the three current figures from `paper/generated/figures/classic` as `Fig1.pdf`, `Fig2.pdf` and `Fig3.pdf`. The nine-file archive includes the README, the Springer Basic author–year style and a references.bib file containing the 47 records cited in the two documents. This command performs no upload.
 
-In Overleaf, use pdfLaTeX and compile `main.tex` for the article and `ESM_1.tex` separately for Online Resource 1. For delivery, name the supplementary PDF `ESM_1.pdf`. The [current PDFs](paper/current/) are the Overleaf exports. Level 1 builds the two files in the parent directory, `paper/`. Font metrics and page breaks can vary by engine. In the second revision of 22 December, Theorem 4 and Corollary 1 appear on page 12, Section 7.4 starts on page 21 and Table 8 appears on page 22 in both builds. The proof starts on page 7 of the supplement. The numerical comparisons use the source fragments in `paper/reference` and the verified plot coordinates. See [figure reproduction](figures/README.md) for the plot-only command and earlier renderings.
+In Overleaf, use pdfLaTeX and compile `main.tex` for the article and `ESM_1.tex` separately for Online Resource 1. For delivery, name the supplementary PDF `ESM_1.pdf`. The [current PDFs](paper/current/) are the Overleaf exports. Level 1 builds the two files in the parent directory, `paper/`. Font metrics and page breaks can vary by engine. The numerical comparisons use the source fragments in `paper/reference` and the verified plot coordinates. See [figure reproduction](figures/README.md) for the plot-only command and earlier renderings.
 
 ## What each fit covers
 

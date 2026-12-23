@@ -58,12 +58,17 @@ def test_nearly_zero_mass_under_analytic_positive_quantiles():
     np.testing.assert_allclose(small_step(y,v,p,a,b,p/2),limit,rtol=2e-7)
 
 
-def test_original_fragments_preserved():
+def test_experiments_without_missing_days_are_unchanged():
+    """The imputation concerns the microbial series only. Energy and simulation keep their pins."""
     import hashlib
     root = Path(__file__).resolve().parents[1]
     baseline = json.loads((root/"verification/evidence/windows-level1.json").read_text(encoding="utf8"))
     hashes = baseline["maps"]["sha256_lf"]
-    assert len(hashes)==19
-    for name,pin in hashes.items():
+    kept = [f"{part}/{name}.tex" for part,names in (
+        ("artigo",("laws","energy_scores","seasonal")),
+        ("suplemento",("laws_control","energy_settings","years_full","ribeiro"))) for name in names]
+    assert set(kept) <= set(hashes)
+    for name in kept:
+        pin = hashes[name]
         source = (root/"paper/reference"/name).read_text(encoding="utf8")
         assert hashlib.sha256(source.encode()).hexdigest()==pin

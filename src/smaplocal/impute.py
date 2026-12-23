@@ -15,7 +15,7 @@ else:
 def recursion(y, train, statistic='median'):
     """Fill every replicate from a model estimated on complete library pairs."""
     m = mask(y, 1, 2, 1) & train
-    f = engine.Fit(y, 1, 2, 1, m, m, True, True)
+    f = engine.Fit(y, 1, 2, 1, m, m, True, True, presence=False)
     x = design.link(get(y, 1, 2, 1, m)[0])
     loc, scale = x.mean(0), np.maximum(x.std(0), .0001)
     b, d, phi = f.b[:3], f.b[-2], np.exp(f.b[-1])

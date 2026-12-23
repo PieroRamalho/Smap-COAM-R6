@@ -1,5 +1,6 @@
 """G,T,S,TS as in sim_metodo.py, with the registered clipping rule. Constant ARMA control M."""
 from study import *
+import design
 LAWS=('G','T','S','TS','M')
 def generate(law,index):
     rng=np.random.default_rng(CFG['seed']+1000*LAWS.index(law)+index)
@@ -38,8 +39,10 @@ def smap(y,lib,qu,ths):
         losses[th]=censored(v,pred,sd)
     return losses
 def sim(job):
-    law,i,k=job
-    folder=D/'simulation'/f'{law}_{i}_{k}'
+    law,i,k,*bound=job
+    # The control bounds the observed state of the generator and of the predictors.
+    design.EPS=bound[0] if bound else CFG['logit_epsilon']
+    folder=D/('simulation_bounded' if bound else 'simulation')/f'{law}_{i}_{k}'
     if (folder/'ok').exists():return
     y,p,mu,innov=generate(law,i)
     masks=[mask(y,1,CFG['E'],CFG['tau'])&m for m in partition(y,0,k)]
@@ -56,5 +59,10 @@ def sim(job):
     persist(folder,dict(serie=law,fold=i,k=k,h=1),y,1,[(CFG['E'],CFG['tau'])],masks,families,extra=extra)
 if __name__=='__main__':
     jobs=[(l,i,k) for i in range(CFG['panels']) for k in CFG['library_sizes'] for l in CFG['laws'] if not (l=='M' and k==3)]
-    launch(jobs,sim,D/'simulation',int(os.environ.get('WORKERS','1')))
+    workers=int(os.environ.get('WORKERS','1'))
+    launch(jobs,sim,D/'simulation',workers)
+    control=CFG.get('bounded')
+    if control:
+        jobs=[(l,i,7,control['logit_epsilon']) for i in range(CFG['panels']) for l in control['laws']]
+        launch(jobs,sim,D/'simulation_bounded',workers)
 

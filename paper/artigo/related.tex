@@ -1,15 +1,13 @@
-\paragraph{Closest precedents.}
-Beta and inflated beta autoregressions already accommodate MA
-terms \citep{rocha2009barma,rocha2017errata,bayer2023inflated}.
-Kumaraswamy and unit Burr XII models offer other conditional laws
-\citep{bayer2017karma,ribeiro2024forecasting}. Functional-coefficient
-models allow autoregressive slopes \citep{chen1993fcar,cai2000fcr}
-and even MA coefficients \citep{wang2008functional,chen2016fma}
-to depend on a state variable. A global model can guide a local
-quasi-likelihood \citep{fan2009local}, and beta regressions have
-been weighted by geographic distance \citep{dasilva2017gwbr}.
-
-The closest EDM example is
+Several methods are related to the present proposal. In
+functional-coefficient models, autoregressive slopes
+\citep{chen1993fcar,cai2000fcr} and MA coefficients
+\citep{wang2008functional,chen2016fma} depend on a state variable. A
+global model can guide a local quasi-likelihood \citep{fan2009local},
+and beta regressions have been weighted by geographic distance
+\citep{dasilva2017gwbr}. For bounded series, \citet{pumi2021} let the
+conditional mean be driven by a deterministic chaotic map. In EDM,
+\citet{gee2023} multiplied the state weights of the S-map by temporal
+weights in order to quantify nonstationarity. The closest EDM example is
 \citet[Chap.~4, Sect.~4.2.2]{langendorf2018}, who applied
 a zero-and-one-inflated beta regression with S-map weights to
 plant cover. This establishes a direct precedent for combining
@@ -17,4 +15,3 @@ a bounded likelihood with state-space weights. Here a recursive
 forecast error enters the weighted regression as a predictor.
 By switching that input and each source of weighting on and off,
 we can measure what each contributes to forecast accuracy.
-

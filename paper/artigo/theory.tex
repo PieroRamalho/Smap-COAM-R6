@@ -1,530 +1,547 @@
-\section{Unit-interval dynamics and delay coordinates}\label{ed:background}
 
-\subsection{Conditional means and delay coordinates}
+\section{Preliminaries}\label{ed:background}
 
-A beta distribution with mean $\mu\in(0,1)$ and precision $\phi>0$
-has shape parameters $\mu\phi$ and $(1-\mu)\phi$
-\citep{ferrari2004beta}. We write $f_{\rm B}(y;\mu,\phi)$ for its
-density on $(0,1)$. Its variance $\mu(1-\mu)/(1+\phi)$ decreases
-with precision at a fixed mean. The logit link maps the mean
-to the real line, and its inverse $\sigma(v)=(1+\exp(-v))^{-1}$
-maps a real predictor back to $(0,1)$.
+This section reviews the methods that are combined in
+Section~\ref{ed:model} and fixes the notation.
 
-At issue time $t$ we seek the conditional distribution of $Y_{t+h}$, where
-$Y_t$ is a proportion and $h>0$. Write $g(u)=\log\{u/(1-u)\}$,
-$u_t=g(\min(1-\epsilon,\max(\epsilon,Y_t)))$ for a fixed
-$0<\epsilon<1/2$, and let $o_t$ denote a known offset or one fitted on
-the reference library. The offset may be zero. The embedding dimension $E$ counts the observed coordinates
-and the delay $\tau$ specifies the number of sampling intervals
-between successive coordinates. The resulting delay vector is
+\subsection{Delay coordinates and the S-map}\label{ed:smap}
+
+Let $Y_t\in[0,1]$ be the proportion observed at time $t$ and let $h>0$
+be the forecast horizon. The objective is the conditional distribution
+of $Y_{t+h}$ given the information available at the issue time $t$.
+Let $g(u)=\log\{u/(1-u)\}$ denote the logit function, with inverse
+$\sigma(v)=\{1+\exp(-v)\}^{-1}$. Since $g$ is not finite at the
+endpoints, the coordinates are defined by
+\begin{equation}\label{ed:clip}
+ u_t=g\bigl(\min\{1-\epsilon,\max(\epsilon,Y_t)\}\bigr),\qquad
+ 0<\epsilon<1/2,
+\end{equation}
+where $\epsilon$ is fixed. An observed zero is thus represented by the
+finite value $g(\epsilon)$. The consequences of this choice are examined
+in Section~\ref{ed:zeros}.
+
+For an embedding dimension $E$ and a delay $\tau$, the delay vector is
 \[
- X_t=(a_t,a_{t-\tau},\ldots,a_{t-(E-1)\tau})^\top,\qquad a_t=u_t-o_t.
+ X_t=(u_t,u_{t-\tau},\ldots,u_{t-(E-1)\tau})^\top .
 \]
-A row is eligible only if the required observations are available in a
-single trajectory. In a library of replicates experimental days can coincide
-while the lag and residual histories remain separate. A measured zero
-is a state value. A missing observation cannot be used as a zero.
+The dimension determines how many observations represent the state, and
+the delay determines their spacing. A delay vector and the response
+observed $h$ steps later form a reference pair, and the set of available
+reference pairs is called the library. The delay vector at the forecast
+origin is called the query. When the library contains replicate
+trajectories, each delay vector is formed within a single trajectory. An
+observed zero is a valid coordinate. A pair is excluded when its response or
+its current value is missing. The treatment of missing delayed values is
+described in Section~\ref{ed:missing}.
 
-Write $z_t$ for an intercept and the delay coordinates, possibly
-standardised on the library. In a beta autoregression the conditional
-mean $\mu_{t+h}$ has predictor $\eta_{t+h}=g(\mu_{t+h})
-=o_{t+h}+z_t^\top c$. For $h=\tau=1$ the $E$ coordinates supply the
-consecutive lags of a beta autoregressive (AR) model. With general $h,\tau$ the lag set
-relative to the target is $\{h,h+\tau,\ldots,h+(E-1)\tau\}$.
-In particular a direct forecast at horizon $h$ need not be the
-$h$-step distribution obtained by iterating a one-step model.
+Simplex projection predicts from the successors of the delay vectors
+nearest to the query \citep{sugihara1990nonlinear}. The S-map
+\citep{Sugihara1994} uses the whole library. Let
+$(x_i,y_i)$, $i=1,\ldots,N$, be the reference pairs, let
+$z_i=(1,x_i^\top)^\top$, and let $x_*$ be the query, with
+$z_*=(1,x_*^\top)^\top$. Denote by $d_i=\|x_i-x_*\|_2$ the distance
+from the query and by $\bar d=N^{-1}\sum_i d_i$ its mean. The S-map
+forecast is $z_*^\top\hat c(x_*)$, where
+\begin{equation}\label{ed:smapls}
+ \hat c(x_*)=\mathop{\mathrm{arg\,min}}_{c}\sum_{i=1}^N
+ \exp(-2\theta d_i/\bar d)\,(y_i-z_i^\top c)^2,\qquad \theta\ge0.
+\end{equation}
+The factor two arises because the original weight
+$\exp(-\theta d_i/\bar d)$ multiplies both sides of the regression. With
+$\theta=0$ the estimator is an ordinary least-squares autoregression. As
+$\theta$ increases, the estimation relies on a narrower neighbourhood of
+the query and $\hat c$ becomes a function of the state, as in
+functional-coefficient autoregressions \citep{chen1993fcar,cai2000fcr}.
 
-Empirical dynamic modelling (EDM) uses the same vector to find
-states near the query. Simplex projection predicts from the successors
-of a small set of neighbours \citep{sugihara1990nonlinear}.
-An S-map fits an affine predictor to a weighted library
-\citep{Sugihara1994}. The lagged values enter the linear predictor and determine the
-influence of each reference observation on the estimated coefficients. The latter role allows local coefficients
-to vary across states, as in functional-coefficient time series
-\citep{chen1993fcar,cai2000fcr}. We use delays as forecast inputs
-without assuming that the observations reconstruct a deterministic
-attractor. Table~\ref{ed:dictionary} relates each choice of delay
-coordinates and weights to its role in autoregression.
+We use the delay vector as a predictive state and do not assume that it
+reconstructs a deterministic attractor. The local coefficients should
+also be distinguished from the derivatives of the forecast function. If
+$\hat y(x)=z(x)^\top c(x)$, with $z(x)=(1,x^\top)^\top$, the gradient is
+$\mathrm Dz(x)^\top c(x)+\mathrm Dc(x)^\top z(x)$, and the second term is
+absent from the fitted slopes.
 
-\begin{table}[htbp]
-\caption{A dictionary for the two uses of the past. Correspondences
-depend on the lag set, link and prediction target.}\label{ed:dictionary}
-\begin{tabular}{@{}p{.30\linewidth}p{.63\linewidth}@{}}
-\toprule
-EDM & Autoregressive or statistical interpretation\\
-\midrule
-Embedding dimension $E$ & Number of lag coordinates. It equals the usual dense AR order $p$ when $h=\tau=1$.\\[3pt]
-Delay $\tau$ & Spacing of the selected lags. The memory span at issue is $(E-1)\tau$.\\[3pt]
-Simplex projection & Nearest-neighbour regression, usually with $E+1$ successors and distance weights.\\[3pt]
-S-map localisation $\theta$ & Inverse relative bandwidth in state space. At $\theta=0$ only temporal weights remain.\\[3pt]
-Local S-map slopes & Functional coefficients on the predictor scale. A Jacobian interpretation requires additional conditions.\\[3pt]
-Simplex choice of $E$ & A forecast-based order diagnostic. Information criteria such as AIC and BIC use a different objective.\\[3pt]
-Residual coordinate & A past forecast error can enter either the predictor as an MA regressor or the distance as a state coordinate.\\
-\bottomrule
-\end{tabular}
-\end{table}
+\subsection{Beta regression and beta autoregression}
 
-For example, write a fitted predictor at query $x$ as $z(x)^\top c(x)$.
-Where differentiable, its gradient is
-$Dz(x)^\top c(x)+Dc(x)^\top z(x)$. Reading the slope of the fitted
-plane as this gradient omits the second term. On the response scale
-one must also differentiate the inverse link and, for a two-part
-model, the probability of a positive observation.
+A beta distribution with mean $\mu\in(0,1)$ and precision $\phi>0$ has
+shape parameters $\mu\phi$ and $(1-\mu)\phi$
+\citep{ferrari2004beta}. Its density on $(0,1)$ is denoted by
+$f_{\rm B}(y;\mu,\phi)$, and its variance $\mu(1-\mu)/(1+\phi)$ tends to
+zero as the mean approaches either endpoint. In beta regression, the mean
+is related to a vector of covariates through a link function. The beta
+autoregression is obtained when the covariates are the delay coordinates,
+\begin{equation}\label{ed:bar}
+ g(\mu_{t+h})=\eta_{t+h}=z_t^\top c ,
+\end{equation}
+where $z_t=(1,X_t^\top)^\top$ and the coordinates may be standardised on
+the library. For $h=\tau=1$ the model contains the first $E$ lags, and
+$E$ is the usual autoregressive order. In general, the lags relative to
+the target are $h,h+\tau,\ldots,h+(E-1)\tau$, and \eqref{ed:bar} defines a
+direct forecast, which need not coincide with the distribution obtained
+by iterating a one-step model.
 
-\subsection{Conditional distributions and the probability of zero}
+\subsection{Moving-average terms}
 
-A beta autoregressive moving-average model includes past prediction
-errors alongside lagged observations \citep{rocha2009barma,rocha2017errata}.
-We parameterise precision by $\rho=\log\phi$. The continuous beta
-law assigns probability zero to either endpoint, which matters for
-the microbial series in Section~\ref{ed:micro}.
+A beta ARMA model adds past forecast errors to the predictor
+\citep{rocha2009barma,rocha2017errata}. With one MA coefficient $d$, the
+recursion is
+\begin{equation}\label{ed:ma}
+ \eta_{t+h}(v)=z_t^\top c+d\,r_t(v),\qquad
+ r_t(v)=I_t\{u_t-\eta_t(v)\},
+\end{equation}
+where $v$ collects the parameters. The error $r_t$ compares the
+observation at time $t$ with the forecast of $Y_t$ issued at time $t-h$
+and is therefore known at the issue time. The indicator $I_t$ equals one
+when both the observation and its forecast are available within the same
+trajectory. Otherwise $r_t=0$ and the recursion restarts. Successive
+substitution in \eqref{ed:ma} shows that $r_t$ depends on observations
+that precede the earliest delay, so that one additional coefficient
+extends the memory of the model. The error is measured on the scale of
+the link function. Since $g$ is nonlinear, $g(Y_t)-g(\mu_t)$ need not have
+mean zero even when the conditional mean is correctly specified. We also refer
+to $r_t$ as a residual.
 
-A zero-inflated beta (ZIB) forecast places mass $\pi_i$ at zero and assigns the remaining
-probability to a beta distribution \citep{ospina2012general}.
-For an observation $y_i$ let $I_i^{(0)}=\mathbf 1_{\{y_i=0\}}$ and
-$g(\pi_i)=z_i^\top\alpha$. Its log-likelihood contribution is
+\subsection{Zero inflation and alternative distributions}
+
+The beta distribution assigns probability zero to the endpoints. A
+zero-inflated beta (ZIB) model places mass $\pi_i$ at zero and distributes
+the remaining probability according to a beta law
+\citep{ospina2012general}. With $I_i^{(0)}=\mathbf 1_{\{y_i=0\}}$ and
+$g(\pi_i)=z_i^\top\alpha$, the contribution of observation $y_i$ to the
+log-likelihood is
 \begin{equation}\label{ed:zib}
  \ell_i=I_i^{(0)}\log\pi_i+(1-I_i^{(0)})\log(1-\pi_i)
  +\mathbf 1_{\{y_i>0\}}\log f_{\rm B}(y_i;\mu_i,\phi),
 \end{equation}
-where the last term is evaluated only on positive observations.
-The predictive mean is $(1-\pi_i)\mu_i$. This model assigns no
-atom to one. An application with exact ones requires an explicit
-endpoint convention. Fitting a continuous beta law to clipped zeros
-instead describes a working model for transformed responses. The
-score can still be evaluated at the original observations.
+where the last term is evaluated only for positive observations. The mean
+of the forecast is $(1-\pi_i)\mu_i$. The model has no mass at one, and an
+application with observed ones would require an additional component. In
+the positive component of a ZIB model, the indicator $I_t$ in
+\eqref{ed:ma} also requires $Y_t>0$, so that an observed zero generates no
+error. This convention differs from that of the inflated beta ARMA model
+of \citet{bayer2023inflated}.
 
-The monthly storage comparison in Section~\ref{ed:energy} also
-considers conditional distributions indexed by the median.
-For the Kumaraswamy and unit Burr XII models
-\citep{bayer2017karma,ribeiro2024forecasting}, a logit predictor can
-specify the median $M$ instead. For a shape parameter $k>0$, the two
-distribution functions are
+The application in Section~\ref{ed:energy} also considers distributions
+indexed by the median. In the Kumaraswamy and unit Burr XII models
+\citep{bayer2017karma,ribeiro2024forecasting}, a logit predictor
+specifies the median $M$. For a shape parameter $k>0$, the distribution
+functions are
 \begin{align*}
  F_{\rm K}(y)&=1-(1-y^k)^{b_K},&
  b_K&=\frac{\log(1/2)}{\log(1-M^k)},\\
  F_{\rm U}(y)&=\{1+(-\log y)^k\}^{-b_U},&
- b_U&=\frac{\log 2}{\log\{1+(-\log M)^k\}}.
+ b_U&=\frac{\log 2}{\log\{1+(-\log M)^k\}},
 \end{align*}
-Both give $F(M)=1/2$. A common linear predictor across these
-families does not impose a common conditional mean.
+and both satisfy $F(M)=1/2$. Table~\ref{ed:dictionary} summarises the
+correspondence between the terminology of EDM and that of autoregressive
+models.
 
-\section{A local likelihood with autoregressive and residual inputs}\label{ed:model}
+\begin{table}[htbp]
+\caption{Correspondence between empirical dynamic modelling and
+autoregressive models}\label{ed:dictionary}
+\begin{tabular}{@{}p{.30\linewidth}p{.63\linewidth}@{}}
+\toprule
+EDM & Autoregressive interpretation\\
+\midrule
+Embedding dimension $E$ & Number of lagged coordinates, equal to the autoregressive order when $h=\tau=1$\\[3pt]
+Delay $\tau$ & Spacing of the lags, with memory $(E-1)\tau$ at the issue time\\[3pt]
+Simplex projection & Nearest-neighbour regression, usually with $E+1$ neighbours\\[3pt]
+S-map localisation $\theta$ & Inverse relative bandwidth in the state space\\[3pt]
+Local S-map slopes & Functional coefficients on the scale of the predictor\\[3pt]
+Past forecast error & MA covariate, or an additional state coordinate if included in the distance\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{State and temporal weights in the local likelihood}
+\section{A local-likelihood S-map for proportions}\label{ed:model}
 
-Let $i=1,\ldots,N$ index library rows, $T_i$ their issue times and
-$x_i$ their state coordinates on the scale chosen for the distance.
-For query $(x_*,T_*)$, let $d_i=\|x_i-x_*\|_2$ and
-$\bar d=N^{-1}\sum_i d_i$. Set
+The proposed method replaces the least-squares criterion in
+\eqref{ed:smapls} by a weighted likelihood on the unit interval, adds
+temporal weights, and includes past forecast errors in the local
+predictor.
+
+\subsection{State and temporal weights}
+
+Let $T_i$ be the issue time of reference pair $i$ and let $(x_*,T_*)$ be
+the query. For $\theta\ge0$ and a half-life $0<H\le\infty$, define
 \begin{equation}\label{ed:weights}
- w_i^\circ=\exp(-2\theta d_i/\bar d)\,2^{-|T_i-T_*|/H},\qquad
+ w_i=\exp(-2\theta d_i/\bar d)\,2^{-|T_i-T_*|/H},\qquad
  m=\frac{(\sum_i w_i)^2}{\sum_i w_i^2},\qquad
  \widetilde w_i=m\,\frac{w_i}{\sum_j w_j}.
 \end{equation}
-Here $\theta\ge0$, $0<H\le\infty$, and $w_i=w_i^\circ$, or
-$w_i=w_i^\circ\mathbf 1_{\{w_i^\circ>c_0\max_jw_j^\circ\}}$ if a relative cutoff
-$0<c_0<1$ is applied. Set the state factor to one if $\bar d=0$.
-The factor of two arises because the S-map scales both the design
-row and the response by $\exp(-\theta d_i/\bar d)$. Time measures
-stage in synchronised replicates and age in a chronological series.
-The Kish size $m$ \citep{kish1965survey} satisfies
-$\sum_i\widetilde w_i=\sum_i\widetilde w_i^2=m$. It measures
-concentration of weights. Serial dependence can change precision
-even with $m$ fixed.
+The first factor is the S-map weight and is set to one if $\bar d=0$. The
+second halves the weight for every $H$ units of temporal distance and
+equals one when $H=\infty$. In a single series, temporal distance is the
+time elapsed since the observation. In synchronised replicates, it is the
+difference between experimental days, so that observations made at
+comparable stages receive greater weight. When a relative cutoff
+$0<c_0<1$ is used, weights not exceeding $c_0\max_jw_j$ are set to zero.
 
-Here $H$ is the temporal half-life. An increase in distance of $H$
-time units halves the temporal factor. At $H=\infty$ only state
-similarity affects the untruncated weights. The Kish size equals $N$
-for equal nonzero weights and approaches one if a single row
-receives almost all the weight.
+The Kish size $m$ \citep{kish1965survey} measures the concentration of
+the weights. It equals $N$ when all weights are equal and approaches one
+when a single pair receives almost all the weight. The normalisation in
+\eqref{ed:weights} gives
+$\sum_i\widetilde w_i=\sum_i\widetilde w_i^2=m$. Under serial dependence,
+$m$ describes the weights but not the precision of the estimates.
 
-For a parameter vector $v$, denote the global fit by $v_g$.
-The objective at the query is the weighted log likelihood
-\citep{tibshirani1987local}
+\subsection{Past errors as a local covariate}
+
+The recursion \eqref{ed:ma} is first fitted to the whole library with
+uniform weights. Let $v_g$ be the resulting estimate and let
+$r_t^g=r_t(v_g)$ be the errors that it generates within each trajectory.
+The local predictor treats these errors as a fixed covariate,
+\begin{equation}\label{ed:frozen}
+ \eta^{\rm fr}_{t+h}(v)=z_t^\top c+d\,r_t^g .
+\end{equation}
+
+\begin{definition}[Local-likelihood S-map]\label{ed:def}
+Let $\ell_i(v)$ be the logarithm of the conditional density of $y_i$, or
+the contribution \eqref{ed:zib}, evaluated with the linear predictor
+\eqref{ed:frozen}. For the query $(x_*,T_*)$, the local-likelihood S-map
+with parameters $(\theta,H)$ is the conditional distribution obtained at
+the query from
 \begin{equation}\label{ed:criterion}
- L(v)=\sum_i\widetilde w_i\ell_i(v).
+ \hat v(x_*,T_*)\in\mathop{\mathrm{arg\,max}}_{v}L(v),\qquad
+ L(v)=\sum_{i=1}^N\widetilde w_i\,\ell_i(v).
 \end{equation}
-With no truncation and uniform weights the usual conditional log
-likelihood is recovered, provided the recursion is the same.
+The model without past errors is obtained by setting $d=0$.
+\end{definition}
 
-\subsection{From a recursive error to a local predictor}
+The criterion \eqref{ed:criterion} is a local likelihood in the sense of
+\citet{tibshirani1987local}. Since both $c$ and $d$ are estimated with the
+weights of the query, the same error history can receive different
+coefficients at different states. The errors do not affect the distances
+in \eqref{ed:weights}. The use of generated errors as covariates is
+related to the procedure of \citet{hannan1982,hannan1983errata}, although
+the first stage considered here is a bounded-response model.
 
-The global recursion for one moving-average coefficient $d$ is
-\begin{equation}\label{ed:ma}
- \eta_{t+h}(v)=o_{t+h}+z_t^\top c+d\,r_t(v),\qquad
- r_t(v)=I_t\{u_t-\eta_t(v)\}.
-\end{equation}
-The residual refers to a forecast of $Y_t$ issued at $t-h$.
-The indicator $I_t$ is one when that forecast and the observation
-are available within the same trajectory. It is also required that
-$Y_t>0$ for the positive block of a ZIB fit. Otherwise set $r_t=0$
-without evaluating the unavailable term. Thus the recursion moves
-in steps of $h$ and starts afresh at a reset. At issue $t$ it cannot
-use $Y_{t+h}$. Even under a correctly specified conditional mean,
-$g(Y_t)-g(\mu_t)$ need not have mean zero. We call it a residual on
-the predictor scale. Equation~\eqref{ed:ma} specifies our convention
-for a two-part model and distinguishes it from other inflated beta
-ARMA constructions \citep{bayer2023inflated}.
+The predictor \eqref{ed:frozen} coincides with the recursion \eqref{ed:ma}
+at $v=v_g$. For other values of $v$ the two may differ, and the following
+lemma bounds the difference.
 
-To use the recursion in a local regression, we first fit it on the
-reference library. We then generate
-$r_t^g=r_t(v_g)$ within each trajectory. The local predictor becomes
-\[
- \eta^{\rm fr}_{t+h}(v)=o_{t+h}+z_t^\top c+d\,r_t^g .
-\]
-For each query we maximise \eqref{ed:criterion} with this predictor.
-The column $r_t^g$ remains fixed during optimisation, while both
-$c$ and $d$ are estimated with the weights of that query. Thus a
-common error history can receive different coefficients at different
-states. Inclusion of the error in the predictor does not change the
-distances in \eqref{ed:weights}. This use of lagged
-errors is related to the auxiliary regression of
-\citet{hannan1982,hannan1983errata}. The first stage here fits a bounded-response
-model. It need not use an auxiliary high-order autoregression.
-On a held-out trajectory its parameters stay fixed while observations
-through the issue time update the residual.
-
-The frozen predictor at $v=v_g$ agrees exactly with the global
-recursion. Fitting a single regression to the frozen column with
-uniform weights can give a different estimate, because its score
-omits the derivatives of past residuals. The recursive global model
-must therefore be fitted separately. We use that model to define
-the global ARMA comparator.
-
-The residual can also enter the fit in two other ways. Including
-it in the distance changes which
-library points count as neighbours. Recomputing $r_t(v)$ at every
-trial parameter of a local likelihood changes the
-likelihood itself. In the latter case the trial coefficients for the query are
-held fixed along each library history. Freezing and recomputing
-the recursion agree at the global parameters but can differ to first order.
-
-\begin{lemma}[Freezing a residual history]\label{ed:freeze}
-For fixed histories and reset indicators let
-$B=\max_t\|(z_t^\top,r_t^g)\|_2$ over the rows and their required
-predecessors. For any common trial parameter with $|d|\le\kappa<1$,
+\begin{lemma}[Fixed error history]\label{ed:freeze}
+For fixed histories and indicators, let
+$B=\max_t\|(z_t^\top,r_t^g)\|_2$ over the library and the required
+predecessors. For every $v$ with $|d|\le\kappa<1$,
 \[
  \max_t|\eta_{t+h}(v)-\eta^{\rm fr}_{t+h}(v)|
  \le \frac{\kappa}{1-\kappa}\,B\,\|v-v_g\|_2 .
 \]
 \end{lemma}
-This compares predictors at the same coefficients. Bounding the
-distance between two separately optimised fits would require
-additional control of their scores and curvature.
 
-The fitted error history depends on the estimated global parameters
-$\zeta$. To assess this dependence at an interior local solution,
-hold the observed histories, reset indicators and weights fixed.
-Suppose
-$A=-\nabla_v^2 L\succ0$. The response to first-stage estimation
-error follows by differentiating the score equation,
+The lemma compares the two predictors at the same parameter value. It
+does not bound the distance between estimates obtained by maximising the
+two criteria separately. In particular, a regression on the fixed error
+column with uniform weights need not return $v_g$, because its score omits
+the derivatives of the past errors. For $\theta=0$ and $H=\infty$, we
+therefore use the recursive estimate itself, which defines the global ARMA
+model.
+
+The generated errors also carry the estimation error of the first stage.
+Let $\zeta$ collect the first-stage parameters and suppose that
+$A=-\nabla_v^2 L(\hat v)$ is positive definite at an interior solution.
+With the weights, histories and indicators held fixed, differentiation of
+the score equation gives
 \begin{equation}\label{ed:generated}
- A\,\mathrm d\hat v=\partial_\zeta\nabla_v L[\mathrm d\zeta].
+ A\,\mathrm d\hat v=\partial_\zeta\nabla_v L[\mathrm d\zeta],
 \end{equation}
-The right-hand side includes the change in the frozen column. Prediction
-also depends directly on the generated query residual. A resampling
-analysis could resample whole independent trajectories, or use
-time blocks under appropriate dependence assumptions, and refit
-the first stage, selection and local fits in each draw. All copies
-of a held-out trajectory must remain outside its reference library.
-This is a proposed uncertainty analysis. No sampling law follows
-from treating the generated column as fixed.
+which describes the first-order response of the local estimate. A
+sampling distribution for $\hat v$ would require the first stage, the
+selection of the model and the local estimation to be repeated on
+resampled trajectories.
 
-\section{What localisation can recover}\label{ed:properties}
+\subsection{Special cases}
 
-\subsection{A classical S-map and a hierarchy of restrictions}
-
-\begin{proposition}[Gaussian S-map]\label{ed:gaussian}
-For the identity link, zero offset, no residual regressor,
-$H=\infty$ and no truncation, maximising the local Gaussian
-log likelihood at any fixed variance $\sigma^2>0$ gives the
-least-squares S-map whose row multipliers are
-$\exp(-\theta d_i/\bar d)$. With positive residual sum of squares,
-maximisation over $\sigma^2$ gives
-$m^{-1}\sum_i\widetilde w_i(y_i-z_i^\top\hat c)^2$.
-The same coefficient identity holds on logit-transformed responses
-after removing the offset.
-\end{proposition}
-\begin{proof}
-The coefficient-dependent part of $L$ is
-$-\sum_i\widetilde w_i(y_i-z_i^\top c)^2/(2\sigma^2)$.
-The weights are proportional to the squares of the row multipliers.
-Differentiation in $\sigma^2$ gives the variance formula.
-\end{proof}
-
-Thus all models in Table~\ref{ed:hierarchy} share a criterion.
-A Gaussian working regression followed by censoring gives a
-distributional forecast, whereas the classical S-map alone supplies
-a point prediction. The Gaussian coefficient identity concerns the
-uncensored fitting criterion.
+The global and local models considered in this paper are obtained by
+restricting $\theta$, $H$ and $d$, as shown in Table~\ref{ed:hierarchy}.
+The classical S-map is also a member of this class when the working
+distribution is Gaussian.
 
 \begin{table}[htbp]
-\caption{Restrictions of the same weighted likelihood. The residual can change the information set even at a fixed delay dimension.}\label{ed:hierarchy}
-\begin{tabular}{@{}p{.32\linewidth}p{.61\linewidth}@{}}
+\caption{Models obtained as restrictions of the weighted likelihood
+\eqref{ed:criterion}. The subscript $r$ indicates that past forecast
+errors enter the predictor}\label{ed:hierarchy}
+\begin{tabular}{@{}lll@{}}
 \toprule
-Model & Choice of predictors and weights\\
+Model & Without errors, $d=0$ & With errors\\
 \midrule
-Global unit-interval AR & Bounded family, $d=0$, $\theta=0$, $H=\infty$. Add a separate zero block for ZIB-AR.\\[3pt]
-Time-varying AR & Same predictors, $\theta=0$, $H<\infty$. Weights depend only on temporal distance.\\[3pt]
-Unit-interval S-map & Delay inputs, $\theta>0$, $H=\infty$. Finite $H$ also accounts for temporal distance.\\[3pt]
-Global ARMA & Recursive predictor \eqref{ed:ma}, $\theta=0$, $H=\infty$. Choose the conditional mean or median with the family.\\[3pt]
-S-map with a residual & Add $r_t^g$ to the local predictor. Use the recursive model at the global corner.\\
+Global, $\theta=0$, $H=\infty$ & $G$, global AR & $G_r$, global ARMA \eqref{ed:ma}\\[3pt]
+Temporal weights, $\theta=0$, $H<\infty$ & $T$ & $T_r$\\[3pt]
+State weights, $\theta>0$, $H=\infty$ & $L$ & $L_r$\\[3pt]
+Joint weights, $\theta>0$, $H<\infty$ & $J$ & $J_r$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Predictive information in a past residual}
+\begin{proposition}[Gaussian S-map]\label{ed:gaussian}
+Consider the identity link, no past errors, $H=\infty$ and no truncation
+of the weights. For any fixed variance $\sigma_0^2>0$, the maximiser of
+the local Gaussian log-likelihood is the S-map estimate
+\eqref{ed:smapls}. If the weighted residual sum of squares is positive,
+maximisation over $\sigma_0^2$ gives
+$m^{-1}\sum_i\widetilde w_i(y_i-z_i^\top\hat c)^2$. The same holds for
+logit-transformed responses.
+\end{proposition}
+\begin{proof}
+The part of $L$ that depends on $c$ is
+$-\sum_i\widetilde w_i(y_i-z_i^\top c)^2/(2\sigma_0^2)$, and
+$\widetilde w_i$ is proportional to $\exp(-2\theta d_i/\bar d)$.
+Differentiation with respect to $\sigma_0^2$, together with
+$\sum_i\widetilde w_i=m$, gives the variance.
+\end{proof}
 
-For forecasts on $[0,1]$ use the continuous ranked probability
-score, in loss orientation,
+The classical S-map provides a point forecast. In the comparisons below it
+is completed by a Gaussian distribution censored to $[0,1]$.
+
+\section{Theoretical properties}\label{ed:properties}
+
+This section addresses three aspects of the method. The first is the
+predictive information contained in a past error, which determines what a
+local model can recover from the delays alone. The others are the
+sensitivity of the local fit to $\theta$ and the effective number of
+observations in shrinking neighbourhoods. Online Resource~1 gives the proofs.
+
+\subsection{Predictive information in a past error}
+
+Forecasts are evaluated with the CRPS. For a distribution function $F$ on
+$[0,1]$ and an outcome $y$,
 \[
  S(F,y)=\int_0^1\{F(z)-\mathbf 1_{\{y\le z\}}\}^2\,\mathrm dz,
- \qquad \mathcal R(F)=\mathbb E S(F,Y).
+ \qquad \mathcal R(F)=\mathbb E\,S(F,Y),
 \]
-Here $Y$ denotes the target. Write $\|\cdot\|_2$ for the $L^2[0,1]$
-norm of a distribution function difference. For information
-$\mathcal A$, let $F_{\mathcal A}$ be the conditional law of $Y$.
-The classical CRPS divergence identity
-\citep[Section~4.2]{gneiting2007scoring} gives
+where $Y$ is the target and smaller values indicate better forecasts. Let
+$\|\cdot\|_2$ be the norm of $L^2[0,1]$ and, for a $\sigma$-algebra
+$\mathcal A$, let $F_{\mathcal A}$ be the conditional distribution
+function of $Y$ given $\mathcal A$. For every $\mathcal A$-measurable
+forecast $F$,
 $\mathcal R(F)-\mathcal R(F_{\mathcal A})=
-\mathbb E\|F-F_{\mathcal A}\|_2^2$ for any $\mathcal A$-measurable
-forecast. For nested information sets, proper scoring rules order
-the corresponding optimal risks \citep{holzmann2014}. Under the
-CRPS, the value of observing an additional variable can be expressed
-as an integrated squared distance between distribution functions
-\citep{borgonovo2021}. We apply this identity conditionally on the
-delay state and bound the resulting information gain for a residual
-entering the mean of a beta component.
+\mathbb E\|F-F_{\mathcal A}\|_2^2$
+\citep[Section~4.2]{gneiting2007scoring}. Proper scoring rules order the
+optimal risks of nested information sets \citep{holzmann2014}, and under
+the CRPS the value of an additional variable is an integrated squared
+distance between distribution functions \citep{borgonovo2021}. The next
+result applies this identity conditionally on the delay state and bounds
+the value of a past error in the mean of the beta component.
 
-\begin{theorem}[Residual information at a fixed delay state]\label{ed:projection}
-Let $\mathcal A$ contain the reference library, query delays,
-issue time and any information used by the AR forecast $F$.
-For a past residual $R$, set
-$\mathcal B=\sigma(\mathcal A,R)$. Then
-\begin{align}
+\begin{theorem}[Information in a past error at fixed delays]\label{ed:projection}
+Let $\mathcal A$ be the $\sigma$-algebra generated by the reference
+library, the delays of the query, the issue time and any other information
+used by the autoregressive forecast $F$. For a past error $R$, let
+$\mathcal B$ be the $\sigma$-algebra generated by $\mathcal A$ and $R$.
+Then
+\begin{equation}\label{ed:loss}
  \mathcal R(F)-\mathcal R(F_{\mathcal B})
- &=\mathbb E\|F-F_{\mathcal A}\|_2^2+\mathcal V_R,\label{ed:loss}\\
- \mathcal V_R&=\mathbb E\|F_{\mathcal B}-F_{\mathcal A}\|_2^2.
- \nonumber
-\end{align}
-Suppose $F_{\mathcal B}$ is ZIB with $\mathcal A$-measurable
-zero probability $\pi$, precision $\phi$ and baseline $B_0$,
-and with positive mean $\sigma(B_0+dR)$, where
-$\sigma=g^{-1}$ and $d$ is fixed. The continuous beta case uses
-$\pi=0$. Assume $\mathbb E R^2<\infty$, $|B_0+dR|\le M<\infty$
-almost surely and $\phi$ lies in a fixed compact subset of
-$(0,\infty)$. Put
-$V=\mathbb E[(1-\pi)^2\operatorname{Var}(R\mid\mathcal A)]$.
-For a finite constant $C$ depending only on these bounds,
+ =\mathbb E\|F-F_{\mathcal A}\|_2^2+\mathcal V_R,\qquad
+ \mathcal V_R=\mathbb E\|F_{\mathcal B}-F_{\mathcal A}\|_2^2 .
+\end{equation}
+Suppose, in addition, that $F_{\mathcal B}$ is a ZIB distribution whose
+zero probability $\pi$, precision $\phi$ and baseline $B_0$ are
+$\mathcal A$-measurable, and whose positive component has mean
+$\sigma(B_0+dR)$ for a constant $d$. The beta case corresponds to $\pi=0$.
+Assume that $\mathbb E R^2<\infty$, that $|B_0+dR|\le M<\infty$ almost
+surely, and that $\phi$ lies in a fixed compact subset of $(0,\infty)$.
+With $V=\mathbb E[(1-\pi)^2\operatorname{Var}(R\mid\mathcal A)]$ and a
+finite constant $C$ that depends only on these bounds,
 \begin{equation}\label{ed:info}
  d^2\sigma'(M)^2 V\ \le\ \mathcal V_R\ \le\ d^2 C^2 V .
 \end{equation}
 \end{theorem}
 
-At fixed delay information, a global AR and an S-map with the same
-inputs share the second term of \eqref{ed:loss}. The state weighting
-can improve approximation to a mixture of conditional laws at that
-state. Even an oracle using only those delays cannot remove the
-second term when $d^2 V>0$. Conversely, if the residual is already
-measurable with respect to $\mathcal A$, its information gain is zero
-even with a nonzero coefficient. This distinction motivates the
-constant-coefficient MA experiment. In particular, the information
-set must distinguish the reference data from the unrecorded portion
-of a query history. If the full history and the fitted recursion are
-known, the residual is computable from them and $\mathcal V_R=0$ for
-that information set. We compare the two AR fits
-against each other and separately against the recursive model.
-A local AR gain alone cannot identify state-varying coefficients.
-The inequalities refer to the true conditional law. A generated
-residual fitted on a finite library may yield worse predictions.
-When the delay sets also change, the two procedures may have
-different $\mathcal A$.
+The first term in \eqref{ed:loss} is the approximation error of $F$, and
+the second is the information contained in the past error. A global
+autoregression and an S-map with the same delays differ only in the first
+term. State weighting can reduce the approximation error, for example when
+the conditional mean is a nonlinear function of the delays. No forecast
+based on the delays alone, including the optimal one, can remove
+$\mathcal V_R$, which by \eqref{ed:info} is positive whenever $d^2V>0$.
+Localisation is therefore not a substitute for an omitted MA term.
+Conversely, a local autoregression that improves on a global one does not
+by itself establish that the coefficients vary with the state. These
+observations motivate the comparisons of Section~\ref{ed:design}, in which
+each local model is assessed with and without past errors.
 
-\subsection{Sensitivity of the fit to state weighting}
+\begin{remark}\label{ed:rem}
+The information gain depends on the content of $\mathcal A$. If the whole
+history of the query and the parameters of the recursion are included in
+$\mathcal A$, then $R$ is $\mathcal A$-measurable and $\mathcal V_R=0$,
+even though $d\ne0$. Theorem~\ref{ed:projection} concerns the true
+conditional distributions. An error generated by a fitted recursion is an
+approximation to $R$, and its inclusion may increase the risk in finite
+samples. If two procedures select different delays, their information sets
+also differ.
+\end{remark}
 
-Put $D_i=2d_i/\bar d$, with $D_i=0$ if $\bar d=0$. For
-$j=1,2$ let $\overline D_j=\sum_i w_i^jD_i/\sum_i w_i^j$.
-Keep the query, lag set, half-life, and global fit fixed.
+\subsection{Sensitivity to the localisation parameter}
 
-\begin{theorem}[Sensitivity to the S-map parameter]\label{ed:sensitivity}
-On any interval of $\theta$ with fixed retained rows,
+Let $D_i=2d_i/\bar d$, with $D_i=0$ if $\bar d=0$, and define the weighted
+means $\overline D_j=\sum_i w_i^jD_i/\sum_i w_i^j$, $j=1,2$. The query, the
+delays, the half-life and the global fit are held fixed.
+
+\begin{proposition}[Sensitivity to $\theta$]\label{ed:sensitivity}
+On any interval of $\theta$ in which the set of pairs with positive weight
+does not change,
 \begin{equation}\label{ed:kishderiv}
  b_\theta=\frac{\mathrm d\log m}{\mathrm d\theta}
  =2(\overline D_2-\overline D_1).
 \end{equation}
-If $H=\infty$ and $\theta>0$, this is strictly negative unless
-all retained distances coincide. For finite $H$ it may be positive.
-On an interior stationary branch of \eqref{ed:criterion}
-with twice continuously differentiable contributions and
-$A=-\nabla^2 L(\hat v)\succ0$,
+If $H=\infty$ and $\theta>0$, then $b_\theta<0$ unless the distances of
+these pairs coincide. If $H<\infty$, $b_\theta$ may be positive. Moreover, if the
+contributions $\ell_i$ are twice continuously differentiable and
+$A=-\nabla^2 L(\hat v)$ is positive definite at an interior solution
+$\hat v$ of \eqref{ed:criterion}, then
 \begin{equation}\label{ed:vderiv}
  \frac{\mathrm d\hat v}{\mathrm d\theta}
- =A^{-1}\sum_i\widetilde w_i
-   (b_\theta+\overline D_1-D_i)\nabla\ell_i(\hat v).
+ =-A^{-1}\sum_i\widetilde w_i D_i\,\nabla\ell_i(\hat v).
 \end{equation}
-For a predictive CDF $F_v$ differentiable into $L^2[0,1]$ with no
-other $\theta$ dependence, the validation score at $y$ has derivative
+For a forecast distribution $F_v$ that is differentiable into $L^2[0,1]$
+and depends on $\theta$ only through $v$, the derivative of the score at
+$y$ is
 \[
  2\left\langle F_{\hat v}-\mathbf 1_{\{y\le\,\cdot\}},
   \mathrm D F_{\hat v}
   \left[\mathrm d\hat v/\mathrm d\theta\right]\right\rangle .
 \]
-\end{theorem}
+\end{proposition}
 
-For example, without truncation, take two distances $0$ and $1$, with time factors $1/2$
-and $1$. Increasing $\theta$ from zero to $(\log 2)/4$ makes the
-two weights equal and increases $m$ from $9/5$ to $2$. Consequently
-the support of a high-dimensional S-map should be measured after
-both kernels are applied. The derivative in \eqref{ed:vderiv} also
-shows why the direction of the score change depends on the fitted
-family. A refinement of $\theta$ within a lag and time configuration
-should retain the original grid solution among the candidates. The formula gives no guarantee of unimodality. A support
-switch or active constraint can break differentiability. For a frozen
-residual the derivative describes that branch alone. It does not apply
-across the switch to the recursive comparator at uniform weights.
+Without temporal weights, stronger localisation always reduces the
+effective number of observations. The following example shows that this
+need not hold when both kernels are used. Consider two pairs with
+distances $0$ and $1$ and temporal factors $1/2$ and $1$. As $\theta$
+increases from zero to $(\log 2)/4$, the two weights become equal and $m$
+increases from $9/5$ to $2$. The effective size should therefore be
+computed after the two kernels are combined. Equation \eqref{ed:vderiv}
+also shows that the effect of $\theta$ on the score depends on the fitted
+distribution, so that the validation score need not have a single minimum.
+For this reason, the refinement of $\theta$ described in
+Section~\ref{ed:procedure} retains the best value of the initial grid.
 
 \subsection{Effective sample size in shrinking neighbourhoods}
 
-For an asymptotic calculation fix the dimension $E$, the distance
-coordinates and the query $x$. Let $(X_i,S_i)$ be strictly stationary
-with finitely many marks $s$ giving fixed time factors $a_s>0$.
-One mark with $a_s=1$ suffices without temporal discounting. Near
-$x$ suppose $\Pr(X_i\in\mathrm dz,S_i=s)=f_s(z)\,\mathrm dz$ with
-$f_s$ continuous at $x$. Some mark attaining $a_*=\max_s a_s$
-has $f_s(x)>0$. Let $\mu=\mathbb E\|X_i-x\|\in(0,\infty)$.
-Assume exponential strong mixing of $(X_i,S_i)$ and a common
-bound on the joint densities of $(X_0,X_k)$ in a fixed neighbourhood
-of $(x,x)$ for all $k>k_0$.
-Finitely many overlapping delays may yield singular pairs.
+Fix the dimension $E$, the coordinates used in the distance and the query
+$x$. Let $(X_i,S_i)$ be strictly stationary, where the mark $S_i$ takes
+finitely many values $s$ and determines a temporal factor $a_s>0$. Near
+$x$, suppose that
+$\Pr(X_i\in\mathrm dz,S_i=s)=f_s(z)\,\mathrm dz$ with $f_s$ continuous at
+$x$, and that $f_s(x)>0$ for some mark attaining $a_*=\max_s a_s$. Let
+$\nu=\mathbb E\|X_i-x\|\in(0,\infty)$. Assume that $(X_i,S_i)$ is strongly
+mixing with exponentially decaying coefficients and that, for all $k>k_0$,
+the joint densities of $(X_0,X_k)$ are uniformly bounded in a fixed
+neighbourhood of $(x,x)$. The restriction $k>k_0$ is needed because
+overlapping delay vectors may have singular joint distributions.
 
-\begin{theorem}[Kish size for shrinking state neighbourhoods]\label{ed:kish}
-Take $b_n=\mu/(2\theta_n)\to0$ deterministically with
-$nb_n^E\to\infty$. Use $n$ rows in \eqref{ed:weights} with
-a fixed relative cutoff $c_0\in[0,1)$ and the sample mean distance.
-At $c_0=0$ all weights are retained and the integration limit below
-is infinity.
-Let $V_E$ be the volume of the Euclidean unit ball in dimension $E$.
-Then
+\begin{proposition}[Kish size in shrinking neighbourhoods]\label{ed:kish}
+Let $b_n=\nu/(2\theta_n)\to0$ deterministically with $nb_n^E\to\infty$.
+Consider the weights \eqref{ed:weights} for $n$ pairs, with a fixed
+relative cutoff $c_0\in[0,1)$, and let $V_E$ be the volume of the unit ball
+in $\mathbb R^E$. Then
 \begin{align*}
  \frac{m}{nb_n^E}&\xrightarrow{p}\frac{M_1^2}{M_2}>0,\\
  M_j&=E V_E\sum_s f_s(x)a_s^j\!
  \int_0^{[\log(a_s/(c_0 a_*))]_+}
-   e^{-ju}u^{E-1}\,\mathrm du,\qquad j=1,2.
+   e^{-ju}u^{E-1}\,\mathrm du,\qquad j=1,2,
 \end{align*}
-The same limit holds with $\bar d/(2\theta_n)$ in the denominator
-in place of $b_n$.
-\end{theorem}
+where the upper limit is infinite if $c_0=0$. The limit is unchanged if
+$b_n$ is replaced by $\bar d/(2\theta_n)$.
+\end{proposition}
 
-The power $E$ describes the cost of concentrating on a small region
-in a continuous design. With fixed positive $\theta$ the bandwidth
-does not shrink. With repeated zeros, exact matches at an atom
-can instead provide order $n$ observations. Neither a synchronised
-replicate design nor a growing embedding dimension is covered by
-this stationary theorem. We therefore treat origin retention and
-effective weight concentration as separate diagnostics.
+The effective sample size is thus of order $nb_n^E$, which quantifies the
+cost of localisation in high-dimensional state spaces. The result requires
+a continuous density at the query. In series with many zeros, exact matches
+can contribute a number of observations proportional to $n$. Synchronised
+replicates and an embedding dimension that grows with $n$ are not covered
+either. The applications therefore report the observed values of $m$.
 
-\section{Computation and distributional scoring}\label{ed:compute}
+\section{Estimation, scoring and model selection}\label{ed:compute}
 
-\subsection{Fitting the local model}
+\subsection{Local estimation}
 
-With the residual column fixed, the beta block uses the fitted
-design $Z$ with rows $Z_i^\top$ including that column when present.
-Write $\psi$ for the digamma function,
-$a=\mu\phi$, $b=(1-\mu)\phi$, and
-$e=g(y)-\psi(a)+\psi(b)$ for an interior beta response.
-Differentiating the beta log density gives
+Let $Z_i$ be the covariate vector of the positive component, including the
+past error when present. Let $\psi$ be the digamma function, $a=\mu\phi$,
+$b=(1-\mu)\phi$, $\rho=\log\phi$ and $e=g(y)-\psi(a)+\psi(b)$. For an
+interior response, differentiation of the beta log-density with respect to
+the predictor and to $\rho$ gives
 \[
  \ell_\eta=\phi\mu(1-\mu)e,\qquad
- \ell_\rho=\phi\{\mu e+\log(1-y)-\psi(b)+\psi(\phi)\}.
+ \ell_\rho=\phi\{\mu e+\log(1-y)-\psi(b)+\psi(\phi)\},
 \]
-Thus the regression score is
-$\sum_i\widetilde w_i\ell_{\eta,i} Z_i$.
-For the recursive stage the corresponding design derivative must
-propagate the effect of each previous prediction. The supplement
-gives this recursion, and the separation of the zero and positive blocks.
-A warm start is a computational choice and does not establish that
-a global maximum was reached.
+and the score for the regression coefficients is
+$\sum_i\widetilde w_i\ell_{\eta,i} Z_i$. The two components of the ZIB
+likelihood have distinct parameters and are maximised separately. In the
+first stage, the derivative of the predictor also includes the derivatives
+of the preceding errors. The corresponding recursion is given in Online
+Resource~1.
 
-\subsection{Integral scores for model selection}
+\subsection{Closed-form expressions of the score}
 
-For independent draws $U,U'$ from a forecast $F$,
-$S(F,y)=\mathbb E|U-y|-\mathbb E|U-U'|/2$.
-For $U$ beta distributed, write $I_y$ for the regularised
-incomplete beta function and $\mathrm B$ for the beta function.
-The two terms are \citep{jordan2019}
+For independent draws $U,U'$ from $F$,
+$S(F,y)=\mathbb E|U-y|-\mathbb E|U-U'|/2$. If $U$ has a beta distribution,
+let $I_y$ be the regularised incomplete beta function and $\mathrm B$ the
+beta function. The two terms are \citep{jordan2019}
 \[
  D_y=\mu-y+2\{yI_y(a,b)-\mu I_y(a+1,b)\},\qquad
  V_B=\frac{2\mathrm B(2a,2b)}{(a+b)\mathrm B(a,b)^2}.
 \]
-Splitting each draw into its zero and positive cases gives
+Conditioning on whether each draw is zero or positive gives the score of a
+ZIB forecast,
 \begin{equation}\label{ed:zibcrps}
  S(F,y)=\pi y+(1-\pi)D_y-\pi(1-\pi)\mu-(1-\pi)^2 V_B .
 \end{equation}
-For a Gaussian forecast censored to $[0,1]$, the supplement gives
-the corresponding closed form. For an empirical distribution the
-distance identity yields an exact finite sum. Independent Monte
-Carlo draws instead require distinct pairs in the second term for
-an unbiased estimate of the score of the underlying law.
+The expression for a Gaussian distribution censored to $[0,1]$ is given in
+Online Resource~1.
 
-\subsection{When a quantile grid changes a local comparison}\label{ed:gap}
+\subsection{Quantile approximation in the presence of a mass at zero}\label{ed:gap}
 
-Theorem~\ref{ed:sensitivity} describes how a change in locality
-moves the fitted distribution. Scoring that change poses a second
-problem. Suppose two nearby values of $\theta$ give similar
-positive components but different probabilities of zero. A
-quantile that was zero at the first fit can become positive at
-the second. Even a fine grid may assign this single change enough
-weight to reverse the ordering of the fits. For related analyses
-of grid approximation see \citet{zamo2018,adachi2025}.
-For Gaussian quadrature with a fixed interior singularity,
-\citet[Corollary~4.4(iii)]{lubinsky1984} isolate the contribution
-of the nearest node. Here the probability boundary moves with
-the forecast. For a decrease in mass from $p_0$ to $p(s)$, a quantile
-leaves zero precisely when its level belongs to $(p(s),p_0]$.
+The CRPS is frequently approximated by an average of quantile losses over
+a finite grid of levels \citep{zamo2018,adachi2025}. This approximation
+requires care in the present setting. Two neighbouring values of $\theta$
+may give similar positive components and slightly different probabilities
+of zero. A quantile that equals zero under the first fit can then be
+positive under the second, and this single change may determine which of
+the two fits is preferred. The result below describes the phenomenon. It
+is related to the analysis of Gaussian quadrature near a fixed interior
+singularity by \citet[Corollary~4.4(iii)]{lubinsky1984}, in which the
+nearest node also has a distinct contribution. Here the singular point is the probability of zero of each forecast.
 
 Consider a path of ZIB forecasts
-$F_s(z)=p(s)+(1-p(s))I_z(a(s),b(s))$ on $[0,1]$ with $C^1$
-parameters, positive shapes, $p(0)=p_0\in(0,1)$, $p'(0)=-c<0$
-and $a=a(0)>1$. Such a path can arise along a smooth branch
-of the local fit, orienting the step towards decreasing zero mass.
-Put $\alpha_0=1/a$ and $K=\{a\mathrm B(a,b(0))/(1-p_0)\}^{\alpha_0}$.
-Define $Q_F(v)=\inf\{z\in[0,1]\mid F(z)\ge v\}$ and
-$\rho_v(e)=e(v-\mathbf 1_{\{e<0\}})$. In particular
-$Q_{F_s}(p(s))=0$. For a grid of $J$ interior levels, the integral
-score and its approximation are
+$F_s(z)=p(s)+(1-p(s))I_z(a(s),b(s))$, $z\in[0,1]$, $s\ge0$, with $C^1$
+parameters and positive shapes. Let $p(0)=p_0\in(0,1)$, $p'(0)=-c<0$ and
+$a=a(0)>1$. Such a path arises, for example, along a smooth branch of the
+local fit on which the probability of zero decreases. Put $\alpha_0=1/a$ and
+$K=\{a\mathrm B(a,b(0))/(1-p_0)\}^{\alpha_0}$. Let
+$Q_F(v)=\inf\{z\in[0,1]\mid F(z)\ge v\}$ and
+$\rho_v(e)=e(v-\mathbf 1_{\{e<0\}})$. The CRPS and its approximation on a
+grid of $J$ interior levels are
 \begin{align*}
  S(F,y)&=2\int_0^1\rho_v\{y-Q_F(v)\}\,\mathrm dv,\\
  S_J(F,y)&=\frac2J\sum_{j=1}^J\rho_{v_j}\{y-Q_F(v_j)\},
  \qquad v_j=\frac{j}{J+1}.
 \end{align*}
-For a fixed truth $F_*$ on $[0,1]$, let
-$\Delta_J(s)=\mathbb E_*[S_J(F_s,Y)-S_J(F_0,Y)]$.
-The integral counterpart has derivative
-$D=2\int_0^1(F_0-F_*)\dot F_0\,\mathrm dz$, where the dot
-denotes differentiation in $s$ at zero.
+For a fixed distribution $F_*$ of $Y$ on $[0,1]$, define
+$\Delta_J(s)=\mathbb E_*[S_J(F_s,Y)-S_J(F_0,Y)]$. The derivative at $s=0$
+of the corresponding difference in the exact score is
+$D=2\int_0^1(F_0-F_*)\dot F_0\,\mathrm dz$, where the dot denotes
+differentiation with respect to $s$ at zero.
 
-\begin{theorem}[The nearest quantile and recovery of the integral slope]\label{ed:crossing}
-Let $v_*$ be a grid level nearest to $p_0$, taking either in a tie.
+\begin{theorem}[Contribution of the nearest quantile]\label{ed:crossing}
+Let $v_*$ be a grid level nearest to $p_0$, with ties resolved arbitrarily.
 Define the signed gap $\delta_J=v_*-p_0$, the displacement
 $d_s=p_0-p(s)\sim cs$ and $C_0=2\{F_*(0)-p_0\}Kc^{\alpha_0}$.
-With $x_+=\max(x,0)$ put
+With $x_+=\max(x,0)$, let
 \[
  \Psi(x)=(1+x)_+^{\alpha_0}-x_+^{\alpha_0},\qquad
  T_J(s)=\frac{s^{\alpha_0}}{J}\Psi\!\left(\frac{\delta_J}{d_s}\right).
 \]
-Along every joint sequence $J\to\infty$, $s\downarrow0$, including
-grids containing $p_0$,
+Along every joint sequence $J\to\infty$, $s\downarrow0$, including grids
+that contain $p_0$,
 \begin{equation}\label{ed:joint}
  \Delta_J(s)=Ds+C_0T_J(s)+o\{s+T_J(s)\}.
 \end{equation}
-On a fixed grid containing $p_0$, the change is
-$C_0s^{\alpha_0}/J+o(s^{\alpha_0})$ as $s\downarrow0$.
+On a fixed grid that contains $p_0$,
+$\Delta_J(s)=C_0s^{\alpha_0}/J+o(s^{\alpha_0})$ as $s\downarrow0$.
 \end{theorem}
 
-\begin{corollary}[A criterion for grids missing the zero mass]\label{ed:gapcriterion}
-Fix a sequence of grids missing $p_0$ with $J\to\infty$.
-If $C_0\ne0$, then
+\begin{corollary}[Recovery of the slope of the exact score]\label{ed:gapcriterion}
+Consider a sequence of grids with $J\to\infty$, none of which contains
+$p_0$. If $C_0\ne0$, then
 \[
  \frac{\Delta_J(s_J)}{s_J}\longrightarrow D
  \quad\mathrm{for\ every\ }s_J\downarrow0
@@ -532,47 +549,39 @@ If $C_0\ne0$, then
 \]
 \end{corollary}
 
-The proof in Online Resource~1 isolates one node. In the joint
-limit all remaining nodes together contribute $Ds+o(s)$. If $\delta_J\le-d_s$,
-the nearest quantile stays at zero. If $-d_s<\delta_J\le0$,
-it leaves zero. Its leading contribution to the quantile change
-is $K(\delta_J+d_s)^{1/a}$ up to a relative $o(1)$ and an additive $o(s)$. For $\delta_J>0$ it was already positive,
-but can still change rapidly. In particular, increasing $J$ can
-shrink the gap faster than the weight $1/J$ compensates. When
-$C_0\ne0$ and the criterion fails, taking $s_J=2|\delta_J|/c$ along a suitable
-subsequence keeps the extra contribution to the slope away from zero.
+All levels other than the nearest one contribute $Ds+o(s)$ in total. The
+nearest quantile remains at zero if $\delta_J\le-d_s$ and becomes positive
+if $-d_s<\delta_J\le0$. If $\delta_J>0$, it is already positive but may
+still change rapidly, because the density of the positive component
+vanishes at zero when $a>1$. A finer grid does not necessarily solve the
+problem, since the gap $|\delta_J|$ may decrease faster than the weight
+$1/J$ compensates. The sign of the effect is determined by $C_0$. If
+$C_0D<0$ and the grid contains $p_0$, the approximation and the exact score
+favour opposite directions for all sufficiently small $s$. If the initial
+probability of zero is correct, then $C_0=0$ and the condition is no longer
+necessary. Online Resource~1 treats this case and discusses the role of $a=2$ as a
+threshold for irrational values of $p_0$.
 
-The coefficient matters. At exact alignment, $C_0D<0$ gives
-opposite local directions on a fixed grid. If the initial zero mass
-is correct, $C_0=0$ and the necessity argument no longer applies.
-Online Resource~1 gives a refined criterion under an additional
-lower-tail assumption and explains the threshold at $a=2$ for
-irrational masses. At $a=1$ the crossing quantile moves by $O(s)$.
+\begin{remark}\label{ed:remgrid}
+The slope can be recovered by comparing two consecutive grids. For large
+$J$, the quantities $(J+1)|\delta_J|$ and $(J+2)|\delta_{J+1}|$ are the
+distances from $(J+1)p_0$ and $(J+2)p_0$ to the nearest integers, and their
+sum is at least $\min(p_0,1-p_0)$. If $k\in\{J,J+1\}$ maximises
+$(k+1)|\delta_k|$, then $k|\delta_k|^{1-\alpha_0}\to\infty$. Since
+$\Psi(x)\le|x|^{\alpha_0-1}$ for $x\ne0$, it follows that $T_k(s)=o(s)$ and
+$\Delta_k(s)/s\to D$. The choice of $k$ depends on the forecast, so that the
+resulting criterion need not be a proper scoring rule.
+\end{remark}
 
-The gap criterion suggests a diagnostic based on two consecutive
-grids. For a single initial forecast, choose $k\in\{J,J+1\}$ maximising
-$(k+1)|\delta_k|$. Then $\Delta_k(s)/s\to D$ along every joint
-sequence, even if $C_0=0$. Indeed, for large $J$ the two normalised
-gaps are distances of $(J+1)p_0$ and $(J+2)p_0$ to the integers.
-Their sum is at least $\min(p_0,1-p_0)$ by the triangle inequality.
-Thus $k|\delta_k|^{1-\alpha_0}$ grows at least as a positive
-constant times $k^{\alpha_0}$. The bound
-$\Psi(x)\le |x|^{\alpha_0-1}$ for $x\ne0$ yields $T_k(s)=o(s)$.
-This is a diagnostic along a fixed path. Choosing different levels
-for competing forecasts need not give a proper scoring rule.
-
-A constructed example illustrates the change in sign. Let the true
-distribution be uniform and the forecast have positive CDF $z^2$
-and zero mass $p_0-s$, with $p_0=1/\sqrt{50}$.
-For $J=\levelsA$ the gap is approximately
-$\gapFirst\times10^{-10}$. Set $s=2|\delta_J|$ and keep this
-step fixed throughout. The nearest node contributes $\gapNode$
-to the slope and the remaining nodes contribute $\gapRest$,
-giving $\slopenominal$. With \levelsB{} levels the gap becomes
-$\gapSecond\times10^{-6}$. The nearest quantile now stays at
-zero and the slope is $\slopeshifted$, close to the integral
-derivative $\slopeintegral$. These values use exact quantiles.
-At level $v$ the change in twice the expected quantile loss is
-$(q_s-q_0)(q_s+q_0-2v)$, where $q_s=Q_{F_s}(v)$.
-Section~\ref{ed:empiricalgap} examines how often the distinction
-matters in measured forecasts.
+As a numerical illustration, let $F_*$ be uniform and let the positive
+component of the forecast have distribution function $z^2$. The probability
+of zero is $p_0-s$, with $p_0=1/\sqrt{50}$. For $J=\mbox{\levelsA}$ the gap is approximately
+$\gapFirst\times10^{-10}$. With $s=2|\delta_J|$, the nearest level
+contributes $\gapNode$ to $\Delta_J(s)/s$ and the remaining levels
+contribute $\gapRest$, which gives $\slopenominal$. With $J=\mbox{\levelsB}$ and
+the same $s$, the gap is $\gapSecond\times10^{-6}$, the nearest quantile
+remains at zero, and the slope is $\slopeshifted$. The slope of the exact
+score is $\slopeintegral$. The addition of one level thus reverses the
+sign. In view of these results, we use the closed-form CRPS for model
+selection and for evaluation. Section~\ref{ed:empiricalgap} examines the
+effect in fitted forecasts.

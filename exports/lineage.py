@@ -19,7 +19,9 @@ BOOT = f"{MICRO}, tables/unpenalised.csv, {BENCH}"
 FOLDS = "folds.csv"
 CONTRASTS = "tables/contrasts.csv"
 WINDOWS = "replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv"
-LIMITS = "micro/test.csv, replica/ponte/{eps,ma}_pred.csv"
+LIMITS = ("micro/{test,choices}.csv, replica/ponte/{eps,ma,presence,presence_ma,presence_eps,"
+          "presence_eps_ma}_{pred,choices}.csv")
+BOUNDED = "simulation/test.csv, simulation_bounded/test.csv, simulation.py"
 PAIRS = ("replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, "
          "replica/ponte/retry_choices.csv, micro/test.csv")
 MACROS = {}
@@ -67,7 +69,19 @@ record("sPanel sDay sJmean sLmean sObs sTheta sThetaL sLval sJval sTval sGval "
        "sTrue sMassL sMassJ sMassTrue", sim, D)
 record("betaPp smapPp seasonDiff seasonGain", "energy_v2/test.csv, ribeiro/forecasts.csv", D)
 record("drawsUsed", BOOT, D)
-record("altStateGain", LIMITS, L)  # Separate article-only bound.tex
+# Separate bound.tex, the same file for the article and the supplement.
+BOUND_KEYS = ["altStateGain"]
+BOUND_KEYS += [f"zero{arm}{pair}{field}" for arm in ("Alt", "Ind", "Val")
+               for pair in ("JT", "JrTr") for field in ("", "Range", "Wins")]
+BOUND_KEYS += [f"zeroLoss{arm}{model}" for model in "JT" for arm in ("Main", "Alt", "Ind")]
+record(" ".join(BOUND_KEYS), LIMITS, L)
+SHARE_KEYS = ["shareLow", "shareHigh", "shareBoundLow", "shareBoundHigh", "boundState", "boundStateError"]
+record(" ".join(SHARE_KEYS), BOUNDED, L)
+HIDDEN_KEYS = ["hiddenBeatMean", "hiddenBeatLast", "hiddenExcess"]
+record(" ".join(HIDDEN_KEYS), "replica/ponte/hidden.csv", L)
+LAST_KEYS = ["lastOne", "lastThree", "lastSeven"]
+record(" ".join(LAST_KEYS), "last_scores.csv", L)
+BOUND_KEYS += SHARE_KEYS + HIDDEN_KEYS + LAST_KEYS
 
 GAPS = "tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}"
 GAP_KEYS = ("gapNode gapRest gapFirst gapSecond gapOrigins gapEligible gapSeries gapPositive "
@@ -76,6 +90,7 @@ GAP_KEYS = ("gapNode gapRest gapFirst gapSecond gapOrigins gapEligible gapSeries
 record(" ".join(GAP_KEYS[:4]), "tables/delta.json, constructed uniform example", "exports/delta.py")
 record(" ".join(GAP_KEYS[4:]), GAPS, "exports/delta.py")
 
+# In the order of the tables in the article (3 to 10) and in the supplement (S1 to S12).
 TABLES = {
     "artigo/laws.tex": (P, "tables/simulation.csv"),
     "artigo/chosen.tex": (P, "tables/selection.csv"),
@@ -83,19 +98,22 @@ TABLES = {
     "artigo/benchmarks.tex": (D, BOOT + ", tables/free_comparisons.csv"),
     "artigo/gaps.tex": ("exports/delta.py", GAPS),
     "artigo/energy_scores.tex": (P, "tables/energy.csv"),
+    "artigo/years.tex": (Y, WINDOWS),
     "artigo/seasonal.tex": (P, "ribeiro/means.csv"),
     "suplemento/support.tex": (P, "tables/selection.csv"),
+    "suplemento/hidden.tex": (L, "replica/ponte/hidden.csv"),
     "suplemento/laws_control.tex": (P, "tables/simulation.csv"),
+    "suplemento/bounded.tex": (L, BOUNDED),
     "suplemento/benchmark_h.tex": (P, CONTRASTS),
     "suplemento/anchor.tex": (P, "tables/removal.csv"),
     "suplemento/bridge.tex": (B, PAIRS),
+    "suplemento/presence.tex": (L, LIMITS),
     "suplemento/energy_settings.tex": (P, "energy_v2/choices.csv, energy_v2/*/screen.csv"),
     "suplemento/years_full.tex": (Y, WINDOWS),
     "suplemento/ribeiro.tex": (P, "ribeiro/reference.csv"),
     "suplemento/gap_steps.tex": ("exports/delta.py", GAPS),
 }
-PARAGRAPHS = {"artigo/years.tex": (Y, WINDOWS), "artigo/limits.tex": (L, LIMITS)}
-OUTPUTS = sorted([*TABLES, *PARAGRAPHS, "artigo/bound.tex",
+OUTPUTS = sorted([*TABLES, "artigo/bound.tex", "suplemento/bound.tex",
                   "artigo/numbers.tex", "suplemento/numbers.tex",
                   "artigo/gap_values.tex", "suplemento/gap_values.tex"])
 
@@ -135,7 +153,9 @@ def trace(directory):
     gap = definitions(directory, "artigo/gap_values.tex")
     if set(gap) != set(GAP_KEYS) or gap != definitions(directory, "suplemento/gap_values.tex"):
         raise ValueError("Inconsistent signed-gap diagnostics")
-    if set(bound) != {"altStateGain"} or set(article) != set(MACROS) - set(bound) - set(gap):
+    if bound != definitions(directory, "suplemento/bound.tex"):
+        raise ValueError("The two generated bound.tex files disagree")
+    if set(bound) != set(BOUND_KEYS) or set(article) != set(MACROS) - set(bound) - set(gap):
         raise ValueError("Macro names do not match the lineage registry")
     for key, value in {**article, **bound}.items():
         fn = "artigo/bound.tex" if key in bound else "artigo/numbers.tex"

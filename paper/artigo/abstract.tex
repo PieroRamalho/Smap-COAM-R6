@@ -1,27 +1,27 @@
 \abstract{%
-We study whether state similarity improves probabilistic forecasts
-of proportions when past forecast errors and temporal weights are
-already available. We combine beta and zero-inflated beta
-autoregressions with the S-map, a local regression that gives
-greater weight to similar vectors of lagged observations. A global
-recursion supplies forecast errors whose coefficient is estimated
-locally. For the continuous ranked probability score (CRPS), we
-bound the value of residual information at fixed delays. When the
-probability of zero decreases smoothly and the first beta shape
-parameter exceeds one, a joint expansion explains how one quantile
-can reverse the ranking of nearby forecasts. We use the integral
-CRPS for selection and testing. Across \numberASV{} retrospectively
-selected microbial series, allowing state weighting alongside
-temporal weighting and a residual reduced mean test CRPS by a
-median of \gainStateMAOne\% at one day and \gainStateMAThree\% at
-three days. Alternative clipping bounds reduced the one-day gain
-to \altStateGain\%. Adding a residual to the joint search gave median
-changes of {\unboldmath\MemOne{}} and {\unboldmath\MemThree{}},
-respectively. For monthly hydroelectric storage, a seasonal beta
-autoregressive moving-average model achieved \seasonGain\% lower
-mean CRPS than the best S-map selected by validation. At 60 days,
-the ranking of joint and global forecasts reversed when the
-training and validation periods changed.}
+Proportions observed over time are bounded, may equal zero with positive
+probability, and often depend on their past in a nonlinear way. In this
+paper, we introduce a local-likelihood S-map for the probabilistic
+forecasting of such series. The method combines beta and zero-inflated
+beta autoregressions with the S-map of empirical dynamic modelling, a
+local regression that gives greater weight to past states similar to the
+current one. The forecast errors of a global autoregressive
+moving-average recursion enter the local predictor as a covariate.
+Global, time-weighted and state-weighted models are obtained as
+restrictions of a single weighted likelihood and are compared by the
+continuous ranked probability score (CRPS). We derive bounds for the
+predictive information contained in a past error at fixed delays, and
+characterise when a quantile approximation of the CRPS recovers the slope
+of the exact score in the presence of a probability mass at zero. The
+method is examined in a simulation study and in two applications. In
+\numberASV{} microbial abundance series, state weights reduced the mean
+CRPS by a median of \gainStateMAOne\% at one day when temporal weights and
+past errors were already included. This gain depended on the representation of
+zeros in the delay vector, and no gain remained when the predictor included
+indicators of zeros. For stored hydroelectric energy, a
+global seasonal beta autoregressive moving-average model outperformed the
+S-maps at the monthly scale, and the ranking of daily forecasts depended
+on the validation period.}
 
 \keywords{empirical dynamic modelling, S-map, beta autoregression,
 moving-average terms, local likelihood, probabilistic forecasting}

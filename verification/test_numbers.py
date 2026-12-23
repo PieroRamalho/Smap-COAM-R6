@@ -34,9 +34,9 @@ def staged():
 def test_result_regression(staged):
     for candidate in (staged / "replica", PAPER / "generated"):
         result = check(candidate, BASELINE)
-        assert result["macros"] == 194
-        assert result["tables"] == 16
-        assert result["numeric_cells"] == 809
+        assert result["macros"] == 230
+        assert result["tables"] == 20
+        assert result["numeric_cells"] == 959
 
 
 def test_export_routes_and_field_ledger(staged):
@@ -90,14 +90,14 @@ def test_fixed_statements(staged):
             return list(csv.DictReader(f))
 
     assert len(read("tables/grid_diagnosis.csv")) == 45
-    for r in read("tables/grid_diagnosis.csv"):
-        assert float(r["integral"]) * float(r["grid"]) > 0
+    # The article states that the approximation changes the sign in two series.
+    assert sum(float(r["integral"]) * float(r["grid"]) < 0 for r in read("tables/grid_diagnosis.csv")) == 2
     for r in read("tables/free_comparisons.csv"):
         if r["method"] not in {"Z_TS", "ZM_TS"}:
             assert float(r["pct"]) < 0
     zero = [r for r in read("tables/contrasts.csv") if
             (r["k"], r["first"], r["second"], r["sub"]) == ("7", "B_ANCHOR", "B_TS", "all")]
-    assert len(zero) == 3 and all(float(r["pct"]) == 0 for r in zero)
+    assert {r["h"]: f'{float(r["pct"]):.2f}' for r in zero} == {"1": "0.00", "3": "-0.11", "7": "0.00"}
     for panel in range(32):
         assert len(read(f"simulation/S_{panel}_7/test.csv")) == 54
     with (staged / "replica/diagnosticos/intervals.csv").open(encoding="utf8", newline="") as f:

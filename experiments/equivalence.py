@@ -3,6 +3,10 @@ from pathlib import Path
 import json
 
 RTOL = 1e-10
+# Refits on another operating system or library build are not identical. They agree with
+# the archive when no single score moves by more than SCORE and no model mean by more
+# than MEAN, which is below the last printed digit of every table.
+SCORE, MEAN = 2e-5, 1e-6
 ORIGIN = ["serie", "fold", "h", "k", "rep", "day"]
 BASELINES = "PERS CLIM BAR LNAR ZIBAR SMAP SMAPLIN GP GPT CLV GBM".split()
 
@@ -33,9 +37,11 @@ def cases(target, level, config):
         yield "comparadores/results/scores.csv", ORIGIN + ["E","tau"], BASELINES, subset
         if level == 3:
             yield "short_check/test.csv", ORIGIN, methods("B"), {}
+            yield "last_scores.csv", ORIGIN, ["Z_GLOBAL","Z_TIME","Z_TS","ZM_GLOBAL","ZM_TIME","ZM_TS"], {}
             origin = ["serie","fold","rep","day"]
             bridge = "../../replica/ponte/"
-            for trial in ("tau", "legacy", "clip", "eps", "ma", "retry"):
+            for trial in ("tau", "legacy", "clip", "eps", "ma", "presence", "presence_ma",
+                          "presence_eps", "presence_eps_ma"):
                 yield bridge + trial + "_pred.csv", origin, ["J","T","G"], {}
             yield bridge + "time_pred.csv", origin, ["T"], {}
             yield bridge + "eps_grid.csv", origin, ["J","T"], {}
@@ -52,6 +58,8 @@ def cases(target, level, config):
             if sub["library_size"] == 7:
                 models += methods("ZM")
         yield "simulation/test.csv", ORIGIN, models + ["oracle", "SMAP", "linear"], subset
+        if level == 3:
+            yield "simulation_bounded/test.csv", ORIGIN, methods("B","Z","ZM") + ["SELECT", "oracle"], {}
     else:
         raise ValueError(target)
 
@@ -93,6 +101,7 @@ def compare(code, reference, target, level):
         ratio = np.divide(absdiff, np.abs(b), out=np.zeros_like(b), where=active & (b != 0))
         fail = active & (absdiff > RTOL * np.abs(b))
         zero = (b == 0) & fail
+        drift = np.abs(np.where(active, a - b, 0.).sum(axis=0) / np.maximum(1, active.sum(axis=0)))
         i, j = np.unravel_index((zero if zero.any() else ratio).argmax(), ratio.shape)
         metrics.append(dict(path=path, rows=len(observed), models=columns, scores=int(active.sum()),
                             max_absolute=float(absdiff.max()), rtol=RTOL, atol=0.,
@@ -101,5 +110,8 @@ def compare(code, reference, target, level):
                             worst_key=str(observed.index[i]), worst_model=columns[j],
                             different_targets=target_mismatches,
                             max_target_delta=float(np.max(np.abs(target_a-target_b))),
-                            passed=not bool(fail.any()) and not target_mismatches))
+                            max_mean_shift=float(drift.max()),
+                            passed=not bool(fail.any()) and not target_mismatches,
+                            agrees=bool(absdiff.max() <= SCORE and drift.max() <= MEAN
+                                        and np.max(np.abs(target_a - target_b)) <= 1e-12)))
     return metrics

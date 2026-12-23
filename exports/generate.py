@@ -33,11 +33,12 @@ def stage(work):
     # Avoid running any analysis against unprepared folders or the source tree.
     required = [code / p for p in ("design.py", "inputs.zip", "inputs.sha256", "series_info.csv",
                 "experiment-settings.json",
-                "folds.csv", "micro/test.csv", "simulation/test.csv",
-                "short_check/test.csv", "comparadores/results/scores.csv",
+                "folds.csv", "micro/test.csv", "simulation/test.csv", "simulation_bounded/test.csv",
+                "short_check/test.csv", "last_scores.csv", "comparadores/results/scores.csv",
                 "energy_v2/test.csv", "ribeiro/forecasts.csv")]
     required += [rev / p for p in ("ponte/ponte.py", "ponte/history.zip",
-                 "ponte/eps_grid.csv", "energia/calendar.csv")]
+                 "ponte/eps_grid.csv", "ponte/presence_eps_ma_pred.csv", "ponte/hidden.csv",
+                 "energia/calendar.csv")]
     missing = [str(p.relative_to(work)) for p in required if not p.is_file()]
     if missing:
         raise FileNotFoundError("Prepare the run workspace with run_all.py first. "

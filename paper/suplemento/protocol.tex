@@ -2,10 +2,10 @@
 
 The six treatment tables are aligned to the quality file by
 treatment, replicate and day. We retain an abundance only when the sample
-is marked present and the value is finite. Each lag and the target
-must be available, but unused intervening days need not be observed.
-Observed zeros are eligible. We use measured values throughout
-and select the dimension separately within each fold. The series list and its A, B and C labels
+is marked present and the value is finite. The current value and the target
+must be observed. Missing delayed values are imputed with a beta ARMA model, as described in
+Section~\ref{esm:missing}. Observed zeros are eligible. The dimension is
+selected separately within each fold. The series list and its A, B and C labels
 were retained from the retrospective design. The fraction of zeros is
 recomputed among measured observations. Predictions use the original
 targets for scoring, including zeros. Within the transfer design,
@@ -34,9 +34,10 @@ We rank the candidates by the CRPS of a censored Gaussian linear fit
 with least-squares coefficients and mean squared residual variance.
 Ties are broken by dimension then lag. We retain the best and the first
 runner-up satisfying joint coverage, if one exists. The finalists use
-the same measured rows in each part of the split. Test availability
+the same rows in each part of the split. Test availability
 never promotes another lag set. The simple screening scores on
-candidate-specific origins may reflect different missingness patterns.
+candidate-specific origins may reflect different initial days, since a longer
+vector is available later in the trajectory.
 The separate simplex diagnostic uses the $E+1$ nearest Euclidean
 states, ordered stably by distance, replicate and day. Successors
 receive weights $\exp\{-d_i/\max(d_{\min},10^{-12})\}$. We compute
@@ -59,7 +60,7 @@ Model&Days&Folds&Agreement&$E=20$&Short&Fallback&Converged\\\midrule
 Before applying the logit we clip values at $10^{-5}$ and $1-10^{-5}$.
 We standardise each
 logit coordinate on the reference library with a lower scale bound
-of $10^{-4}$. In the direct experiments the offset is zero. Distance
+of $10^{-4}$. Distance
 uses the standardised coordinates without the residual. In a ZIB
 fit the Bernoulli block uses all rows and the beta block uses
 positive rows. When fewer than $E+4$ are positive, we use the clipped
@@ -108,6 +109,53 @@ value, allowing the zero block to adapt. This safeguard is also
 active without a quadratic penalty. The warm-start criterion above
 is an analytical check, not a certificate of convergence for this
 truncated search.
+
+\section{Imputation of missing delayed values}\label{esm:missing}
+
+Let $\tilde u_t$ denote the logit coordinate of the observed value at day
+$t$ when it exists and of the imputed value otherwise. For each fold, a
+zero-inflated beta ARMA(2,1) model with coordinates $\tilde u_{t-1}$ and $\tilde u_{t-2}$ and one past
+error is estimated from the pairs of the library in which the current value, the
+delayed value and the response are observed. Write $\hat p_t$, $\hat\mu_t$ and
+$\hat\phi$ for the fitted probability of zero, mean and precision of the
+prediction of day $t$ given the preceding days. If day $t$ is missing, the
+imputed value is zero when $\hat p_t\ge1/2$ and otherwise the quantile of
+order $(1/2-\hat p_t)/(1-\hat p_t)$ of the beta distribution with parameters
+$\hat\mu_t\hat\phi$ and $(1-\hat\mu_t)\hat\phi$, that is, the median of the mixture. The error of a missing day is set to zero, and the
+recursion continues from the imputed value. On the second day of a
+trajectory the first value is used for both coordinates. A trajectory whose
+first day is missing has no value for that day, and the vectors that require it
+are excluded.
+
+The model is estimated from the six replicates of the library during selection
+and from the seven reference replicates before the test. The imputed values
+therefore differ slightly between the two stages. They enter the delay vectors
+of the local and global models, the screening of the delays and the
+comparison procedures based on delays. Persistence, climatology and the cLV
+model use observed values only.
+
+\begin{table}[htbp]\centering\small
+\caption{Imputation of observed days that were hidden at random, one tenth of
+each series. Entries are means over the \numberASV{} series of the mean
+absolute error on the original scale and of the proportion of days on which the
+rule and the observation agree on being zero or positive}\label{esm:hidden}
+\begin{tabular}{@{}lrr@{}}\toprule
+Rule&Absolute error&Agreement on zeros\\\midrule
+\tablefile hidden.tex 
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{esm:hidden} compares three rules. The median was more accurate than
+the mean in \hiddenBeatMean{} series. It was slightly less accurate than the last observed
+value, with a median increase of \hiddenExcess\% in the absolute error and a smaller error
+in \hiddenBeatLast{} series, which reflects the persistence of the trajectories over one day.
+The rule based on the model had been fixed before this comparison and was
+retained, since it is coherent with the likelihood used in the forecasts.
+When the microbial study was repeated with the last observed value, the median
+change from $T_r$ to $J_r$ was \lastOne{}, \lastThree{} and \lastSeven{} at one, three
+and seven days, compared with \StateMAOne{}, \StateMAThree{} and
+\StateMASeven{} for the rule adopted. The sign and the order of magnitude of
+the effect do not depend on the rule.
 
 \section{Simulation protocol and controls}
 
@@ -164,21 +212,51 @@ Law&Linear&S-map&Beta $J$&$J$&$J^+$&$J_r$&$J_r^+$\\\midrule
 \bottomrule\end{tabular}
 \end{table}
 
-The pre-existing expectations are retained. In G, E1 anticipated
-no gain for time, state or joint localisation. The small advantage
-of state alone prevents a literal confirmation. In T the expected
-state-only gain and lack of further improvement over time were
-observed (E2). In S the joint search did not improve on time
-weighting (E3). In TS, time did not improve on global (E4).
-E5 concerns whether shrinkage helps most in the tightest
-neighbourhoods and shortest libraries. Selected penalties do not
-identify the performance of every fixed setting, so we leave that
-claim unresolved. ZIB had smaller joint scores than clipped beta
-in the four processes with zeros (E6). A classical S-map allowing
-positive state weights improved on its linear version in G (E7).
-The generator clips more deeply into the lower tail than the earlier
-pilot design. For that reason these results concern the specified
-rerun, including its zero persistence.
+Seven expectations had been stated in an earlier version of the study and
+are retained here. Under law G,
+no gain was expected from temporal, state or joint weights. The small
+advantage of state weights alone does not agree with this expectation
+in a strict sense. Under law T, a gain from state weights alone and no
+further improvement over temporal weights were expected, and both were
+observed. Under law S, the joint search was expected to improve on
+temporal weights, and under law TS temporal weights were expected to
+improve on the global model. Neither improvement occurred. The fifth
+expectation was that the penalty would be most useful in the smallest
+neighbourhoods and shortest libraries. It could not be assessed, since
+the selected penalties do not identify the performance of every fixed
+value. As expected, ZIB had lower scores than the beta model in the four
+laws with zeros. Finally, the classical S-map with positive state weights
+improved on its linear version under law G. The present generator
+restricts the logit less severely in the lower tail than an earlier pilot
+version, which affects the persistence of zeros. The results therefore
+refer only to the design described here.
+
+In laws G, T, S and TS, a zero is represented in the recursion by
+$g(10^{-5})=-11.5$, and the trajectories remain close to zero for long periods.
+Between \shareLow\% and \shareHigh\% of the observations are zero. Table~\ref{esm:bounded}
+repeats the four laws with the lagged values restricted to $[0.01,0.99]$ before
+the logit transformation, both in the generator and in the predictors. The
+equations, the seeds, the number of panels and the procedures are unchanged.
+This control was specified after the main results were known. The ordering
+of the procedures agreed with the construction of the laws. Under law G no localised procedure improved on
+the global model. Under law T the lowest excess was obtained with temporal
+weights, alone or combined with state weights. Under law S it was obtained with
+state weights alone, and the joint search was intermediate. Under law TS the
+joint search had the lowest excess, although its difference from $G$ was smaller
+than its standard error. The past errors, which are absent
+from these laws, did not reduce the excess of the best procedure under any of them.
+
+\begin{table}[htbp]\centering\small
+\caption{Simulation with a bounded state. The second column gives the percentage
+of zeros and the third one the mean CRPS of the oracle. The other columns
+give the percentage excess over the oracle for ZIB models with seven reference
+replicates}\label{esm:bounded}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Law&Zeros&Oracle&$G$&$T$&$L$&$J$&$G_r$&$T_r$&$L_r$&$J_r$\\\midrule
+\tablefile bounded.tex 
+\bottomrule\end{tabular}
+\end{table}
 
 \section{Eleven comparison procedures}
 

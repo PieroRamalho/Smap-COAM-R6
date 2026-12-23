@@ -242,7 +242,7 @@ def execution(args):
             def collected():
                 yield code / f"verification-{target}.json"
                 folders = {"energy":["energy_v2","ribeiro","../../replica/energia"],
-                           "simulation":["simulation"],
+                           "simulation":["simulation","simulation_bounded"],
                            "microbiome":["micro","short_check","comparadores/results","../../replica/ponte"]}
                 for f in folders[target]:
                     for p in (code/f).resolve().rglob("*"):

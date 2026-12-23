@@ -50,7 +50,7 @@ The article reports the additional check requiring both absolute
 differences to exceed $10^{-12}$. It retained \gapClearA{} and
 \gapClearB{} reversals. In \gapFlatA{} and \gapFlatB{} pairs,
 respectively, both sets of quantiles were identically zero.
-The integral contrasts had no ties. These counts give each
+The integral contrasts had four ties. These counts give each
 forecast origin equal weight. They are descriptive, since test
 origins share series, dates and fitted libraries.
 
@@ -80,7 +80,10 @@ $(1-v)/\{(1-p+t)^2 g(Q_t(v))\}$ for beta density $g$. We integrated
 the loss derivative with eight Gauss--Legendre nodes and checked
 the result against the midpoint rule. We interchanged the beta shapes
 for the upper quantile complement. These safeguards followed discrepancies between two
-floating-point implementations. Table~\ref{edp:gapsteps} compares step sizes.
+floating-point implementations. On the 39-level grid, the \gapOpposite{} slopes
+of opposite sign occurred among the \gapPositive{} positive observations. The
+larger normalised gap was that of the 40-level grid at \gapChoice{} origins.
+Table~\ref{edp:gapsteps} compares step sizes.
 
 \begin{table}[htbp]\centering\small
 \caption{Sensitivity to the step $s=\min(\varepsilon,p/2)$.

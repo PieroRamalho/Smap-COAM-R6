@@ -93,24 +93,12 @@ def generate(tab,df):
     for h in (30,60):
         for k in ('J','Jr'):
             assert tab.loc[('2015-2018',h),k]==tab.loc[('2015-2018',h),k.replace('J','L')]<0
-    text=r"""\paragraph{Sensitivity to the validation period.}
-We repeated the daily beta model search using each year from 2015 to 2018
-separately and the four years together. All searches used the same
-2019 refit cutoff and test dates. At 60 days, validation in 2018
-and in the four-year window selected the same delay vector
-$(E,\tau)=(12,30)$ for $G$ and $J$. Holding that vector fixed
-at $\theta=0$, a one-year half-life reduced validation CRPS by
-@ANNUAL@\% in 2018 and raised it by @POOLED@\% in the longer window.
-The resulting joint forecasts used time alone in the first case
-and state alone in the second. Their changes in test CRPS relative
-to the same $G$ were $+@JT@\%$ and $-@JL@\%$, respectively.
-State weighting itself was sensitive to tuning. With validation
-in 2017, $L$ raised test CRPS by @STATE@\% at 60 days.
-Online Resource~1 gives all windows, including the residual models.
-"""
-    for k,v in [('ANNUAL',-valdelta('2018-2018')),('POOLED',valdelta('2015-2018')),
-                ('JT',annual['J']),('JL',-pooled['J']),('STATE',tab.loc[('2017-2017',60),'L'])]:
-        text=text.replace('@'+k+'@',f'{v:.2f}')
+    print('Half-life of one year at 60 days, validation change (%)',{w:round(valdelta(w),2) for w in ('2018-2018','2015-2018')})
+    text=''
+    for w in ('2015-2015','2016-2016','2017-2017','2018-2018','2015-2018'):
+        label=w[:4] if w[:4]==w[5:] else w.replace('-','--')
+        cells=['$'+number(tab.loc[(w,h),k])+'$' for h in (7,30,60) for k in ('T','L','J')]
+        text+=' & '.join([label,*cells])+' \\\\\n'
     (D/'sensitivity.tex').write_text(text,encoding='utf8')
     opt=run('2017-2017','L')
     assert opt.theta==10

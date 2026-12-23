@@ -4,6 +4,8 @@ if __package__:
 else:
     from design import *
 EPS=CFG['positive_epsilon']
+# Control only: add to each delay an indicator that its value is positive.
+PRESENCE=False
 from scipy.optimize import minimize
 from scipy.special import digamma,polygamma
 from scipy.signal import lfilter
@@ -22,13 +24,15 @@ def chains(y,h,e,tau,train,query,zib):
     return build(train),build(query)
 class Filter:
     """Stack independent causal chains. Resets after missing observations or a zero (ZIB)."""
-    def __init__(self,y,h,e,tau,past,at,m,s):
+    def __init__(self,y,h,e,tau,past,at,m,s,seen=None):
         r,t=np.nonzero(past)
         rr,tt=np.nonzero(at)
         ix=np.full(y.shape,-1,int);ix[r,t]=np.arange(len(t))
         self.lookup=np.where(tt>=h,ix[rr,np.maximum(0,tt-h)],-1)
         self.obs=link(np.asarray(y[r,t+h]))
-        self.mat=np.column_stack([np.ones(len(r)),(link(delays(y)[r[:,None],t[:,None]-np.arange(e)*tau])-m)/s])
+        lagged=delays(y)[r[:,None],t[:,None]-np.arange(e)*tau]
+        self.mat=np.column_stack([np.ones(len(r)),(link(lagged)-m)/s])
+        if seen:self.mat=np.column_stack([self.mat,((lagged>0)-seen[0])/seen[1]])
         # Each row in idx is a chain ordered by emission day. Rectangular padding
         # cannot propagate to a later chain. Split by residue class modulo h.
         starts=np.nonzero((t<h)|(ix[r,np.maximum(0,t-h)]<0))[0]
@@ -147,15 +151,23 @@ def kish(w):
     return w.sum(1)**2/np.square(w).sum(1)
 
 class Fit:
-    def __init__(self,y,h,e,tau,train,query,zib,ma,optimizer=None):
+    def __init__(self,y,h,e,tau,train,query,zib,ma,optimizer=None,presence=None):
         x,v,r,t=get(y,h,e,tau,train)
         q,self.truth,self.rep,self.day=get(y,h,e,tau,query)
         assert len(q) and len(x)
+        seen=None
+        if (PRESENCE if presence is None else presence) and zib and (v>0).sum()>=2*e+4:
+            # An indicator without variation in the library contributes nothing.
+            seen=(x>0).mean(0),np.where((x>0).std(0)>0,(x>0).std(0),np.inf)
+            px,pq=[((a>0)-seen[0])/seen[1] for a in (x,q)]
+        self.presence=seen is not None
         m=link(x).mean(0);s=np.maximum(link(x).std(0),.0001)
         x=(link(x)-m)/s;q=(link(q)-m)/s
         self.d=cdist(q,x);self.d/=np.maximum(self.d.mean(1,keepdims=True),1e-12)
         self.time=np.abs(self.day[:,None]-t)
         self.x=X=np.column_stack([np.ones(len(x)),x]);self.q=Q=np.column_stack([np.ones(len(q)),q])
+        if seen:
+            self.x=X=np.column_stack([X,px]);self.q=Q=np.column_stack([Q,pq])
         self.zib=bool(zib and (v>0).sum()>=e+4)
         self.ma=ma;self.support_fail=bool(zib and not self.zib)
         pos=self.pos=(v>0) if self.zib else np.ones(len(v),bool)
@@ -169,8 +181,8 @@ class Fit:
         fil=None
         if ma:
             lib,qq=chains(y,h,e,tau,train,query,self.zib)
-            fil=Filter(y,h,e,tau,lib,train&(np.roll(y,-h,axis=1)>0) if self.zib else train,m,s)
-            testfil=Filter(y,h,e,tau,qq,query,m,s)
+            fil=Filter(y,h,e,tau,lib,train&(np.roll(y,-h,axis=1)>0) if self.zib else train,m,s,seen)
+            testfil=Filter(y,h,e,tau,qq,query,m,s,seen)
         self.b,self.success=global_fit(X[pos],u,fil,optimizer)
         self.X,self.Q=X[pos],Q
         if ma:

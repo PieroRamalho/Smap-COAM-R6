@@ -22,26 +22,30 @@ by dividing already rounded numbers.
 
 | Location | Fields supplied by scripts | Display rule |
 |---|---|---|
-| Article, Table 4 | Law means and excess over the oracle | Oracle in proportions, five decimals. The other columns use the ratio of procedure and oracle means, in percent to two decimals. |
-| Article, Table 5 | Fold counts, dimensions and support | Integer counts and displayed median dimension. Median of within-fold median Kish sizes to one decimal. |
-| Article, Tables 6 and 7 | Median paired percent change, conditional resampling range and wins | Changes to two decimals and the 2.5th and 97.5th percentiles to one. Denominators are the series-specific comparator means. The family search is FREE, distinct from fixed ZIB and the supplementary SELECT. |
-| Article, Table 8 | Local signed-gap checks | Absolute slope error to six decimals. Counts refer to individual forecasts. |
-| Article, Table 9 | Number of chronological test origins and mean scores | Multiply a score in proportions by 100 for percentage points, then display three decimals. |
+| Article, Table 3 | Law means and excess over the oracle | Oracle in proportions, five decimals. The other columns use the ratio of procedure and oracle means, in percent to two decimals. |
+| Article, Table 4 | Fold counts, dimensions and support | Integer counts and displayed median dimension. Median of within-fold median Kish sizes to one decimal. |
+| Article, Tables 5 and 6 | Median paired percent change, conditional resampling range and wins | Changes to two decimals and the 2.5th and 97.5th percentiles to one. Denominators are the series-specific comparator means. The family search is FREE, distinct from fixed ZIB and the supplementary SELECT. |
+| Article, Table 7 | Local signed-gap checks | Absolute slope error to six decimals. Counts refer to individual forecasts. |
+| Article, Table 8 | Number of chronological test origins and mean scores | Multiply a score in proportions by 100 for percentage points, then display three decimals. |
+| Article, Table 9 | Test contrasts by validation period | Subset of Table S10, models without past errors, to two decimals. |
 | Article, Table 10 | Seasonal mean CRPS and relative change | Score in proportions to six decimals. Change relative to the matching AR model to two decimals. |
-| Supplement, Tables S1 and S2 | Support counts and simulation controls | Integer counts and percentage excess relative to the oracle to two decimals. |
-| Supplement, Table S3 | Original SELECT comparisons | Changes to two decimals. Nominal signed-rank probabilities to three or a strict less-than label below 0.001. |
-| Supplement, Table S4 | Positive-penalty choices, median, pooled and tail changes, win/tie/loss counts | Integer numerators and denominators. Relative changes to two decimals. |
-| Supplement, Table S5 | Matched and full transfer contrasts | Origin counts, defined ratios and wins as integers. Means to five decimals and median changes to two. The matched and full samples differ. |
-| Supplement, Table S6 | Joint choices and simplex lag pairs | E, lag, horizon and finite half-life as integers. A zero half-life code means infinity. Locality to three decimals and median support to one. |
-| Supplement, Table S7 | Validation counts and test contrasts across windows | Counts are integers. Changes use the global model in that window and residual family, to two decimals. |
-| Supplement, Table S8 | Ribeiro reconstruction | Final cumulative mean squared error to six decimals and mean absolute percentage error to two. This is a point forecast from a single origin. |
-| Supplement, Table S9 | Two alternative step caps | Same error units and counts as Table 8. |
+| Supplement, Tables S1 and S3 | Support counts and simulation controls | Integer counts and percentage excess relative to the oracle to two decimals. |
+| Supplement, Table S2 | Imputation of hidden days | Mean absolute error to four decimals and agreement on zeros to three, over the 45 series. |
+| Supplement, Table S4 | Laws with a bounded state | Percentage of zeros over all generated days as an integer, oracle to five decimals, excess to two. |
+| Supplement, Table S5 | Original SELECT comparisons | Changes to two decimals. Nominal signed-rank probabilities to three or a strict less-than label below 0.001. |
+| Supplement, Table S6 | Positive-penalty choices, median, pooled and tail changes, win/tie/loss counts | Integer numerators and denominators. Relative changes to two decimals. |
+| Supplement, Table S7 | Matched and full transfer contrasts | Origin counts, defined ratios and wins as integers. Means to five decimals and median changes to two. The matched and full samples differ. |
+| Supplement, Table S8 | State weights under five representations of zeros | Means to five decimals, median changes to two and resampling limits to one, or two when one would hide the sign. |
+| Supplement, Table S9 | Joint choices and simplex lag pairs | E, lag, horizon and finite half-life as integers. A zero half-life code means infinity. Locality to three decimals and median support to one. |
+| Supplement, Table S10 | Validation counts and test contrasts across windows | Counts are integers. Changes use the global model in that window and residual family, to two decimals. |
+| Supplement, Table S11 | Ribeiro reconstruction | Final cumulative mean squared error to six decimals and mean absolute percentage error to two. This is a point forecast from a single origin. |
+| Supplement, Table S12 | Two alternative step caps | Same error units and counts as Table 7. |
 
-The two paragraphs `artigo/limits.tex` and `artigo/years.tex` contain computed
-values in text. The bridge and annual-window sections also include computed
-prose. All four files are generated in full, including surrounding text.
+The bridge and annual-window sections include computed prose and are generated
+in full, including surrounding text. Section 7.5 of the article and the related
+sections of the supplement take their values from `bound.tex`.
 The plots have their own numerical inputs and checks. Figure 3 shows
-interquartile ranges across series, whereas Tables 6 and 7 show conditional
+interquartile ranges across series, whereas Tables 5 and 6 show conditional
 resampling ranges for the medians.
 
 ## Fixed text and exceptions
@@ -54,7 +58,7 @@ bibliographic metadata stay under author review.
 | Location under paper/ | Fixed items and reason | Where to check |
 |---|---|---|
 | main.tex, ESM_1.tex, artigo/declarations.tex, artigo/related.tex and bibliography | Institutional identifiers, grant code, bibliographic years, source dates, DOI strings, chapter and section numbers, column widths and typographic spacing. | Author declarations and cited records. |
-| artigo/theory.tex, Tables 1–2, artigo/design.tex, Table 3 | The relationship between lag spacing and AR order, model restrictions and interpretation of contrasts. Entries such as zero, one, E+1 and infinite half-life define the models. None of these three tables contains numerical test results. | Equations of sections 2–5. |
+| artigo/theory.tex, Tables 1 and 2 | The relationship between lag spacing and AR order, model restrictions and interpretation of contrasts. Entries such as zero, one, E+1 and infinite half-life define the models. Neither table contains numerical test results. | Equations of sections 2–5. |
 | artigo/theory.tex and suplemento/control.tex, proofs.tex | Algebraic constants, regularity assumptions, normalisations and illustrative examples, including the initial mass 1/√50, the positive CDF and the choice of step. The reported slopes and grid sizes are generated. | Mathematical proofs, exports/crossing_check.py and formula checks. |
 | artigo/design.tex and suplemento/protocol.tex | E from 1 to 20, delay menus, 80% retention, E+4 rows, positive-block safeguard, primary 10⁻⁵ clipping, scale floor 10⁻⁴, coefficient and precision limits, Fisher updates, maximum step 1.25, grid and optimisation budgets, λ = 25. | config/*.yaml, src/smaplocal/{design,engine,study}.py. A zero time code denotes no discount. Figure 1 uses the first series and fold and the eligible issue nearest day 55. Its displayed day, lag pair, locality and effective size come from exports/extract.py. |
 | artigo/simulation.tex and suplemento/protocol.tex | Five laws, eight replicates, 30 burn-in and 110 retained days, two lags, one-step targets, control coefficients, precision 60, the 0.55 MA parameter, seed and panel offsets. The law order for assigning seeds is G, T, S, TS, M regardless of process scheduling. | config/simulation.yaml and experiments/simulation/simulation.py. The simulated classical S-map control searches positive θ and compares against the separate zero setting. |

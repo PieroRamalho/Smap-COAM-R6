@@ -1,37 +1,44 @@
-\section{Simulation with known information sets}\label{ed:sim}
+\section{Simulation study}\label{ed:sim}
 
 \subsection{Data-generating processes}
 
-We fix the two delays to study the information sets in
-Theorem~\ref{ed:projection}. A local regression can represent a
-relationship that varies with these delays. A recursive residual can
-convey information from earlier observations even if its coefficient
-is constant. The risk decomposition \eqref{ed:loss} gives the reduction
-in expected loss attainable with the true conditional distributions.
-Fitted models also incur estimation error. Gaussian initialisation followed by a finite
-burn-in does not guarantee the uniform bound on the recursive
-predictor required for \eqref{ed:info}.
+The simulation study examines the procedures when the conditional
+distribution is known. It has two purposes. The first is to verify whether a
+local autoregression can recover the information of an omitted MA term, as
+discussed after Theorem~\ref{ed:projection}. The second is to assess the
+selection of state and temporal weights when the coefficients vary with the
+state, with time or with both.
 
-We simulate \panels{} panels for each of five laws, with eight
-replicates observed for 110 days per panel. All five laws use a
-conditional beta precision of 60. The first four assign probability
-$\sigma\{-2-0.35(u_{t-1}+1.9)\}$ to zero. The positive mean satisfies
+Five laws are considered, denoted by the upright letters G, T, S, TS and M
+to distinguish them from the procedures. For each law we generate \panels{}
+panels of eight replicates observed for 110 days. The precision of the beta
+component is 60. In the first four laws, the probability of zero is
+$\sigma\{-2-0.35(u_{t-1}+1.9)\}$ and the mean of the positive component
+satisfies
 \begin{equation}\label{ed:law}
  g(\mu_t)=c_t+0.40(u_{t-1}-c_t)+0.10(u_{t-2}-c_t).
 \end{equation}
-In G the reference level $c_t$ is constant. In T the level moves
-smoothly with day, in S it switches smoothly with the previous state,
-and in TS the state transition also moves with day. In M the response
-is beta with no atom, $c_t=-1.9$ and the right-hand side of
-\eqref{ed:law} includes $0.55r_{t-1}$. Coefficients in M do not depend
-on the reconstructed state. Online Resource~1 specifies the
-transitions, initialisation and validation protocol.
+The reference level $c_t$ is constant in law G, changes smoothly with the
+day in law T, depends smoothly on the previous state in law S, and depends
+on both in law TS. In law M the response has a beta distribution without
+mass at zero, $c_t=-1.9$, and the term $0.55r_{t-1}$ is added to
+\eqref{ed:law}. The coefficients of law M are thus constant, and its only
+departure from a global autoregression is the MA term. The delays are fixed
+at their true values, and forecasts are issued one day ahead. The oracle
+forecast uses the true conditional distribution. The complete specification
+is given in Online Resource~1.
+
+In the first four laws, a zero enters \eqref{ed:law} as
+$u_{t-1}=g(10^{-5})=-11.5$, which reduces the next mean and increases the next
+probability of zero. Zeros are therefore persistent and represent between
+\shareLow\% and \shareHigh\% of the observations.
+Table~\ref{ed:simtab} presents the mean CRPS of the oracle and the
+percentage excess of each procedure.
 
 \begin{table}[htbp]
-\caption{Test CRPS relative to the oracle. The oracle column gives
-the mean score in proportion units. Other columns give the percentage
-excess of the procedure mean over that mean. Models use ZIB for
-G through TS and beta for M. All use the true lag set.}\label{ed:simtab}
+\caption{Simulation results. The oracle column gives the mean CRPS in
+proportion units, and the other columns give the percentage excess over the
+oracle. Models are ZIB for laws G to TS and beta for law M}\label{ed:simtab}
 \setlength{\tabcolsep}{4.7pt}
 \begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
 Law & Oracle & $G$ & $T$ & $L$ & $J$ & $G_r$ & $T_r$ & $L_r$ & $J_r$\\\midrule
@@ -39,68 +46,71 @@ Law & Oracle & $G$ & $T$ & $L$ & $J$ & $G_r$ & $T_r$ & $L_r$ & $J_r$\\\midrule
 \bottomrule\end{tabular}
 \end{table}
 
-\subsection{A local gain with constant coefficients}
+\subsection{Omitted moving-average dynamics}
 
-Under law M we expected lower mean CRPS for $L$ than for $G$,
-but higher mean CRPS for $L$ than for $G_r$. Both inequalities hold in Table~\ref{ed:simtab}, with
-different margins. In units of $10^{-4}$ CRPS the paired change
-$L-G$ is $\changeLocalAR$ with Monte Carlo standard error
-$\errorLocalAR$, while $L-G_r$ is $\changeAgainstMA$ with standard
-error $\errorAgainstMA$. A local AR therefore provided at most
-weak evidence of a systematic advantage over the global AR.
-Adding the residual to the global AR gave $\changeGlobalMA$ with
-standard error $\errorGlobalMA$. Panel variation remains substantial
-(Fig.~\ref{ed:panels}).
+Under law M, the inclusion of the past error produced the largest
+improvement. In units of $10^{-4}$, the mean paired difference in CRPS
+between $G_r$ and $G$ was $\changeGlobalMA$, with Monte Carlo standard error
+$\errorGlobalMA$. We had expected the local autoregression to recover part of
+this gain, because state weights can approximate some of the omitted dynamics.
+The difference between $L$ and $G$ had the expected sign but was only
+$\changeLocalAR$ with standard error $\errorLocalAR$, which does not provide
+evidence of an improvement, whereas the
+difference between $L$ and $G_r$ was $\changeAgainstMA$ with standard error
+$\errorAgainstMA$. State weighting also had no detectable effect once the
+past error was included, since the difference between $L_r$ and $G_r$ was
+$\changeLocalMA$ with standard error $\errorLocalMA$. Figure~\ref{ed:panels}
+shows that the variation between panels is considerable.
 
-To remove variation due to the realised outcome, we also compute
-the conditional excess risk for each test history. By the CRPS
-identity, this is the integrated squared difference between the
-fitted and generating conditional distribution functions. In the same $10^{-4}$ units its
-averages for $G,L,G_r,L_r$ are $\distGar$, $\distLar$,
-$\distGma$ and $\distLma$. This ordering agrees with the realised
-score comparison. The fitted residual is only a proxy for the
-generating residual. These distances include parameter estimation
-error and cannot be read as direct estimates of $\mathcal V_R$.
+The same comparison can be made without the variability of the realised
+outcomes. By the divergence identity of the CRPS, the conditional excess
+risk of a forecast is the integrated squared distance between the forecast
+and the true conditional distribution functions. Its mean, in the same
+units, was $\distGar$ for $G$, $\distLar$ for $L$, $\distGma$ for $G_r$ and
+$\distLma$ for $L_r$, which agrees with the ordering of the realised scores.
+These values include the estimation error of the fitted models and are not
+estimates of $\mathcal V_R$. The results are consistent with
+Theorem~\ref{ed:projection}. For fixed delays, localisation did not replace the MA term.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{Fig2.pdf}
-\caption{The same simulated panels under law M, with state weighting
-alone in (a) and an additional residual in (b). Each point compares
-the local fit with global AR horizontally and global ARMA vertically.
-Filled triangles mark panels where the local fit has lower CRPS than AR but higher CRPS
-than ARMA. Open circles mark all other outcomes. Ties fall on the axes
-and some points overlap}\label{ed:panels}
+\caption{Results by panel under law M for (a) state weights only and (b)
+state weights and past errors. Each point compares the local model with the
+global AR (horizontal axis) and the global ARMA (vertical axis). Triangles
+mark panels in which the local model has lower CRPS than the global AR and
+higher CRPS than the global ARMA. Circles mark the other panels. Some points
+overlap}\label{ed:panels}
 \end{figure}
 
+\subsection{Selection of state and temporal weights}
 
-\subsection{Selection of temporal weights under state dependence}
+In law T, whose coefficients change only with time, temporal weights gave the
+best autoregression, but $L$ also improved on $G$, because the state carries
+information about the stage of the transition. In laws S and TS the lowest
+excess among the autoregressions was obtained by $L$. Neither of the joint
+searches, $J$ and $J_r$, was the best procedure under any law. In law G, where localisation is
+unnecessary, $J$ had an excess of 7.07\%, compared with 4.07\% for the global
+autoregression. The larger search therefore has a cost, which can be
+attributed to the selection of the weights by validation.
 
-In T, $L$ improved on $G$ even though the coefficients change only
-with time. A state can identify the stage of a common transition.
-In TS, $J$ improved on $T$, but $T$ had higher loss than $G$.
-The anticipated improvement at both stages was absent. These contrasts
-diagnose which forecast restriction costs accuracy in a given
-library. Several mechanisms can produce the same ordering.
+This cost was most evident under law S, in which the two searches that
+include temporal weights had a high mean loss. An analysis of the individual
+panels, carried out after the results were known, showed that a single panel
+accounted for \sTimeShare\% of the net increase in CRPS from $G$ to $T$ and
+for \sJointShare\% of that from $L$ to $J$. In this panel the validation
+scores of $J$ and $L$ were close, \sJval{} and \sLval{}, and favoured a
+ten-day half-life with weak state weights ($\theta=\sTheta$) over the
+state-only model ($\theta=\sThetaL$). For the forecast issued on day \sDay{}
+of the test replicate, the true mean of the positive component was \sTrue{},
+whereas the fitted values were \sJmean{} for $J$ and \sLmean{} for $L$. A small difference in
+validation thus led to a large loss in another replicate. The panel is
+included in Table~\ref{ed:simtab}, and its influence is reported in Online
+Resource~1.
 
-Under law S, the state-only fit improved on
-the global fit, yet both searches that allowed temporal weighting
-had high mean losses relative to the oracle. We traced the excess
-in a post hoc analysis of all \panels{} panels. The time-only search
-selected a finite half-life in \sTimeCount{} panels and the joint
-search in \sJointCount{}. A single panel accounted for
-\sTimeShare\% of the net score increase from $G$ to $T$ and
-\sJointShare\% of that from $L$ to $J$.
-
-In that panel the validation scores were \sJval{} for $J$ and
-\sLval{} for $L$. Validation thus favoured a ten-day half-life
-and weak state weighting ($\theta=\sTheta$) over the state-only
-fit ($\theta=\sThetaL$). At the issue with the largest loss
-difference, day \sDay, their fitted positive means were
-\sJmean{} and \sLmean{}, respectively. The generating positive
-mean was \sTrue{} and the next observation was \sObs{}. Even
-after averaging over possible outcomes conditional on each history,
-this panel contributed \sJointRisk\% of the net excess risk of
-$J$ over $L$. The configuration selected on the validation trajectory
-therefore incurred a large loss on a different replicate. This panel
-is included in Table~\ref{ed:simtab}. Online Resource~1 reports its influence on the average.
-
+The persistence of zeros limits what these laws show about the weights. In a control, the state was not allowed to fall below $g(0.01)$ in the
+generator and in the predictors, and zeros represented between \shareBoundLow\%
+and \shareBoundHigh\% of the observations. The global model then had the lowest
+excess under law G, temporal weights reduced it under law T, and state weights
+reduced it under law S, where the mean difference in CRPS between $L$ and $G$ was
+$\boundState$ in units of $10^{-4}$, with standard error $\boundStateError$ (Online
+Resource~1).

@@ -2,11 +2,14 @@
 from ajustes import *
 from engine import Fit
 import engine,design
+# Trials that repeat the selection. Each one has its own pool, so the module values do not leak.
+REFIT=('clip','eps','ma','presence','presence_ma','presence_eps','presence_eps_ma')
 def one(job):
     name,fold,pairs,trial=job
-    if trial in ('clip','eps','ma'):
-        design.EPS=SENS['clip_epsilon'] if trial=='clip' else SENS['logit_epsilon']
-        engine.EPS=SENS['clip_epsilon'] if trial=='clip' else SENS['positive_epsilon']
+    if trial=='clip':design.EPS=engine.EPS=SENS['clip_epsilon']
+    if trial in ('eps','ma','presence_eps','presence_eps_ma'):
+        design.EPS,engine.EPS=SENS['logit_epsilon'],SENS['positive_epsilon']
+    engine.PRESENCE=trial.startswith('presence')
     y,final=series(name,fold,7)
     ok=mask(y,1,*pairs[0])&mask(y,1,*pairs[-1])
     masks=[v&ok for v in partition(y,fold,7)]
@@ -14,8 +17,8 @@ def one(job):
     r,d=np.nonzero(te)
     meta=dict(serie=name,fold=fold,trial=trial)
     out=dict(**meta,rep=r+1,day=d+1,y=np.asarray(y[r,d+1]))
-    if trial in ('clip','eps','ma'):
-        pred,dec,_=choose(y,1,pairs,masks,[('Z',True,trial=='ma')],CFG['half_lives'],final=final)
+    if trial in REFIT:
+        pred,dec,_=choose(y,1,pairs,masks,[('Z',True,trial.endswith('ma'))],CFG['half_lives'],final=final)
         choices=[]
         for k,v in [('J','Z_TS'),('T','Z_TIME'),('G','Z_GLOBAL')]:
             out[k]=pred[v]['loss']
@@ -50,5 +53,5 @@ def run(trials):
                 if i%40==39:print(trial,i+1,round(time.monotonic()-start,1),flush=True)
             pd.concat(dfs,ignore_index=True).to_csv(HERE/(trial+'_pred.csv'),index=False)
             pd.concat(choices,ignore_index=True).to_csv(HERE/(trial+'_choices.csv'),index=False)
-if __name__=='__main__':run(sys.argv[1:] or ['time','clip','eps','ma'])
+if __name__=='__main__':run(sys.argv[1:] or ['time',*REFIT])
 

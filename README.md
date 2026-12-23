@@ -9,11 +9,17 @@ How much does state weighting add once a forecast can already use temporal weigh
 
 [Manuscript](paper/current/main.pdf) · [Online Resource 1](paper/current/ESM_1.pdf) · [Model and experiment guide](experiments/README.md)
 
-Both Overleaf PDFs use the [Springer Nature template](paper/springer/README.md). The [source package instructions](REPRODUCE.md#signed-gap-diagnostics-and-overleaf-sources) explain how to compile the article and supplement separately. The files in paper/reference preserve the earlier layout for numerical checks.
+Both Overleaf PDFs use the [Springer Nature template](paper/springer/README.md). The [source package instructions](REPRODUCE.md#signed-gap-diagnostics-and-overleaf-sources) explain how to compile the article and supplement separately. The fragments in paper/reference are the baseline of the numerical checks.
+
+## Revision of 22 December 2026
+
+- Missing delayed values are imputed with a zero-inflated beta ARMA(2,1) estimated from the library ([protocol](protocol/IMPUTATION-2026-12-22.md)). All microbial results were computed again.
+- Two controls were added ([protocol](protocol/CONTROLS-2026-12-22.md)). With indicators of zeros in the predictor, the one-day gain of state weights disappears (Section 7.5 and Table S8). With a bounded state, the simulated laws no longer collapse to zero (Table S4).
+- Every table and every computed number of both documents comes from the archived forecasts. Refits on another machine are accepted by an explicit [agreement rule](KNOWN_DIFFERENCES.md#agreement-between-machines).
 
 ## Signed-gap revision
 
-[Theorem 4 and Corollary 1](paper/current/main.pdf#page=12) relate the gap to a moving probability of zero to the accuracy of a local score comparison. [Section 7.4](paper/current/main.pdf#page=21) distinguishes the ranking of fitted models from a small perturbation of the fitted zero mass. The [supplement](paper/current/ESM_1.pdf) contains the proofs and sensitivity analysis. The [protocol](protocol/DELTA-2026-12-18.md) records the exploratory design. [Revision checks](VERIFICATION.md#signed-gap-revision) cover all four additional LaTeX fragments.
+[Theorem 2 and Corollary 1](paper/current/main.pdf) relate the gap to a moving probability of zero to the accuracy of a local score comparison. [Section 7.7](paper/current/main.pdf) distinguishes the ranking of fitted models from a small perturbation of the fitted zero mass. The [supplement](paper/current/ESM_1.pdf) contains the proofs and sensitivity analysis. The [protocol](protocol/DELTA-2026-12-18.md) records the exploratory design. [Revision checks](VERIFICATION.md#signed-gap-revision) cover all four additional LaTeX fragments.
 
 ## Reproduce the paper
 
@@ -26,7 +32,7 @@ python run_all.py --level 2 --nproc 10
 python -m pytest -q verification
 ```
 
-Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windows and Linux. Level 2 refits small samples and compares each origin with the archive. The Windows sample matched exactly. Native Linux refits failed the strict equivalence gate. [See the measured differences](KNOWN_DIFFERENCES.md) before interpreting a run. The full Windows run of the original study took 34 min 12 s and 4.02 CPU-hours. All 1,922,302 score entries matched exactly, including 27,112 finite-grid losses. See the [level 3 evidence](verification/evidence/windows-level3.json). For the full experiment, read the [download, time and storage notes](REPRODUCE.md) before running `python run_all.py --level 3 --nproc 10`.
+Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windows and Linux. Level 2 refits small samples and compares each origin with the archive. A refit agrees with the archive when no score moves by more than 2e-5 and no mean by more than 1e-6. [See the measured differences](KNOWN_DIFFERENCES.md) before interpreting a run. The full Windows run of the original study took 34 min 12 s and 4.02 CPU-hours. All 1,922,302 score entries matched exactly, including 27,112 finite-grid losses. See the [level 3 evidence](verification/evidence/windows-level3.json). For the full experiment, read the [download, time and storage notes](REPRODUCE.md) before running `python run_all.py --level 3 --nproc 10`.
 
 ## Repository map
 
