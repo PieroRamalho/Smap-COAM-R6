@@ -49,6 +49,23 @@ def fits():
     return out,share,len(val)
 
 
+def longer(lead):
+    """The same representations at three or seven days, at the origins of the article."""
+    micro=read(code/'micro/test.csv').query('h==@lead and k==7').set_index(key).sort_index()
+    out={'main':pd.DataFrame({'J':micro.Z_TS,'T':micro.Z_TIME,'Jr':micro.ZM_TS,'Tr':micro.ZM_TIME})}
+    for arm,plain,errors in [('alt','eps','ma'),('ind','presence','presence_ma')]:
+        df=pd.DataFrame(index=micro.index)
+        for suffix,file in (('',plain),('r',errors)):
+            t=read(root/'ponte'/f'h{lead}_{file}_pred.csv').set_index(key).sort_index()
+            assert t.index.equals(micro.index)
+            np.testing.assert_allclose(t.y,micro.y,rtol=0,atol=1e-15)
+            c=read(root/'ponte'/f'h{lead}_{file}_choices.csv')
+            assert (c.testopt==1).all() and (c.validopt==1).all()
+            for m in ('J','T'):df[m+suffix]=t[m]
+        out[arm]=df
+    return out
+
+
 def resampling():
     """The same multiplicities of the test replicates as in diagnosticos.py."""
     s=json.loads((code/'experiment-settings.json').read_text(encoding='utf8'))['microbiome']['sensitivity']
@@ -118,6 +135,16 @@ def interval(lo,hi):
     return '$['+','.join(f'{v:.2f}' if round(v,1)==0 else f'{v:.1f}' for v in (lo,hi))+']$'
 
 
+def ones():
+    """Observed values equal to one, which the ZIB model does not represent."""
+    import sys
+    sys.path.insert(0,str(code))
+    import design
+    count={k:int((y[np.isfinite(y)]==1).sum()) for k,y in design.data().items()}
+    return dict(onesCount=str(sum(count.values())),onesSeries=str(sum(v>0 for v in count.values())),
+                observedTotal=f'{sum(int(np.isfinite(y).sum()) for y in design.data().values()):,}')
+
+
 def main():
     frames,share,nfold=fits();weights=resampling();rows=[]
     for arm,df in frames.items():
@@ -140,6 +167,12 @@ def main():
     macro.update(shareBoundLow=f'{100*low:.0f}',shareBoundHigh=f'{100*high:.0f}',
                  boundState=f'{law.state:.2f}',boundStateError=f'{law.state_se:.2f}')
     macro.update(imputation())
+    macro.update(ones())
+    for h,tag in ((3,'Three'),(7,'Seven')):
+        frames_h=longer(h)
+        for x,y,c in CONTRASTS:
+            v=summary(frames_h['ind'],x,y,weights);name='zeroInd'+c+tag
+            macro[name]=f"${v['median']:.2f}\\%$";macro[name+'Range']=interval(v['lo'],v['hi']);macro[name+'Wins']=str(v['wins'])
     text=''.join('\\newcommand{\\'+k+'}{'+v+'}\n' for k,v in macro.items())
     for part in ('artigo','suplemento'):(root/part/'bound.tex').write_text(text,encoding='utf8',newline='\n')
     label=dict(main='Coordinates only',alt=r'Coordinates only, $\epsilon=10^{-3}$',ind='With indicators',
@@ -151,6 +184,18 @@ def main():
             v=r.loc[arm,c]
             lines.append(' & '.join([label[arm],f"{v.loss1:.5f}",f"{v.loss2:.5f}",f"${v['median']:+.2f}$",interval(v.lo,v.hi),str(int(v.wins))])+r' \\')
     (root/'suplemento/presence.tex').write_text('\n'.join(lines)+'\n',encoding='utf8',newline='\n')
+    ahead={(h,arm,c):summary(df,x,y,weights) for h in (3,7) for arm,df in longer(h).items() for x,y,c in CONTRASTS}
+    pd.DataFrame(ahead).T.rename_axis(['h','setting','contrast']).to_csv(root/'diagnosticos/limites_longer.csv')
+    print(pd.DataFrame(ahead).T.round(4).to_string())
+    lines=[]
+    for x,y,c in CONTRASTS:
+        if lines:lines.append(r'\midrule')
+        for arm in ('main','alt','ind'):
+            cells=['$'+x.replace('Jr','J_r')+'$ vs $'+y.replace('Tr','T_r')+'$' if arm=='main' else '',label[arm]]
+            for h in (3,7):
+                v=ahead[h,arm,c];cells+=[f"${v['median']:+.2f}$",interval(v['lo'],v['hi']),str(v['wins'])]
+            lines.append(' & '.join(cells)+r' \\')
+    (root/'suplemento/presence_h.tex').write_text('\n'.join(lines)+'\n',encoding='utf8',newline='\n')
     lines=[]
     for law in ('G','T','S','TS'):
         v=s.loc['simulation_bounded',law]

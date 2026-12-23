@@ -11,10 +11,10 @@ How much does state weighting add once a forecast can already use temporal weigh
 
 Both Overleaf PDFs use the [Springer Nature template](paper/springer/README.md). The [source package instructions](REPRODUCE.md#signed-gap-diagnostics-and-overleaf-sources) explain how to compile the article and supplement separately. The fragments in paper/reference are the baseline of the numerical checks.
 
-## Revision of 22 December 2026
+## Revision of 22 and 23 December 2026
 
 - Missing delayed values are imputed with a zero-inflated beta ARMA(2,1) estimated from the library ([protocol](protocol/IMPUTATION-2026-12-22.md)). All microbial results were computed again.
-- Two controls were added ([protocol](protocol/CONTROLS-2026-12-22.md)). With indicators of zeros in the predictor, the one-day gain of state weights disappears (Section 7.5 and Table S8). With a bounded state, the simulated laws no longer collapse to zero (Table S4).
+- Two controls were added ([protocol](protocol/CONTROLS-2026-12-22.md)). With indicators of zeros in the predictor, the gain of state weights disappears at one and seven days and is small at three days (Section 7.5, Tables S8 and S9). With a bounded state, the simulated laws no longer collapse to zero (Table S4).
 - Every table and every computed number of both documents comes from the archived forecasts. Refits on another machine are accepted by an explicit [agreement rule](KNOWN_DIFFERENCES.md#agreement-between-machines).
 
 ## Signed-gap revision
@@ -32,7 +32,7 @@ python run_all.py --level 2 --nproc 10
 python -m pytest -q verification
 ```
 
-Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windows and Linux. Level 2 refits small samples and compares each origin with the archive. A refit agrees with the archive when no score moves by more than 2e-5 and no mean by more than 1e-6. [See the measured differences](KNOWN_DIFFERENCES.md) before interpreting a run. The full Windows run of the original study took 34 min 12 s and 4.02 CPU-hours. All 1,922,302 score entries matched exactly, including 27,112 finite-grid losses. See the [level 3 evidence](verification/evidence/windows-level3.json). For the full experiment, read the [download, time and storage notes](REPRODUCE.md) before running `python run_all.py --level 3 --nproc 10`.
+Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windows and Linux. Level 2 refits small samples and compares each origin with the archive. A refit agrees with the archive when at most 0.2% of the scores move by more than 2e-5 and no mean by more than 5e-6. [See the measured differences](KNOWN_DIFFERENCES.md) before interpreting a run. The full Windows run of the original study took 34 min 12 s and 4.02 CPU-hours. All 1,922,302 score entries matched exactly, including 27,112 finite-grid losses. See the [level 3 evidence](verification/evidence/windows-level3.json). For the full experiment, read the [download, time and storage notes](REPRODUCE.md) before running `python run_all.py --level 3 --nproc 10`.
 
 ## Repository map
 

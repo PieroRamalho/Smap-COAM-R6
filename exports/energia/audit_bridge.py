@@ -35,6 +35,7 @@ A['new']=dataset((r for r in rows(C/'micro/test.csv') if r['k']=='7' and r['h']=
 A['new_grid']=dataset(rows(D/'new_grid_matched.csv'))
 for p in D.glob('*_pred.csv'):
     label=p.stem[:-5]
+    if label[0]=='h' and label[1].isdigit():continue
     if label=='time':
         A[label]={}; A['timeBoth']={}
         for r in rows(p):
@@ -115,4 +116,22 @@ for folder in (C/'micro').glob('*_1_7'):
         delta=max(delta,np.max(np.abs(score-recorded)));total+=len(test)
 assert total==2*len(A['new_grid'])==2*len(A['new']) and delta<1e-12,(total,delta)
 print('S39 checks',total,delta)
-
+# The representation of zeros at three and seven days, rebuilt without pandas.
+stored={(r['h'],r['setting'],r['contrast']):r for r in rows(D.parent/'diagnosticos'/'limites_longer.csv')}
+worst=0
+for h in ('3','7'):
+    for contrast,first,second,files in [('JT','Z_TS','Z_TIME',('eps','presence')),('JrTr','ZM_TS','ZM_TIME',('ma','presence_ma'))]:
+        sets={'main':dataset((r for r in rows(C/'micro/test.csv') if r['k']=='7' and r['h']==h),first,second)}
+        for setting,name in zip(('alt','ind'),files):
+            sets[setting]=dataset(rows(D/f'h{h}_{name}_pred.csv'))
+            assert sets[setting].keys()==sets['main'].keys()
+            assert all(sets[setting][k][0]==sets['main'][k][0] for k in sets['main'])
+        for setting,values in sets.items():
+            losses=defaultdict(list)
+            for k,v in values.items():losses[k[0]].append(v[1:])
+            change=[100*(fsum(a for a,_ in v)/fsum(b for _,b in v)-1) for v in losses.values()]
+            r=stored[h,setting,contrast]
+            assert len(change)==45 and sum(x<0 for x in change)==float(r['wins'])
+            worst=max(worst,abs(median(change)-float(r['median'])))
+assert worst<1e-9
+print('Longer horizons',len(stored),'contrasts, largest difference in a median',worst)

@@ -49,8 +49,7 @@ coefficient is restricted to $[-0.95,0.95]$. In the local fits the errors
 form a fixed covariate, no recursion is involved, and all regression
 coefficients of the positive component may vary in $[-25,25]$. The
 model for the probability of zero uses the delays only. When fewer than
-$E+4$ responses in the library are positive, the ZIB model is replaced by a
-beta model for the restricted responses.
+$E+4$ responses in the library are positive, a beta model of the restricted responses is used.
 
 The weights are selected for each retained delay vector. The grid for the
 localisation parameter is $\theta=0,0.1,\ldots,2$ followed by
@@ -60,21 +59,18 @@ for monthly storage. A single Fisher scoring step from the global estimate
 is used to order the candidates of each procedure by validation CRPS. The
 leading candidates are then estimated with at most eight Fisher scoring
 steps, and $\theta$ is refined between the neighbouring grid points of the
-best joint candidate, which is itself retained. If the Kish size of the
-positive component is smaller than its number of covariates plus two, that
-component keeps its global estimate.
+best joint candidate, which is itself retained. The positive component keeps its global
+estimate if its Kish size is below its number of covariates plus two.
 
 For each procedure, the configuration with the smallest validation CRPS is
 selected. The library is then extended with the validation data, the model
-is estimated again, and the forecasts are evaluated on the test data. During
-the test period, the delay vector and the past error are updated with the
-observations available at each origin. Since only two delay vectors reach
+is estimated again, and the forecasts are evaluated on the test data, with the delay vector and the
+past error updated at each origin. Since only two delay vectors reach
 the local estimation, a vector that is adequate for a local model but not
-for a linear one may be excluded. The remaining numerical settings are given
-in Online Resource~1.
+for a linear one may be excluded. Online Resource~1 gives the remaining settings.
 
 \begin{figure}[!htbp]
-\centering\includegraphics[width=.96\linewidth]{Fig1.pdf}
+\centering\includegraphics[width=.92\linewidth]{Fig1.pdf}
 \caption{One-day forecast for a microbial series. (a) Relative abundance,
 with diamonds at the coordinates of the query on day \exDay{} and gaps at
 missing measurements. The open diamond is a value imputed
@@ -89,15 +85,15 @@ selected joint model with past errors has $E=\exE$, $\tau=\exTau$ and
 $\theta=\exTheta$. The temporal weights are largest near the experimental
 day of the query, whereas the state weights are largest for days with
 similar recent abundances. The product of the two kernels gives an effective
-size of $m=\exM$. The three forecast distributions in panel (d) are close to
-each other, although they rely on different observations.
+size of $m=\exM$. The three forecast distributions in panel (d) are close.
 
 \subsection{Use of generative AI in the research workflow}\label{ed:ai}
 
-Claude (Anthropic) assisted with preliminary calculations, code
-and drafting. OpenAI Codex assisted with literature searches,
-the development of mathematical arguments and proofs, the
-implementation and execution of the experiments, plotting scripts
-and revisions to the article and supplement. Separate AI agents
-checked derivations and compared the reported results with the
-computational outputs.
+OpenAI Codex assisted with literature searches, the development of mathematical
+arguments and proofs, the implementation and execution of the experiments, plotting scripts
+and revisions of the text. Claude (Anthropic) assisted with preliminary
+calculations, the implementation of the imputation in Section~\ref{ed:missing},
+the repetition of the microbial experiments with imputed values, the control
+analyses in Sections~\ref{ed:simweights} and~\ref{ed:zeros}, and the drafting and
+revision of the text. Separate AI agents checked
+derivations and compared the reported results with the computational outputs.

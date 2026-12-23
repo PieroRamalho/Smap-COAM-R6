@@ -29,6 +29,8 @@ def contents(work):
 
     energy = CODE + "energy_v2"
     yield "boundary.zip", [*[f"replica/ponte/{t}_{kind}.csv" for t in TRIALS for kind in ("choices", "pred")],
+                           *[f"replica/ponte/h{h}_{t}_{kind}.csv" for h in (3, 7) for t in ("eps", "ma", "presence", "presence_ma")
+                             for kind in ("choices", "pred")],
                            "replica/ponte/eps_grid.csv", "replica/ponte/hidden.csv",
                            *existing("replica/ponte", [f"retry_{n}.csv" for n in ("choices", "fits", "pred", "summary")])]
     yield "comparators.zip", [CODE + "comparadores/results/" + n for n in ("choices.csv", "scores.csv")]

@@ -130,14 +130,14 @@ errors, the approximation \eqref{ed:frozen} was not used in their forecasts. In
 an additional calculation with $\theta=1$, made after this result was known, the
 mean CRPS was \recFixedF{} with the errors
 held fixed, as in \eqref{ed:frozen}, and \recFixedD{} when the recursion was
-computed again at each trial value of the parameters. Fixing the error history thus had little effect in this case.
+computed again at each trial value of the parameters. Fixing the error history thus had little effect.
 
 \subsection{Conditions for the use of localisation}\label{ed:conditions}
 
 The two applications indicate when state weights can be expected to improve on a
 global model. In the microbial data, each query could be compared with several
-trajectories at similar states, and the improvement was observed in most series
-as long as the predictor did not distinguish zeros explicitly.
+trajectories at similar states, and the improvement was observed in most series,
+although little of it remained when the predictor distinguished zeros explicitly.
 The stored-energy series consists of a single trajectory with a slowly varying
 state. At the shortest horizon, a global linear predictor on the logit scale was
 sufficient, and the reduction in the effective sample size was not compensated by a

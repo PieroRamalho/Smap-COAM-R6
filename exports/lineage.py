@@ -20,7 +20,7 @@ FOLDS = "folds.csv"
 CONTRASTS = "tables/contrasts.csv"
 WINDOWS = "replica/energia/calendar.csv, replica/energia/runs/*/{choices,validation,test}.csv"
 LIMITS = ("micro/{test,choices}.csv, replica/ponte/{eps,ma,presence,presence_ma,presence_eps,"
-          "presence_eps_ma}_{pred,choices}.csv")
+          "presence_eps_ma,h3_*,h7_*}_{pred,choices}.csv")
 BOUNDED = "simulation/test.csv, simulation_bounded/test.csv, simulation.py"
 PAIRS = ("replica/ponte/comparisons.csv, replica/ponte/{eps,ma}_pred.csv, "
          "replica/ponte/retry_choices.csv, micro/test.csv")
@@ -73,6 +73,8 @@ record("drawsUsed", BOOT, D)
 BOUND_KEYS = ["altStateGain"]
 BOUND_KEYS += [f"zero{arm}{pair}{field}" for arm in ("Alt", "Ind", "Val")
                for pair in ("JT", "JrTr") for field in ("", "Range", "Wins")]
+BOUND_KEYS += [f"zeroInd{pair}{h}{field}" for h in ("Three", "Seven")
+               for pair in ("JT", "JrTr") for field in ("", "Range", "Wins")]
 BOUND_KEYS += [f"zeroLoss{arm}{model}" for model in "JT" for arm in ("Main", "Alt", "Ind")]
 record(" ".join(BOUND_KEYS), LIMITS, L)
 SHARE_KEYS = ["shareLow", "shareHigh", "shareBoundLow", "shareBoundHigh", "boundState", "boundStateError"]
@@ -81,7 +83,9 @@ HIDDEN_KEYS = ["hiddenBeatMean", "hiddenBeatLast", "hiddenExcess"]
 record(" ".join(HIDDEN_KEYS), "replica/ponte/hidden.csv", L)
 LAST_KEYS = ["lastOne", "lastThree", "lastSeven"]
 record(" ".join(LAST_KEYS), "last_scores.csv", L)
-BOUND_KEYS += SHARE_KEYS + HIDDEN_KEYS + LAST_KEYS
+ONES_KEYS = ["onesCount", "onesSeries", "observedTotal"]
+record(" ".join(ONES_KEYS), "inputs.zip", L)
+BOUND_KEYS += SHARE_KEYS + HIDDEN_KEYS + LAST_KEYS + ONES_KEYS
 
 GAPS = "tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}"
 GAP_KEYS = ("gapNode gapRest gapFirst gapSecond gapOrigins gapEligible gapSeries gapPositive "
@@ -90,7 +94,7 @@ GAP_KEYS = ("gapNode gapRest gapFirst gapSecond gapOrigins gapEligible gapSeries
 record(" ".join(GAP_KEYS[:4]), "tables/delta.json, constructed uniform example", "exports/delta.py")
 record(" ".join(GAP_KEYS[4:]), GAPS, "exports/delta.py")
 
-# In the order of the tables in the article (3 to 10) and in the supplement (S1 to S12).
+# In the order of the tables in the article (3 to 10) and in the supplement (S1 to S13).
 TABLES = {
     "artigo/laws.tex": (P, "tables/simulation.csv"),
     "artigo/chosen.tex": (P, "tables/selection.csv"),
@@ -108,6 +112,7 @@ TABLES = {
     "suplemento/anchor.tex": (P, "tables/removal.csv"),
     "suplemento/bridge.tex": (B, PAIRS),
     "suplemento/presence.tex": (L, LIMITS),
+    "suplemento/presence_h.tex": (L, LIMITS),
     "suplemento/energy_settings.tex": (P, "energy_v2/choices.csv, energy_v2/*/screen.csv"),
     "suplemento/years_full.tex": (Y, WINDOWS),
     "suplemento/ribeiro.tex": (P, "ribeiro/reference.csv"),

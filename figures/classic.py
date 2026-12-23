@@ -9,17 +9,31 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.ticker import NullLocator, ScalarFormatter
 import numpy as np
 import pandas as pd
 
 
+def sans():
+    """The journal asks for Helvetica or Arial. Liberation Sans has the widths of Arial."""
+    for name in ("Arial", "Liberation Sans", "DejaVu Sans"):
+        try:
+            font_manager.findfont(name, fallback_to_default=False)
+            return name
+        except ValueError:
+            continue
+
+
+FONT = sans()
 BLUE, OCHRE = "#1f4e79", "#b5651d"
 SKY, GREEN, RED = "#2a78d6", "#139669", "#d85022"
 # Design for a 119 mm printed column as well as the slightly wider sn-jnl draft.
 WIDTH = 119 / 25.4
 STYLE = {
-    "font.family": "DejaVu Serif", "font.size": 8.5,
+    "font.family": FONT, "font.size": 8.5, "mathtext.fontset": "custom",
+    "mathtext.rm": FONT, "mathtext.it": FONT + ":italic", "mathtext.bf": FONT + ":bold",
+    "mathtext.cal": FONT, "mathtext.sf": FONT, "mathtext.tt": FONT,
     "axes.spines.top": False, "axes.spines.right": False,
     "axes.linewidth": .55, "axes.titlesize": 9, "axes.titlepad": 4,
     "axes.labelpad": 2, "axes.axisbelow": True,
@@ -205,8 +219,7 @@ def micro_effects(root):
 def render(root, out):
     out.mkdir(parents=True, exist_ok=True)
     with plt.rc_context(STYLE):
-        with plt.rc_context({"font.family": "DejaVu Sans"}):
-            save(neighbourhood(root), out, "neighbourhood")
+        save(neighbourhood(root), out, "neighbourhood")
         save(omitted(root), out, "omitted")
         save(micro_effects(root), out, "micro_effects")
 

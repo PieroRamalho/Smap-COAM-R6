@@ -39,7 +39,7 @@ Run each line from the repository root. Levels 1 and 2 are independent and use o
 
 | Command | Expected outcome |
 |---|---|
-| `python run_all.py --level 1` | Regenerate and compare 26 LaTeX fragments. Recompute plot inputs. Render the three current figures, their three earlier versions and six alternatives. Compile `paper/main.pdf` and `paper/ESM_1.pdf`. |
+| `python run_all.py --level 1` | Regenerate and compare 27 LaTeX fragments. Recompute plot inputs. Render the three current figures, their three earlier versions and six alternatives. Compile `paper/main.pdf` and `paper/ESM_1.pdf`. |
 | `python run_all.py --level 1 --only tables` | Regenerate numeric fields and run the paired audits. Stop before drawing. |
 | `python run_all.py --level 1 --only figures` | Run through the drawing stage, including its table dependencies. |
 | `python run_all.py --level 1 --only paper` | Run all dependencies and typeset both documents. Completed steps with valid hashes are reused. |

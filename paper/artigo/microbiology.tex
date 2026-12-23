@@ -16,12 +16,13 @@ proportions and not to growth rates or interactions between species.
 
 The data consist of \numberASV{} treatment--ASV series taken from the tables
 released by the authors \citep{fujita2023dados}. The series were selected
-retrospectively, and some of them had been examined in preliminary studies.
+retrospectively, and some of them had been examined in preliminary studies. Of the \observedTotal{} observed values,
+\onesCount{} are equal to one, in \onesSeries{} series, and they are restricted to
+$1-10^{-5}$ in the likelihood.
 For each series and horizon, one replicate is
-reserved for testing, the next one is used for validation, and the remaining
-six form the library. After selection, the model is estimated again with the
-seven reference replicates. The procedure is repeated cyclically over the
-eight replicates. Forecasts are issued every second day, and the spacing of
+reserved for testing, the next one is used for validation, and the remaining six
+form the library, cyclically over the eight replicates. After selection, the model
+is estimated again with the seven reference replicates. Forecasts are issued every second day, and the spacing of
 the delays is chosen from $\{1,2,3,5,7\}$ days. Since the library contains
 other replicates over the whole experiment, the exercise evaluates the
 transfer of information between replicates and not real-time forecasting.
@@ -31,10 +32,9 @@ transfer of information between replicates and not real-time forecasting.
 About 9\% of the scheduled observations are missing, most of them as isolated
 days. If every delay vector with a missing coordinate were discarded, the
 coverage condition of Section~\ref{ed:procedure} would exclude all dimensions
-larger than five. The missing delayed values are therefore imputed with a beta
-ARMA model, the global model of Section~\ref{ed:model}. A zero-inflated beta
-ARMA(2,1) model, with two delays and one past error, is estimated from the
-complete pairs of the library. Its recursion is run along each trajectory, and a missing
+larger than five. The missing delayed values are therefore imputed with the global model of
+Section~\ref{ed:model}. A zero-inflated beta ARMA(2,1) model, with two delays and one
+past error, is estimated from the complete pairs of the library. Its recursion is run along each trajectory, and a missing
 value is replaced by the median of its one-step predictive distribution, given
 the observed and previously imputed values of the same trajectory. The
 median is preferred to the mean because it is preserved by the logit
@@ -104,7 +104,8 @@ the lower score in \winsStateMAOne{} series, and of \StateMAThree{} at three
 days, with \winsStateMAThree{} series. The resampling interval of this
 comparison was below zero at all horizons. The effect was smaller at three
 and seven days when past errors were available. Figure~\ref{ed:microplot}
-shows that the sign of the change was not uniform across series.
+shows that the sign of the change was not uniform across series. Section~\ref{ed:zeros}
+examines how these results depend on the representation of zeros.
 
 Past errors improved the global model. The median change from $G$ to $G_r$ was
 \GlobalMemOne{}, \GlobalMemThree{} and \GlobalMemSeven{} at one, three and
@@ -121,7 +122,7 @@ The comparison does not separate this estimation cost from changes in the
 selected delays.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{Fig3.pdf}
+\includegraphics[width=.94\linewidth]{Fig3.pdf}
 \caption{Relative changes in mean CRPS by microbial series. Boxes contain the
 central half of the series and black bars mark the medians. Circles are used
 for comparisons with a negative median and triangles for the others. Negative

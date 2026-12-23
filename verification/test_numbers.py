@@ -1,6 +1,7 @@
 """Test the paper at displayed precision and guard the source of each result."""
 from pathlib import Path
 import csv
+import json
 import re
 import shutil
 import subprocess
@@ -34,9 +35,9 @@ def staged():
 def test_result_regression(staged):
     for candidate in (staged / "replica", PAPER / "generated"):
         result = check(candidate, BASELINE)
-        assert result["macros"] == 230
-        assert result["tables"] == 20
-        assert result["numeric_cells"] == 959
+        assert result["macros"] == 245
+        assert result["tables"] == 21
+        assert result["numeric_cells"] == 997
 
 
 def test_export_routes_and_field_ledger(staged):
@@ -122,3 +123,17 @@ def test_gate_rejects_edits(tmp_path, filename):
     bad.write_text(re.sub(r"\d", lambda m: str((int(m[0]) + 1) % 10), s, count=1), encoding="utf8")
     with pytest.raises(ValueError, match="LaTeX regression failed"):
         check(tmp_path, BASELINE)
+
+
+def test_second_platform_sentence_matches_its_record():
+    """Supplement S7 states these counts in fixed text."""
+    record = json.loads((ROOT/"verification/evidence/second-platform-micro.json").read_text())
+    moved = record["folds_with_a_score_moving_more_than_2e_5"]
+    assert (len(moved), record["folds"], record["origins"]) == (7, 1080, 42124)
+    assert max(m["largest"] for m in moved) < 0.011
+    for horizon in record["medians"].values():
+        for contrast in horizon.values():
+            assert f'{contrast["repeat"]:.2f}' == f'{contrast["archive"]:.2f}'
+            assert contrast["wins"][0] == contrast["wins"][1]
+    text = " ".join((ROOT/"paper/suplemento/protocol.tex").read_text(encoding="utf8").split())
+    assert r"In 7 of the 1,080 folds some score changed by more than $2\times10^{-5}$, by 0.011 at most" in text

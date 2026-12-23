@@ -5,6 +5,8 @@ import sys
 import subprocess
 from zipfile import ZipFile
 
+import pytest
+
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from figures.build import STEMS, REDESIGN, drawing, coordinates
@@ -88,3 +90,15 @@ def test_paper_gate():
     for fn in ("main","ESM_1"):
         path=ROOT/f"paper/{fn}.pdf"
         assert path.is_file() and path.read_bytes().startswith(b"%PDF-")
+
+
+def test_manuscript_figures_use_an_arial_compatible_face():
+    """The journal asks for Helvetica or Arial. No other face may enter the three figures."""
+    from figures.classic import FONT
+    if FONT == "DejaVu Sans":
+        pytest.skip("Neither Arial nor Liberation Sans is installed")
+    name = FONT.replace(" ", "").encode()
+    for stem in STEMS:
+        content = (ROOT/f"paper/generated/figures/classic/{stem}.pdf").read_bytes()
+        faces = {f.split(b"+")[-1] for f in re.findall(rb"/BaseFont /([A-Za-z0-9+\-]+)", content)}
+        assert faces and all(f.startswith(name) for f in faces)

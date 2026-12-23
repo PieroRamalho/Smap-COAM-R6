@@ -1,0 +1,156 @@
+{
+ "description": "Main ZIB fits of 22 December repeated on a second platform, seven reference replicates.",
+ "archive": "Linux, CPython 3.10, SciPy 1.15.3",
+ "repeat": "Linux, CPython 3.13.18, NumPy 2.4.4, SciPy 1.17.1",
+ "origins": 42124,
+ "folds": 1080,
+ "folds_with_a_score_moving_more_than_2e_5": [
+  {
+   "serie": "SA_X_0002",
+   "fold": 3,
+   "h": 7,
+   "largest": 0.007383889002918455
+  },
+  {
+   "serie": "SA_X_0015",
+   "fold": 1,
+   "h": 7,
+   "largest": 3.496650918051458e-05
+  },
+  {
+   "serie": "SA_X_0018",
+   "fold": 4,
+   "h": 3,
+   "largest": 0.010407773504885032
+  },
+  {
+   "serie": "SA_X_0018",
+   "fold": 6,
+   "h": 1,
+   "largest": 0.0007390199251801899
+  },
+  {
+   "serie": "SA_X_0018",
+   "fold": 6,
+   "h": 3,
+   "largest": 8.654152484939559e-05
+  },
+  {
+   "serie": "WB_X_0012",
+   "fold": 4,
+   "h": 7,
+   "largest": 2.0992974422318067e-05
+  },
+  {
+   "serie": "WC_X_0063",
+   "fold": 0,
+   "h": 3,
+   "largest": 4.1877472761159273e-05
+  }
+ ],
+ "share_of_scores_moving_more_than_2e_5": 0.0005816161807995443,
+ "medians": {
+  "1": {
+   "Z_TS/Z_TIME": {
+    "repeat": -6.183673025534286,
+    "archive": -6.183673025517466,
+    "wins": [
+     39,
+     39
+    ]
+   },
+   "ZM_TS/ZM_TIME": {
+    "repeat": -5.753637161973312,
+    "archive": -5.753637161988012,
+    "wins": [
+     40,
+     40
+    ]
+   },
+   "ZM_GLOBAL/Z_GLOBAL": {
+    "repeat": -2.580550558573036,
+    "archive": -2.5805505585757227,
+    "wins": [
+     32,
+     32
+    ]
+   },
+   "ZM_TS/Z_TS": {
+    "repeat": 0.037992381404672315,
+    "archive": 0.037992359869520875,
+    "wins": [
+     21,
+     21
+    ]
+   }
+  },
+  "3": {
+   "Z_TS/Z_TIME": {
+    "repeat": -5.023719347894562,
+    "archive": -5.02372897920893,
+    "wins": [
+     38,
+     38
+    ]
+   },
+   "ZM_TS/ZM_TIME": {
+    "repeat": -3.347059444777045,
+    "archive": -3.3470594447583935,
+    "wins": [
+     34,
+     34
+    ]
+   },
+   "ZM_GLOBAL/Z_GLOBAL": {
+    "repeat": -2.1685915110976617,
+    "archive": -2.168591511107043,
+    "wins": [
+     35,
+     35
+    ]
+   },
+   "ZM_TS/Z_TS": {
+    "repeat": 0.7623654300990879,
+    "archive": 0.7623654307720606,
+    "wins": [
+     20,
+     20
+    ]
+   }
+  },
+  "7": {
+   "Z_TS/Z_TIME": {
+    "repeat": -2.473969237079532,
+    "archive": -2.4739692370795985,
+    "wins": [
+     33,
+     33
+    ]
+   },
+   "ZM_TS/ZM_TIME": {
+    "repeat": -1.981150041270674,
+    "archive": -1.981150041271551,
+    "wins": [
+     30,
+     30
+    ]
+   },
+   "ZM_GLOBAL/Z_GLOBAL": {
+    "repeat": -2.0890118241211897,
+    "archive": -2.089011824118814,
+    "wins": [
+     31,
+     31
+    ]
+   },
+   "ZM_TS/Z_TS": {
+    "repeat": 0.15510168263876967,
+    "archive": 0.15510168263666024,
+    "wins": [
+     22,
+     22
+    ]
+   }
+  }
+ }
+}

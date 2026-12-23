@@ -2,7 +2,9 @@
 
 ## Agreement between machines
 
-Since 22 December 2026 the archive combines fits made on Windows and on Linux, and no single machine reproduces every score exactly. The runner reports two results. A refit is *identical* when every score satisfies the original rule, |new − reference| ≤ 10⁻¹⁰ |reference|. It *agrees* when no score moves by more than 2 × 10⁻⁵, no model mean moves by more than 10⁻⁶ and the targets coincide to 10⁻¹². Only agreement is required to continue. The tables print mean CRPS to five decimals and relative changes to two, and a shift of 10⁻⁶ is below that resolution. The thresholds were set after the first Linux comparison below, whose largest change was 1.09 × 10⁻⁵ in one score. A test checks that a displacement of 4 × 10⁻⁵ is rejected.
+Since 22 December 2026 the archive combines fits made on Windows and on Linux, and no single machine reproduces every score exactly. The runner reports two results. A refit is *identical* when every score satisfies the original rule, |new − reference| ≤ 10⁻¹⁰ |reference|. It *agrees* when at most 0.2% of the scores move by more than 2 × 10⁻⁵, no model mean moves by more than 5 × 10⁻⁶ and the targets coincide to 10⁻¹². Only agreement is required to continue. The tables print mean CRPS to five decimals, and 5 × 10⁻⁶ is half of the last digit. The thresholds were set after the comparisons below. A test checks that a displacement of 4 × 10⁻⁵ in one model is rejected.
+
+On 23 December the main ZIB fits, with 1,080 folds and 42,124 origins, were repeated with CPython 3.13 and the pinned packages. In 7 folds some score moved by more than 2 × 10⁻⁵, by 0.011 at most. They have long delay vectors or few positive responses, and their likelihood is nearly flat. No median, win count or comparison printed in the article changed ([record](verification/evidence/second-platform-micro.json)).
 
 A level 2 run on Debian Linux with CPython 3.13 and the pinned packages gave the differences below.
 

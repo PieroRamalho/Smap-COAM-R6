@@ -1,33 +1,34 @@
 \subsection{Effect of the representation of zeros}\label{ed:zeros}
 
-An observed zero contributes to the ZIB likelihood through its indicator, but
-as a coordinate of the delay vector it is represented by the finite value
-$g(\epsilon)$ in \eqref{ed:clip}. The choice of $\epsilon$ determines the
-distance between zeros and small positive values and may affect both the
-regression and the state weights. The selection and the estimation of the
-one-day models were therefore repeated in two ways. In the first, we used
+As a coordinate of the delay vector, a zero is represented by the finite value
+$g(\epsilon)$ in \eqref{ed:clip}. The choice of $\epsilon$ determines its
+distance from small positive values and may affect both the regression and the
+state weights. The models were therefore selected and estimated again in two ways. In the first, we used
 $\epsilon=10^{-3}$ in \eqref{ed:clip} and $10^{-6}$ in the beta likelihood,
 instead of $10^{-5}$ in both. In the second, the predictor also received, for
 each delay, an indicator of a positive value. The regression can then assign its
 own effect to a zero, whatever the value of $\epsilon$, while the distances
 between states remain the original ones. The evaluation used the original observations.
 
-The effect of state weights was smaller in both cases. With the alternative
+At one day, the effect of state weights was smaller in both cases. With the alternative
 $\epsilon$, the median change from $T_r$ to $J_r$ was \zeroAltJrTr{}, with $J_r$
 better in \zeroAltJrTrWins{} series and a resampling interval of
 \zeroAltJrTrRange{}, and that from $T$ to $J$ was \zeroAltJT{}, with $J$ better
 in \zeroAltJTWins{} series and an interval of \zeroAltJTRange{}. With the
-indicators, the corresponding changes were \zeroIndJrTr{} (\zeroIndJrTrWins{}
-series, \zeroIndJrTrRange{}) and \zeroIndJT{} (\zeroIndJTWins{} series,
-\zeroIndJTRange{}).
+indicators, the corresponding changes were \zeroIndJrTr{} (\zeroIndJrTrWins{} series, \zeroIndJrTrRange{}) and \zeroIndJT{} (\zeroIndJTWins{} series,
+\zeroIndJTRange{}). For longer horizons and with the indicators, the change from
+$T_r$ to $J_r$ was \zeroIndJrTrThree{} at three days (\zeroIndJrTrThreeWins{} series,
+\zeroIndJrTrThreeRange{}) and \zeroIndJrTrSeven{} at seven days
+(\zeroIndJrTrSevenWins{} series, \zeroIndJrTrSevenRange{}).
 
-The absolute scores explain the difference. The mean CRPS of $J$ was
+The absolute scores at one day explain the difference. The mean CRPS of $J$ was
 \zeroLossMainJ{} in the main analysis, \zeroLossAltJ{} with the alternative
 $\epsilon$ and \zeroLossIndJ{} with the indicators, whereas that of $T$
 decreased from \zeroLossMainT{} to \zeroLossAltT{} and \zeroLossIndT{}. Most of
 the advantage of state weighting in Table~\ref{ed:microtab} is consequently due
-to its lower sensitivity to the representation of zeros. State weights separate
-zeros from positive values, which the indicators accomplish within a global
-predictor. At one day, these data therefore provide no clear evidence that state
-weights improve an autoregression that already distinguishes zeros, although the joint procedures with the
-alternative $\epsilon$ had the lowest mean CRPS (Online Resource~1).
+to its lower sensitivity to the representation of zeros. State weights separate zeros
+from positive values, which the indicators accomplish within a global
+predictor. These data therefore provide no clear evidence at one and seven days
+that state weights improve an autoregression that already distinguishes zeros,
+although the joint procedures with the alternative $\epsilon$ had the lowest
+mean CRPS at one day (Online Resource~1).

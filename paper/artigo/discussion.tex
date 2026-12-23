@@ -3,10 +3,8 @@
 We proposed a local-likelihood S-map for time series of proportions. The
 method combines the conditional distributions of beta autoregressive models
 with the state-dependent weights of empirical dynamic modelling, and includes
-the forecast errors of a global recursion as a covariate. Since global and
-local models are restrictions of the same criterion, the effects of state
-weights, temporal weights and past errors can be compared on common forecast
-origins.
+the forecast errors of a global recursion as a covariate. The effects of state weights, temporal weights and past
+errors can therefore be compared within a single criterion.
 
 Theorem~\ref{ed:projection} separates the gain that localisation can provide
 from the information that it cannot recover when the delays are fixed. The
@@ -22,29 +20,28 @@ of closed-form scores in the selection of $\theta$.
 The empirical results were mixed. In the microbial data, state weights improved
 the forecasts after temporal weights and past errors had been included. The size
 of the improvement at one day decreased from \gainStateMAOne\% to
-\altStateGain\% when zeros were represented by a less extreme value, and no
-improvement remained when the predictor contained indicators of zeros. The gain
-should therefore not be read as evidence of nonlinear dynamics away from the
+\altStateGain\% when zeros were represented by a less extreme value and disappeared when the
+predictor contained indicators of zeros. With the indicators, a small improvement
+remained only at three days. The gain should therefore not be read as evidence of nonlinear dynamics away from the
 boundary. Past errors improved the global model at all horizons but did not
 improve the joint one. In the stored-energy data, the global models were superior
 at the weekly horizon and, with a seasonal component, at the monthly one. Local
 models improved the daily forecasts at longer horizons only under some choices of
 the validation period. In both applications, localisation was useful when the
 global predictor omitted a feature that the state weights could recover, and
-unnecessary when a global model represented that feature directly.
+unnecessary when a global model represented it.
 
 The study has limitations. The microbial series were selected retrospectively and
 share communities, and the resampling intervals do not include the uncertainty of
-selection, estimation and imputation. The stored-energy comparisons refer to one
-subsystem and one test period. The estimator depends on generated errors,
+selection, estimation and imputation. The energy comparisons refer to one subsystem and
+one test period. The estimator depends on generated errors,
 and its asymptotic distribution was not derived. If the fitted slopes are to be
 interpreted as interactions between species \citep{deyle2016tracking}, further
 assumptions are required, because the slopes differ from the derivatives of the
 forecast function.
 
-Several extensions are possible. The indicators of zeros
-could be included in the main specification and combined with a distance that
-treats zeros separately. The consistency of
+Several extensions are possible. The indicators of zeros could be combined with a
+distance that treats zeros separately. The consistency of
 the local estimator with generated errors under dependence is an open problem.
-Seasonal components could be included in the local predictor, which would allow
-state weights to be assessed around a seasonal beta ARMA model. Finally, the weights could be selected on several validation periods.
+Seasonal components could also be
+included in the local predictor.

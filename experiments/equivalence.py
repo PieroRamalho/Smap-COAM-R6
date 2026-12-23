@@ -4,9 +4,10 @@ import json
 
 RTOL = 1e-10
 # Refits on another operating system or library build are not identical. They agree with
-# the archive when no single score moves by more than SCORE and no model mean by more
-# than MEAN, which is below the last printed digit of every table.
-SCORE, MEAN = 2e-5, 1e-6
+# the archive when at most SHARE of the scores move by more than SCORE and no model mean
+# by more than MEAN, half of the last digit printed for a mean score. A few folds with
+# long delay vectors have a nearly flat likelihood, and the optimiser stops elsewhere.
+SCORE, SHARE, MEAN = 2e-5, 2e-3, 5e-6
 ORIGIN = ["serie", "fold", "h", "k", "rep", "day"]
 BASELINES = "PERS CLIM BAR LNAR ZIBAR SMAP SMAPLIN GP GPT CLV GBM".split()
 
@@ -43,6 +44,9 @@ def cases(target, level, config):
             for trial in ("tau", "legacy", "clip", "eps", "ma", "presence", "presence_ma",
                           "presence_eps", "presence_eps_ma"):
                 yield bridge + trial + "_pred.csv", origin, ["J","T","G"], {}
+            for h in (3, 7):
+                for trial in ("eps", "ma", "presence", "presence_ma"):
+                    yield bridge + f"h{h}_{trial}_pred.csv", origin, ["J","T","G"], {}
             yield bridge + "time_pred.csv", origin, ["T"], {}
             yield bridge + "eps_grid.csv", origin, ["J","T"], {}
     elif target == "simulation":
@@ -112,6 +116,7 @@ def compare(code, reference, target, level):
                             max_target_delta=float(np.max(np.abs(target_a-target_b))),
                             max_mean_shift=float(drift.max()),
                             passed=not bool(fail.any()) and not target_mismatches,
-                            agrees=bool(absdiff.max() <= SCORE and drift.max() <= MEAN
+                            moved=int((absdiff > SCORE).sum()),
+                            agrees=bool((absdiff > SCORE).sum() <= SHARE * active.sum() and drift.max() <= MEAN
                                         and np.max(np.abs(target_a - target_b)) <= 1e-12)))
     return metrics

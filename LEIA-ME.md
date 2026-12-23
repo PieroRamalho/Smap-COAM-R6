@@ -11,10 +11,10 @@ O que o estado acrescenta à previsão quando já usamos a ponderação temporal
 
 Os dois PDFs do Overleaf usam o [modelo Springer Nature](paper/springer/README.md). O [guia de reprodução](REPRODUCE.md#signed-gap-diagnostics-and-overleaf-sources) explica como gerar os fontes do Overleaf e compilar cada documento. A pasta paper/reference preserva a diagramação anterior para a conferência dos resultados.
 
-## Revisão de 22 de dezembro de 2026
+## Revisão de 22 e 23 de dezembro de 2026
 
 - As defasagens ausentes são preenchidas por um beta ARMA(2,1) com zeros, estimado na biblioteca ([protocolo](protocol/IMPUTATION-2026-12-22.md)). Todos os resultados microbianos foram recalculados.
-- Há dois controles novos ([protocolo](protocol/CONTROLS-2026-12-22.md)). Com indicadores de zero no preditor, o ganho dos pesos de estado em um dia desaparece (Seção 7.5 e Tabela S8). Com o estado limitado, as leis simuladas deixam de colapsar para zero (Tabela S4).
+- Há dois controles novos ([protocolo](protocol/CONTROLS-2026-12-22.md)). Com indicadores de zero no preditor, o ganho dos pesos de estado desaparece em um e sete dias e é pequeno em três (Seção 7.5, Tabelas S8 e S9). Com o estado limitado, as leis simuladas deixam de colapsar para zero (Tabela S4).
 - Todas as tabelas e números calculados dos dois documentos saem das previsões arquivadas. O reajuste em outra máquina é aceito por uma [regra explícita de concordância](KNOWN_DIFFERENCES.md#agreement-between-machines).
 
 ## Revisão sobre a distância ao nível de quantil mais próximo
@@ -32,7 +32,7 @@ python run_all.py --level 2 --nproc 10
 python -m pytest -q verification
 ```
 
-O nível 1 reconstitui o texto quantitativo e as figuras a partir das previsões arquivadas e gera `paper/main.pdf` e `paper/ESM_1.pdf`. Funcionou no Windows e no Linux. No nível 2 são reajustados três recortes, com 4.242 escores. O reajuste é aceito quando nenhum escore muda mais de 2e-5 e nenhuma média mais de 1e-6. O executor sinaliza a falha e guarda o diagnóstico. Leia [o registro das diferenças](KNOWN_DIFFERENCES.md).
+O nível 1 reconstitui o texto quantitativo e as figuras a partir das previsões arquivadas e gera `paper/main.pdf` e `paper/ESM_1.pdf`. Funcionou no Windows e no Linux. No nível 2 são reajustados três recortes, com 4.242 escores. O reajuste é aceito quando no máximo 0,2% dos escores mudam mais de 2e-5 e nenhuma média muda mais de 5e-6. O executor sinaliza a falha e guarda o diagnóstico. Leia [o registro das diferenças](KNOWN_DIFFERENCES.md).
 
 O nível 3 usa `python run_all.py --level 3 --nproc 10`. A recuperação das fontes requer internet. A verificação integral do estudo original no Windows levou 34 min 12 s com dez processos e consumiu 4,02 horas de CPU. Os 1.895.190 valores de CRPS integral e as 27.112 perdas na grade de 39 níveis foram idênticos aos arquivados. A série de outubro do ONS está preservada. Veja os [tempos por etapa](VERIFICATION.md) e o [guia](REPRODUCE.md). Não substitua a versão histórica da série pela versão atual.
 

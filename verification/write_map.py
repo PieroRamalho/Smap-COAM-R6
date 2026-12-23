@@ -11,7 +11,7 @@ ABSTRACT={
     'numberASV':'Number of microbial series',
     'gainStateMAOne':'State gain at one day, with a past error',
 }
-LOCATIONS=dict(zip(TABLES,[*map(str,range(3,11)),*[f"S{n}" for n in range(1,13)]],strict=True))
+LOCATIONS=dict(zip(TABLES,[*map(str,range(3,11)),*[f"S{n}" for n in range(1,14)]],strict=True))
 
 
 def render():

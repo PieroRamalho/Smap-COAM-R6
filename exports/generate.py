@@ -37,7 +37,7 @@ def stage(work):
                 "short_check/test.csv", "last_scores.csv", "comparadores/results/scores.csv",
                 "energy_v2/test.csv", "ribeiro/forecasts.csv")]
     required += [rev / p for p in ("ponte/ponte.py", "ponte/history.zip",
-                 "ponte/eps_grid.csv", "ponte/presence_eps_ma_pred.csv", "ponte/hidden.csv",
+                 "ponte/eps_grid.csv", "ponte/presence_eps_ma_pred.csv", "ponte/hidden.csv", "ponte/h7_ma_pred.csv",
                  "energia/calendar.csv")]
     missing = [str(p.relative_to(work)) for p in required if not p.is_file()]
     if missing:

@@ -27,7 +27,7 @@ by dividing already rounded numbers.
 | Article, Tables 5 and 6 | Median paired percent change, conditional resampling range and wins | Changes to two decimals and the 2.5th and 97.5th percentiles to one. Denominators are the series-specific comparator means. The family search is FREE, distinct from fixed ZIB and the supplementary SELECT. |
 | Article, Table 7 | Local signed-gap checks | Absolute slope error to six decimals. Counts refer to individual forecasts. |
 | Article, Table 8 | Number of chronological test origins and mean scores | Multiply a score in proportions by 100 for percentage points, then display three decimals. |
-| Article, Table 9 | Test contrasts by validation period | Subset of Table S10, models without past errors, to two decimals. |
+| Article, Table 9 | Test contrasts by validation period | Subset of Table S11, models without past errors, to two decimals. |
 | Article, Table 10 | Seasonal mean CRPS and relative change | Score in proportions to six decimals. Change relative to the matching AR model to two decimals. |
 | Supplement, Tables S1 and S3 | Support counts and simulation controls | Integer counts and percentage excess relative to the oracle to two decimals. |
 | Supplement, Table S2 | Imputation of hidden days | Mean absolute error to four decimals and agreement on zeros to three, over the 45 series. |
@@ -36,10 +36,11 @@ by dividing already rounded numbers.
 | Supplement, Table S6 | Positive-penalty choices, median, pooled and tail changes, win/tie/loss counts | Integer numerators and denominators. Relative changes to two decimals. |
 | Supplement, Table S7 | Matched and full transfer contrasts | Origin counts, defined ratios and wins as integers. Means to five decimals and median changes to two. The matched and full samples differ. |
 | Supplement, Table S8 | State weights under five representations of zeros | Means to five decimals, median changes to two and resampling limits to one, or two when one would hide the sign. |
-| Supplement, Table S9 | Joint choices and simplex lag pairs | E, lag, horizon and finite half-life as integers. A zero half-life code means infinity. Locality to three decimals and median support to one. |
-| Supplement, Table S10 | Validation counts and test contrasts across windows | Counts are integers. Changes use the global model in that window and residual family, to two decimals. |
-| Supplement, Table S11 | Ribeiro reconstruction | Final cumulative mean squared error to six decimals and mean absolute percentage error to two. This is a point forecast from a single origin. |
-| Supplement, Table S12 | Two alternative step caps | Same error units and counts as Table 7. |
+| Supplement, Table S9 | State weights at three and seven days | Same units as Table S8, three representations of zeros. |
+| Supplement, Table S10 | Joint choices and simplex lag pairs | E, lag, horizon and finite half-life as integers. A zero half-life code means infinity. Locality to three decimals and median support to one. |
+| Supplement, Table S11 | Validation counts and test contrasts across windows | Counts are integers. Changes use the global model in that window and residual family, to two decimals. |
+| Supplement, Table S12 | Ribeiro reconstruction | Final cumulative mean squared error to six decimals and mean absolute percentage error to two. This is a point forecast from a single origin. |
+| Supplement, Table S13 | Two alternative step caps | Same error units and counts as Table 7. |
 
 The bridge and annual-window sections include computed prose and are generated
 in full, including surrounding text. Section 7.5 of the article and the related

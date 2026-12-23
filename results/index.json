@@ -6,6 +6,22 @@
    "replica/ponte/eps_choices.csv": "01eac0a4d867760b046268dc81f88b3a3b3acedbbda4f7b616f9d32c42de1537",
    "replica/ponte/eps_grid.csv": "b6a1904dae995bd4b569682aa100309f6812fffce9a48c0e1351b390fcb4a5cc",
    "replica/ponte/eps_pred.csv": "bcff40dee88037d61fb91bb25ec7760df0a69a566cc2fdaeb7f6299ba9bba304",
+   "replica/ponte/h3_eps_choices.csv": "12bd4ebd5c8f2c8b7c02f750d3ed53a720996229f08fb29902bc4399ff0740b8",
+   "replica/ponte/h3_eps_pred.csv": "442354565c506995d0d3afc6d3f0517472d681c9cfe085019170081178b23380",
+   "replica/ponte/h3_ma_choices.csv": "3c2aae4a5adabd2de253b132d6d231268489ada957f79422044d960cecaeda23",
+   "replica/ponte/h3_ma_pred.csv": "60751aaf4cbafb90969ed8bb67e206767ec840309c5bec7e34e53f9684cedfd1",
+   "replica/ponte/h3_presence_choices.csv": "c552bb74c7e9846581205200c4aa4f9d0f36795bc46d39139b4045c2d2bf9451",
+   "replica/ponte/h3_presence_ma_choices.csv": "7e6064226da774b3d408c5eac6463241c45e98c54b591d103e4071ffc637ff13",
+   "replica/ponte/h3_presence_ma_pred.csv": "ec4eccb18bb7510dd75d370e8212825d3b9e09b23ccddca212452cee041d074c",
+   "replica/ponte/h3_presence_pred.csv": "d92a904b467e645de836c555ea6b9ba76cd6154a7fd95173fb5cb21ea80c2187",
+   "replica/ponte/h7_eps_choices.csv": "ac81d6c65df8469c4199f58c4017aa28718e23b8669945d30357e871885f0772",
+   "replica/ponte/h7_eps_pred.csv": "a835c8b8054c329d9355167f00ade06e58172c29617d66d0dcaf6ac32b8092bb",
+   "replica/ponte/h7_ma_choices.csv": "256a7d61e8b3f3af783204a54d6f62f7cddedce8e406384c0a993765e7fd6208",
+   "replica/ponte/h7_ma_pred.csv": "e0b96c156c01056d73f48f1984319628f36444f8a724be15dd323819fac85151",
+   "replica/ponte/h7_presence_choices.csv": "922379211add76636dc70c6e09a887b29712c3f67ae8977b2d31d614acd8c273",
+   "replica/ponte/h7_presence_ma_choices.csv": "feaac3ab46da609f938d955799ae8fb047f4d0120f65ba79c11ff6a0fd07d466",
+   "replica/ponte/h7_presence_ma_pred.csv": "a124127589a05235881083df3a987a36ccb14c8f42b7da5000b8304317b41232",
+   "replica/ponte/h7_presence_pred.csv": "975ad3a2ded6d6c0a9f2dfd22524f094b0770039d109d0ad2c8f60d25531951a",
    "replica/ponte/hidden.csv": "8d0c68d051ec06dcee489439f2ee7b4eb7bf307a36eca72a064ea65df37f1139",
    "replica/ponte/legacy_choices.csv": "bf3b71b291d50cfc3bc5f3a23eadc51386218732a677fd238f87b7f2e4ec1098",
    "replica/ponte/legacy_pred.csv": "008bf87ab5213aa5c7f037bf6233039b63096ca658abae466d9d5637e42c8612",
@@ -24,7 +40,7 @@
    "replica/ponte/time_choices.csv": "bcc5a38e39466ad4061de15fafb465ab81ac44eb284132745a9d2fa22b72f783",
    "replica/ponte/time_pred.csv": "c72083de228c37ce528a600999f29b816c1129709081942c0d1c70637137542b"
   },
-  "sha256": "8fd0bd0804b7122b454fab241d67476ee5c8658506b6cd6b00dfd466ac68296d"
+  "sha256": "ad4ad064e16939e48402a697f897ca2e7a7f896819e6cb6d6d40998a8cb8dd77"
  },
  "comparators.zip": {
   "files": {
