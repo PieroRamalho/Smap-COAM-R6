@@ -3,6 +3,8 @@ from tempo import one,HERE,CODE,pd,np
 import study
 from unittest.mock import patch
 def run():
+    if (pd.read_csv(HERE/'ma_choices.csv').validopt!=0).all():
+        print('No validation warning to retry');return
     f=pd.read_csv(CODE/'folds.csv').query('h==1 and k==7 and ncand>0 and test>0')
     s='WC_X_0063';b=3
     r=f[(f.serie==s)&(f.fold==b)].iloc[0]
