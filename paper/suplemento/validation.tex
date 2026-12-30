@@ -47,11 +47,11 @@ change and nominal $p<0.05$ against each comparator at one and three days.
 This satisfied H3 at the level of the median. Individual series
 could still incur losses. Table~\ref{esm:eleven} uses the original family menu.
 
-\begin{table}[htbp]\centering
+\begin{table}[htbp]
 \caption{SELECT with the penalty option. Median paired change (\%)
 and two-sided nominal signed-rank $p$ for each comparator}\label{esm:eleven}
 \begin{tabular}{@{}l*{3}{>{$}r<{$}r}@{}}\toprule
-&\multicolumn{2}{c}{One day}&\multicolumn{2}{c}{Three days}&\multicolumn{2}{c}{Seven days}\\
+&\multicolumn{2}{@{}c@{}}{One day}&\multicolumn{2}{@{}c@{}}{Three days}&\multicolumn{2}{@{}c@{}}{Seven days}\\
 Comparator&\multicolumn{1}{r}{Change}&$p$&\multicolumn{1}{r}{Change}&$p$&\multicolumn{1}{r}{Change}&$p$\\\midrule
 \tablefile benchmark_h.tex 
 \botrule\end{tabular}
@@ -71,7 +71,7 @@ transform uses a uniform draw over the fitted mass. Coverage includes observatio
 endpoint, except that $y=1$ is excluded even if the upper quantile
 rounds to one.
 
-\begin{table}[htbp]\centering
+\begin{table}[htbp]
 \caption{Offering a local penalty versus removing it. Use counts
 the validation choices of a positive penalty. Entries in the three
 change columns are percentages. Tail compares the means of the
@@ -111,14 +111,14 @@ delays, the grids and the selection rules are unchanged. Delay vectors with
 fewer than $2E+4$ positive responses in the library keep the original
 coordinates, which occurred in 4 of the 720 pairs of fold and vector.
 
-\begin{table}[htbp]\centering
+\begin{table}[htbp]
 \caption{Effect of state weights at one day under five representations of zeros.
 The first two numerical columns give the mean CRPS over the \origOne{} origins.
-$\Delta$, Range and W are defined as in the article. In the last row of each
+$\Delta$, the 95\% interval and W are defined as in the article. In the last row of each
 block, validation chooses for each procedure and fold whether the indicators are
 included}\label{esm:presencetab}
 \begin{tabular}{@{}lrrrrr@{}}\toprule
-Representation of zeros&$J$&$T$&$\Delta$&Range&W\\\midrule
+Representation of zeros&$J$&$T$&$\Delta$&95\% interval&W\\\midrule
 \tablefile presence.tex 
 \botrule\end{tabular}
 \end{table}
@@ -130,7 +130,7 @@ $J_r$ increased. They double the number of coefficients of the local fits, which
 are estimated from small effective samples, and this cost is larger for the
 state-weighted procedures. The comparison between $J$ and $T$ thus combines the
 effect of the weights with the cost of a longer predictor. When validation chose
-the coding, the median change from $T_r$ to $J_r$ was \zeroValJrTr{}, with a range
+the coding, the median change from $T_r$ to $J_r$ was \zeroValJrTr{}, with a 95\% interval
 of \zeroValJrTrRange{} and $J_r$ better in \zeroValJrTrWins{} series.
 
 Table~\ref{esm:presenceh} extends the comparison to three and seven days. This
@@ -140,17 +140,17 @@ horizon. All the selected global fits converged. With the indicators, a small
 effect of state weights remained at three days, and at seven days the resampling
 interval contained zero in both comparisons.
 
-\begin{table}[htbp]\centering
+\begin{table}[htbp]
 \caption{Effect of state weights at three and seven days under three
 representations of zeros. The columns are defined as in
 Table~\ref{esm:presencetab}}\label{esm:presenceh}
-\setlength{\tabcolsep}{3.6pt}
-\begin{tabular}{@{}llrrrrrr@{}}\toprule
-&&\multicolumn{3}{c}{Three days}&\multicolumn{3}{c}{Seven days}\\
-\cmidrule(lr){3-5}\cmidrule(l){6-8}
-Comparison&Representation of zeros&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
+\setlength{\tabcolsep}{4pt}% eight columns
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llrrrrrr}\toprule
+&&\multicolumn{3}{@{}c@{}}{Three days}&\multicolumn{3}{@{}c@{}}{Seven days}\\
+\cmidrule{3-5}\cmidrule{6-8}
+Comparison&Representation of zeros&$\Delta$&95\% interval&W&$\Delta$&95\% interval&W\\\midrule
 \tablefile presence_h.tex 
-\botrule\end{tabular}
+\botrule\end{tabular*}
 \end{table}
 
 
@@ -180,7 +180,7 @@ The local Fisher budget is unchanged. Table~\ref{esm:settings}
 reports the joint embedding and localisation choices alongside
 the simplex embeddings.
 
-\begin{table}[htbp]\centering
+\begin{table}[htbp]
 \caption{Joint choices in the direct beta family. MA adds one
 lagged residual. The last column gives the simplex choice by
 validation correlation on the corresponding feasible lag sets}\label{esm:settings}
@@ -244,7 +244,7 @@ beta and Kumaraswamy likelihoods, applied to the monthly means of the ONS
 series over the same months, gave the same coefficients as the main program
 and the same ordering of the three errors.
 
-\begin{table}[htbp]\centering
+\begin{table}[htbp]
 \caption{Point-forecast errors accumulated over the single
 ten-month path. The labels identify the model families.
 All three moving-average orders in this historical check are zero}\label{esm:historical}

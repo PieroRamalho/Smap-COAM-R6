@@ -79,19 +79,20 @@ the number of series in which the first procedure had the lower score. To
 assess the sensitivity of the medians to the test trajectories, we resampled
 complete replicates within each treatment, keeping the fitted forecasts fixed.
 The intervals contain the central 95\% of \drawsUsed{} draws. They do not
-include the uncertainty of model selection and estimation.
+include the uncertainty of model selection and estimation or the variation
+between microbial series.
 
 \begin{table}[htbp]
 \caption{Paired comparisons in the microbial application. $\Delta$ is the
-median over series of the relative change in mean CRPS (\%), Range is the
-conditional resampling interval, and W is the number of series, out of
-\numberASV{}, in which the first procedure had the lower score. The
-seven-day horizon is exploratory}\label{ed:microtab}
-\setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
-&\multicolumn{3}{c}{One day}&\multicolumn{3}{c}{Three days}&\multicolumn{3}{c}{Seven days}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
-Comparison&$\Delta$&Range&W&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
+median over series of the relative change in mean CRPS (\%), the 95\%
+interval is the percentile interval of this median under resampling of the test
+replicates, and W is the number of series, out of \numberASV{}, in which the
+first procedure had the lower score. The seven-day horizon is exploratory}\label{ed:microtab}
+\setlength{\tabcolsep}{1.5pt}% ten columns
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrr}\toprule
+&\multicolumn{3}{@{}c@{}}{One day}&\multicolumn{3}{@{}c@{}}{Three days}&\multicolumn{3}{@{}c@{}}{Seven days}\\
+\cmidrule{2-4}\cmidrule{5-7}\cmidrule{8-10}
+Comparison&$\Delta$&95\% interval&W&$\Delta$&95\% interval&W&$\Delta$&95\% interval&W\\\midrule
 \tablefile micro_contrasts.tex 
 \botrule\end{tabular*}
 \end{table}
@@ -121,8 +122,9 @@ coefficient must be estimated from a small effective number of observations.
 The comparison does not separate this estimation cost from changes in the
 selected delays.
 
-\begin{figure}[htbp]\centering
-\includegraphics[width=.90\linewidth]{Fig3.pdf}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{Fig3.pdf}
 \caption{Relative changes in mean CRPS by microbial series at (a) one, (b) three and (c) seven days. Boxes contain the
 central half of the series and black bars mark the medians. Circles are used
 for comparisons with a negative median and triangles for the others. Negative
@@ -151,11 +153,11 @@ the remaining taxa.
 \caption{Relative change in mean CRPS (\%) of the joint procedure
 $J_{\mathrm{sel}}$ with respect to eleven methods. The columns are defined as in
 Table~\ref{ed:microtab}}\label{ed:bench}
-\setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
-&\multicolumn{3}{c}{One day}&\multicolumn{3}{c}{Three days}&\multicolumn{3}{c}{Seven days}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
-Method&$\Delta$&Range&W&$\Delta$&Range&W&$\Delta$&Range&W\\\midrule
+\setlength{\tabcolsep}{1.5pt}% ten columns
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrr}\toprule
+&\multicolumn{3}{@{}c@{}}{One day}&\multicolumn{3}{@{}c@{}}{Three days}&\multicolumn{3}{@{}c@{}}{Seven days}\\
+\cmidrule{2-4}\cmidrule{5-7}\cmidrule{8-10}
+Method&$\Delta$&95\% interval&W&$\Delta$&95\% interval&W&$\Delta$&95\% interval&W\\\midrule
 \tablefile benchmarks.tex 
 \botrule\end{tabular*}
 \end{table}
@@ -203,7 +205,7 @@ zero, for \gapEligible{} one-day forecasts. The error is the absolute
 difference from the slope of the exact score. The last two columns count the
 forecasts for which the slope had the opposite sign or was zero}
 \label{ed:gapresults}
-\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrr}\toprule
 Levels & Median error & 95th percentile & Opposite sign & Zero slope\\\midrule
 \tablefile gaps.tex
 \botrule\end{tabular*}

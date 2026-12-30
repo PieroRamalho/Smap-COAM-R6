@@ -5,11 +5,13 @@ import re
 
 import pytest
 
+from paper.build import publication_text
+from verification.pack_overleaf import inline_values, write_package
+
 PAPER = Path(__file__).resolve().parents[1] / "paper"
 ENTRIES = {"main.tex": "artigo", "ESM_1.tex": "suplemento"}
-# The template asks for the option referee (double spacing) during peer review.
-CLASS = {"main.tex": r"\documentclass[pdflatex,referee,sn-basic]{sn-jnl}",
-         "ESM_1.tex": r"\documentclass[pdflatex,sn-basic]{sn-jnl}"}
+# Both files share the class line, with the single spacing of the template example.
+CLASS = r"\documentclass[pdflatex,sn-basic]{sn-jnl}"
 
 
 def source(entry):
@@ -17,7 +19,7 @@ def source(entry):
     folder = PAPER / ENTRIES[entry]
     parts = [PAPER / entry, *sorted(folder.glob("*.tex")),
              *sorted((PAPER / "reference" / ENTRIES[entry]).glob("*.tex"))]
-    return "\n".join(p.read_text(encoding="utf-8-sig") for p in parts)
+    return "\n".join(publication_text(p) for p in parts)
 
 
 def test_template_files_match_the_recorded_hashes():
@@ -29,11 +31,15 @@ def test_template_files_match_the_recorded_hashes():
 @pytest.mark.parametrize("entry", ENTRIES)
 def test_class_and_front_matter(entry):
     text = source(entry)
-    assert text.startswith(CLASS[entry])
-    for command in ("title{", "author*[1]{", "email{", "affil*[1]{", "abstract{", "maketitle", "backmatter"):
+    assert text.startswith(CLASS)
+    for command in ("title[", "author*[1]{", "email{", "affil*[1]{", "abstract{", "maketitle", "backmatter"):
         assert "\\" + command in text
     assert not re.search(r"\\(geometry|fontsize|resizebox|scalebox|vspace\*?|bottomrule|rm|bf|it)\b", text)
-    assert r"\centering\small" not in text
+    # Headings stop at the third level, and the class centres tables by itself.
+    assert not re.search(r"\\(paragraph|articletype|emergencystretch|hypersetup)\b", text)
+    assert r"\begin{table}[htbp]\centering" not in text
+    names = re.findall(r"\\author\*?\[\d\](.*)", text)
+    assert all(re.fullmatch(r"\{\\fnm\{[^{}]+\} \\sur\{[^{}]+\}\}\\email\{[^{}]+\}", n) for n in names) and len(names) == 2
 
 
 @pytest.mark.parametrize("entry", ENTRIES)
@@ -56,15 +62,15 @@ def test_journal_requirements():
     assert r"\section*{Statements and Declarations}" in text
     assert r"\subsubsection" not in text
     # The text block of the class is 31 pc wide, and figures may have at most 119 mm.
-    widths = [float(w) for w in re.findall(r"width=([.\d]+)\\linewidth\]\{Fig", text)]
+    widths = [float(w) for w in re.findall(r"width=([.\d]+)\\textwidth\]\{Fig", text)]
     assert len(widths) == 3 and max(widths) * 31 * 12 * 25.4 / 72.27 <= 119
     for orcid in ("0009-0001-5410-3561", "0000-0002-0016-1715"):
-        assert text.count(orcid) == 2  # the link and the printed number
+        assert text.count(orcid) == 1
 
 
 def test_declarations_follow_the_template():
     text = (PAPER / "artigo/declarations.tex").read_text(encoding="utf8")
-    headings = re.findall(r"\\paragraph\{([^}]*)\.\}", text)
+    headings = re.findall(r"\\bmhead\{([^}]*)\}", text)
     for item in ("Funding", "Competing interests", "Ethics approval", "Materials availability",
                  "Data availability", "Code availability", "Author contributions"):
         assert item in headings
@@ -85,3 +91,21 @@ def test_journal_titles_are_abbreviated(path):
     text = (PAPER / path).read_text(encoding="utf8")
     references = " ".join(text[text.index(r"\begin{thebibliography}"):].split())
     assert not re.search(r"\b(?:Journal of|Annals of|Quarterly|Mathematics of|International Journal)\b", references)
+
+
+def test_standalone_files_have_no_macros_of_their_own(tmp_path):
+    """The template asks authors to avoid macros. The package writes the generated values as text."""
+    write_package(PAPER, tmp_path, tmp_path / "package.zip")
+    for entry in ENTRIES:
+        text = (tmp_path / entry).read_text(encoding="utf8")
+        assert text.startswith(CLASS)
+        assert r"\newcommand" not in text and r"\paragraph" not in text
+        # The columns with resampling intervals state their level.
+        assert "&Range" not in text and r"&95\% interval&W" in text
+
+
+def test_inline_values_follow_the_spacing_rules_of_tex():
+    body = "\\newcommand{\\a}{12}\n\\newcommand{\\ab}{$-3\\%$}\n\\a{} x \\a x $E=\\a$, \\ab.\n\\alpha"
+    assert inline_values(body) == "12 x 12x $E=12$, $-3\\%$.\n\\alpha"
+    with pytest.raises(ValueError):
+        inline_values("\\newcommand{\\a}{12}\n$2^\\a$")

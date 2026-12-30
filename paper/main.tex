@@ -1,39 +1,51 @@
-\documentclass[pdflatex,referee,sn-basic]{sn-jnl}
-\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
-\hypersetup{bookmarksdepth=2,pdftitle={Local-likelihood S-maps for proportions},
-  pdfauthor={Piero Ruzzi Ramalho and Diego Samuel Rodrigues}}
-\providecommand{\burl}[1]{\url{#1}}
-\providecommand{\doiurl}[1]{\url{https://doi.org/#1}}
-\theoremstyle{thmstyleone}
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}{Proposition}
-\newtheorem{lemma}{Lemma}
-\newtheorem{corollary}{Corollary}
-\theoremstyle{thmstyletwo}
-\newtheorem{remark}{Remark}
-\theoremstyle{thmstylethree}
-\newtheorem{definition}{Definition}
-\setlength{\emergencystretch}{3em}
-\setlength{\tabcolsep}{4pt}
+\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style
+%%\documentclass[pdflatex,referee,sn-basic]{sn-jnl}% the referee option gives double line spacing
+
+%%%% Standard Packages
+\usepackage{graphicx}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{booktabs}%
+%%%%
+
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%
+\newtheorem{proposition}{Proposition}%
+\newtheorem{lemma}{Lemma}%
+\newtheorem{corollary}{Corollary}%
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
 \makeatletter\let\tablefile\@@input\makeatother
 \input{numbers}
 \input{gap_values}
 \input{bound}
-
 \raggedbottom
+
 \begin{document}
-\title{Local-likelihood S-maps for proportions}
+
+\title[Local-likelihood S-maps for proportions]{Local-likelihood S-maps for proportions}
+
 \subtitle{Unit-interval autoregression, moving-average terms and empirical dynamic modelling}
-\author*[1]{\fnm{Piero Ruzzi} \sur{Ramalho}\,\href{https://orcid.org/0009-0001-5410-3561}{\textsuperscript{\scriptsize iD}}\,}\email{p223547@dac.unicamp.br}
-\author[2]{\fnm{Diego Samuel} \sur{Rodrigues}\,\href{https://orcid.org/0000-0002-0016-1715}{\textsuperscript{\scriptsize iD}}\,}\email{diego.rodrigues@ft.unicamp.br}
-\affil*[1]{\orgdiv{Institute of Mathematics, Statistics and Scientific Computing},
-\orgname{University of Campinas}, \orgaddress{\city{Campinas}, \state{SP}, \country{Brazil}}}
-\affil[2]{\orgdiv{School of Technology}, \orgname{University of Campinas},
-\orgaddress{\city{Limeira}, \state{SP}, \country{Brazil}}}
-% The journal asks for the 16-digit ORCID on the title page.
-\makeatletter\g@addto@macro\authemail{\par ORCID: 0009-0001-5410-3561 (P.R.R.), 0000-0002-0016-1715 (D.S.R.)}\makeatother
+
+\author*[1]{\fnm{Piero Ruzzi} \sur{Ramalho}}\email{p223547@dac.unicamp.br}
+
+\author[2]{\fnm{Diego Samuel} \sur{Rodrigues}}\email{diego.rodrigues@ft.unicamp.br}
+
+\affil*[1]{\orgdiv{Institute of Mathematics, Statistics and Scientific Computing}, \orgname{University of Campinas}, \orgaddress{\city{Campinas}, \state{SP}, \country{Brazil}}}
+
+\affil[2]{\orgdiv{School of Technology}, \orgname{University of Campinas}, \orgaddress{\city{Limeira}, \state{SP}, \country{Brazil}}}
+
 \input{abstract}
-\pacs[MSC Classification (2020)]{62M10, 62M20, 65D32, 65D30}
+
+\pacs[MSC Classification]{62M10, 62M20, 65D32, 65D30}
+
+\pacs[ORCID]{0009-0001-5410-3561 (P.R.R.) and 0000-0002-0016-1715 (D.S.R.)}
+
 \maketitle
 
 \input{introduction}

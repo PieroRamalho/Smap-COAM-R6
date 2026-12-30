@@ -17,9 +17,9 @@ ROOTS = {"main.tex": "artigo", "ESM_1.tex": "suplemento"}
 INPUT = re.compile(r"\\(?:input[ \t]*\{([^}]+)\}|tablefile[ \t]+([-\w]+\.tex))")
 GRAPHIC = re.compile(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}")
 ALIAS = re.compile(r"(?m)^\\makeatletter\\let\\tablefile\\@@input\\makeatother[ \t]*\n")
-# The article uses the double spacing that the template asks for during peer review.
-CLASS = {"main.tex": r"\documentclass[pdflatex,referee,sn-basic]{sn-jnl}",
-         "ESM_1.tex": r"\documentclass[pdflatex,sn-basic]{sn-jnl}"}
+# Both files use the options of the template example with the author-year style.
+CLASS = r"\documentclass[pdflatex,sn-basic]{sn-jnl}"
+VALUE = re.compile(r"(?m)^\\newcommand\{\\([A-Za-z]+)\}\{(.+)\}\n")
 README = """# Local-likelihood S-maps for proportions
 
 Piero Ruzzi Ramalho and Diego Samuel Rodrigues
@@ -30,13 +30,33 @@ In Overleaf, select pdfLaTeX and set main.tex as the main document for the artic
 
 Fig1.pdf shows a measured microbial forecast. Fig2.pdf compares two local forecasts with global AR and ARMA benchmarks. Fig3.pdf shows the distribution of changes in forecast scores across microbial series.
 
-The figures were drawn with Python and Matplotlib. The Smap-COAM-R6 research repository contains the plotting scripts and numerical workflow. To compile this package locally, run latexmk -pdf main.tex and latexmk -pdf ESM_1.tex. The class option referee sets the double spacing used during peer review. Remove it from the first line of main.tex to obtain the version with single spacing. The references are embedded in the two documents. The file references.bib contains the cited records for future edits. Neither document needs BibTeX.
+The figures were drawn with Python and Matplotlib. The Smap-COAM-R6 research repository contains the plotting scripts and numerical workflow. To compile this package locally, run latexmk -pdf main.tex and latexmk -pdf ESM_1.tex. Both files have the single spacing of the template example. The second line of each file holds the same class with the option referee, which gives the double spacing that the template manual mentions for peer review. The numerical results appear as plain numbers in the two files. In the repository they are macros generated from the results. The references are embedded in the two documents. The file references.bib contains the cited records for future edits. Neither document needs BibTeX.
 """
 
 
 def require(test, message):
     if not test:
         raise ValueError(message)
+
+
+def inline_values(body):
+    """Write the generated values in the text, so that the file has no macros of its own."""
+    values = dict(VALUE.findall(body))
+    require(len(values) == len(VALUE.findall(body)), "Repeated value macros")
+    body = VALUE.sub("", body)
+
+    def write(match):
+        name, empty, space = match.groups()
+        if name not in values:
+            return match[0]
+        require(body[match.start() - 1] not in "^_", f"Value {name} used as a bare exponent")
+        # TeX drops the blanks after a control word, but not after the pair of braces.
+        return values[name] + (space if empty else "")
+
+    body = re.sub(r"\\([A-Za-z]+)(\{\})?([ \t]*\n?[ \t]*)", write, body)
+    require(not re.search(r"\\(?:" + "|".join(map(re.escape, values)) + r")(?![A-Za-z])", body),
+            "Values left as macros")
+    return body
 
 
 def consolidate(paper, entry, section, assets):
@@ -66,7 +86,7 @@ def consolidate(paper, entry, section, assets):
         stack.pop()
         return text
 
-    body = ALIAS.sub("", expand(entry))
+    body = inline_values(ALIAS.sub("", expand(entry)))
     paths = publication_assets(paper)
     for filename in GRAPHIC.findall(body):
         require(filename in FIGURES, f"Unexpected graphic {filename}")
@@ -74,7 +94,7 @@ def consolidate(paper, entry, section, assets):
         require(data.startswith(b"%PDF-"), f"Invalid figure {filename}")
         assets[filename] = data
 
-    require(body.startswith(CLASS[entry]) and body.rstrip().endswith(r"\end{document}"),
+    require(body.startswith(CLASS) and body.rstrip().endswith(r"\end{document}"),
             f"Expected a complete Springer Nature document in {entry}")
     require(not re.search(r"\\(?:tablefile|input|include|bibliography|addbibresource)\b", body),
             f"Unresolved dependency in {entry}")

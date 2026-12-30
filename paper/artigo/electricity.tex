@@ -39,11 +39,10 @@ global ones.
 \caption{Test CRPS for stored energy, in percentage points of storage capacity.
 The last column is the classical S-map with a censored Gaussian
 distribution}\label{ed:ear}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrr}\toprule
 Horizon & Origins & $G$ & $T$ & $L$ & $J$ & $G_r$ & $L_r$ & $J_r$ & Classical\\\midrule
 \tablefile energy_scores.tex 
-\botrule\end{tabular}
+\botrule\end{tabular*}
 \end{table}
 
 At seven days, the global models had the lowest scores, 0.298 for $G$ and 0.296
@@ -68,13 +67,13 @@ Those with past errors are given in Online Resource~1.
 \caption{Relative change in test CRPS (\%) with respect to the global
 autoregression $G$ selected with the same validation period. Positive values
 indicate that the global model had the lower score}\label{ed:windows}
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
-&\multicolumn{3}{c}{7 days}&\multicolumn{3}{c}{30 days}&\multicolumn{3}{c}{60 days}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+\setlength{\tabcolsep}{5pt}% ten columns
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrr}\toprule
+&\multicolumn{3}{@{}c@{}}{7 days}&\multicolumn{3}{@{}c@{}}{30 days}&\multicolumn{3}{@{}c@{}}{60 days}\\
+\cmidrule{2-4}\cmidrule{5-7}\cmidrule{8-10}
 Validation&$T$&$L$&$J$&$T$&$L$&$J$&$T$&$L$&$J$\\\midrule
 \tablefile years.tex 
-\botrule\end{tabular}
+\botrule\end{tabular*}
 \end{table}
 
 The validation period determined the sign of the comparison. At 60 days, the

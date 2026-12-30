@@ -32,9 +32,10 @@ all methods, horizons and targets in the treatment. For every
 series we recomputed each score mean over observed origins with
 those multiplicities, divided the paired means and then took the
 median percentage change across series. All \drawsUsed{} draws
-(seed 18122027) retained every series. The ranges describe the
+(seed 18122027) retained every series. The 95\% intervals join the 2.5
+and 97.5 percentiles of these medians. They describe the
 conditional variability of paired differences under this
-reweighting of test trajectories. Repeating model selection and
+reweighting of test trajectories, with the set of series held fixed. Repeating model selection and
 estimation on new communities would address a different question.
 
 \subsection{Scoring small changes in the zero mass}\label{edp:gapmetric}
@@ -85,12 +86,12 @@ of opposite sign occurred among the \gapPositive{} positive observations. The
 larger normalised gap was that of the 40-level grid at \gapChoice{} origins.
 Table~\ref{edp:gapsteps} compares step sizes.
 
-\begin{table}[htbp]\centering
+\begin{table}[htbp]
 \caption{Sensitivity to the step $s=\min(\varepsilon,p/2)$.
 The median and 95th percentile summarise absolute differences between
 grid and integral slopes at the same \gapEligible{} origins.
 Each zero grid slope has all nodes in the atom at both endpoints}\label{edp:gapsteps}
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llrrrr}\toprule
 $\varepsilon$ & Levels & Median & 95th percentile & Opposite signs & Zero slopes\\\midrule
 \tablefile gap_steps.tex
 \botrule\end{tabular*}

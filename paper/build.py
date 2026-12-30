@@ -28,11 +28,17 @@ LOG_ERROR = re.compile(
 
 
 def publication_text(source):
-    """Preserve verified numeric fragments while updating two terms in archival prose."""
+    """Preserve verified numeric fragments while updating two terms and the layout of archival prose."""
     text = source.read_text(encoding="utf-8-sig")
     if source.name == "bridge.tex":
         text = text.replace("validation calendar", "validation schedule")
         text = text.replace("calendar-only fits", "time-only fits")
+    if source.name in ("bridge.tex", "years_full.tex"):
+        # The class centres tables, and the template has three levels of headings.
+        text = text.replace(r"\begin{table}[htbp]\centering", r"\begin{table}[htbp]")
+        text = re.sub(r"\\paragraph\{([^}]*)\.\}", r"\\subsection{\1}", text)
+    if source.name == "presence.tex":
+        text = text.replace("&Range&W", r"&95\% interval&W")
     return text
 
 

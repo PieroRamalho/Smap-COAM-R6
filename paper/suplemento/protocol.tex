@@ -45,7 +45,7 @@ validation correlation only when both series vary. Table~\ref{esm:support}
 compares the selected delays with those from the simplex diagnostic
 and records how often the fitting safeguards were used.
 
-\begin{table}[htbp]\centering
+\begin{table}[htbp]
 \caption{Diagnostics of the ZIB joint selections. Agreement counts
 exact matches to the simplex dimension and lag. Short counts test
 origins with replacement of the positive block. Fallback counts
@@ -138,7 +138,7 @@ of the local and global models, the screening of the delays and the
 comparison procedures based on delays. Persistence, climatology and the cLV
 model use observed values only.
 
-\begin{table}[htbp]\centering
+\begin{table}[htbp]
 \caption{Imputation of observed days that were hidden at random, one tenth of
 each series. Entries are means over the \numberASV{} series of the mean
 absolute error on the original scale and of the proportion of days on which the
@@ -205,7 +205,7 @@ $\diffQuad\cdot10^{-8}$ across panel and method combinations.
 Table~\ref{esm:controls} compares the simulation controls with
 the oracle on the same panels.
 
-\begin{table}[htbp]\centering
+\begin{table}[htbp]
 \caption{Simulation controls. Entries are percentage excess over
 the oracle for seven reference replicates. $J$ and $J^+$ denote
 the generating response family without and with the option of
@@ -250,16 +250,15 @@ joint search had the lowest excess, although its difference from $G$ was smaller
 than its standard error. The past errors, which are absent
 from these laws, did not reduce the excess of the best procedure under any of them.
 
-\begin{table}[htbp]\centering
+\begin{table}[htbp]
 \caption{Simulation with a bounded state. The second column gives the percentage
 of zeros and the third one the mean CRPS of the oracle. The other columns
 give the percentage excess over the oracle for ZIB models with seven reference
 replicates}\label{esm:bounded}
-\setlength{\tabcolsep}{3.6pt}
-\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrrr}\toprule
 Law&Zeros&Oracle&$G$&$T$&$L$&$J$&$G_r$&$T_r$&$L_r$&$J_r$\\\midrule
 \tablefile bounded.tex 
-\botrule\end{tabular}
+\botrule\end{tabular*}
 \end{table}
 
 \section{Eleven comparison procedures}

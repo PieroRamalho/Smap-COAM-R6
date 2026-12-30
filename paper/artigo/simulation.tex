@@ -39,11 +39,10 @@ percentage excess of each procedure.
 \caption{Simulation results. The oracle column gives the mean CRPS in
 proportion units, and the other columns give the percentage excess over the
 oracle. Models are ZIB for laws G to TS and beta for law M}\label{ed:simtab}
-\setlength{\tabcolsep}{4.7pt}
-\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrr}\toprule
 Law & Oracle & $G$ & $T$ & $L$ & $J$ & $G_r$ & $T_r$ & $L_r$ & $J_r$\\\midrule
 \tablefile laws.tex 
-\botrule\end{tabular}
+\botrule\end{tabular*}
 \end{table}
 
 \subsection{Omitted moving-average dynamics}
@@ -72,8 +71,9 @@ These values include the estimation error of the fitted models and are not
 estimates of $\mathcal V_R$. The results are consistent with
 Theorem~\ref{ed:projection}. For fixed delays, localisation did not replace the MA term.
 
-\begin{figure}[htbp]\centering
-\includegraphics[width=.90\linewidth]{Fig2.pdf}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{Fig2.pdf}
 \caption{Results by panel under law M for (a) state weights only and (b)
 state weights and past errors. Each point compares the local model with the
 global AR (horizontal axis) and the global ARMA (vertical axis). Triangles

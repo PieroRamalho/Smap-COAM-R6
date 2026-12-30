@@ -26,7 +26,7 @@ is bounded by $\kappa B\|v-v_g\|_2/(1-\kappa)$, proving the lemma.
 This result needs no distributional assumption. An initial
 residual depending on $v$ would introduce an extra term.
 
-\paragraph{Why the first-stage optimum can change.}
+\subsection{Why the first-stage optimum can change}
 Let $b_t(v)=\nabla_{(c,d)}\eta_t(v)$, using the symbol $b_t(v)$
 here for a vector derivative. Then
 \[
@@ -317,7 +317,7 @@ sequences of exact hits, we prove
  D=2\int_0^1(F_0-F_*)\dot F_0\,\mathrm dz .
 \end{equation}
 
-\paragraph{Boundary regularity.}
+\subsubsection{Boundary regularity}
 For $s$ in a sufficiently small compact interval the shapes are
 bounded away from zero and $p'(s)<0$. Differentiating the
 integral of the beta density shows, uniformly near zero,
@@ -348,7 +348,7 @@ Direct beta-tail integration gives
 $H_0(w)\sim K w^{\alpha_0}$ and
 $H_0'(w)=1/f_0(H_0(w))\sim K\alpha_0 w^{\alpha_0-1}$.
 
-\paragraph{The nearest node.}
+\subsubsection{The nearest node}
 The expected change in the quantile loss $\rho_v$ as a quantile
 moves from $x$ to $y$ is
 $\int_x^y(F_*(z)-v)\,\mathrm dz$, by integration of its
@@ -372,7 +372,7 @@ increment is zero. The integrand $F_*(z)-v_*$ between these
 quantiles tends uniformly to $F_*(0)-p_0$. Multiplying by $2/J$
 proves that this node contributes $C_0T_J(s)+o(s+T_J(s))$.
 
-\paragraph{All other nodes.}
+\subsubsection{All other nodes}
 For $v\ne p_0$ put
 \[
  g_s(v)=\frac2s\int_{Q_0(v)}^{Q_s(v)}(F_*(z)-v)\,\mathrm dz .
@@ -403,7 +403,7 @@ $r\downarrow0$. The resulting integral equals $D$ by
 $v=F_0(z)$ and $\dot Q_0(v)=-\dot F_0(z)/f_0(z)$.
 This proves \eqref{edp:joint}.
 
-\paragraph{The criterion for grids missing $p_0$.}
+\subsubsection{The criterion for grids missing $p_0$}
 For $y>0$ concavity gives $\Psi(y)\le y^{\alpha_0-1}$.
 For $-1<y<0$ use $\Psi(y)\le1$ and for $y\le-1$ use zero.
 Consequently $T_J(s)/s=O\{1/(J|\delta_J|^{1-\alpha_0})\}$,
@@ -419,7 +419,7 @@ $T_J(s_J)$ gives $C_0\ne0$, which precludes recovery.
 If $C_0=0$, the remainder in \eqref{edp:joint} may still be large
 relative to $s$ when $T_J(s)/s$ diverges.
 
-\paragraph{Recovery when the initial mass is correct.}
+\subsubsection{Recovery when the initial mass is correct}
 Suppose, in addition to the path assumptions above, that
 \[
  F_*(z)=p_0+A_*z^\gamma+o(z^\gamma)
@@ -476,7 +476,7 @@ For instance, a finite positive right derivative of $F_*$ at zero
 gives $\gamma=1$ and $r=2/a$ when the initial mass is correct.
 Equality of the masses alone gives no such power law.
 
-\paragraph{The arithmetic threshold for a nonzero crossing coefficient.}
+\subsubsection{The arithmetic threshold for a nonzero crossing coefficient}
 Return to $C_0\ne0$. For rational $p_0=u/v$ in lowest terms,
 every grid missing $p_0$ has $|\delta_J|\ge1/\{v(J+1)\}$,
 so the gap condition holds along all such grids. On grids
@@ -651,7 +651,7 @@ by Kish scaling. Information varying with the state, serial
 correlation or generated residuals can invalidate that simplification.
 Parameter risk and predictive CRPS need not have the same minimum.
 
-\paragraph{A centre estimated from the same library.}
+\subsection{A centre estimated from the same library}
 For a fixed curvature $a>0$, write $U$ for a local estimate of
 $t$, $V$ for the global estimate and $w=\lambda/(a+\lambda)$.
 Let $A=\mathbb E(U-t)^2$, $B=\mathbb E(V-t)^2$ and
@@ -719,7 +719,7 @@ differentiation gives a locally unique branch of strict local
 minima with $x_\lambda'=-H_\lambda^{-1}x_\lambda$. Changes of
 active constraints or competing minima may interrupt the branch.
 
-\paragraph{A sufficient test for an exact Newton warm start.}
+\subsection{A sufficient test for an exact Newton warm start}
 Let $x_o$ be an approximate fit at the old penalty $\lambda_o$.
 For the new penalty $\lambda_n$ define
 \[
