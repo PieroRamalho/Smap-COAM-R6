@@ -172,6 +172,12 @@
   },
   "sha256": "2a626adcbb3763f397b4ec93cec9b42d5c1f86de4c311989b9d9a95ec6baf232"
  },
+ "floor.zip": {
+  "files": {
+   "entrega/codigo/floor_scores.csv": "e7eb3392c8ffb737cc64c3945ffad7ad96f845287060042371ff186b85147ee8"
+  },
+  "sha256": "221bc96cafd120a3dc3c46a06dd52b5ea85f5d0b56ae34419bba96a2ddc2c025"
+ },
  "last.zip": {
   "files": {
    "entrega/codigo/last_scores.csv": "8fcc510e36122d5085e215a22745f6a226571cc0a9fb88886f1dc0b4e0467803"

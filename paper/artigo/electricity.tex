@@ -131,10 +131,11 @@ Distribution & AR(2) & ARMA(2,1) & Change & 95\% interval\\\midrule
 The MA term reduced the CRPS in the three families, but only for the unit Burr
 XII distribution was the resampling interval below zero. The lowest score was obtained
 by the seasonal beta ARMA$(2,1)$ model, with \betaPp{} percentage points, compared
-with \smapPp{} for the best S-map selected by validation. The global seasonal
+with \smapPp{} for $L$ and $J$, the lowest mean among the S-maps. The global seasonal
 model thus had a CRPS \seasonGain\% lower, with an interval of \seasonRange{}
-for the change. This difference cannot be attributed to
-the MA term alone, because the two models also differ in the order, in the
+for the change. With respect to the classical S-map the change was \seasonClassic{},
+with an interval of \seasonClassicRange{} that contains zero. Neither difference can be attributed to
+the MA term alone, because the models also differ in the order, in the
 seasonal terms and in the initial observations used for estimation. The effect of
 the MA term is given by the comparison within each family.
 

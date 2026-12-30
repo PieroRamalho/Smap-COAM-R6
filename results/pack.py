@@ -47,6 +47,7 @@ def contents(work):
     yield "short.zip", [CODE + "short_check/" + n for n in ("choices.csv", "test.csv")]
     yield "last.zip", [CODE + "last_scores.csv"]
     yield "none.zip", [CODE + "none_choices.csv", CODE + "none_scores.csv"]
+    yield "floor.zip", [CODE + "floor_scores.csv"]
     yield "simulation.zip", [f for d in ("simulation", "simulation_bounded") for f in
                              (CODE + d + "/choices.csv", CODE + d + "/test.csv", *folders(CODE + d, FOUR))]
 

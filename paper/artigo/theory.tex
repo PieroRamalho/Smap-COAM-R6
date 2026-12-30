@@ -196,7 +196,7 @@ The local predictor treats these errors as a fixed covariate,
 \begin{definition}[Local-likelihood S-map]\label{ed:def}
 Let $\ell_i(v)$ be the logarithm of the conditional density of $y_i$, or
 the contribution \eqref{ed:zib}, evaluated with the linear predictor
-\eqref{ed:frozen}. For the query $(x_*,T_*)$, the local-likelihood S-map
+\eqref{ed:frozen}. For the query $(x_*,T_*)$ and the past error available at its origin, the local-likelihood S-map
 with parameters $(\theta,H)$ is the conditional distribution obtained at
 the query from
 \begin{equation}\label{ed:criterion}
@@ -565,7 +565,7 @@ still change rapidly, because the density of the positive component
 vanishes at zero when $a>1$. A finer grid does not necessarily solve the
 problem, since the gap $|\delta_J|$ may decrease faster than the weight
 $1/J$ compensates. The sign of the effect is determined by $C_0$. If
-$C_0D<0$ and the grid contains $p_0$, the approximation and the exact score
+$C_0D<0$, then on a fixed grid that contains $p_0$ the approximation and the exact score
 favour opposite directions for all sufficiently small $s$. If the initial
 probability of zero is correct, then $C_0=0$ and the condition is no longer
 necessary. Online Resource~1 treats this case and discusses the role of $a=2$ as a

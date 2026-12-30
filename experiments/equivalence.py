@@ -65,6 +65,7 @@ def cases(target, level, config):
         yield "simulation/test.csv", ORIGIN, models + ["oracle", "SMAP", "linear"], subset
         if level == 3:
             yield "simulation_bounded/test.csv", ORIGIN, methods("B","Z","ZM") + ["SELECT", "oracle"], {}
+            yield "floor_scores.csv", ["law", "panel", "limit", "procedure"], ["crps"], {}
     else:
         raise ValueError(target)
 

@@ -35,7 +35,7 @@ def staged():
 def test_result_regression(staged):
     for candidate in (staged / "replica", PAPER / "generated"):
         result = check(candidate, BASELINE)
-        assert result["macros"] == 315
+        assert result["macros"] == 342
         assert result["tables"] == 25
         assert result["numeric_cells"] == 1188
 

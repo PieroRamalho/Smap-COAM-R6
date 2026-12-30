@@ -200,16 +200,19 @@ an earlier version of $J_{\mathrm{sel}}$, which also admitted a penalised fit,
 and tests of equal predictive accuracy within each series
 \citep{diebold1995dm,harvey1997hln,newey1987simple} for the change from $T$ to $J$.
 
-A lower CRPS was not always accompanied by adequate interval coverage. The
-median coverage of the central 90\% intervals of $J_r$ was
-\coverResidualOne{} at one day and \coverResidualThree{} at three days,
-whereas that of $J_{\mathrm{sel}}$ was \coverFreeOne{} and \coverFreeThree{}. The
-ZIB version of $J$, which has no past errors, had \coverLocalOne{} and
-\coverLocalThree{}, so that the difference is due to the distribution. The
+A lower CRPS was not always accompanied by adequate interval coverage. The interval between the
+5\% and 95\% quantiles contains more than 90\% of the forecast probability when its lower end is zero.
+For $J_r$ this probability had a median of \massResidualOne\% at one day, and the median coverage was
+\coverResidualOne{} at one day and \coverResidualThree{} at three days.
+The coverage of $J_{\mathrm{sel}}$ was \coverFreeOne{} and \coverFreeThree{}. The median shortfall
+of the coverage was \gapResidualOne{} and \gapResidualThree{} percentage points for $J_r$ and
+\gapFreeOne{} and \gapFreeThree{} for $J_{\mathrm{sel}}$. The
+ZIB version of $J$, which has no past errors, had \gapLocalOne{} and
+\gapLocalThree{}, so that the difference is due to the distribution. The
 beta version, which can be chosen by $J_{\mathrm{sel}}$, has no mass at zero. When
 the observation is zero, a forecast concentrated near zero can have a small
-CRPS although its interval excludes the observed value. The ZIB version is
-preferable if calibrated intervals are required.
+CRPS although its interval excludes the observed value. The coverage of the
+ZIB version was closer to the forecast probability, but also fell short of it.
 
 \subsection{Numerical effect of the quantile approximation}\label{ed:empiricalgap}
 

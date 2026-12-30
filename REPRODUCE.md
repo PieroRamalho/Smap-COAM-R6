@@ -64,7 +64,7 @@ In Overleaf, use pdfLaTeX and compile `main.tex` for the article and `ESM_1.tex`
 |---|---|---|
 | Energy | 93 common monthly origins, local and frozen recursion checks, six seasonal fits | Daily and monthly searches, five validation windows, historical point reconstruction and monthly sensitivity |
 | Simulation | Law M, panel index 0, library size 7, 54 origins | G, T, S, TS and M, all 32 panels per law and applicable library sizes |
-| Microbiome | SA_X_0002, fold 0, h=1, k=7, 36 origins, eleven comparators | Eight rotating folds per target, all reported horizons and admissible sizes, short-library optimisation, matched historical, lag, time and boundary controls |
+| Microbiome | SA_X_0002, fold 0, h=1, k=7, 45 origins, eleven comparators | Eight rotating folds per target, all reported horizons and admissible sizes, short-library optimisation, matched historical, lag, time and boundary controls |
 
 [Experiment details](experiments/README.md) explain which files contain each quantity and how to run a changed configuration. The YAMLs specify validation, delays, locality grids, half-lives, penalties, seeds, thresholds and sensitivities. Historical settings are the defaults. A changed setting defines an exploratory run. Publication checks continue to compare it to the original paper. Keep default YAMLs when reproducing the archived results.
 

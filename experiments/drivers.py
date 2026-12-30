@@ -70,6 +70,7 @@ def prepare(code_dir, configs=None, nproc=1):
     copy(HERE / "energy/seasonal-protocol.md", code / "ribeiro/protocolo.md")
     for name in ("energy", "simulation"):
         copy(HERE / name / (name + ".py"), code / (name + ".py"))
+    copy(HERE / "simulation/floor.py", code / "floor.py")
     for name in ("years.py", "protocolo.md"):
         copy(HERE / "energy" / name, rev / "energia" / name)
     for name in ("short_check.py", "cronometro.py", "last.py"):
@@ -105,6 +106,7 @@ def steps(code, target, level, workers):
         yield rev / "energia/years.py",
     elif target == "simulation":
         yield code / "simulation.py",
+        yield code / "floor.py",
     elif target == "microbiome":
         yield code / "cronometro.py",
         yield code / "cronometro.py", "--full"

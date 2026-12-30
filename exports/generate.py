@@ -34,7 +34,7 @@ def stage(work):
     required = [code / p for p in ("design.py", "inputs.zip", "inputs.sha256", "series_info.csv",
                 "experiment-settings.json",
                 "folds.csv", "micro/test.csv", "simulation/test.csv", "simulation_bounded/test.csv",
-                "short_check/test.csv", "last_scores.csv", "none_scores.csv", "none_choices.csv",
+                "short_check/test.csv", "last_scores.csv", "none_scores.csv", "none_choices.csv", "floor_scores.csv",
                 "comparadores/results/scores.csv",
                 "energy_v2/test.csv", "ribeiro/forecasts.csv")]
     required += [rev / p for p in ("ponte/ponte.py", "ponte/history.zip",

@@ -94,8 +94,12 @@ MEASURED = "none_scores.csv, none_choices.csv, micro/test.csv"
 CODINGS = "micro/test.csv, comparadores/results/scores.csv, replica/ponte/{eps,clip,presence,ma,presence_ma}_pred.csv"
 PRECISION = {
     "simulation/test.csv": [k + f for k in ("simStateS", "simStateTS", "simTimeT", "simErrorT") for f in ("", "Error")],
+    "floor_scores.csv, simulation/test.csv": ["floorLow", "floorHigh", "floorErrorLaw", "floorWithG", "floorWithoutG", "floorWithS",
+        "floorWithoutS"] + [k + f for k in ("floorErrorGain", "floorStateLoss", "floorTimeGain") for f in ("", "Error")],
+    "micro/*_7/{test.csv,forecast.npz}, tables/unpenalised.csv":
+        [k + m + h for k in ("mass", "gap") for m in ("Free", "Local", "Residual") for h in ("One", "Three")],
     "energy_v2/*/test.csv, ribeiro/{ar,monthly}.csv":
-        ["seasonRange", "dailyStateWeekRange", "dailyStateMonthRange", "dailyStateTwoMonthsRange",
+        ["seasonRange", "seasonClassic", "seasonClassicRange", "dailyStateWeekRange", "dailyStateMonthRange", "dailyStateTwoMonthsRange",
          "monthStateRange", "dailyMemoryWeek", "dailyMemoryMonth"],
     "energy_v2/monthly_1/recursive_fixed.csv": ["fixedErrors", "recursiveErrors"],
     MEASURED: [k + h + f for h in HORIZONS for k, fields in (("measuredOrigins", ("",)), ("measuredState", ("", "Range")),

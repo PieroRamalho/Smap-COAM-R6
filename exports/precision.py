@@ -10,6 +10,7 @@ import os
 for v in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS'):os.environ[v]='1'
 import numpy as np
 import pandas as pd
+from scipy.special import betaincinv
 
 from limites import code,interval,read,resampling,root,summary
 
@@ -71,6 +72,45 @@ def blocks(a,b,length,draws,seed):
     return (100*(a.mean()/b.mean()-1),*np.quantile(change,[.025,.975]))
 
 
+def floor():
+    """Effect of the lower limit of the beta likelihood in the simulation."""
+    z=read(code/'floor_scores.csv')
+    oracle=read(code/'simulation/test.csv').query('k==7').groupby('serie').oracle.mean()
+    limit=z.limit.max();assert len(z)==5120//2 and (z.testopt==1).all()
+    n=z[(z.limit==limit)&(z.procedure=='G')].groupby('law')[['below','positive']].sum()
+    share=100*n.below/n.positive
+    macro['floorLow'],macro['floorHigh'],macro['floorErrorLaw']=(f'{v:.0f}' for v in (share.drop('M').min(),share.drop('M').max(),share['M']))
+    excess=(100*(z.groupby(['limit','law','procedure']).crps.mean().unstack('law')/oracle-1)).stack()
+    rows=[]
+    for law in ('G','S'):
+        for tag,cut in (('With',limit),('Without',z.limit.min())):macro[f'floor{tag}{law}']=f"{excess[cut,'G',law]:.2f}"
+    for law,a,b,name in (('M','Gr','G','floorErrorGain'),('M','L','Gr','floorStateLoss'),('T','T','G','floorTimeGain')):
+        for cut in (limit,z.limit.min()):
+            p=z[(z.limit==cut)&(z.law==law)].pivot(index='panel',columns='procedure',values='crps');assert len(p)==32
+            d=1e4*(p[a]-p[b]);rows.append(dict(law=law,first=a,second=b,limit=cut,mean=d.mean(),se=d.sem()))
+        macro[name]=f'{d.mean():.2f}';macro[name+'Error']=f'{d.sem():.2f}'
+    excess.rename('excess').to_csv(out/'floor_excess.csv');pd.DataFrame(rows).to_csv(out/'floor_pairs.csv',index=False)
+    print(excess.unstack('law').round(2).to_string());print(pd.DataFrame(rows).round(3).to_string())
+
+
+def coverage():
+    """Coverage of the interval between the 5% and 95% quantiles, and the probability it contains."""
+    policy=read(code/'tables/unpenalised.csv').groupby(['serie','fold','h']).model.first();rows=[]
+    for (s,f,h),chosen in policy.items():
+        d=code/f'micro/{s}_{f}_{h}_7';y=read(d/'test.csv').y;z=np.load(d/'forecast.npz')
+        for model,name in ((chosen,'Free'),('Z_TS','Local'),('ZM_TS','Residual')):
+            p,mu,phi=[z[model+'_'+k] for k in ('p','mu','phi')]
+            q=betaincinv(mu*phi,(1-mu)*phi,np.clip((np.array([.05,.95])[:,None]-p)/np.maximum(1e-15,1-p),0,1))
+            mass=np.where(p>=.95,p,np.where(p>=.05,.95,.9))
+            rows.append(pd.DataFrame(dict(serie=s,h=h,model=name,cover=(y>=q[0])&(y<=q[1])&(y<1),mass=mass)))
+    g=pd.concat(rows).groupby(['model','h','serie'])[['cover','mass']].mean()*100;g['gap']=g.cover-g['mass']
+    g.to_csv(out/'coverage.csv');m=g.groupby(['model','h']).median();print(m.round(2).to_string())
+    assert (m.gap<0).all()
+    for model in ('Free','Local','Residual'):
+        for h,tag in ((1,'One'),(3,'Three')):
+            macro['mass'+model+tag]=f"{m.loc[(model,h),'mass']:.1f}";macro['gap'+model+tag]=f"{-m.loc[(model,h),'gap']:.1f}"
+
+
 def energy():
     """One-year blocks: twelve monthly origins or 52 weekly origins."""
     s=json.loads((code/'experiment-settings.json').read_text(encoding='utf8'))['microbiome']['sensitivity']
@@ -103,6 +143,9 @@ def energy():
     v=blocks(ma.BARMA,month.B_LOCAL,12,**args)
     rows.append(dict(h=1,first='BARMA (2,1)',second='B_LOCAL',change=v[0],lo=v[1],hi=v[2]))
     macro['seasonRange']=interval(*v[1:])
+    v=blocks(ma.BARMA,month.classical,12,**args)
+    rows.append(dict(h=1,first='BARMA (2,1)',second='classical',change=v[0],lo=v[1],hi=v[2]))
+    macro['seasonClassic']=percent(v[0]);macro['seasonClassicRange']=interval(*v[1:])
     df=pd.DataFrame(rows);df.to_csv(out/'energy_ranges.csv',index=False)
     print(df.round(2).to_string())
     r=df.set_index(['h','first','second'])
@@ -211,7 +254,7 @@ def series():
 
 def main():
     weights=resampling()
-    simulation();energy();measured(weights);codings(weights);support();example();series()
+    simulation();floor();coverage();energy();measured(weights);codings(weights);support();example();series()
     text=''.join('\\newcommand{\\'+k+'}{'+v+'}\n' for k,v in macro.items())
     for part in ('artigo','suplemento'):(root/part/'precision.tex').write_text(text,encoding='utf8',newline='\n')
     print(text)
