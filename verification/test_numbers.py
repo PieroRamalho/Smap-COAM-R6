@@ -127,7 +127,7 @@ def test_gate_rejects_edits(tmp_path, filename):
 
 
 def test_second_platform_sentence_matches_its_record():
-    """Supplement S7 states these counts in fixed text."""
+    """Supplement S5 states these counts in fixed text."""
     record = json.loads((ROOT/"verification/evidence/second-platform-micro.json").read_text())
     moved = record["folds_with_a_score_moving_more_than_2e_5"]
     assert (len(moved), record["folds"], record["origins"]) == (7, 1080, 42124)

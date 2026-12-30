@@ -33,3 +33,5 @@ The manuscript now states the joint expansion in Theorem 4 and the grid conditio
 ## 30 December 2026 · Review of the complete text
 
 Two internal readings of the manuscript led to the changes listed in [REVIEW-2026-12-30.md](REVIEW-2026-12-30.md). No earlier estimate changed. The additions are standard errors, resampling intervals for the energy comparisons, the repetition without imputation and the list of the 45 series with the rule that selected them.
+
+The same day, two sections on the theory of the optional global penalty (S5 and S6) left the supplement, because the article sets the penalty to zero and no result depends on them. They are kept in [archive/penalty](../archive/penalty/properties.tex). The definition of the penalty and all its empirical results, including the unfavourable ones, stay in the supplement.

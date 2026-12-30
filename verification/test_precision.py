@@ -22,7 +22,7 @@ def text(name):
 
 
 def chosen(measured):
-    """Apply the rule of Supplement S7 to the released tables."""
+    """Apply the rule of Supplement S5 to the released tables."""
     names = []
     above = 0
     limits = dict(A=.3, B=.5, C=.7)

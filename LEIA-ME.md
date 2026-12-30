@@ -57,6 +57,6 @@ O nível 3 usa `python run_all.py --level 3 --nproc 10`. A recuperação das fon
 | [figures](figures/README.md) | Três figuras atuais, suas versões anteriores e seis alternativas |
 | [verification](verification/) | Testes, exceções e pareceres técnicos de verificação |
 | [protocol](protocol/HISTORY.md) | Hipóteses, pré-registros locais, evolução e decisões |
-| [archive](archive/) | Estruturas antigas preservadas, sem participação na compilação atual |
+| [archive](archive/) | Estruturas antigas e a [teoria da penalidade descartada](archive/penalty/properties.tex), sem participação na compilação atual |
 
 A licença MIT está proposta para o código dos autores. Ver [condições dos dados](DATA_LICENSES.md), [citação](CITATION.cff) e [proposta de declaração](protocol/DATA_AND_CODE.md). A licença, a submissão e a emissão de DOI dependem da aprovação dos autores.

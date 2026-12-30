@@ -127,9 +127,8 @@ coefficient on the frozen error, which has no recursive stability
 requirement. The positive-block Kish size must reach the number of
 design columns plus two. Otherwise keep that block at its global
 value, allowing the zero block to adapt. This safeguard is also
-active without a quadratic penalty. The warm-start criterion above
-is an analytical check, not a certificate of convergence for this
-truncated search. The ZIB fits with seven reference replicates were repeated on a
+active without a quadratic penalty. We have no
+certificate of convergence for this truncated search. The ZIB fits with seven reference replicates were repeated on a
 second computing platform. In 7 of the 1,080 folds some score changed by more than
 $2\times10^{-5}$, by 0.011 at most, because the likelihood was nearly flat. The
 medians and the counts of the main comparisons in the article did not change at the
