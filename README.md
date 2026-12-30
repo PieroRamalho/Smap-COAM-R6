@@ -57,4 +57,4 @@ Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windo
 | [protocol](protocol/HISTORY.md) | Local protocols, hypotheses, later sensitivity checks and changes across versions |
 | [archive](archive/) | Superseded submission layouts, the previous GitHub snapshot and the [theory of the discarded penalty](archive/penalty/properties.tex). The active build reads none of them. |
 
-The [MIT proposal](LICENSE) covers the authors' software. [Data and third-party terms](DATA_LICENSES.md) are separate. Cite the exact commit using [CITATION.cff](CITATION.cff). The [proposed Data and code paragraph](protocol/DATA_AND_CODE.md) awaits the authors' approval, and so does the licence. No DOI has been issued.
+The [MIT licence](LICENSE) covers the authors' software. [Data and third-party terms](DATA_LICENSES.md) are separate. Cite the exact commit using [CITATION.cff](CITATION.cff). The [proposed Data and code paragraph](protocol/DATA_AND_CODE.md) awaits the authors' approval. No DOI has been issued.

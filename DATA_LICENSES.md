@@ -22,10 +22,10 @@ The historical check uses [the monthly EAR file](https://github.com/tatianefribe
 
 ## Simulations and study outputs
 
-The five simulated laws use the study's own random generators and seeds. There is no third-party simulation dataset. Attribute the empirical inputs above when reusing forecasts, tables or graphics derived from them. The proposed software licence grants no additional rights over source data or publication materials.
+The five simulated laws use the study's own random generators and seeds. There is no third-party simulation dataset. Attribute the empirical inputs above when reusing forecasts, tables or graphics derived from them. The software licence grants no additional rights over source data or publication materials.
 
 ## Scope and third-party materials
 
-The proposed [MIT licence](LICENSE) covers the authors' software. The manuscript, supplement, figures as publication artwork and third-party data retain their respective terms. The Springer Nature class and bibliography style in paper/springer/ and archive/ keep the notices in those files, which place them under the LaTeX Project Public License.
+The [MIT licence](LICENSE) covers the authors' software. The manuscript, supplement, figures as publication artwork and third-party data retain their respective terms. The Springer Nature class and bibliography style in paper/springer/ and archive/ keep the notices in those files, which place them under the LaTeX Project Public License.
 
 The [alternate figure design](https://github.com/PieroRamalho/Smap-COAM-R6/tree/7c8e6fe2d860db10a536060b2c501cd74f9bf008/figure-redesign) uses derivatives of [Latin Modern](https://ctan.org/pkg/lm) by Bogusław Jackowski and Janusz M. Nowacki. The custom files are renamed TrueType conversions of the regular, bold and italic faces. They use the family name LMRomanTT. The conversion script, original [GUST Font License](figures/figure-redesign/fonts/GUST-FONT-LICENSE.TXT), [manifest](figures/figure-redesign/fonts/MANIFEST-Latin-Modern.TXT) and [attribution notes](figures/figure-redesign/fonts/README-Latin-Modern.TXT) accompany the fonts. The original distribution is available from [CTAN](https://mirrors.ctan.org/fonts/lm.zip). The [LaTeX Project Public License](https://www.latex-project.org/lppl/lppl-1-3c/) applies under the GUST terms.
