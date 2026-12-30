@@ -11,6 +11,7 @@ import re
 P = "exports/publish.py"
 D = "exports/diagnosticos.py"
 L = "exports/limites.py"
+R = "exports/precision.py"
 Y = "exports/energia/tables.py"
 B = "exports/ponte/escrever.py"
 MICRO = "micro/test.csv"
@@ -87,6 +88,28 @@ ONES_KEYS = ["onesCount", "onesSeries", "observedTotal"]
 record(" ".join(ONES_KEYS), "inputs.zip", L)
 BOUND_KEYS += SHARE_KEYS + HIDDEN_KEYS + LAST_KEYS + ONES_KEYS
 
+# Separate precision.tex, the same file for the article and the supplement.
+HORIZONS = ("One", "Three", "Seven")
+MEASURED = "none_scores.csv, none_choices.csv, micro/test.csv"
+CODINGS = "micro/test.csv, comparadores/results/scores.csv, replica/ponte/{eps,clip,presence,ma,presence_ma}_pred.csv"
+PRECISION = {
+    "simulation/test.csv": [k + f for k in ("simStateS", "simStateTS", "simTimeT", "simErrorT") for f in ("", "Error")],
+    "energy_v2/*/test.csv, ribeiro/{ar,monthly}.csv":
+        ["seasonRange", "dailyStateWeekRange", "dailyStateMonthRange", "dailyStateTwoMonthsRange",
+         "monthStateRange", "dailyMemoryWeek", "dailyMemoryMonth"],
+    "energy_v2/monthly_1/recursive_fixed.csv": ["fixedErrors", "recursiveErrors"],
+    MEASURED: [k + h + f for h in HORIZONS for k, fields in (("measuredOrigins", ("",)), ("measuredState", ("", "Range")),
+               ("measuredError", ("", "Range")), ("imputedGain", ("", "Range"))) for f in fields]
+              + ["measuredFolds", "measuredMedian", "measuredMax"],
+    CODINGS: [k + f for k in ("zibCoding", "smapMain", "smapAlt", "smapInd", "smapTimeInd", "sameLimit") for f in ("", "Range")]
+             + [f"errorLoss{arm}{m}" for m in "JT" for arm in ("Main", "Alt", "Ind")],
+    "tables/example.csv, micro/test.csv": ["exLossG", "exLossJ", "exLossJr"],
+    "tables/selection.csv, micro/test.csv": [k + s for k in ("keptPlain", "keptError") for s in ("", *HORIZONS)],
+}
+for source, keys in PRECISION.items():
+    record(" ".join(keys), source, R)
+PRECISION_KEYS = [k for keys in PRECISION.values() for k in keys]
+
 GAPS = "tables/delta.json from micro/*_1_7/{test.csv,forecast.npz}"
 GAP_KEYS = ("gapNode gapRest gapFirst gapSecond gapOrigins gapEligible gapSeries gapPositive "
             "gapChoice gapSmall gapLimited gapNear gapOther gapCut gapNearError gapOtherError "
@@ -94,7 +117,7 @@ GAP_KEYS = ("gapNode gapRest gapFirst gapSecond gapOrigins gapEligible gapSeries
 record(" ".join(GAP_KEYS[:4]), "tables/delta.json, constructed uniform example", "exports/delta.py")
 record(" ".join(GAP_KEYS[4:]), GAPS, "exports/delta.py")
 
-# In the order of the tables in the article (3 to 10) and in the supplement (S1 to S13).
+# In the order of the tables in the article (3 to 10) and in the supplement (S1 to S17).
 TABLES = {
     "artigo/laws.tex": (P, "tables/simulation.csv"),
     "artigo/chosen.tex": (P, "tables/selection.csv"),
@@ -103,22 +126,27 @@ TABLES = {
     "artigo/gaps.tex": ("exports/delta.py", GAPS),
     "artigo/energy_scores.tex": (P, "tables/energy.csv"),
     "artigo/years.tex": (Y, WINDOWS),
-    "artigo/seasonal.tex": (P, "ribeiro/means.csv"),
+    "artigo/seasonal.tex": (R, "ribeiro/{ar,monthly}.csv"),
+    "suplemento/series.tex": (R, "series_info.csv"),
     "suplemento/support.tex": (P, "tables/selection.csv"),
     "suplemento/hidden.tex": (L, "replica/ponte/hidden.csv"),
+    "suplemento/measured.tex": (R, MEASURED),
     "suplemento/laws_control.tex": (P, "tables/simulation.csv"),
     "suplemento/bounded.tex": (L, BOUNDED),
+    "suplemento/laws_pairs.tex": (R, "simulation/test.csv, simulation_bounded/test.csv"),
     "suplemento/benchmark_h.tex": (P, CONTRASTS),
     "suplemento/anchor.tex": (P, "tables/removal.csv"),
     "suplemento/bridge.tex": (B, PAIRS),
     "suplemento/presence.tex": (L, LIMITS),
     "suplemento/presence_h.tex": (L, LIMITS),
     "suplemento/energy_settings.tex": (P, "energy_v2/choices.csv, energy_v2/*/screen.csv"),
+    "suplemento/energy_ranges.tex": (R, "energy_v2/*/test.csv"),
     "suplemento/years_full.tex": (Y, WINDOWS),
     "suplemento/ribeiro.tex": (P, "ribeiro/reference.csv"),
     "suplemento/gap_steps.tex": ("exports/delta.py", GAPS),
 }
 OUTPUTS = sorted([*TABLES, "artigo/bound.tex", "suplemento/bound.tex",
+                  "artigo/precision.tex", "suplemento/precision.tex",
                   "artigo/numbers.tex", "suplemento/numbers.tex",
                   "artigo/gap_values.tex", "suplemento/gap_values.tex"])
 
@@ -160,11 +188,17 @@ def trace(directory):
         raise ValueError("Inconsistent signed-gap diagnostics")
     if bound != definitions(directory, "suplemento/bound.tex"):
         raise ValueError("The two generated bound.tex files disagree")
-    if set(bound) != set(BOUND_KEYS) or set(article) != set(MACROS) - set(bound) - set(gap):
+    precision = definitions(directory, "artigo/precision.tex")
+    if set(precision) != set(PRECISION_KEYS) or precision != definitions(directory, "suplemento/precision.tex"):
+        raise ValueError("Inconsistent precision.tex files")
+    if (set(bound) != set(BOUND_KEYS)
+            or set(article) != set(MACROS) - set(bound) - set(gap) - set(precision)):
         raise ValueError("Macro names do not match the lineage registry")
     for key, value in {**article, **bound}.items():
         fn = "artigo/bound.tex" if key in bound else "artigo/numbers.tex"
         yield fn, key, value, *MACROS[key]
+    for key, value in precision.items():
+        yield "artigo/precision.tex", key, value, *MACROS[key]
     for key, value in gap.items():
         yield "artigo/gap_values.tex", key, value, *MACROS[key]
     for fn, route in TABLES.items():

@@ -15,8 +15,11 @@ increase in relative abundance may result from the decline of other taxa
 proportions and not to growth rates or interactions between species.
 
 The data consist of \numberASV{} treatment--ASV series taken from the tables
-released by the authors \citep{fujita2023dados}. The series were selected
-retrospectively, and some of them had been examined in preliminary studies. Of the \observedTotal{} observed values,
+released by the authors \citep{fujita2023dados}. Within each treatment, we took up to three ASVs with the largest mean abundance
+under each of three successive limits on the frequency of zeros, 30\%, 50\% and 70\%.
+This rule was applied to all replicates, including those used later for
+testing, and some of the series had been examined in preliminary studies.
+Online Resource~1 lists the series. Of the \observedTotal{} observed values,
 \onesCount{} are equal to one, in \onesSeries{} series, and they are restricted to
 $1-10^{-5}$ in the likelihood.
 For each series and horizon, one replicate is
@@ -48,15 +51,19 @@ the past alone, an imputed value is known at every later forecast origin. The
 model is estimated from the library during the selection of the configurations
 and from the seven reference replicates before the test, so that the test
 replicate does not enter its estimation. Online Resource~1 assesses the
-imputed values on hidden observations.
+imputed values on hidden observations and repeats the main comparisons without
+imputation.
 
 \subsection{Selected configurations}
 
 Table~\ref{ed:sel} summarises the selected configurations of the joint
 procedures. State weights were selected in most folds. The median embedding
 dimension was seven, and most folds selected a dimension above five. The largest value of $\theta$ in the grid was reached
-in up to 10\% of the folds. Online Resource~1 reports the number of forecasts for
-which the positive component kept its global estimate.
+in up to 10\% of the folds. At one day, the positive component kept its global estimate in
+\keptPlain{} of the \origOne{} forecasts of $J$ and in \keptError{} of those of
+$J_r$, about \keptPlainOne\% in each case, because its effective size was
+below the limit of Section~\ref{ed:procedure}. The proportion was about
+\keptPlainSeven\% at seven days.
 
 \begin{table}[htbp]
 \caption{Configurations selected by the joint procedures in the microbial
@@ -104,7 +111,11 @@ median change from $T_r$ to $J_r$ of \StateMAOne{} at one day, where $J_r$ had
 the lower score in \winsStateMAOne{} series, and of \StateMAThree{} at three
 days, with \winsStateMAThree{} series. The resampling interval of this
 comparison was below zero at all horizons. The effect was smaller at three
-and seven days when past errors were available. Figure~\ref{ed:microplot}
+and seven days when past errors were available. It did not originate in the
+imputation. When the delay vectors with a missing coordinate were discarded,
+the selected dimension did not exceed five, and the median change
+from $T_r$ to $J_r$ at the common origins was \measuredStateOne{},
+\measuredStateThree{} and \measuredStateSeven{} at one, three and seven days. Figure~\ref{ed:microplot}
 shows that the sign of the change was not uniform across series. Section~\ref{ed:zeros}
 examines how these results depend on the representation of zeros.
 
@@ -112,7 +123,10 @@ Past errors improved the global model. The median change from $G$ to $G_r$ was
 \GlobalMemOne{}, \GlobalMemThree{} and \GlobalMemSeven{} at one, three and
 seven days, with $G_r$ better in \winsGlobalMemOne{}, \winsGlobalMemThree{}
 and \winsGlobalMemSeven{} series and the resampling interval below zero in each
-case. They did not improve the joint model. The
+case. Without imputation, the change at one day was \measuredErrorOne{}, with
+an interval of \measuredErrorOneRange{}, so that the gain at this horizon
+depends on the treatment of the missing delays. Past errors did not improve the
+joint model. The
 median change from $J$ to $J_r$ was \MemOne{} at one day, \MemThree{} at three
 days and \MemSeven{} at seven days, and the resampling
 interval contained zero at every horizon. Two features of the model limit the influence of past errors in
@@ -128,7 +142,9 @@ selected delays.
 \caption{Relative changes in mean CRPS by microbial series at (a) one, (b) three and (c) seven days. Boxes contain the
 central half of the series and black bars mark the medians. Circles are used
 for comparisons with a negative median and triangles for the others. Negative
-values favour the first procedure. The scale is linear within $\pm10\%$ and
+values favour the first procedure. The label MA denotes the inclusion of past
+errors. The first row compares the classical S-map with its linear restriction,
+and the last one compares $J_r$ with the classical S-map. The scale is linear within $\pm10\%$ and
 logarithmic beyond}\label{ed:microplot}
 \end{figure}
 
@@ -168,14 +184,28 @@ S-map, \freeSmapOne{} and \freeSmapThree{}, respectively. This difference
 reflects the likelihood, the scale of the predictor, the temporal weights and
 the selection of the delays together. The effect of state weights within a
 fixed distribution is the one reported in Table~\ref{ed:microtab}.
-Signed-rank tests \citep{wilcoxon1945individual} and tests of equal
-predictive accuracy \citep{diebold1995dm,harvey1997hln,newey1987simple} are
-reported in Online Resource~1.
+
+The representation of zeros also affects this comparison. With the alternative
+$\epsilon$ of Section~\ref{ed:zeros}, the global model $G$ alone had a median
+change of \zibCoding{} at one day with respect to the ZIB autoregression. The
+classical S-map uses the original scale and does not depend on $\epsilon$. The
+median change of $J$ with respect to it was \smapMain{} in the main analysis,
+\smapAlt{} with the alternative $\epsilon$ and \smapInd{} with the indicators.
+The model with temporal weights and indicators, which has no state weights,
+reached \smapTimeInd{}. The advantage over the classical S-map was thus stable,
+but it cannot be attributed to the state weights alone.
+
+Online Resource~1 reports signed-rank tests \citep{wilcoxon1945individual} for
+an earlier version of $J_{\mathrm{sel}}$, which also admitted a penalised fit,
+and tests of equal predictive accuracy within each series
+\citep{diebold1995dm,harvey1997hln,newey1987simple} for the change from $T$ to $J$.
 
 A lower CRPS was not always accompanied by adequate interval coverage. The
 median coverage of the central 90\% intervals of $J_r$ was
 \coverResidualOne{} at one day and \coverResidualThree{} at three days,
 whereas that of $J_{\mathrm{sel}}$ was \coverFreeOne{} and \coverFreeThree{}. The
+ZIB version of $J$, which has no past errors, had \coverLocalOne{} and
+\coverLocalThree{}, so that the difference is due to the distribution. The
 beta version, which can be chosen by $J_{\mathrm{sel}}$, has no mass at zero. When
 the observation is zero, a forecast concentrated near zero can have a small
 CRPS although its interval excludes the observed value. The ZIB version is
@@ -189,7 +219,8 @@ its approximation with 39 and 40 levels. With either number of levels, the sign
 of the mean difference between the procedures changed in two of the
 \numberASV{} series. At the level of individual origins, the preferred forecast
 changed in \gapClearA{}
-and \gapClearB{} of the \gapOrigins{} pairs, respectively. In \gapFlatA{}
+and \gapClearB{} of the \gapOrigins{} pairs, respectively, when differences of
+at most $10^{-12}$ are disregarded. In \gapFlatA{}
 pairs, all 39 quantiles of both forecasts were zero and could not be distinguished.
 
 We then considered a small decrease in the probability of zero, as in

@@ -34,10 +34,11 @@ def stage(work):
     required = [code / p for p in ("design.py", "inputs.zip", "inputs.sha256", "series_info.csv",
                 "experiment-settings.json",
                 "folds.csv", "micro/test.csv", "simulation/test.csv", "simulation_bounded/test.csv",
-                "short_check/test.csv", "last_scores.csv", "comparadores/results/scores.csv",
+                "short_check/test.csv", "last_scores.csv", "none_scores.csv", "none_choices.csv",
+                "comparadores/results/scores.csv",
                 "energy_v2/test.csv", "ribeiro/forecasts.csv")]
     required += [rev / p for p in ("ponte/ponte.py", "ponte/history.zip",
-                 "ponte/eps_grid.csv", "ponte/presence_eps_ma_pred.csv", "ponte/hidden.csv", "ponte/h7_ma_pred.csv",
+                 "ponte/eps_grid.csv", "ponte/clip_pred.csv", "ponte/presence_eps_ma_pred.csv", "ponte/hidden.csv", "ponte/h7_ma_pred.csv",
                  "energia/calendar.csv")]
     missing = [str(p.relative_to(work)) for p in required if not p.is_file()]
     if missing:
@@ -48,7 +49,7 @@ def stage(work):
             (root / doc).mkdir(exist_ok=True)
     for name in ("evaluate", "calibrate", "removal", "extract", "crossing_check", "publish"):
         shutil.copyfile(HERE / (name + ".py"), code / (name + ".py"))
-    for name in ("diagnosticos", "limites", "energia/tables", "energia/audit_bridge",
+    for name in ("diagnosticos", "limites", "precision", "energia/tables", "energia/audit_bridge",
                  "energia/audit_diagnostics", "energia/aviso_ma", "ponte/conferir", "ponte/escrever"):
         shutil.copyfile(HERE / (name + ".py"), rev / (name + ".py"))
     return code, rev
@@ -76,7 +77,7 @@ def main():
     run(HERE / "delta.py", str(code), str(code / "tables"))
     run(code / "extract.py")
     run(code / "publish.py")
-    for section, tables in (("artigo", ("laws", "chosen", "energy_scores", "seasonal")),
+    for section, tables in (("artigo", ("laws", "chosen", "energy_scores")),
                             ("suplemento", ("laws_control", "benchmark_h", "anchor",
                                             "energy_settings", "support", "ribeiro"))):
         for table in tables:
@@ -85,7 +86,7 @@ def main():
 
     # Produce the matched analyses from disaggregated forecasts. The first
     # two row sets from publish.py are checked again before adding intervals.
-    for item in ("diagnosticos", "limites", "energia/tables", "ponte/ponte", "ponte/escrever"):
+    for item in ("diagnosticos", "limites", "precision", "energia/tables", "ponte/ponte", "ponte/escrever"):
         run(rev / (item + ".py"))
     for source, dest in (("energia/sensitivity.tex", "artigo/years.tex"),
                          ("energia/sensitivity_full.tex", "suplemento/years_full.tex"),

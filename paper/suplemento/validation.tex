@@ -1,10 +1,17 @@
 \section{Original criteria and the removal of the penalty}
 
-The following criteria retain the original directions and thresholds.
+An earlier version of the study admitted the penalised fit among the candidates and
+recorded five criteria before its fits. They were kept in a local register, without
+public registration. Criterion H1 compares the beta model with and
+without the penalty, H2 compares the ZIB and beta models according to the frequency
+of zeros, H3 compares the selected procedure with the eleven alternatives, H4 refers
+to the effect of state weights, and H5 to interval coverage. We report all of them.
+
+The criteria retain the original directions and thresholds.
 They are evaluated on measured rows with integral scoring and the
 revised search. This is a re-evaluation under the improved protocol.
 The earlier results were known. In this section $J^+$ offers
-the penalised setting in addition to the unpenalised menu $J$.
+the penalised setting in addition to the candidates of $J$.
 SELECT chooses the better validation candidate across beta and ZIB
 with that option. Neither family in SELECT uses residuals. The
 article's family comparison removes all positive penalties before
@@ -42,10 +49,12 @@ within two percentage points of zero. The \seriesRare{} high-zero series gave
 \diffRare{} ($p<0.001$). The remaining group gave \diffFew{}.
 The joint criterion was met.
 
-Across the \numberASV{} target series, SELECT had a negative median
+Across the \numberASV{} series, SELECT had a negative median
 change and nominal $p<0.05$ against each comparator at one and three days.
 This satisfied H3 at the level of the median. Individual series
-could still incur losses. Table~\ref{esm:eleven} uses the original family menu.
+could still incur losses. Table~\ref{esm:eleven} refers to SELECT and not to
+the procedure $J_{\mathrm{sel}}$ of the article, whose comparisons are given there with
+resampling intervals.
 
 \begin{table}[htbp]
 \caption{SELECT with the penalty option. Median paired change (\%)
@@ -75,10 +84,10 @@ rounds to one.
 \caption{Offering a local penalty versus removing it. Use counts
 the validation choices of a positive penalty. Entries in the three
 change columns are percentages. Tail compares the means of the
-largest tenth of losses in each menu. W/T/L counts target series}
+largest tenth of losses in each procedure. W/T/L counts series}
 \label{esm:removal}
 \begin{tabular}{@{}lrr*{3}{>{$}r<{$}}r@{}}\toprule
-Menu&Days&Use&\multicolumn{1}{r}{Median}&\multicolumn{1}{r}{Pooled}&\multicolumn{1}{r}{Tail}&W/T/L\\\midrule
+Procedure&Days&Use&\multicolumn{1}{r}{Median}&\multicolumn{1}{r}{Pooled}&\multicolumn{1}{r}{Tail}&W/T/L\\\midrule
 \tablefile anchor.tex 
 \botrule\end{tabular}
 \end{table}
@@ -102,7 +111,8 @@ uses global initialisation and the support safeguard.
 In a second analysis of the representation of zeros, each delay contributes its
 logit coordinate and the indicator $a_{tj}=\mathbf 1\{y_{t-(j-1)\tau}>0\}$. The
 indicators are centred and scaled with the library, and an indicator that is
-constant in the library is omitted. They enter the predictor of the positive
+constant in the library is set to zero. Such a column has no effect on the forecast, but it
+is still counted among the covariates in the rule for the effective size. They enter the predictor of the positive
 component, the model for the probability of zero and the recursion of the past
 error. The contribution of a zero to these predictors is then a free
 coefficient, and it does not depend on $\epsilon$. The distances between states
@@ -183,7 +193,7 @@ the simplex embeddings.
 \begin{table}[htbp]
 \caption{Joint choices in the direct beta family. MA adds one
 lagged residual. The last column gives the simplex choice by
-validation correlation on the corresponding feasible lag sets}\label{esm:settings}
+validation correlation on the corresponding feasible delay vectors}\label{esm:settings}
 \begin{tabular}{@{}llrrrrrr@{}}\toprule
 Horizon&Fit&$E$&$\tau$&$\theta$&$H$&Median $m$&Simplex $(E,\tau)$\\\midrule
 \tablefile energy_settings.tex 
@@ -193,9 +203,7 @@ Horizon&Fit&$E$&$\tau$&$\theta$&$H$&Median $m$&Simplex $(E,\tau)$\\\midrule
 At the 60-day horizon allowing the penalty changed the beta joint
 score by \timeLongControl{}, but the result still exceeded the global
 AR score. In monthly data the corresponding change was
-\controlMonth{}. The monthly search with a residual selected the
-uniform corner. Re-optimising the full recursive likelihood at that
-corner gave \recChosenD{}, compared to \recChosenA{} for the selected
+\controlMonth{}. The monthly search with a residual selected uniform weights. Re-optimising the full recursive likelihood in that case gave \recChosenD{}, compared to \recChosenA{} for the selected
 recursive global fit. Regressing on its frozen column instead gave
 \recChosenF{}. With fixed $\theta=1$ and $H=\infty$, the matched
 optimisations gave \recFixedD{} for full recursion and \recFixedF{}
@@ -204,6 +212,26 @@ The bound in Lemma 1 of the article was checked at the recursive
 trial coefficients at each monthly origin. The calculation uses
 the maximum design norm over the preceding trajectory. The experiment
 did not use residuals as additional distance coordinates.
+
+Table~\ref{esm:energyranges} gives the resampling intervals of the energy
+comparisons. The test origins were resampled in circular blocks of one year, that is,
+12 monthly or 52 weekly origins, with the forecasts held fixed and \drawsUsed{} draws.
+The test period contains fewer than eight such blocks, so that the intervals are
+approximate, and they do not include the uncertainty of selection and estimation. This analysis was added
+after the results were known.
+
+\begin{table}[htbp]
+\caption{Relative change in the test CRPS for stored energy (\%), with 95\% intervals
+from the resampling of one-year blocks. The last row compares $L$ with the classical
+S-map. A dash marks procedures that selected the same configuration}\label{esm:energyranges}
+\setlength{\tabcolsep}{2pt}% nine columns
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrr}\toprule
+&\multicolumn{2}{@{}c@{}}{Month}&\multicolumn{2}{@{}c@{}}{7 days}&\multicolumn{2}{@{}c@{}}{30 days}&\multicolumn{2}{@{}c@{}}{60 days}\\
+\cmidrule{2-3}\cmidrule{4-5}\cmidrule{6-7}\cmidrule{8-9}
+Comparison&$\Delta$&95\% interval&$\Delta$&95\% interval&$\Delta$&95\% interval&$\Delta$&95\% interval\\\midrule
+\tablefile energy_ranges.tex 
+\botrule\end{tabular*}
+\end{table}
 
 Table~\ref{esm:years} shows how the daily comparisons change
 when the validation window moves.
@@ -260,10 +288,9 @@ The original screening considered intertidal cover, reservoir
 volume, microbial abundance and the proportion of outpatient visits
 for influenza-like illness. Each application compared a global
 beta regression with time weighting and then state weighting.
-The microbial targets include a set examined in screening, a
-subsequent set and a further set C. The reservoir analysis
-motivated the use of a longer storage record. This history matters
-for interpretation of the selected applications. The screen did
+The microbial sets A and B of Section~\ref{esm:list} were examined at that
+stage. The reservoir analysis
+motivated the use of a longer storage record. The screen did
 not randomly sample scientific domains. We retain its design as
 context and do not pool its losses with the measured transfer
 experiment or use them to claim independent confirmation.

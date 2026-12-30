@@ -3,8 +3,9 @@
 We proposed a local-likelihood S-map for time series of proportions. The
 method combines the conditional distributions of beta autoregressive models
 with the state-dependent weights of empirical dynamic modelling, and includes
-the forecast errors of a global recursion as a covariate. The effects of state weights, temporal weights and past
-errors can therefore be compared within a single criterion.
+the forecast errors of a recursively estimated global model as a fixed covariate.
+The effects of state weights, temporal weights and past
+errors can therefore be compared within a common likelihood.
 
 Theorem~\ref{ed:projection} separates the gain that localisation can provide
 from the information that it cannot recover when the delays are fixed. The
@@ -14,25 +15,32 @@ consequence is that a local model should be compared with a global model that
 includes past errors, and not only with a global autoregression.
 Theorem~\ref{ed:crossing} and Corollary~\ref{ed:gapcriterion} show that a
 quantile approximation of the CRPS can reverse the comparison of two
-neighbouring fits when the forecast has a mass at zero, which justifies the use
-of closed-form scores in the selection of $\theta$.
+neighbouring fits when the forecast has a mass at zero. This may happen on a fixed
+grid that contains the probability of zero and along a sequence of grids whose
+nearest level approaches it too fast. Closed-form scores are therefore preferable
+in the selection of $\theta$.
 
 The empirical results were mixed. In the microbial data, state weights improved
 the forecasts after temporal weights and past errors had been included. The size
 of the improvement at one day decreased from \gainStateMAOne\% to
 \altStateGain\% when zeros were represented by a less extreme value and disappeared when the
 predictor contained indicators of zeros. With the indicators, a small improvement
-remained only at three days. The gain should therefore not be read as evidence of nonlinear dynamics away from the
-boundary. Past errors improved the global model at all horizons but did not
+remained only at three days, and when validation chose the representation at one day
+the median change was \zeroValJrTr{}. The gain should therefore not be read as evidence of nonlinear dynamics away from the
+boundary. Past errors improved the global model, at one day only when the missing
+delays were imputed, but did not
 improve the joint one. In the stored-energy data, the global models were superior
 at the weekly horizon and, with a seasonal component, at the monthly one. Local
 models improved the daily forecasts at longer horizons only under some choices of
-the validation period. In both applications, localisation was useful when the
-global predictor omitted a feature that the state weights could recover, and
-unnecessary when a global model represented it.
+the validation period. These results suggest that localisation is useful when the
+global predictor omits a feature that the state weights can represent. This
+explanation remains a hypothesis, because global and local models with the same
+seasonal terms were not compared.
 
-The study has limitations. The microbial series were selected retrospectively and
-share communities, and the resampling intervals do not include the uncertainty of
+The study has limitations. The simulated laws do not combine state-dependent
+coefficients with an MA term, so that the complete model was not examined under
+the dynamics for which it is intended. The microbial series were selected with
+data from all replicates and share communities, and the resampling intervals do not include the uncertainty of
 selection, estimation and imputation. The energy comparisons refer to one subsystem and
 one test period. The estimator depends on generated errors,
 and its asymptotic distribution was not derived. If the fitted slopes are to be

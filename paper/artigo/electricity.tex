@@ -24,7 +24,7 @@ errors are updated thereafter.
 
 This design has a consequence for the temporal weights. For a library that ends
 before the forecast origin, $2^{-|T_i-T_*|/H}$ is proportional to $2^{T_i/H}$,
-and the normalised weights are the same at every origin. A finite half-life then
+and the normalised temporal factor is the same at every origin. A finite half-life then
 gives permanent priority to the last years of the library. With $H=365$ days,
 the median Kish size of the joint 60-day model was 150.5 weekly pairs,
 equivalent to about three years of data.
@@ -39,20 +39,31 @@ global ones.
 \caption{Test CRPS for stored energy, in percentage points of storage capacity.
 The last column is the classical S-map with a censored Gaussian
 distribution}\label{ed:ear}
-\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrr}\toprule
-Horizon & Origins & $G$ & $T$ & $L$ & $J$ & $G_r$ & $L_r$ & $J_r$ & Classical\\\midrule
+\setlength{\tabcolsep}{4pt}% eleven columns
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrrr}\toprule
+Horizon & Origins & $G$ & $T$ & $L$ & $J$ & $G_r$ & $T_r$ & $L_r$ & $J_r$ & Classical\\\midrule
 \tablefile energy_scores.tex 
 \botrule\end{tabular*}
 \end{table}
 
+To assess the variability over the test period, we resampled circular blocks of
+one year of consecutive origins, with the forecasts held fixed. The intervals
+contain the central 95\% of \drawsUsed{} draws and are approximate, because the
+test period has fewer than eight years.
+
 At seven days, the global models had the lowest scores, 0.298 for $G$ and 0.296
-for $G_r$, and state weights increased the CRPS by 10.17\%. At 30 and 60 days,
+for $G_r$, and state weights increased the CRPS by 10.17\%, with an interval of
+\dailyStateWeekRange{}. At 30 and 60 days,
 state weights alone reduced the CRPS of the global autoregression by 5.43\% and
-2.45\%, respectively. The joint search did not retain this gain. It selected a
+2.45\%, with intervals of \dailyStateMonthRange{} and
+\dailyStateTwoMonthsRange{} for the change. The joint search did not retain this gain. It selected a
 half-life of 365 days at both horizons and increased the CRPS by 32.20\% and
 \timeLong{}. At 60 days the selected value of $\theta$ was zero, so that $J$
-coincided with $T$. The monthly models showed small differences, with a reduction
-of 1.1\% for $L$ and $J$, and the models with past errors selected uniform weights.
+coincided with $T$. With past errors, the change from $T_r$ to $J_r$ was
+\dailyMemoryWeek{} at seven days, \dailyMemoryMonth{} at 30 days and zero at 60
+days. The monthly models showed small differences, with a reduction
+of 1.1\% for $L$ and $J$, and the models with past errors selected uniform weights. Online Resource~1 gives
+the intervals of all these comparisons.
 
 \subsection{Influence of the validation period}
 
@@ -109,17 +120,20 @@ ten-month forecasts of \citet{ribeiro2024forecasting}.
 
 \begin{table}[htbp]
 \caption{Test CRPS of the seasonal models for monthly stored energy, in
-proportion units, and relative change due to the moving-average term}\label{ed:seasonal}
-\begin{tabular}{@{}lrrr@{}}\toprule
-Distribution & AR(2) & ARMA(2,1) & Change\\\midrule
+percentage points of storage capacity, and relative change due to the
+moving-average term, with its 95\% interval}\label{ed:seasonal}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Distribution & AR(2) & ARMA(2,1) & Change & 95\% interval\\\midrule
 \tablefile seasonal.tex 
 \botrule\end{tabular}
 \end{table}
 
-The MA term reduced the CRPS in the three families. The lowest score was obtained
+The MA term reduced the CRPS in the three families, but only for the unit Burr
+XII distribution was the resampling interval below zero. The lowest score was obtained
 by the seasonal beta ARMA$(2,1)$ model, with \betaPp{} percentage points, compared
 with \smapPp{} for the best S-map selected by validation. The global seasonal
-model thus had a CRPS \seasonGain\% lower. This difference cannot be attributed to
+model thus had a CRPS \seasonGain\% lower, with an interval of \seasonRange{}
+for the change. This difference cannot be attributed to
 the MA term alone, because the two models also differ in the order, in the
 seasonal terms and in the initial observations used for estimation. The effect of
 the MA term is given by the comparison within each family.
@@ -127,8 +141,8 @@ the MA term is given by the comparison within each family.
 Since uniform weights were selected for the direct monthly models with past
 errors, the approximation \eqref{ed:frozen} was not used in their forecasts. In
 an additional calculation with $\theta=1$, made after this result was known, the
-mean CRPS was \recFixedF{} with the errors
-held fixed, as in \eqref{ed:frozen}, and \recFixedD{} when the recursion was
+mean CRPS was \fixedErrors{} percentage points with the errors
+held fixed, as in \eqref{ed:frozen}, and \recursiveErrors{} when the recursion was
 computed again at each trial value of the parameters. Fixing the error history thus had little effect.
 
 \subsection{Conditions for the use of localisation}\label{ed:conditions}

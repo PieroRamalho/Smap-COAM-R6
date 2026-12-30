@@ -101,13 +101,7 @@ def main():
     else:
         for n in ['shortAgain','shortCount','shortFailures']:add(n,'pending')
     en=read(O/'energy.csv').set_index('h')
-    tab(A,'energy_scores',[[('Month' if h==1 else f'{h} d'),int(en.loc[h,'n'])]+[F(100*en.loc[h,k],3) for k in ['B_GLOBAL','B_TIME','B_LOCAL','B_TS','BM_GLOBAL','BM_LOCAL','BM_TS','classical']] for h in (1,7,30,60)])
-    ref=read(D/'ribeiro/means.csv').set_index(['family','q'])
-    rows=[]
-    for name,k in [(r'$\beta$','BARMA'),('Kumaraswamy','KARMA'),('Unit Burr XII','UBXII')]:
-        ar,ma=(ref.loc[(k,q),'mean_crps'] for q in [0,1])
-        rows.append([name,F(ar,6),F(ma,6),pct(100*(ma/ar-1))])
-    tab(A,'seasonal',rows)
+    tab(A,'energy_scores',[[('Month' if h==1 else f'{h} d'),int(en.loc[h,'n'])]+[F(100*en.loc[h,k],3) for k in ['B_GLOBAL','B_TIME','B_LOCAL','B_TS','BM_GLOBAL','BM_TIME','BM_LOCAL','BM_TS','classical']] for h in (1,7,30,60)])
     add('nMonth',int(en.loc[1,'n']))
     ec=read(D/'energy_v2/choices.csv')
     assert (ec.testopt==1).all() and (ec.validopt==1).all()

@@ -25,4 +25,4 @@ The exact thresholds and subgroups below are copied directly from the [initial r
 - H4. TIMESTATE ZIB vs TIME ZIB a h=1 tem mediana ≤ −2%, melhora significativa em pelo menos um terço das séries, mediana negativa no conjunto C.
 - H5. Mediana das coberturas de SELECT para o intervalo central de 90% entre 85% e 95% em h=1 e h=3.
 
-The generated decisions appear in `entrega/codigo/tables/hypotheses.json`. The recorded outcomes were H1a, H3 and H4 met, H1b, H1c, H2 and H5 unmet. A tolerance criterion is not a test of equivalence.
+The generated decisions appear in `entrega/codigo/tables/hypotheses.json`. With the fits of 18 December, without imputation, H1a, H3 and H4 were met and H1b, H1c, H2 and H5 were not. With the current fits, where missing delays are imputed, H2 is also met: the median change is −4.90% in the 31 series with more than 30% of zeros and −1.40% in the others. The other outcomes did not change. A tolerance criterion is not a test of equivalence.

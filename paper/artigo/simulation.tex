@@ -3,9 +3,10 @@
 \subsection{Data-generating processes}
 
 The simulation study examines the procedures when the conditional
-distribution is known. It has two purposes. The first is to verify whether a
-local autoregression can recover the information of an omitted MA term, as
-discussed after Theorem~\ref{ed:projection}. The second is to assess the
+distribution is known. It has two purposes. The first is to examine how much
+a local autoregression can gain when an MA term is omitted, given that
+Theorem~\ref{ed:projection} excludes the recovery of the information
+contained in the past error. The second is to assess the
 selection of state and temporal weights when the coefficients vary with the
 state, with time or with both.
 
@@ -50,8 +51,10 @@ Law & Oracle & $G$ & $T$ & $L$ & $J$ & $G_r$ & $T_r$ & $L_r$ & $J_r$\\\midrule
 Under law M, the inclusion of the past error produced the largest
 improvement. In units of $10^{-4}$, the mean paired difference in CRPS
 between $G_r$ and $G$ was $\changeGlobalMA$, with Monte Carlo standard error
-$\errorGlobalMA$. We had expected the local autoregression to recover part of
-this gain, because state weights can approximate some of the omitted dynamics.
+$\errorGlobalMA$. We had expected the local autoregression to improve on the
+global one. It cannot recover the information contained in the past error,
+but it could reduce the approximation error, since the conditional
+distribution given the delays alone need not be linear on the logit scale.
 The difference between $L$ and $G$ had the expected sign but was only
 $\changeLocalAR$ with standard error $\errorLocalAR$, which does not provide
 evidence of an improvement, whereas the
@@ -70,6 +73,9 @@ $\distLma$ for $L_r$, which agrees with the ordering of the realised scores.
 These values include the estimation error of the fitted models and are not
 estimates of $\mathcal V_R$. The results are consistent with
 Theorem~\ref{ed:projection}. For fixed delays, localisation did not replace the MA term.
+Law M serves to illustrate the decomposition \eqref{ed:loss}. The bounds
+\eqref{ed:info} are not evaluated for it, because its Gaussian starting
+values are not bounded.
 
 \begin{figure}[htbp]
 \centering
@@ -85,9 +91,17 @@ overlap}\label{ed:panels}
 \subsection{Selection of state and temporal weights}\label{ed:simweights}
 
 In law T, whose coefficients change only with time, temporal weights gave the
-best autoregression, but $L$ also improved on $G$, because the state carries
-information about the stage of the transition. In laws S and TS the lowest
-excess among the autoregressions was obtained by $L$. Neither of the joint
+best autoregression, with a mean difference in CRPS from $G$ of $\simTimeT$ in
+units of $10^{-4}$ and standard error $\simTimeTError$. The excess of $L$ was
+also lower than that of $G$, although the difference was close to its standard
+error. The past error also improved the global model
+under this law, with a difference between $G_r$ and $G$ of $\simErrorT$ and
+standard error $\simErrorTError$, although the law has no MA term. A gain from past errors is therefore not by itself
+evidence of MA dynamics, because the errors can compensate for a level that
+the global model does not represent. In laws S and TS the lowest
+excess among the autoregressions was obtained by $L$, but its differences from
+$G$, $\simStateS$ with standard error $\simStateSError$ and $\simStateTS$ with
+standard error $\simStateTSError$, do not provide evidence of an improvement. Neither of the joint
 searches, $J$ and $J_r$, was the best procedure under any law. In law G, where localisation is
 unnecessary, $J$ had an excess of 7.07\%, compared with 4.07\% for the global
 autoregression. The larger search therefore has a cost, which can be
@@ -112,5 +126,5 @@ generator and in the predictors, and zeros represented between \shareBoundLow\%
 and \shareBoundHigh\% of the observations. The global model then had the lowest
 excess under law G, temporal weights reduced it under law T, and state weights
 reduced it under law S, where the mean difference in CRPS between $L$ and $G$ was
-$\boundState$ in units of $10^{-4}$, with standard error $\boundStateError$ (Online
-Resource~1).
+$\boundState$ in units of $10^{-4}$, with standard error $\boundStateError$. Online
+Resource~1 gives the standard errors of the paired differences in both designs.

@@ -38,7 +38,8 @@ def cases(target, level, config):
         yield "comparadores/results/scores.csv", ORIGIN + ["E","tau"], BASELINES, subset
         if level == 3:
             yield "short_check/test.csv", ORIGIN, methods("B"), {}
-            yield "last_scores.csv", ORIGIN, ["Z_GLOBAL","Z_TIME","Z_TS","ZM_GLOBAL","ZM_TIME","ZM_TS"], {}
+            for rule in ("last", "none"):
+                yield rule+"_scores.csv", ORIGIN, ["Z_GLOBAL","Z_TIME","Z_TS","ZM_GLOBAL","ZM_TIME","ZM_TS"], {}
             origin = ["serie","fold","rep","day"]
             bridge = "../../replica/ponte/"
             for trial in ("tau", "legacy", "clip", "eps", "ma", "presence", "presence_ma",

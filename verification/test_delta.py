@@ -65,7 +65,7 @@ def test_experiments_without_missing_days_are_unchanged():
     baseline = json.loads((root/"verification/evidence/windows-level1.json").read_text(encoding="utf8"))
     hashes = baseline["maps"]["sha256_lf"]
     kept = [f"{part}/{name}.tex" for part,names in (
-        ("artigo",("laws","energy_scores","seasonal")),
+        ("artigo",("laws","energy_scores")),
         ("suplemento",("laws_control","energy_settings","years_full","ribeiro"))) for name in names]
     assert set(kept) <= set(hashes)
     for name in kept:
@@ -75,4 +75,8 @@ def test_experiments_without_missing_days_are_unchanged():
         source = source.replace(r"\botrule", r"\bottomrule").replace(
             r"[htbp]\centering" + "\n", r"[htbp]\centering\small" + "\n").replace(
             r"counts validation origins}", r"counts validation origins.}")
+        if name == "artigo/energy_scores.tex":
+            # The column of T_r was added on 30 December 2026.
+            rows = [line.split(" & ") for line in source.splitlines()]
+            source = "".join(" & ".join(r[:7]+r[8:])+"\n" for r in rows)
         assert hashlib.sha256(source.encode()).hexdigest()==pin

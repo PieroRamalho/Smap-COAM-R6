@@ -11,10 +11,17 @@ How much does state weighting add once a forecast can already use temporal weigh
 
 Both Overleaf PDFs use the [Springer Nature template](paper/springer/README.md). The [source package instructions](REPRODUCE.md#signed-gap-diagnostics-and-overleaf-sources) explain how to compile the article and supplement separately. The fragments in paper/reference are the baseline of the numerical checks.
 
+## Revision of 30 December 2026
+
+- The text separates the global ARMA, which is estimated by recursion, from the local fits with fixed errors, and states what Theorem 1 excludes ([list of additions](protocol/REVIEW-2026-12-30.md)).
+- New results from archived forecasts: standard errors of the simulated differences (Table S7), resampling intervals for stored energy (Tables 10 and S14) and the effect of the representation of zeros on the other comparisons (Section 7.6).
+- The microbial study was repeated without imputation (Table S4). The gain of state weights remains. The gain of past errors in the global model at one day does not.
+- The rule that selected the 45 series is documented and tested (Table S1).
+
 ## Revision of 22 and 23 December 2026
 
 - Missing delayed values are imputed with a zero-inflated beta ARMA(2,1) estimated from the library ([protocol](protocol/IMPUTATION-2026-12-22.md)). All microbial results were computed again.
-- Two controls were added ([protocol](protocol/CONTROLS-2026-12-22.md)). With indicators of zeros in the predictor, the gain of state weights disappears at one and seven days and is small at three days (Section 7.5, Tables S8 and S9). With a bounded state, the simulated laws no longer collapse to zero (Table S4).
+- Two controls were added ([protocol](protocol/CONTROLS-2026-12-22.md)). With indicators of zeros in the predictor, the gain of state weights disappears at one and seven days and is small at three days (Section 7.5, Tables S11 and S12). With a bounded state, the simulated laws no longer collapse to zero (Table S6).
 - Every table and every computed number of both documents comes from the archived forecasts. Refits on another machine are accepted by an explicit [agreement rule](KNOWN_DIFFERENCES.md#agreement-between-machines).
 
 ## Signed-gap revision
@@ -50,4 +57,4 @@ Level 1 regenerates the two PDFs from the archived forecasts in minutes on Windo
 | [protocol](protocol/HISTORY.md) | Local protocols, hypotheses, later sensitivity checks and changes across versions |
 | [archive](archive/) | Superseded submission layouts and the previous GitHub snapshot. The active build reads neither. |
 
-The [MIT proposal](LICENSE) covers the authors' software. [Data and third-party terms](DATA_LICENSES.md) are separate. Cite the exact commit using [CITATION.cff](CITATION.cff). The [proposed Data and code paragraph](protocol/DATA_AND_CODE.md) awaits the authors' approval. No public release or DOI is claimed.
+The [MIT proposal](LICENSE) covers the authors' software. [Data and third-party terms](DATA_LICENSES.md) are separate. Cite the exact commit using [CITATION.cff](CITATION.cff). The [proposed Data and code paragraph](protocol/DATA_AND_CODE.md) awaits the authors' approval, and so does the licence. No DOI has been issued.

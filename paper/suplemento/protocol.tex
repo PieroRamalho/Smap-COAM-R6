@@ -1,12 +1,23 @@
-\section{From lag sets to paired forecasts}
+\section{From delay vectors to paired forecasts}\label{esm:list}
 
 The six treatment tables are aligned to the quality file by
 treatment, replicate and day. We retain an abundance only when the sample
 is marked present and the value is finite. The current value and the target
 must be observed. Missing delayed values are imputed with a beta ARMA model, as described in
 Section~\ref{esm:missing}. Observed zeros are eligible. The dimension is
-selected separately within each fold. The series list and its A, B and C labels
-were retained from the retrospective design. The fraction of zeros is
+selected separately within each fold. Table~\ref{esm:series} lists the
+\numberASV{} series, which were retained from the retrospective design.
+
+Within each treatment, the amplicon sequence variants were ordered by mean relative
+abundance. Set A contains up to three of the most abundant variants with at most 30\% of
+zeros, set B up to three of the remaining ones with at most 50\%, and set
+C three of the remaining ones with at most 70\%. This gave 15, 12 and 18
+series. Set A was used in a pilot study, set B in a second one, and set C was added
+afterwards. The rule used all eight replicates, including those that later served
+for testing, and the share of zeros was computed over the 880 scheduled positions,
+with missing values in the denominator. When only the measured positions are counted,
+12 of the \numberASV{} series exceed the limit of their set, and the same rule would
+have selected 39 series, 37 of them in common. In the analyses below, the fraction of zeros is
 recomputed among measured observations. Predictions use the original
 targets for scoring, including zeros. Within the transfer design,
 knowing that a target was measured determines inclusion and does not
@@ -35,8 +46,7 @@ with least-squares coefficients and mean squared residual variance.
 Ties are broken by dimension then lag. We retain the best and the first
 runner-up satisfying joint coverage, if one exists. The finalists use
 the same rows in each part of the split. Test availability
-never promotes another lag set. The simple screening scores on
-candidate-specific origins may reflect different initial days, since a longer
+never promotes another delay vector. The simple screening scores on candidate-specific origins may reflect different initial days, since a longer
 vector is available later in the trajectory.
 The separate simplex diagnostic uses the $E+1$ nearest Euclidean
 states, ordered stably by distance, replicate and day. Successors
@@ -44,6 +54,17 @@ receive weights $\exp\{-d_i/\max(d_{\min},10^{-12})\}$. We compute
 validation correlation only when both series vary. Table~\ref{esm:support}
 compares the selected delays with those from the simplex diagnostic
 and records how often the fitting safeguards were used.
+
+\begin{table}[htbp]
+\caption{Series of the microbial application. The first letter of the treatment
+identifies the inoculum, soil (S) or pond water (W), and the second one the medium.
+The entries are the numbers of the sequence variants in the released
+tables}\label{esm:series}
+\begin{tabular}{@{}llll@{}}\toprule
+Treatment&Set A&Set B&Set C\\\midrule
+\tablefile series.tex 
+\botrule\end{tabular}
+\end{table}
 
 \begin{table}[htbp]
 \caption{Diagnostics of the ZIB joint selections. Agreement counts
@@ -74,23 +95,23 @@ for logistic. The logistic model for zero has no MA input. The direct
 residual travels by $h$ steps, including measured intermediate
 updates outside the set of scored issues. The recursion restarts if the required
 previous forecast is unavailable or a positive-block outcome is zero.
-No predecessor outside the same trajectory supplies an innovation.
+No predecessor outside the same trajectory supplies a residual.
 The daily model at $h>1$ is consequently a direct model on interleaved
 histories. Each prediction is computed directly at the target horizon
 without iterating a daily ARMA forecast.
 
 The replicate experiments use $H=\infty$ or 10 days. The state
 grid runs from zero to two by 0.1, then uses $2.5,3,4,5,6,8,10$.
-Each retained lag set contributes the global fit and the best
+Each retained delay vector contributes the global fit and the best
 one-step proposal for each of time only, state only, joint, and
 the supplementary positive penalty. The latter uses $\lambda=25$
 and the global block Fisher matrix divided by total rows, computed
-on the frozen design. It does not influence the shortlist for any
-unpenalised menu. The best iterated unpenalised joint fit determines
-the lag set and half-life for bounded refinement between adjacent
+on the frozen design. It does not influence the candidates of any
+unpenalised procedure. The best iterated unpenalised joint fit determines
+the delay vector and half-life for bounded refinement between adjacent
 grid points, capped at ten evaluations with absolute tolerance 0.015.
 The final score minimum is taken over compatible evaluated candidates
-for each menu. A one-step minimum is not automatically a final choice.
+for each procedure. A one-step minimum is not automatically a final choice.
 
 The local regression starts at the global coefficients. We solve
 the Fisher scoring system with $10^{-7}$ diagonal stabilisation and
@@ -160,6 +181,33 @@ change from $T_r$ to $J_r$ was \lastOne{}, \lastThree{} and \lastSeven{} at one,
 and seven days, compared with \StateMAOne{}, \StateMAThree{} and
 \StateMASeven{} for the rule adopted. The sign and the order of magnitude of
 the effect do not depend on the rule.
+
+The first fits of this study had no imputation. We repeated that design with the
+current code, discarding every delay vector
+with a missing coordinate. The coverage condition
+then excluded every dimension above \measuredMax{}, and the median dimension
+selected by $J_r$ was \measuredMedian{} in \measuredFolds{} usable folds.
+Table~\ref{esm:measured} compares the two designs at the
+origins that both evaluate, which number \measuredOriginsOne{},
+\measuredOriginsThree{} and \measuredOriginsSeven{} at one, three and seven days. Without imputation, the
+effect of state weights was larger at one and three days, and past errors did not
+improve the global model at one day. The imputation did not produce a detectable gain
+in the joint model. The median change in the CRPS of $J_r$ due to it was \imputedGainOne{}, \imputedGainThree{} and
+\imputedGainSeven{}, with intervals of \imputedGainOneRange{},
+\imputedGainThreeRange{} and \imputedGainSevenRange{}.
+
+\begin{table}[htbp]
+\caption{Paired comparisons with imputed delays and with measured delays only, at
+common origins. Entries are the median over series of the relative change in mean
+CRPS (\%) and its 95\% interval, defined as in the article}\label{esm:measured}
+\setlength{\tabcolsep}{4pt}% eight columns
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llrrrrrr}\toprule
+&&\multicolumn{2}{@{}c@{}}{One day}&\multicolumn{2}{@{}c@{}}{Three days}&\multicolumn{2}{@{}c@{}}{Seven days}\\
+\cmidrule{3-4}\cmidrule{5-6}\cmidrule{7-8}
+Comparison&Delays&$\Delta$&95\% interval&$\Delta$&95\% interval&$\Delta$&95\% interval\\\midrule
+\tablefile measured.tex 
+\botrule\end{tabular*}
+\end{table}
 
 \section{Simulation protocol and controls}
 
@@ -258,6 +306,22 @@ replicates}\label{esm:bounded}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrrrrr}\toprule
 Law&Zeros&Oracle&$G$&$T$&$L$&$J$&$G_r$&$T_r$&$L_r$&$J_r$\\\midrule
 \tablefile bounded.tex 
+\botrule\end{tabular*}
+\end{table}
+
+Table~\ref{esm:pairs} gives the paired differences between procedures in the two
+designs. In the main design, the differences between $L$ and $G$ under laws S and TS
+are smaller than their standard errors.
+
+\begin{table}[htbp]
+\caption{Mean paired differences in CRPS between procedures, in units of
+$10^{-4}$, with Monte Carlo standard errors in parentheses. The first block refers to
+the main design and the second one to the bounded state. Models are ZIB for laws G to
+TS and beta for law M}\label{esm:pairs}
+\setlength{\tabcolsep}{2pt}% seven columns
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrr}\toprule
+Law&$T-G$&$L-G$&$J-G$&$G_r-G$&$L_r-G_r$&$J_r-T_r$\\\midrule
+\tablefile laws_pairs.tex 
 \botrule\end{tabular*}
 \end{table}
 

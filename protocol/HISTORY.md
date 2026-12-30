@@ -29,3 +29,7 @@ The current reproduction effort does not assign a release number, change an expe
 ## 18 December 2026 · Signed distance to a quantile level
 
 The manuscript now states the joint expansion in Theorem 4 and the grid condition in Corollary 1. The supplement restores the matched-mass extension and the threshold at a = 2. The [new protocol](DELTA-2026-12-18.md) separates a paired re-scoring from a local mass perturbation after selection. The 19 pre-existing result fragments, the experiments, seeds, model rankings and source forecasts are retained.
+
+## 30 December 2026 · Review of the complete text
+
+Two internal readings of the manuscript led to the changes listed in [REVIEW-2026-12-30.md](REVIEW-2026-12-30.md). No earlier estimate changed. The additions are standard errors, resampling intervals for the energy comparisons, the repetition without imputation and the list of the 45 series with the rule that selected them.

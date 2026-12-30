@@ -1,6 +1,6 @@
 # Draft for author approval
 
-The following paragraph is separate from the manuscript. Insert a working release DOI only after deposition and verification. At present the repository is private.
+The following paragraph is separate from the manuscript. Insert a working release DOI only after deposition and verification. The repository was made public on 30 December 2026.
 
 > The code, versioned analysis inputs, origin-level scores and scripts for reproducing the tables and figures are maintained at [PieroRamalho/Smap-COAM-R6](https://github.com/PieroRamalho/Smap-COAM-R6). The submission release will be archived in Zenodo [version-specific DOI to be inserted after deposit]. The microbial data and quality records are available from [Fujita et al., version 1](https://doi.org/10.6084/m9.figshare.20653440.v1). The energy experiments use [ONS daily stored energy](https://dados.ons.org.br/dataset/ear-diario-por-subsistema) as accessed on 12 October 2026. The repository preserves this processed series because the current data have been revised. The separate historical comparison retrieves the monthly observations from [Ribeiro et al.](https://github.com/tatianefribeiro/ubxiiarma). Checksums, dependency versions, platform-specific numerical discrepancies and reproduction instructions accompany the code.
 

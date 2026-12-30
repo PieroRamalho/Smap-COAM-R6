@@ -4,7 +4,8 @@ In the numerical studies, the symbols of Table~\ref{ed:hierarchy} denote
 forecasting procedures in which the parameters are selected by validation.
 Procedure $G$ is the global autoregression. Procedures $T$, $L$ and $J$
 search over temporal weights, state weights and both, respectively, and each
-search includes the global fit as a candidate. The subscript $r$ indicates
+search includes the global fit as a candidate, so that a procedure may
+select $\theta=0$ or $H=\infty$. The subscript $r$ indicates
 that the past error is available. When uniform weights are selected in a
 model with errors, the recursive global ARMA fit is used.
 
@@ -81,12 +82,16 @@ with $m$ computed before aggregation. (d) Forecast cumulative distribution funct
 Dotted lines mark the issue day in (c) and the observed value in (d)}\label{ed:example}
 \end{figure}
 
-Figure~\ref{ed:example} illustrates the method for one microbial series. The
+Figure~\ref{ed:example} illustrates the method for one microbial series. The rule
+that picked it does not use the scores: it takes the first series, the first division
+of the data and the test origin closest to day 55, the middle of the experiment. The
 selected joint model with past errors has $E=\exE$, $\tau=\exTau$ and
 $\theta=\exTheta$. The temporal weights are largest near the experimental
 day of the query, whereas the state weights are largest for days with
 similar recent abundances. The product of the two kernels gives an effective
-size of $m=\exM$. The three forecast distributions in panel (d) are close.
+size of $m=\exM$. The three forecast distributions in panel (d) are close, and so
+are their scores, \exLossG{} for $G$, \exLossJ{} for $J$ and \exLossJr{} for $J_r$. The gains
+reported below summarise many forecasts and cannot be read from a single one.
 
 \subsection{Use of generative AI in the research workflow}\label{ed:ai}
 

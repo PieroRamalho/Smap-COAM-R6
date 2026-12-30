@@ -4,10 +4,10 @@ The reference is [bd7a991](https://github.com/PieroRamalho/Smap-COAM-R6/tree/bd7
 
 ## Setup
 
-Clone the branch while it is under review. Access to this private project is required until the authors release it.
+The repository is public. The `main` branch holds the current version.
 
 ```console
-git clone --branch delta-smap https://github.com/PieroRamalho/Smap-COAM-R6.git
+git clone https://github.com/PieroRamalho/Smap-COAM-R6.git
 cd Smap-COAM-R6
 ```
 

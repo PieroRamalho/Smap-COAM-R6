@@ -11,10 +11,17 @@ O que o estado acrescenta à previsão quando já usamos a ponderação temporal
 
 Os dois PDFs do Overleaf usam o [modelo Springer Nature](paper/springer/README.md). O [guia de reprodução](REPRODUCE.md#signed-gap-diagnostics-and-overleaf-sources) explica como gerar os fontes do Overleaf e compilar cada documento. A pasta paper/reference preserva a diagramação anterior para a conferência dos resultados.
 
+## Revisão de 30 de dezembro de 2026
+
+- O texto separa o ARMA global, estimado por recursão, dos ajustes locais com erros fixos, e diz o que o Teorema 1 exclui ([lista do que entrou](protocol/REVIEW-2026-12-30.md)).
+- Resultados novos, com as previsões arquivadas: erros-padrão das diferenças simuladas (Tabela S7), intervalos para a energia armazenada (Tabelas 10 e S14) e efeito da representação dos zeros nas outras comparações (Seção 7.6).
+- O estudo microbiano foi repetido sem imputação (Tabela S4). O ganho dos pesos de estado continua. O do erro passado no modelo global a um dia, não.
+- A regra que escolheu as 45 séries está documentada e testada (Tabela S1).
+
 ## Revisão de 22 e 23 de dezembro de 2026
 
 - As defasagens ausentes são preenchidas por um beta ARMA(2,1) com zeros, estimado na biblioteca ([protocolo](protocol/IMPUTATION-2026-12-22.md)). Todos os resultados microbianos foram recalculados.
-- Há dois controles novos ([protocolo](protocol/CONTROLS-2026-12-22.md)). Com indicadores de zero no preditor, o ganho dos pesos de estado desaparece em um e sete dias e é pequeno em três (Seção 7.5, Tabelas S8 e S9). Com o estado limitado, as leis simuladas deixam de colapsar para zero (Tabela S4).
+- Há dois controles novos ([protocolo](protocol/CONTROLS-2026-12-22.md)). Com indicadores de zero no preditor, o ganho dos pesos de estado desaparece em um e sete dias e é pequeno em três (Seção 7.5, Tabelas S11 e S12). Com o estado limitado, as leis simuladas deixam de colapsar para zero (Tabela S6).
 - Todas as tabelas e números calculados dos dois documentos saem das previsões arquivadas. O reajuste em outra máquina é aceito por uma [regra explícita de concordância](KNOWN_DIFFERENCES.md#agreement-between-machines).
 
 ## Revisão sobre a distância ao nível de quantil mais próximo
@@ -52,4 +59,4 @@ O nível 3 usa `python run_all.py --level 3 --nproc 10`. A recuperação das fon
 | [protocol](protocol/HISTORY.md) | Hipóteses, pré-registros locais, evolução e decisões |
 | [archive](archive/) | Estruturas antigas preservadas, sem participação na compilação atual |
 
-A licença MIT está proposta para o código dos autores. Ver [condições dos dados](DATA_LICENSES.md), [citação](CITATION.cff) e [proposta de declaração](protocol/DATA_AND_CODE.md). A submissão, a publicação do repositório e a emissão de DOI dependem dos autores.
+A licença MIT está proposta para o código dos autores. Ver [condições dos dados](DATA_LICENSES.md), [citação](CITATION.cff) e [proposta de declaração](protocol/DATA_AND_CODE.md). A licença, a submissão e a emissão de DOI dependem da aprovação dos autores.

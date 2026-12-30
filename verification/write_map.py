@@ -11,7 +11,7 @@ ABSTRACT={
     'numberASV':'Number of microbial series',
     'gainStateMAOne':'State gain at one day, with a past error',
 }
-LOCATIONS=dict(zip(TABLES,[*map(str,range(3,11)),*[f"S{n}" for n in range(1,14)]],strict=True))
+LOCATIONS=dict(zip(TABLES,[*map(str,range(3,11)),*[f"S{n}" for n in range(1,18)]],strict=True))
 
 
 def render():
@@ -60,6 +60,7 @@ A positive signed comparison indicates higher loss for the first model.
 | replica/ponte/presence*_pred.csv | experiments/microbiome/bridge/tempo.py | One-day fits with indicators of zeros in the delays |
 | replica/ponte/hidden.csv | experiments/microbiome/bridge/hidden.py | Observed days hidden at random and imputed by three rules |
 | last_scores.csv | experiments/microbiome/last.py | Main microbial fits with the last observed value as imputation |
+| none_scores.csv and none_choices.csv | experiments/microbiome/last.py | Main microbial fits without imputation |
 | simulation_bounded/test.csv | experiments/simulation/simulation.py | Laws G, T, S and TS with the state bounded at logit(0.01) |
 | replica/diagnosticos/limites.csv and bounded.csv | exports/limites.py | Contrasts under five representations of zeros, and the bounded laws |
 | tables/series.csv, contrasts.csv, simulation.csv, energy.csv | exports/evaluate.py | Archived origin scores and selected fits |

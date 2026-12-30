@@ -174,6 +174,7 @@ time elapsed since the observation. In synchronised replicates, it is the
 difference between experimental days, so that observations made at
 comparable stages receive greater weight. When a relative cutoff
 $0<c_0<1$ is used, weights not exceeding $c_0\max_jw_j$ are set to zero.
+The proposed procedures are applied without a cutoff.
 
 The Kish size $m$ \citep{kish1965survey} measures the concentration of
 the weights. It equals $N$ when all weights are equal and approaches one
@@ -250,15 +251,20 @@ resampled trajectories.
 
 \subsection{Special cases}
 
-The global and local models considered in this paper are obtained by
+The models considered in this paper are obtained by
 restricting $\theta$, $H$ and $d$, as shown in Table~\ref{ed:hierarchy}.
+The model $G_r$ requires a separate definition. It maximises the
+likelihood of the recursion \eqref{ed:ma}, whereas the criterion
+\eqref{ed:criterion} with uniform weights holds the errors fixed and may
+have a different maximiser, as explained after Lemma~\ref{ed:freeze}.
 The classical S-map is also a member of this class when the working
 distribution is Gaussian.
 
 \begin{table}[htbp]
-\caption{Models obtained as restrictions of the weighted likelihood
+\caption{Models defined by the weights and the predictor of the likelihood
 \eqref{ed:criterion}. The subscript $r$ indicates that past forecast
-errors enter the predictor}\label{ed:hierarchy}
+errors enter the predictor. The model $G_r$ is estimated by the
+recursion \eqref{ed:ma} and the others by \eqref{ed:criterion}}\label{ed:hierarchy}
 \begin{tabular}{@{}lll@{}}
 \toprule
 Model & Without errors, $d=0$ & With errors\\
@@ -408,7 +414,10 @@ increases from $9/5$ to $2$. The effective size should therefore be
 computed after the two kernels are combined. Equation \eqref{ed:vderiv}
 also shows that the effect of $\theta$ on the score depends on the fitted
 distribution, so that the validation score need not have a single minimum.
-For this reason, the refinement of $\theta$ described in
+The derivatives refer to the likelihood criterion and do not hold at
+values of $\theta$ where the support rule of Section~\ref{ed:procedure}
+replaces the positive component by its global estimate.
+Because the score may have several minima, the refinement of $\theta$ described in
 Section~\ref{ed:procedure} retains the best value of the initial grid.
 
 \subsection{Effective sample size in shrinking neighbourhoods}
@@ -513,6 +522,8 @@ grid of $J$ interior levels are
  S_J(F,y)&=\frac2J\sum_{j=1}^J\rho_{v_j}\{y-Q_F(v_j)\},
  \qquad v_j=\frac{j}{J+1}.
 \end{align*}
+Here $J$ is the number of levels and is unrelated to the model $J$ of
+Table~\ref{ed:hierarchy}.
 For a fixed distribution $F_*$ of $Y$ on $[0,1]$, define
 $\Delta_J(s)=\mathbb E_*[S_J(F_s,Y)-S_J(F_0,Y)]$. The derivative at $s=0$
 of the corresponding difference in the exact score is
@@ -580,6 +591,8 @@ contribute $\gapRest$, which gives $\slopenominal$. With $J=\mbox{\levelsB}$ and
 the same $s$, the gap is $\gapSecond\times10^{-6}$, the nearest quantile
 remains at zero, and the slope is $\slopeshifted$. The slope of the exact
 score is $\slopeintegral$. The addition of one level thus reverses the
-sign. In view of these results, we use the closed-form CRPS for model
-selection and for evaluation. Section~\ref{ed:empiricalgap} examines the
+sign. In view of these results, we use the closed-form CRPS for the
+selection and the evaluation of the proposed models. Some of the
+alternative distributions require quadrature or simulation, as described
+in Online Resource~1. Section~\ref{ed:empiricalgap} examines the
 effect in fitted forecasts.

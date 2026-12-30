@@ -5,10 +5,10 @@ paper, we introduce a local-likelihood S-map for the probabilistic
 forecasting of such series. The method combines beta and zero-inflated
 beta autoregressions with the S-map of empirical dynamic modelling, a
 local regression that gives greater weight to past states similar to the
-current one. The forecast errors of a global autoregressive
-moving-average recursion enter the local predictor as a covariate.
-Global, time-weighted and state-weighted models are obtained as
-restrictions of a single weighted likelihood and are compared by the
+current one. A global autoregressive
+moving-average model is estimated recursively, and its forecast errors
+enter the local regressions as a fixed covariate. Global, time-weighted
+and state-weighted models are compared by the
 continuous ranked probability score (CRPS). We derive bounds for the
 predictive information contained in a past error at fixed delays, and
 characterise when a quantile approximation of the CRPS recovers the slope
@@ -18,7 +18,7 @@ method is examined in a simulation study and in two applications. In
 CRPS by a median of \gainStateMAOne\% at one day when temporal weights and
 past errors were already included. This gain depended on the representation of zeros
 in the delay vector and disappeared when the predictor included indicators of
-zeros. For stored hydroelectric energy, a
+zeros. Past errors did not improve the model with joint weights. For stored hydroelectric energy, a
 global seasonal beta autoregressive moving-average model outperformed the
 S-maps at the monthly scale, and the ranking of daily forecasts depended
 on the validation period.}

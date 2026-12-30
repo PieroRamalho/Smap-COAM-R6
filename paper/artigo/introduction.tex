@@ -70,17 +70,23 @@ which the past errors of a global ARMA recursion enter the local
 predictor as a covariate. The contribution of the paper is
 methodological and has three parts. First, we formulate global,
 time-weighted and state-weighted autoregressions, with and without past
-errors, as restrictions of a single weighted likelihood, which allows
-the role of each component to be examined separately. Second, we study
+errors, within a common weighted likelihood, which allows
+the role of each component to be examined separately. The global model
+with past errors is estimated recursively and supplies the errors that
+the local regressions use as a fixed covariate. Second, we study
 what localisation can recover. Under the continuous ranked probability
 score (CRPS), the excess risk of a forecast based on fixed delays is
 decomposed into an approximation error, which localisation can reduce,
 and the information contained in the past error, which it cannot. Upper
 and lower bounds are obtained for the latter. Third, we examine the
 numerical evaluation of the score. When the forecast has a probability
-mass at zero, we give a necessary and sufficient condition for a
-quantile approximation of the CRPS to recover the slope of the exact
-score, and we use closed-form expressions of the CRPS throughout.
+mass at zero and the density of its positive component vanishes there, we
+give a necessary and sufficient condition for a quantile approximation of
+the CRPS to recover the slope of the exact score along a sequence of
+grids. The condition applies when no level coincides with the
+probability of zero and when this probability differs from that of the
+target. The proposed models are selected and evaluated with closed-form
+expressions of the CRPS.
 
 The paper is organised as follows. Section~\ref{ed:background} reviews
 delay coordinates, the S-map and beta autoregressive moving-average

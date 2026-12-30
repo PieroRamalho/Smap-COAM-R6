@@ -19,16 +19,23 @@ indicators, the corresponding changes were \zeroIndJrTr{} (\zeroIndJrTrWins{} se
 \zeroIndJTRange{}). For longer horizons and with the indicators, the change from
 $T_r$ to $J_r$ was \zeroIndJrTrThree{} at three days (\zeroIndJrTrThreeWins{} series,
 \zeroIndJrTrThreeRange{}) and \zeroIndJrTrSeven{} at seven days
-(\zeroIndJrTrSevenWins{} series, \zeroIndJrTrSevenRange{}).
+(\zeroIndJrTrSevenWins{} series, \zeroIndJrTrSevenRange{}). When validation also
+chose between the original coordinates and the indicators at one day, the change
+from $T_r$ to $J_r$ was \zeroValJrTr{} (\zeroValJrTrWins{} series,
+\zeroValJrTrRange{}).
 
-The absolute scores at one day explain the difference. The mean CRPS of $J$ was
-\zeroLossMainJ{} in the main analysis, \zeroLossAltJ{} with the alternative
-$\epsilon$ and \zeroLossIndJ{} with the indicators, whereas that of $T$
-decreased from \zeroLossMainT{} to \zeroLossAltT{} and \zeroLossIndT{}. Most of
-the advantage of state weighting in Table~\ref{ed:microtab} is consequently due
+The absolute scores at one day explain the difference. The mean CRPS of $J_r$ was
+\errorLossMainJ{} in the main analysis, \errorLossAltJ{} with the alternative
+$\epsilon$ and \errorLossIndJ{} with the indicators, whereas that of $T_r$
+decreased from \errorLossMainT{} to \errorLossAltT{} and \errorLossIndT{}. The
+models without past errors behaved similarly. Most of
+the advantage of state weighting in Table~\ref{ed:microtab} is consequently related
 to its lower sensitivity to the representation of zeros. State weights separate zeros
 from positive values, which the indicators accomplish within a global
-predictor. These data therefore provide no clear evidence at one and seven days
+predictor. The two controls also change other elements of the fit. The first one
+alters the limits of the coordinates and of the likelihood together, but with
+$10^{-3}$ in both the change from $T$ to $J$ was \sameLimit{}, close to the value
+above. The second one doubles the number of regression coefficients. These data therefore provide no clear evidence at one and seven days
 that state weights improve an autoregression that already distinguishes zeros,
 although the joint procedures with the alternative $\epsilon$ had the lowest
 mean CRPS at one day (Online Resource~1).
